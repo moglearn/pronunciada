@@ -30,10 +30,6 @@ Pronunciada listens to someone read a sentence and scores each sound, each word 
 
 <br>
 
-https://github.com/user-attachments/assets/b8641ae2-621a-49da-9b09-d404ec9887eb
-
-<br>
-
 ## Accuracy
 
 The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the judgement of experts and teachers. A comparison is one system on one measure of one test. Of the 163 comparisons, Pronunciada is significantly better in 119, level in 44 and worse in none.
