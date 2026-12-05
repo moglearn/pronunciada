@@ -92,3 +92,26 @@ def test_sentence_length_clip_is_bit_identical(monkeypatch):
     sc._lp_cache.clear()
     monkeypatch.setenv("PRONUNCIADA_CARRIER", "0")
     assert np.array_equal(on, sc._posteriors(wav, {})[0])
+
+
+def test_opt_in_languages_need_the_switch(monkeypatch):
+    from pronunciada.audio import CARRIER_LANGS, CARRIER_OPT_IN_LANGS
+
+    assert CARRIER_LANGS == ("fr",) and not set(CARRIER_LANGS) & set(CARRIER_OPT_IN_LANGS)
+    word = np.concatenate([_sil(0.5), _speech(0.6, amp=0.05), _sil(0.5)])
+    for lang in CARRIER_OPT_IN_LANGS:
+        cs = carriers(lang, opt_in=True)
+        assert len(cs) == 6 and carriers(lang) == []
+        for c in cs:
+            assert c.dtype == np.float32 and len(c) % EDGE_FRAME == 0 and 1.0 <= len(c) / SAMPLE_RATE <= 2.0
+        sc = _bare_scorer(lang)
+        monkeypatch.delenv("PRONUNCIADA_CARRIER", raising=False)
+        assert sc._carriers(word) == []                                     # default: unchanged scores
+        monkeypatch.setenv("PRONUNCIADA_CARRIER", "1")
+        assert len(sc._carriers(word)) == 6
+        assert sc._carriers(_speech(CARRIER_MAX_SPEECH_S + 0.2)) == []      # a sentence: untouched
+        monkeypatch.setenv("PRONUNCIADA_CARRIER", "0")
+        assert sc._carriers(word) == []
+    monkeypatch.setenv("PRONUNCIADA_CARRIER", "1")
+    for lang in ("pt", "ko"):                                               # did not pass the rule: none
+        assert carriers(lang, opt_in=True) == [] and _bare_scorer(lang)._carriers(word) == []

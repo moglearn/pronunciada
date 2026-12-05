@@ -64,6 +64,15 @@ Errors:
 Words the front-end cannot read are skipped and named in `result.warnings` (`no_pron:寿司`,
 `oov:zxqv` for a word read by letter rules). Markup is not removed: strip HTML tags before scoring.
 
+## Single words
+
+A word recorded on its own is scored lower than the same word in a sentence. French has a fix on by
+default. For English, German, Spanish, Italian, Russian, Japanese and Mandarin, set
+`PRONUNCIADA_CARRIER=1`: clips with at most 1.2 s of speech are then heard after six short native
+recordings, which cut the share of correct words scored below 0.5 (for example English 20 % to 9 %,
+Mandarin 11 % to 1 %). It is a partial fix, and a short clip takes six model runs. Numbers and
+limits: [results/shortword_carriers.md](../results/shortword_carriers.md).
+
 ## Other arguments
 
 - `lang`: a code such as `en`, `en-US`, `zh-CN`, `pt-BR`; an unknown one raises `ValueError`

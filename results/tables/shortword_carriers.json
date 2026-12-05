@@ -1,0 +1,195 @@
+{
+ "protocol": "Single-word prompts in every language: does the French fix of issue #10 (a lone short word is heard\nafter native speech, pronunciada.audio.carriers) help the other languages?\n\n    python -m bench.shortword.carriers build  [--langs ...]     # carriers from FLEURS TRAIN, French recipe\n    python -m bench.shortword.carriers run    [--langs ...] [--n 100]\n    python -m bench.shortword.carriers report                    # -> results/tables/shortword_carriers.json\n\nCarriers (experiment files in $PRONUNCIADA_CACHE/shortword/, shipped only where adopted): the first\n1.4-1.7 s, cut 40 ms after a word end, of the first six FLEURS train recordings by id in which every\nword up to the cut scores >= 0.8; peak-normalised to 0.5, int16 (bench/sound_feedback/isolated_words.py).\nTest words (FLEURS VALIDATION, natives; the carriers come from train): per language N recordings drawn\nwith default_rng(12); from each one word of at least two sounds and 0.15 s, cut at the scorer's word\ntimes with 50 ms of margin, 10 ms fades, 0.25 s of -70 dBFS noise on each side.\n  said    the cut word with itself as the text\n  wrong   the cut word with the next recording's cut word as the text (a different word)\nConditions: \"off\" (PRONUNCIADA_CARRIER=0) and \"on\" (the language's carriers).\nRule, fixed before the run: carriers are adopted for a language when, with them, the share of correctly\nsaid words scored below 0.5 falls by at least a fifth AND the said-vs-wrong AUC of the word score does not\nfall by more than 0.005. French (already shipped) is the reference row.\n",
+ "langs": {
+  "en": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.2,
+    "said_median": 0.8678984186553427,
+    "wrong_accepted": 0.06,
+    "auc": 0.95145,
+    "not_heard_said": 0.01
+   },
+   "on": {
+    "said_below_half": 0.09,
+    "said_median": 0.883436325141288,
+    "wrong_accepted": 0.1,
+    "auc": 0.97465,
+    "not_heard_said": 0.01
+   },
+   "adopt": true
+  },
+  "de": {
+   "n_said": 100,
+   "n_wrong": 98,
+   "off": {
+    "said_below_half": 0.16,
+    "said_median": 0.8528792393594302,
+    "wrong_accepted": 0.02040816326530612,
+    "auc": 0.9635714285714285,
+    "not_heard_said": 0.02
+   },
+   "on": {
+    "said_below_half": 0.07,
+    "said_median": 0.8925116165920288,
+    "wrong_accepted": 0.07142857142857142,
+    "auc": 0.9721938775510204,
+    "not_heard_said": 0.01
+   },
+   "adopt": true
+  },
+  "es": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.09,
+    "said_median": 0.8604846481515456,
+    "wrong_accepted": 0.04,
+    "auc": 0.9726,
+    "not_heard_said": 0.01
+   },
+   "on": {
+    "said_below_half": 0.0,
+    "said_median": 0.9471972987622985,
+    "wrong_accepted": 0.03,
+    "auc": 0.9998,
+    "not_heard_said": 0.0
+   },
+   "adopt": true
+  },
+  "fr": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.12,
+    "said_median": 0.8546420654818326,
+    "wrong_accepted": 0.07,
+    "auc": 0.9599,
+    "not_heard_said": 0.01
+   },
+   "on": {
+    "said_below_half": 0.07,
+    "said_median": 0.9281888085604557,
+    "wrong_accepted": 0.02,
+    "auc": 0.9943,
+    "not_heard_said": 0.0
+   },
+   "adopt": true
+  },
+  "it": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.01,
+    "said_median": 0.9204887309736961,
+    "wrong_accepted": 0.02,
+    "auc": 0.9959,
+    "not_heard_said": 0.0
+   },
+   "on": {
+    "said_below_half": 0.0,
+    "said_median": 0.9331500540403169,
+    "wrong_accepted": 0.04,
+    "auc": 0.9985,
+    "not_heard_said": 0.0
+   },
+   "adopt": true
+  },
+  "pt": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.02,
+    "said_median": 0.926280433224541,
+    "wrong_accepted": 0.08,
+    "auc": 0.9913,
+    "not_heard_said": 0.0
+   },
+   "on": {
+    "said_below_half": 0.04,
+    "said_median": 0.9243170719031567,
+    "wrong_accepted": 0.07,
+    "auc": 0.9945,
+    "not_heard_said": 0.0
+   },
+   "adopt": false
+  },
+  "ru": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.08,
+    "said_median": 0.9069675353039228,
+    "wrong_accepted": 0.0,
+    "auc": 0.9991,
+    "not_heard_said": 0.0
+   },
+   "on": {
+    "said_below_half": 0.01,
+    "said_median": 0.9582423194890013,
+    "wrong_accepted": 0.02,
+    "auc": 0.9994,
+    "not_heard_said": 0.0
+   },
+   "adopt": true
+  },
+  "ja": {
+   "n_said": 100,
+   "n_wrong": 99,
+   "off": {
+    "said_below_half": 0.16,
+    "said_median": 0.9851861585294682,
+    "wrong_accepted": 0.09090909090909091,
+    "auc": 0.9545959595959596,
+    "not_heard_said": 0.01
+   },
+   "on": {
+    "said_below_half": 0.09,
+    "said_median": 0.9864829789420986,
+    "wrong_accepted": 0.09090909090909091,
+    "auc": 0.9762626262626263,
+    "not_heard_said": 0.0
+   },
+   "adopt": true
+  },
+  "ko": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.01,
+    "said_median": 0.9852941052942652,
+    "wrong_accepted": 0.02,
+    "auc": 0.9985,
+    "not_heard_said": 0.0
+   },
+   "on": {
+    "said_below_half": 0.02,
+    "said_median": 0.9847897031318651,
+    "wrong_accepted": 0.06,
+    "auc": 0.9963,
+    "not_heard_said": 0.0
+   },
+   "adopt": false
+  },
+  "zh": {
+   "n_said": 100,
+   "n_wrong": 100,
+   "off": {
+    "said_below_half": 0.11,
+    "said_median": 0.9242535033041386,
+    "wrong_accepted": 0.02,
+    "auc": 0.9918,
+    "not_heard_said": 0.0
+   },
+   "on": {
+    "said_below_half": 0.01,
+    "said_median": 0.9357453779380107,
+    "wrong_accepted": 0.02,
+    "auc": 0.9988,
+    "not_heard_said": 0.0
+   },
+   "adopt": true
+  }
+ }
+}

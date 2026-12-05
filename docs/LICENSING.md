@@ -16,7 +16,9 @@ Short version:
   trained on labels derived from the it / pt / ru lexicons; their classification is open
   question 4. One more exception: `pronunciada/data/carrier/fr.npz` is not project-made but
   about 9 s of native French speech cut from six FLEURS train recordings (CC BY 4.0, attribution
-  required; issue #10, §2).
+  required; issue #10, §2). The same kind of file ships for English, German, Spanish, Italian,
+  Russian, Japanese and Mandarin (`data/carrier/{en,de,es,it,ru,ja,zh}.npz`), used only when
+  `PRONUNCIADA_CARRIER=1` is set.
 - **Nothing shipped is fitted on, or selected with, non-commercial data.** The round-2 word model
   `word.npz` had been trained partly on L2-ARCTIC train (CC BY-NC 4.0) and EpaDB train; it was
   re-fitted without them on 2026-11-17, together with everything fitted on its outputs (§3).
@@ -92,6 +94,7 @@ used only to pick between candidates. Datasets that only appear in benchmark tab
 | `data/coach/inventory.json` | front-ends over FLEURS text | FLEURS (text). |
 | `data/cjk/zh_neutral.txt`, `zh_tw_tones.txt` | hand-written | project (Apache-2.0). |
 | `data/carrier/fr.npz` (264 kB) | cut by hand-run script (issue #10) | **redistributed audio, CC BY 4.0**: the first 1.4-1.7 s of six FLEURS fr_fr train recordings (ids 10008051639162028459, 10017966023505387813, 10051137832541924170, 1008092883380037493, 10084366264099396147, 10111525558417401029), cut at a word end, level-normalised, int16. Played to the speech model before a lone short French word; the six were chosen by a fixed rule (the first recordings of the train archive whose opening words score as clean native speech, 1.4-1.7 s) before they were tried; using all six together rather than one was decided on FLEURS fr validation (isolated words cut from sentences: selection). |
+| `data/carrier/{en,de,es,it,ru,ja,zh}.npz` (about 290 kB each) | `bench/shortword/carriers.py build` | **redistributed audio, CC BY 4.0**: the first 1.4-1.7 s of six FLEURS train recordings per language (ids in `data/carrier/ATTRIBUTION.txt`), cut at a word end, level-normalised, int16; chosen by the French rule (the first recordings by id whose opening words score as clean native speech) before they were tried. Used only with `PRONUNCIADA_CARRIER=1`. Which languages ship was decided on FLEURS validation (isolated words cut from sentences: selection; `results/shortword_carriers.md`). |
 | `data/lex/*` | `pronunciada/text/_eu_build.py`, `bench/calib/ru_stress_lex.py`, `ru_round8.py` | see §5. |
 
 Checked against the non-commercial corpora: after the refit, no fit or selection script that

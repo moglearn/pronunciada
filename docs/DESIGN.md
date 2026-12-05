@@ -273,6 +273,9 @@ call actually does today:
   `data/carrier/fr.npz`), whose frames are dropped again; the model's output is averaged over the six. Isolated native
   words below 0.6 fall from 23 % to 11 % (nasal) and 18 % to 10 % (others) while wrong words are rejected at least as
   often. Longer clips are untouched. Cost: such a clip takes six model runs. `PRONUNCIADA_CARRIER=0` turns it off.
+  Seven more languages (en, de, es, it, ru, ja, zh) ship recordings that are used only with
+  `PRONUNCIADA_CARRIER=1` (`results/shortword_carriers.md`). When recordings are in use, the no-speech rule
+  of issue #13 fires only if the clip heard alone also sounds empty.
 - **Mandarin characters** (`char_score.py`; `SyllableResult.prob`): the word probability is calibrated
   on native speech with planted word changes, but a teacher marks single characters and most marks
   are tones. This score reads one syllable's tone posteriors, its sounds' probabilities and

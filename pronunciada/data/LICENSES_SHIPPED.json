@@ -335,6 +335,14 @@
    "basis": "bench/calib/stress_rel_fit.py",
    "notes": "",
    "share_alike_question": false
+  },
+  {
+   "path": "carrier/en.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS en_us train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10012216926115652402, 10035729252730569448, 10045215346264155892, 10048972069970749159, 100511566475978219, 10051780222731246788), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
   }
  ],
  "de": [
@@ -505,6 +513,14 @@
    "basis": "bench/prosody/prosody3.py (round 8), bench/prosody/stress_train.py",
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for en, de, es, it, pt, ru.",
    "share_alike_question": true
+  },
+  {
+   "path": "carrier/de.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS de_de train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10032760189906425607, 10044319788298291524, 10061397907312982243, 10072058383574021899, 10074601474211816827, 10103113456397740699), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
   }
  ],
  "es": [
@@ -666,6 +682,14 @@
    "source": "FLEURS (CC BY 4.0) es validation natives with planted stress errors",
    "basis": "bench/calib/stress_rel_fit.py",
    "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "carrier/es.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS es_419 train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10005668950815513748, 10014967591781060425, 1001744349579669536, 10017728832416057322, 10039869873904366947, 10051509686512167378), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
    "share_alike_question": false
   }
  ],
@@ -919,6 +943,14 @@
    "basis": "bench/prosody/prosody3.py (round 8), bench/prosody/stress_train.py",
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for en, de, es, it, pt, ru.",
    "share_alike_question": true
+  },
+  {
+   "path": "carrier/it.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS it_it train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10006672303518507506, 10009375075878339094, 10011905287562305774, 10030972158737011087, 10031478099207487396, 10044420072275960692), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
   }
  ],
  "pt": [
@@ -1235,6 +1267,14 @@
    "basis": "bench/prosody/prosody3.py (round 8), bench/prosody/stress_train.py",
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for en, de, es, it, pt, ru.",
    "share_alike_question": true
+  },
+  {
+   "path": "carrier/ru.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS ru_ru train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10002203722064200187, 1001630848620267639, 10040348467441289227, 10044588855073753644, 10076358520189964487, 10094898324901696746), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
   }
  ],
  "ja": [
@@ -1388,6 +1428,14 @@
    "source": "Common Voice ja train (CC0, 1800 clips) + FLEURS ja train; natives vs planted long/short swaps",
    "basis": "bench/round19_ja/length_fit3.py; commit 7a3dfde; file field fit_on",
    "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "carrier/ja.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS ja_jp train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10025017616671300084, 10043302068327352011, 10075289864939655130, 101304794478284834, 10146128811225741321, 10168708678872000510), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
    "share_alike_question": false
   }
  ],
@@ -1752,6 +1800,14 @@
    "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
    "basis": "bench/prosody/issue12/head.py, export_head.py; results/issue12_single_syllable_tone.md",
    "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "carrier/zh.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS cmn_hans_cn train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10009480476880474721, 10014836972030239635, 10019467836354684394, 1002494957607521242, 10040921331728444869, 10046700046924311434), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
    "share_alike_question": false
   }
  ],
@@ -2418,6 +2474,62 @@
    "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
    "basis": "bench/prosody/issue12/head.py, export_head.py; results/issue12_single_syllable_tone.md",
    "notes": "",
+   "share_alike_question": false
+  },
+  "carrier/en.npz": {
+   "path": "carrier/en.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS en_us train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10012216926115652402, 10035729252730569448, 10045215346264155892, 10048972069970749159, 100511566475978219, 10051780222731246788), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/es.npz": {
+   "path": "carrier/es.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS es_419 train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10005668950815513748, 10014967591781060425, 1001744349579669536, 10017728832416057322, 10039869873904366947, 10051509686512167378), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/it.npz": {
+   "path": "carrier/it.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS it_it train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10006672303518507506, 10009375075878339094, 10011905287562305774, 10030972158737011087, 10031478099207487396, 10044420072275960692), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/ru.npz": {
+   "path": "carrier/ru.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS ru_ru train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10002203722064200187, 1001630848620267639, 10040348467441289227, 10044588855073753644, 10076358520189964487, 10094898324901696746), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/zh.npz": {
+   "path": "carrier/zh.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS cmn_hans_cn train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10009480476880474721, 10014836972030239635, 10019467836354684394, 1002494957607521242, 10040921331728444869, 10046700046924311434), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/de.npz": {
+   "path": "carrier/de.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS de_de train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10032760189906425607, 10044319788298291524, 10061397907312982243, 10072058383574021899, 10074601474211816827, 10103113456397740699), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/ja.npz": {
+   "path": "carrier/ja.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS ja_jp train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10025017616671300084, 10043302068327352011, 10075289864939655130, 101304794478284834, 10146128811225741321, 10168708678872000510), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
    "share_alike_question": false
   }
  }

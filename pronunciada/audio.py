@@ -197,22 +197,31 @@ def edge_pad(wav: np.ndarray, target_s: float = EDGE_TARGET_S,
 # touched. PRONUNCIADA_CARRIER=0 turns it off. FLEURS fr validation, isolated words cut from
 # sentences: natives below 0.6 nasal 23% -> 11%, others 18% -> 10%, wrong-word rejection kept.
 CARRIER_LANGS = ("fr",)
+# Languages whose carriers ship but are used only when PRONUNCIADA_CARRIER=1 is set: on isolated words
+# cut from FLEURS validation they cut the share of correctly said words scored below 0.5 (English 20 % ->
+# 9 %, German 16 -> 7, Spanish 9 -> 0, Italian 1 -> 0, Russian 8 -> 1, Japanese 16 -> 9, Mandarin 11 -> 1;
+# 100 words each) without lowering the said-against-wrong AUC. Portuguese and Korean (2 % and 1 % without
+# carriers) did not improve and have none. Opt-in because scores of short clips change, and the published
+# benchmark figures were measured without them (results/shortword_carriers.md).
+CARRIER_OPT_IN_LANGS = ("en", "de", "es", "it", "ru", "ja", "zh")
 CARRIER_MAX_SPEECH_S = 1.2
 CARRIER_GAP_S = 0.1
 _CARRIERS: dict = {}
 
 
-def carriers(lang: str, paths=None) -> list:
+def carriers(lang: str, paths=None, opt_in: bool = False) -> list:
     """The carrier recordings for `lang` (float32, 16 kHz, each a whole number of EDGE_FRAMEs);
-    [] when the language has none. `paths` (.npy / .npz / audio files, joined by os.pathsep)
-    replace the shipped ones; used for experiments."""
-    key = (lang, paths)
+    [] when the language has none. `opt_in` also allows the languages of CARRIER_OPT_IN_LANGS.
+    `paths` (.npy / .npz / audio files, joined by os.pathsep) replace the shipped ones; used for
+    experiments."""
+    key = (lang, paths, bool(opt_in))
     if key not in _CARRIERS:
         from pathlib import Path
 
         if paths is None:
             f = Path(__file__).parent / "data" / "carrier" / f"{lang}.npz"
-            files = [f] if lang in CARRIER_LANGS and f.exists() else []
+            allowed = CARRIER_LANGS + (CARRIER_OPT_IN_LANGS if opt_in else ())
+            files = [f] if lang in allowed and f.exists() else []
         else:
             files = [Path(p) for p in str(paths).split(os.pathsep) if p]
         out = []

@@ -305,9 +305,11 @@ class Scorer:
         self._cache_size = cache_size
 
     # ------------------------------------------------------------------ acoustic stage
-    def _posteriors(self, wav: np.ndarray, timing: dict):
-        """(adapted log-posteriors, fbank, encoder activations or None), cached per waveform."""
-        key = hashlib.sha1(wav.tobytes()).hexdigest()
+    def _posteriors(self, wav: np.ndarray, timing: dict, use_carriers: bool = True):
+        """(adapted log-posteriors, fbank, encoder activations or None), cached per waveform (and per
+        number of carrier recordings it is heard after). use_carriers=False: the clip on its own."""
+        cars = self._carriers(wav) if use_carriers else []
+        key = hashlib.sha1(wav.tobytes()).hexdigest() + f":{len(cars)}"
         if key in self._lp_cache:
             self._lp_cache.move_to_end(key)
             timing.update(fbank=0.0, model=0.0, adapter=0.0)
@@ -325,7 +327,6 @@ class Scorer:
         trig = float(et) if et is not None else EDGE_TRIGGER_BY_LANG.get(self.lang, EDGE_TRIGGER_S)
         k, m = edge_pad(wav, EDGE_TARGET_S if ep is None else float(ep), trigger_s=trig)
         n_out = self.am.num_output_frames(len(x))
-        cars = self._carriers(wav)
         if cars:
             # issue #10: a lone short word is heard after native speech in the language (audio.carriers)
             from .audio import CARRIER_GAP_S
@@ -386,6 +387,7 @@ class Scorer:
     def _carriers(self, wav: np.ndarray) -> list:
         """The carrier recordings to put before `wav` (audio.carriers, issue #10), or []: only for a
         clip whose speech lasts at most CARRIER_MAX_SPEECH_S. PRONUNCIADA_CARRIER=0 turns it off;
+        PRONUNCIADA_CARRIER=1 also turns it on for English, Spanish, Italian, Russian and Mandarin;
         a path there uses that recording instead (experiments, any language);
         PRONUNCIADA_CARRIER_MAX (seconds) moves the length limit."""
         from .audio import CARRIER_MAX_SPEECH_S, EDGE_FRAME, SAMPLE_RATE, carriers, speech_frames
@@ -393,9 +395,11 @@ class Scorer:
         env = os.environ.get("PRONUNCIADA_CARRIER")
         if env is not None and env.strip().lower() in ("0", "off", "false", "no"):
             return []
+        asked = env is not None and env.strip().lower() in ("1", "on", "true", "yes")
         if env is not None and env.strip().lower() in ("", "1", "on", "true", "yes"):
             env = None                                # the shipped recordings
-        cars = carriers(self.lang, env.strip()) if env else carriers(self.lang)
+        # asked for by name: also the languages whose carriers are opt-in (audio.CARRIER_OPT_IN_LANGS)
+        cars = carriers(self.lang, env.strip()) if env else carriers(self.lang, opt_in=asked)
         if not cars:
             return []
         sp = speech_frames(wav)
@@ -615,7 +619,15 @@ class Scorer:
                 cache["identity_cls"] = _ID.classes(ref, _ID._cal(self.lang), _ID._head(self.lang))[0]
         cache.update(ref=ref, ev=ev, tab=tab)
         cache.update(lpa=lpa, audio=aq)          # read by pronunciada.coach; no score uses them
-        if _not_heard(lpa, tab, len(ref.phones)):
+        nh = _not_heard(lpa, tab, len(ref.phones))
+        if nh and self._carriers(wav):
+            # A short clip heard after carrier speech (issue #10): the model's output is an average over
+            # the carriers and flatter than its hearing of the clip alone, which makes the rule fire on
+            # words that were said. The decision is taken on the clip alone.
+            lpa0 = self._posteriors(wav, {}, use_carriers=False)[0]
+            ev0 = score_reference(lpa0, ref, insertion=self.lang == "ko" or (self.lang == "ja" and _r19("step")))
+            nh = _not_heard(lpa0, F.phone_table(lpa0, ref, ev0, self.native, dur), len(ref.phones))
+        if nh:
             # issue #13: noise or silence instead of the prompt. The calibrators and the sentence heads were
             # fitted on recordings in which somebody read the text; on noise they return mid-range values.
             # Every level gets the floor probability, every word is marked omitted, the 0-1 scores are 0.
