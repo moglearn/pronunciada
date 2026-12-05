@@ -230,3 +230,12 @@ def test_omission_channel(fox):
     extra = sc.score(fox, TEXT.rstrip(".") + " tomorrow afternoon.")
     assert extra.words[-1].present_prob < 0.5 and extra.words[-1].omitted
     assert extra.completeness < 1.0 == good.completeness
+
+
+def test_short_phrase_probability_follows_its_words():
+    from pronunciada.scorer import SHORT_PROMPT_SYLLABLES, SHORT_PROMPT_WORDS, _short_phrase
+
+    assert _short_phrase(0.76, [0.1, 0.2, 0.05, 0.3]) == pytest.approx(0.1625)     # a different phrase
+    assert _short_phrase(0.6, [0.9, 0.95]) == pytest.approx(0.6)                     # never raised
+    assert _short_phrase(0.6, []) == pytest.approx(0.6)
+    assert SHORT_PROMPT_WORDS == 4 and SHORT_PROMPT_SYLLABLES == 8

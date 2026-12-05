@@ -22,6 +22,7 @@ from bench.shortword.carriers import WORK, auc
 CV = WORK / "cv"
 LANGS = ("en", "de", "es", "fr", "it", "pt", "ru", "ja", "ko", "zh")
 CVL = {"zh": "zh-CN"}
+CONDS = (("off", "0"), ("on", "1"))
 SET = "manifest"            # or "phrases": 2-4 word prompts (cv/phrases.py)
 
 
@@ -57,14 +58,15 @@ def run(lang: str, split: str, n: int) -> list[dict]:
         for kind, text in (("said", r["text"]), ("wrong", d["wrong_text"])):
             if text is None:
                 continue
-            for cond, env in (("off", "0"), ("on", "1")):
+            for cond, env in CONDS:
                 os.environ["PRONUNCIADA_CARRIER"] = env
                 sc._lp_cache.clear()                                         # noqa: SLF001
                 try:
                     res = sc.score(wav, text)
                     w = res.words[0] if res.words else None
                     d[f"{kind}_{cond}"] = {"prob": res.prob, "sounds": getattr(w, "sounds_prob", None),
-                                           "phones": [p.prob for x in res.words for p in x.phones],
+                                           "phones": [p.prob for x in res.words for p in x.phones], "words": [x.prob for x in res.words],
+                                           "accuracy": (res.scores or {}).get("accuracy"), "total": (res.scores or {}).get("total"),
                                            "issues": (res.audio or {}).get("issues"), "n_words": len(res.words)}
                 except Exception as e:                                      # noqa: BLE001
                     d[f"{kind}_{cond}"] = {"error": f"{type(e).__name__}: {e}"}
@@ -81,7 +83,7 @@ def report(split: str):
             continue
         R = [r for r in json.loads(p.read_text()) if "error" not in r]
         row = {"n": len(R), "words": len({r["text"].lower() for r in R})}
-        for c in ("off", "on"):
+        for c in [c for c in ("off", "on") if any(f"said_{c}" in r for r in R)]:
             s = np.array([r[f"said_{c}"]["prob"] for r in R if "prob" in r.get(f"said_{c}", {})])
             w = np.array([r[f"wrong_{c}"]["prob"] for r in R if "prob" in r.get(f"wrong_{c}", {})])
             row[c] = {"said_below_half": float(np.mean(s < 0.5)), "said_median": float(np.median(s)),
@@ -91,7 +93,7 @@ def report(split: str):
         rep[lang] = row
         print(lang, row["n"], "clips", row["words"], "words |", " | ".join(
             f"{c}: said<0.5 {row[c]['said_below_half']:.3f} wrong ok {row[c]['wrong_accepted']:.3f} AUC {row[c]['auc']:.4f} "
-            f"rej@5% {row[c]['said_rejected_at_5pct_wrong']:.3f} nh {row[c]['not_heard']:.3f}" for c in ("off", "on")))
+            f"rej@5% {row[c]['said_rejected_at_5pct_wrong']:.3f} nh {row[c]['not_heard']:.3f}" for c in ("off", "on") if c in row))
     Path(f"results/tables/shortword_real{TAG()}_{split}.json").write_text(json.dumps(rep, indent=1))
 
 
@@ -101,10 +103,13 @@ def main(argv=None):
     ap.add_argument("--langs", default=",".join(LANGS))
     ap.add_argument("--split", default="dev")
     ap.add_argument("--n", type=int, default=400)
+    ap.add_argument("--off-only", action="store_true")
     ap.add_argument("--set", default="manifest", choices=("manifest", "phrases"))
     a = ap.parse_args(argv)
-    global SET
+    global SET, CONDS
     SET = a.set
+    if a.off_only:
+        CONDS = (("off", "0"),)
     if a.step == "report":
         return report(a.split)
     for lang in a.langs.split(","):

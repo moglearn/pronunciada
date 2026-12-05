@@ -1092,6 +1092,12 @@ class Scorer:
             scores = _sentence_recal(self.sent_recal, scores, [sy.tone_prob for w in words for sy in w.syllables])
         if len(words) == 1:
             sp, scores = _one_word(words[0], c["w_reg"], scores)
+        elif len(words) <= SHORT_PROMPT_WORDS or len(ref.syllables) <= SHORT_PROMPT_SYLLABLES:
+            # a short phrase: the sentence heads were trained on sentences and give a different phrase a
+            # passing probability (German 29 %, Portuguese 15 % of real 2-4 word prompts scored against
+            # another phrase). The probability may not exceed the mean of the word probabilities; the 0-1
+            # scores are kept (results/shortword_real.md)
+            sp = _short_phrase(sp, [w.prob for w in words])
         if c.get("not_heard"):
             sp, flu, comp, scores = float(C.P_CLIP), 0.0, 0.0, {k: 0.0 for k in scores}
             for w in words:
@@ -1135,6 +1141,15 @@ def _not_heard(lpa, tab, n_ref: int) -> bool:
         return True
     peak = np.nan_to_num(np.asarray(tab["peak_post"], dtype=np.float64))
     return bool(n_dec <= n_ref and (len(peak) == 0 or float(peak.max()) < NOT_HEARD["peak"]))
+
+
+def _short_phrase(sp: float, word_probs) -> float:
+    """Sentence probability of a short phrase: not above the mean of its word probabilities."""
+    return min(float(sp), float(np.mean(word_probs))) if len(word_probs) else float(sp)
+
+
+SHORT_PROMPT_WORDS = 4          # a prompt of at most this many words, or
+SHORT_PROMPT_SYLLABLES = 8      # this many syllables, is a short phrase
 
 
 def _one_word(word, w_reg, scores: dict) -> tuple[float, dict]:

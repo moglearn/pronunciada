@@ -3,19 +3,11 @@
   "n": 100,
   "words": 100,
   "off": {
-   "said_below_half": 0.02,
-   "said_median": 0.9675294401699422,
-   "wrong_accepted": 0.05,
-   "auc": 0.9905,
-   "said_rejected_at_5pct_wrong": 0.02,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.02,
-   "said_median": 0.9687258591408567,
-   "wrong_accepted": 0.06,
-   "auc": 0.9905,
-   "said_rejected_at_5pct_wrong": 0.02,
+   "said_below_half": 0.03,
+   "said_median": 0.9475405104214181,
+   "wrong_accepted": 0.0,
+   "auc": 0.9983,
+   "said_rejected_at_5pct_wrong": 0.01,
    "not_heard": 0.0
   }
  },
@@ -23,18 +15,10 @@
   "n": 100,
   "words": 100,
   "off": {
-   "said_below_half": 0.0,
-   "said_median": 0.9825331103229877,
-   "wrong_accepted": 0.29,
-   "auc": 0.9999,
-   "said_rejected_at_5pct_wrong": 0.0,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.0,
-   "said_median": 0.9828712626200862,
-   "wrong_accepted": 0.29,
-   "auc": 0.9999,
+   "said_below_half": 0.02,
+   "said_median": 0.961337620770933,
+   "wrong_accepted": 0.0,
+   "auc": 0.9998,
    "said_rejected_at_5pct_wrong": 0.0,
    "not_heard": 0.0
   }
@@ -43,19 +27,11 @@
   "n": 97,
   "words": 97,
   "off": {
-   "said_below_half": 0.020618556701030927,
-   "said_median": 0.9795119511440868,
+   "said_below_half": 0.030927835051546393,
+   "said_median": 0.9727466669139407,
    "wrong_accepted": 0.0,
-   "auc": 0.9948985014347965,
-   "said_rejected_at_5pct_wrong": 0.010309278350515464,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.020618556701030927,
-   "said_median": 0.9795119511440868,
-   "wrong_accepted": 0.0,
-   "auc": 0.9951110638750132,
-   "said_rejected_at_5pct_wrong": 0.010309278350515464,
+   "auc": 0.9996811563396748,
+   "said_rejected_at_5pct_wrong": 0.0,
    "not_heard": 0.0
   }
  },
@@ -64,17 +40,9 @@
   "words": 99,
   "off": {
    "said_below_half": 0.0,
-   "said_median": 0.9813881472794299,
-   "wrong_accepted": 0.06060606060606061,
-   "auc": 0.9997959391898786,
-   "said_rejected_at_5pct_wrong": 0.0,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.0,
-   "said_median": 0.9796603609744687,
-   "wrong_accepted": 0.06060606060606061,
-   "auc": 0.9996939087848179,
+   "said_median": 0.9746157867012075,
+   "wrong_accepted": 0.030303030303030304,
+   "auc": 0.9994898479746964,
    "said_rejected_at_5pct_wrong": 0.0,
    "not_heard": 0.0
   }
@@ -84,17 +52,9 @@
   "words": 89,
   "off": {
    "said_below_half": 0.0,
-   "said_median": 0.9674766326769515,
-   "wrong_accepted": 0.056179775280898875,
-   "auc": 0.9998737533139755,
-   "said_rejected_at_5pct_wrong": 0.0,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.0,
-   "said_median": 0.9674766326769515,
-   "wrong_accepted": 0.056179775280898875,
-   "auc": 1.0,
+   "said_median": 0.9385611108823858,
+   "wrong_accepted": 0.02247191011235955,
+   "auc": 0.9996212599419265,
    "said_rejected_at_5pct_wrong": 0.0,
    "not_heard": 0.0
   }
@@ -103,19 +63,11 @@
   "n": 100,
   "words": 100,
   "off": {
-   "said_below_half": 0.0,
-   "said_median": 0.9679836803370394,
-   "wrong_accepted": 0.15,
-   "auc": 1.0,
-   "said_rejected_at_5pct_wrong": 0.0,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.0,
-   "said_median": 0.9679836803370394,
-   "wrong_accepted": 0.15,
-   "auc": 1.0,
-   "said_rejected_at_5pct_wrong": 0.0,
+   "said_below_half": 0.01,
+   "said_median": 0.9588515385516512,
+   "wrong_accepted": 0.01,
+   "auc": 0.9973,
+   "said_rejected_at_5pct_wrong": 0.01,
    "not_heard": 0.0
   }
  },
@@ -123,18 +75,10 @@
   "n": 94,
   "words": 94,
   "off": {
-   "said_below_half": 0.0,
-   "said_median": 0.9626135778363747,
-   "wrong_accepted": 0.05319148936170213,
-   "auc": 1.0,
-   "said_rejected_at_5pct_wrong": 0.0,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.0,
-   "said_median": 0.9601682136742604,
-   "wrong_accepted": 0.05319148936170213,
-   "auc": 1.0,
+   "said_below_half": 0.02127659574468085,
+   "said_median": 0.9465435103261864,
+   "wrong_accepted": 0.031914893617021274,
+   "auc": 0.9988682661837935,
    "said_rejected_at_5pct_wrong": 0.0,
    "not_heard": 0.0
   }
@@ -143,18 +87,10 @@
   "n": 100,
   "words": 100,
   "off": {
-   "said_below_half": 0.06,
-   "said_median": 0.9730935068886095,
-   "wrong_accepted": 0.14,
-   "auc": 0.9501,
-   "said_rejected_at_5pct_wrong": 0.06,
-   "not_heard": 0.02
-  },
-  "on": {
-   "said_below_half": 0.06,
-   "said_median": 0.9739339861408087,
-   "wrong_accepted": 0.12,
-   "auc": 0.9512,
+   "said_below_half": 0.08,
+   "said_median": 0.9724935945491624,
+   "wrong_accepted": 0.0,
+   "auc": 0.9646,
    "said_rejected_at_5pct_wrong": 0.07,
    "not_heard": 0.02
   }
@@ -164,16 +100,8 @@
   "words": 21,
   "off": {
    "said_below_half": 0.0,
-   "said_median": 0.9759223786159829,
-   "wrong_accepted": 0.38095238095238093,
-   "auc": 1.0,
-   "said_rejected_at_5pct_wrong": 0.0,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.0,
-   "said_median": 0.9759223786159829,
-   "wrong_accepted": 0.38095238095238093,
+   "said_median": 0.971884290554951,
+   "wrong_accepted": 0.0,
    "auc": 1.0,
    "said_rejected_at_5pct_wrong": 0.0,
    "not_heard": 0.0
@@ -183,19 +111,11 @@
   "n": 89,
   "words": 89,
   "off": {
-   "said_below_half": 0.011235955056179775,
-   "said_median": 0.9772284613219866,
-   "wrong_accepted": 0.06741573033707865,
-   "auc": 0.992298952152506,
-   "said_rejected_at_5pct_wrong": 0.011235955056179775,
-   "not_heard": 0.0
-  },
-  "on": {
-   "said_below_half": 0.011235955056179775,
-   "said_median": 0.9772284613219866,
-   "wrong_accepted": 0.06741573033707865,
-   "auc": 0.992803938896604,
-   "said_rejected_at_5pct_wrong": 0.011235955056179775,
+   "said_below_half": 0.02247191011235955,
+   "said_median": 0.9625691737778924,
+   "wrong_accepted": 0.0,
+   "auc": 0.992551445524555,
+   "said_rejected_at_5pct_wrong": 0.02247191011235955,
    "not_heard": 0.0
   }
  }

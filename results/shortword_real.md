@@ -48,11 +48,32 @@ What this shows:
 | Korean | 21 | 21 | 0.0 % | 38.1 % | 1.000 | 0.0 % | 38.1 % | 1.000 |
 | Mandarin | 89 | 89 | 1.1 % | 6.7 % | 0.992 | 1.1 % | 6.7 % | 0.993 |
 
-Correct phrases are scored below 0.5 in at most 2 % of clips, except Japanese (6 %). The weak side is
-the other one: a completely different phrase gets an overall score of 0.5 or more in 29 % of German,
-15 % of Portuguese, 14 % of Japanese and 38 % of Korean clips (21 Korean clips only). The overall
-score of a multi-word prompt comes from models trained on sentences; the word scores are the ones to
-read for "was this said".
+The table above is from before the fix below. Correct phrases were scored below 0.5 in at most 2 % of
+clips, except Japanese (6 %). The weak side was the other one: a completely different phrase got an
+overall probability of 0.5 or more in 29 % of German, 15 % of Portuguese, 14 % of Japanese and 38 % of
+Korean clips. The overall score of a multi-word prompt comes from models trained on sentences.
+
+### Fixed: a short phrase's probability follows its words
+
+For a prompt of at most 4 words or 8 syllables, `result.prob` may not be higher than the mean of the
+word probabilities. The 0-1 `scores` are unchanged, and so is every longer prompt. Development half,
+then the held-out half, which was scored once after the rule was fixed:
+
+| Language | Wrong accepted: before | after (dev) | Said below 0.5 (dev) | Held-out clips | Wrong accepted | Said below 0.5 |
+|---|---|---|---|---|---|---|
+| English | 5 % | 0 % | 3 % | 99 | 1 % | 2 % |
+| German | 29 % | 0 % | 2 % | 93 | 1 % | 1 % |
+| Spanish | 0 % | 0 % | 3 % | 100 | 2 % | 1 % |
+| French | 6 % | 3 % | 0 % | 100 | 0 % | 1 % |
+| Italian | 6 % | 2 % | 0 % | 100 | 1 % | 0 % |
+| Portuguese | 15 % | 1 % | 1 % | 91 | 1 % | 2 % |
+| Russian | 5 % | 3 % | 2 % | 100 | 1 % | 1 % |
+| Japanese | 14 % | 0 % | 8 % | 98 | 0 % | 12 % |
+| Korean | 38 % | 0 % | 0 % | 20 | 0 % | 0 % |
+| Mandarin | 7 % | 0 % | 2 % | 100 | 0 % | 2 % |
+
+Japanese correct phrases stay the weak spot (see below); 5 % of the held-out Japanese clips hold no
+audible phrase.
 
 ## The audio check on short prompts (fixed)
 
