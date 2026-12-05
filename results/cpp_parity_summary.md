@@ -34,3 +34,16 @@ On Apple systems the C++ adapter now calls the same Accelerate routine (`cblas_s
 | `fleurs-es-train-10063558363705353521` (numbers) | a sound's probability | 1.4e-4 | within 1e-4 |
 
 Per-language reports: `results/cpp_parity_<lang>.md`.
+
+## 5 December: short prompts
+
+`scripts/cpp_parity.py --full --clips 30`, package 1.1.7 plus the short-prompt changes. Largest difference from Python on any value:
+
+| check | options | clips | largest difference | within 1e-4 |
+|---|---|---|---|---|
+| French, one word | `--short 1.0 --words 1` | 30 | 2.6e-07 | 30 of 30 |
+| English, one word, lead-in recordings on | `--short 1.0 --words 1 --lead-in` | 30 | 2.9e-06 | 30 of 30 |
+| Mandarin, one word, lead-in recordings on | `--short 1.0 --words 1 --lead-in` | 30 | 5.5e-07 | 30 of 30 |
+| Japanese, two words, lead-in recordings on | `--short 1.0 --words 2 --lead-in` | 30 | 6.7e-07 | 30 of 30 |
+| Mandarin, one syllable (Common Voice one-character recordings) | `--manifest` | 120 | 8.2e-04 (one tone probability) | 119 of 120 |
+| English, German, Mandarin full sentences | | 30 each | 1.3e-06 | all |

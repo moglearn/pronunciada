@@ -51,6 +51,10 @@ typedef struct PronunciadaScorerConfig {
   const char *provider;
   /// 1 to print what is loaded.
   int32_t debug;
+  /// Lead-in recordings for short clips. 0: the default (French only).
+  /// 1: also for the languages whose bundle ships them as an option.
+  /// -1: never.
+  int32_t lead_in;
 } PronunciadaScorerConfig;
 
 typedef struct PronunciadaSound {

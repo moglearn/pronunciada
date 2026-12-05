@@ -56,6 +56,9 @@ Options:
                       column
   --num-samples N     length of the recording in samples, with --posteriors
   --prosody 0         do not score tones or word stress: sound-based scores only
+  --lead-in 0|1       lead-in recordings for short clips: 0 never, 1 also for
+                      the languages that ship them as an option (default:
+                      French only)
   --external-model 1  run the speech model outside the scorer, between
                       Prepare and Finish (the path of the threaded browser
                       build); the results are the same
@@ -329,6 +332,7 @@ int main(int argc, char *argv[]) {
   config.num_threads = atoi(opt.count("num-threads") ? opt["num-threads"].c_str() : "0");
   config.debug = debug;
   config.prosody = !opt.count("prosody") || opt["prosody"] != "0";
+  if (opt.count("lead-in")) config.lead_in = atoi(opt["lead-in"].c_str());
   config.delivery = !opt.count("delivery") || opt["delivery"] != "0";
   float strictness = opt.count("strictness") ? static_cast<float>(atof(opt["strictness"].c_str())) : 0.5f;
   int repeat = opt.count("repeat") ? atoi(opt["repeat"].c_str()) : 1;

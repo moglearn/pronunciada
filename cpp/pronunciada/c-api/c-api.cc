@@ -34,6 +34,7 @@ pronunciada::PronunciationScorerConfig Convert(const PronunciadaScorerConfig *c)
   config.num_threads = c->num_threads;
   config.provider = (c->provider && c->provider[0]) ? c->provider : "cpu";
   config.debug = c->debug != 0;
+  config.lead_in = c->lead_in > 0 ? 1 : (c->lead_in < 0 ? 0 : -1);
   return config;
 }
 

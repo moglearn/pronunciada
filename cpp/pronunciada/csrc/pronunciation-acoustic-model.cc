@@ -264,7 +264,7 @@ ModelPlan AcousticModel::Plan(const float *samples, int32_t n, const EdgePadOpti
       run.features = ComputeFbank(x.data(), x.size(), &run.num_fbank);
       plan.runs.push_back(std::move(run));
     }
-    return plan;
+    plan.alone = static_cast<int32_t>(plan.runs.size());
   }
   ModelRun run;
   if (before == 0 && after == 0) {
@@ -313,6 +313,10 @@ AcousticOutput AcousticModel::Combine(const ModelPlan &plan,
   }
   AcousticOutput out = outs[0];
   size_t m = outs.size();
+  if (plan.alone >= 0) {
+    out.log_probs_alone = std::move(outs[plan.alone].log_probs);
+    m = plan.alone;
+  }
   if (m > 1) {
     // the model's hearing averaged over the carriers
     std::vector<double> st(m), e(m);

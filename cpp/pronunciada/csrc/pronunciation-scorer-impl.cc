@@ -107,7 +107,11 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   pad_.trigger_s = b.Scalar("meta/edge_trigger_s");
   pad_.rel_db = b.Scalar("meta/edge_rel_db");
   pad_.noise_db = b.Scalar("meta/edge_noise_db");
-  if (b.Has("carrier/count")) {
+  bool lead_in = config.lead_in != 0 && b.Has("carrier/count");
+  if (lead_in && b.Has("carrier/opt_in") && b.Ints("carrier/opt_in")[0]) {
+    lead_in = config.lead_in > 0;
+  }
+  if (lead_in) {
     int32_t nc = b.Ints("carrier/count")[0];
     for (int32_t k = 0; k != nc; ++k) {
       carriers_.recordings.push_back(b.Floats("carrier/" + std::to_string(k)));
@@ -675,7 +679,12 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
   int32_t n = static_cast<int32_t>(p.samples.size());
   AcousticOutput ac = AcousticModel::Combine(p.plan, outputs);
   double t1 = NowMs();
-  if (has_adapter_) adapter_.Apply(&ac.log_probs, ac.num_frames, ac.vocab);
+  if (has_adapter_) {
+    adapter_.Apply(&ac.log_probs, ac.num_frames, ac.vocab);
+    if (!ac.log_probs_alone.empty()) {
+      adapter_.Apply(&ac.log_probs_alone, ac.num_frames, ac.vocab);
+    }
+  }
   double t2 = NowMs();
   double dur = static_cast<double>(n) / AcousticModel::kSampleRate;
   r = ScorePosteriors(ac.log_probs.data(), ac.num_frames, dur, target,
@@ -1550,7 +1559,18 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     r.prob = std::min(r.prob, sum / nw);
   }
   r.completeness = nw ? 1.0 - static_cast<double>(n_omitted) / nw : 0.0;
-  if (NotHeard(lp, T, V, tab.num.at("peak_post"), n)) {
+  bool not_heard = NotHeard(lp, T, V, tab.num.at("peak_post"), n);
+  if (not_heard && acoustic && !acoustic->log_probs_alone.empty()) {
+    // A short clip heard after lead-in speech: the model's output is an
+    // average over the recordings and flatter than its hearing of the clip
+    // alone, which makes the rule fire on words that were said. The decision
+    // is taken on the clip alone.
+    const float *lp0 = acoustic->log_probs_alone.data();
+    Evidence ev0 = ScoreSlots(lp0, T, V, slots, tokens_, false, insertion_);
+    Table tab0 = PhoneTable(lp0, T, V, target, ev0, ctx, dur);
+    not_heard = NotHeard(lp0, T, V, tab0.num.at("peak_post"), n);
+  }
+  if (not_heard) {
     // noise or silence instead of the text: the calibrators were fitted on
     // recordings in which somebody read the text and return mid-range values
     // here. Every level gets the floor probability, every word is omitted.

@@ -28,6 +28,13 @@ struct PronunciationScorerConfig {
 
   std::string provider = "cpu";
 
+  /// Lead-in recordings for short clips (a lone word is heard by the speech
+  /// model after a few short native recordings). -1: where it is the default
+  /// (French). 0: never. 1: also for the languages whose bundle ships them as
+  /// an option (English, German, Spanish, Italian, Russian, Japanese,
+  /// Mandarin); scores of short clips change, see results/shortword_carriers.md.
+  int32_t lead_in = -1;
+
   /// Score tones (Mandarin) and word stress when the bundle has a model for
   /// them. false gives the sound-based scores alone and skips the pitch
   /// tracker.

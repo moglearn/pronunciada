@@ -309,13 +309,15 @@ def add_length(b: Bundle, lang: str) -> None:
 
 
 def add_carriers(b: Bundle, lang: str) -> None:
-    """French: the short native recordings a short clip is heard after (pronunciada/audio.py carriers)."""
+    """The short native recordings a short clip is heard after (pronunciada/audio.py carriers): French
+    always; the opt-in languages when the scorer is created with lead_in = 1 (carrier/opt_in)."""
     from pronunciada import audio as AU
 
-    cars = AU.carriers(lang)
+    cars = AU.carriers(lang, opt_in=True)
     b.array("carrier/count", np.array([len(cars)], np.int32))
     if not cars:
         return
+    b.array("carrier/opt_in", np.array([int(lang not in AU.CARRIER_LANGS)], np.int32))
     b.scalar("carrier/max_speech_s", float(AU.CARRIER_MAX_SPEECH_S))
     b.scalar("carrier/gap_s", float(AU.CARRIER_GAP_S))
     for k, c in enumerate(cars):
@@ -577,6 +579,19 @@ def add_prosody(b: Bundle, lang: str, cfg: dict, data: Path) -> None:
         b.scalar("prosody/temperature", float(meta["temperature"]))
         b.array("prosody/platt", np.asarray(meta["platt"], np.float64))
         b.lines("prosody/leniency", meta.get("leniency", ["neutral4"]))
+        # one-syllable prompts (issue 12): the assumed registers and the tree model that reads them
+        from pronunciada.prosody import isolated as ISO
+
+        b.array("prosody/isolated/offsets", np.asarray(PR.ISOLATED_OFFSETS, np.float64))
+        if stem == PR.TONE_MODEL and ISO.available(data / "prosody"):
+            m, im = ISO._model(str(data / "prosody"))
+            b.array("prosody/isolated/feature", np.where(m["leaf"], -1, m["feature"]).astype(np.int32))
+            b.array("prosody/isolated/threshold", m["threshold"].astype(np.float64))
+            for k in ("left", "right", "roots", "cls"):
+                b.array(f"prosody/isolated/{k}", m[k].astype(np.int32))
+            b.array("prosody/isolated/value", m["value"].astype(np.float32))
+            b.array("prosody/isolated/baseline", m["baseline"].astype(np.float64))
+            b.scalar("prosody/isolated/logit_shift", float(im["logit_shift"]))
     else:
         langs = meta["langs"]
         b.array("prosody/platt", np.asarray(meta["platt"].get(lang, meta["platt"].get("all")), np.float64))

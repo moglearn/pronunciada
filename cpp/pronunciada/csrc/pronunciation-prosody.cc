@@ -52,6 +52,20 @@ class ProsodyScorer::Impl {
       bank_bins_ = b.Shape("prosody/lowmel_bank")[0];
       window_ = b.Floats("prosody/lowmel_window");
     }
+    if (tone_ && b.Has("prosody/isolated/offsets")) {
+      offsets_ = b.Doubles("prosody/isolated/offsets");
+    }
+    if (tone_ && b.Has("prosody/isolated/roots")) {
+      head_.feature = b.Ints("prosody/isolated/feature");
+      head_.threshold = b.Doubles("prosody/isolated/threshold");
+      head_.left = b.Ints("prosody/isolated/left");
+      head_.right = b.Ints("prosody/isolated/right");
+      head_.value = b.Floats("prosody/isolated/value");
+      head_.roots = b.Ints("prosody/isolated/roots");
+      head_.cls = b.Ints("prosody/isolated/cls");
+      head_.baseline = b.Doubles("prosody/isolated/baseline");
+      head_.logit_shift = b.Scalar("prosody/isolated/logit_shift");
+    }
   }
 
   bool IsTone() const { return tone_; }
@@ -91,9 +105,8 @@ class ProsodyScorer::Impl {
     std::vector<SyllableWindow> wins = SyllableWindows(target, ev, T);
 
     // frame features side by side: pitch, register, low mel, layer projection
-    std::vector<float> reg, mel, zf;
+    std::vector<float> mel, zf;
     int32_t mel_dim = 0, z_dim = 0;
-    if (reg_) reg = RegisterFeatures(base, T);
     if (lowmel_) {
       mel = LowMelFeatures(samples, n, T, bank_, bank_bins_, window_);
       mel_dim = static_cast<int32_t>(bank_.size()) / bank_bins_;
@@ -103,51 +116,102 @@ class ProsodyScorer::Impl {
       zf = LayerFrames(target, ev, wins, ac, T);
     }
     int32_t dim = kNumPitchFeatures + (reg_ ? 2 : 0) + mel_dim + z_dim;
-    std::vector<float> feats(static_cast<size_t>(T) * dim);
-    for (int32_t t = 0; t != T; ++t) {
-      float *o = &feats[static_cast<size_t>(t) * dim];
-      o = std::copy_n(&base[static_cast<size_t>(t) * kNumPitchFeatures],
-                      kNumPitchFeatures, o);
-      if (reg_) o = std::copy_n(&reg[static_cast<size_t>(t) * 2], 2, o);
-      if (mel_dim) o = std::copy_n(&mel[static_cast<size_t>(t) * mel_dim], mel_dim, o);
-      if (z_dim) std::copy_n(&zf[static_cast<size_t>(t) * z_dim], z_dim, o);
+    int32_t nr = static_cast<int32_t>(rows.size());
+    std::vector<float> feats;
+    // the model's output for one set of pitch features
+    auto run = [&](const std::vector<float> &pitch) {
+      std::vector<float> reg;
+      if (reg_) reg = RegisterFeatures(pitch, T);
+      feats.assign(static_cast<size_t>(T) * dim, 0.0f);
+      for (int32_t t = 0; t != T; ++t) {
+        float *o = &feats[static_cast<size_t>(t) * dim];
+        o = std::copy_n(&pitch[static_cast<size_t>(t) * kNumPitchFeatures],
+                        kNumPitchFeatures, o);
+        if (reg_) o = std::copy_n(&reg[static_cast<size_t>(t) * 2], 2, o);
+        if (mel_dim) o = std::copy_n(&mel[static_cast<size_t>(t) * mel_dim], mel_dim, o);
+        if (z_dim) std::copy_n(&zf[static_cast<size_t>(t) * z_dim], z_dim, o);
+      }
+      // one network input per row
+      int32_t width = dim + kNumContextMasks;
+      std::vector<float> x(static_cast<size_t>(nr) * ctx_len_ * width);
+      for (int32_t r = 0; r != nr; ++r) {
+        ContextInput(feats, T, dim, wins, rows[r], ctx_len_,
+                     &x[static_cast<size_t>(r) * ctx_len_ * width]);
+      }
+      auto mem = Ort::MemoryInfo::CreateCpu(OrtDeviceAllocator, OrtMemTypeDefault);
+      std::array<int64_t, 3> shape = {nr, ctx_len_, width};
+      std::vector<Ort::Value> inputs;
+      std::vector<const char *> in_names = {"x"};
+      inputs.push_back(Ort::Value::CreateTensor<float>(mem, x.data(), x.size(),
+                                                       shape.data(), shape.size()));
+      std::vector<float> extra;
+      std::vector<int64_t> lang(nr, lang_id_);
+      std::array<int64_t, 2> extra_shape = {nr, kStressExtra};
+      std::array<int64_t, 1> lang_shape = {nr};
+      if (!tone_) {
+        for (const auto &g : groups) StressExtra(feats, dim, wins, g, &extra);
+        inputs.push_back(Ort::Value::CreateTensor<float>(
+            mem, extra.data(), extra.size(), extra_shape.data(), 2));
+        in_names.push_back("extra");
+        if (lang_id_ >= 0) {
+          inputs.push_back(Ort::Value::CreateTensor<int64_t>(
+              mem, lang.data(), lang.size(), lang_shape.data(), 1));
+          in_names.push_back("lang");
+        }
+      }
+      Ort::AllocatorWithDefaultOptions alloc;
+      auto out_name = sess_->GetOutputNameAllocated(0, alloc);
+      const char *out_names[] = {out_name.get()};
+      auto res = sess_->Run(Ort::RunOptions{nullptr}, in_names.data(),
+                            inputs.data(), inputs.size(), out_names, 1);
+      const float *z = res[0].GetTensorData<float>();
+      size_t count = res[0].GetTensorTypeAndShapeInfo().GetElementCount();
+      return std::vector<float>(z, z + count);
+    };
+
+    // A one-syllable Mandarin prompt (a flashcard drill) has no other
+    // syllable to set the speaker's pitch register: the model runs once per
+    // assumed register, and a small tree model reads those outputs with the
+    // shape of the pitch contour (pronunciada/prosody/isolated.py).
+    if (tone_ && ns == 1 && !offsets_.empty()) {
+      std::vector<std::array<float, 5>> ps;
+      for (double c : offsets_) {
+        std::vector<float> shifted = base;
+        for (int32_t t = 0; t != T; ++t) {
+          float &v = shifted[static_cast<size_t>(t) * kNumPitchFeatures];
+          v = std::min(std::max(v + static_cast<float>(c), -5.0f), 5.0f);
+        }
+        std::vector<float> lg = run(shifted);
+        ps.push_back(Softmax5(lg.data()));
+      }
+      const TargetSyllable &s = target.syllables[0];
+      SyllableProsody &o = out[0];
+      if (IsolatedHead(ps, tr, wins[0], s, &o)) return out;
+      // without the head: each tone's probability is its largest over the
+      // registers
+      std::array<float, 5> q = ps[0];
+      for (const auto &p : ps) {
+        for (int k = 0; k != 5; ++k) q[k] = std::max(q[k], p[k]);
+      }
+      float sum = 0.0f;
+      for (int k = 0; k != 5; ++k) sum += q[k];
+      int32_t best = 0;
+      for (int k = 0; k != 5; ++k) {
+        o.tone_probs[k] = q[k] / sum;
+        if (o.tone_probs[k] > o.tone_probs[best]) best = k;
+      }
+      o.tone_heard = best + 1;
+      float p_acc = 0.0f;
+      for (int32_t t : Accepted(target, 0)) {
+        if (t >= 1 && t <= 5) p_acc += q[t - 1];
+      }
+      o.tone_prob = Platt(std::min(1.0f, p_acc));
+      o.tone_scored = true;
+      return out;
     }
 
-    // one network input per row
-    int32_t nr = static_cast<int32_t>(rows.size());
-    int32_t width = dim + kNumContextMasks;
-    std::vector<float> x(static_cast<size_t>(nr) * ctx_len_ * width);
-    for (int32_t r = 0; r != nr; ++r) {
-      ContextInput(feats, T, dim, wins, rows[r], ctx_len_,
-                   &x[static_cast<size_t>(r) * ctx_len_ * width]);
-    }
-    auto mem = Ort::MemoryInfo::CreateCpu(OrtDeviceAllocator, OrtMemTypeDefault);
-    std::array<int64_t, 3> shape = {nr, ctx_len_, width};
-    std::vector<Ort::Value> inputs;
-    std::vector<const char *> in_names = {"x"};
-    inputs.push_back(Ort::Value::CreateTensor<float>(mem, x.data(), x.size(),
-                                                     shape.data(), shape.size()));
-    std::vector<float> extra;
-    std::vector<int64_t> lang(nr, lang_id_);
-    std::array<int64_t, 2> extra_shape = {nr, kStressExtra};
-    std::array<int64_t, 1> lang_shape = {nr};
-    if (!tone_) {
-      for (const auto &g : groups) StressExtra(feats, dim, wins, g, &extra);
-      inputs.push_back(Ort::Value::CreateTensor<float>(
-          mem, extra.data(), extra.size(), extra_shape.data(), 2));
-      in_names.push_back("extra");
-      if (lang_id_ >= 0) {
-        inputs.push_back(Ort::Value::CreateTensor<int64_t>(
-            mem, lang.data(), lang.size(), lang_shape.data(), 1));
-        in_names.push_back("lang");
-      }
-    }
-    Ort::AllocatorWithDefaultOptions alloc;
-    auto out_name = sess_->GetOutputNameAllocated(0, alloc);
-    const char *out_names[] = {out_name.get()};
-    auto res = sess_->Run(Ort::RunOptions{nullptr}, in_names.data(),
-                          inputs.data(), inputs.size(), out_names, 1);
-    const float *logits = res[0].GetTensorData<float>();
+    std::vector<float> logits_v = run(base);
+    const float *logits = logits_v.data();
 
     if (!tone_) {
       // softmax over the syllables of each word; the probability of the
@@ -179,43 +243,15 @@ class ProsodyScorer::Impl {
       const TargetSyllable &s = target.syllables[i];
       if (s.tone <= 0) continue;
       SyllableProsody &o = out[i];
-      // softmax with the model's temperature
-      float z[5], m = -INFINITY, sum = 0.0f;
-      for (int k = 0; k != 5; ++k) {
-        z[k] = logits[i * 5 + k] / temperature_;
-        m = std::max(m, z[k]);
-      }
-      for (int k = 0; k != 5; ++k) {
-        z[k] = std::exp(z[k] - m);
-        sum += z[k];
-      }
+      std::array<float, 5> pr = Softmax5(logits + i * 5);
       int32_t best = 0;
       for (int k = 0; k != 5; ++k) {
-        o.tone_probs[k] = z[k] / sum;
+        o.tone_probs[k] = pr[k];
         if (o.tone_probs[k] > o.tone_probs[best]) best = k;
       }
       o.tone_heard = best + 1;
-      // the tones accepted for this syllable
-      std::set<int32_t> acc = {s.tone};
-      acc.insert(s.tone_alts.begin(), s.tone_alts.end());
-      if (s.tone == 5) {
-        // a neutral tone may be read with its full tone ...
-        if (rules_.count("neutral") && s.tone_lexical && s.tone_lexical != 5) {
-          acc.insert(s.tone_lexical);
-        }
-        // ... and after tones 1, 2, 4 and 5 it is a short fall, which the
-        // model cannot tell from a reduced tone 4
-        if (rules_.count("neutral4") && i > 0) {
-          int32_t prev = target.syllables[i - 1].tone;
-          if (prev == 1 || prev == 2 || prev == 4 || prev == 5) acc.insert(4);
-        }
-      }
-      if (rules_.count("yibu") && s.tone == 2 &&
-          (s.text == "\xE4\xB8\x80" || s.text == "\xE4\xB8\x8D")) {  // 一 不
-        acc.insert(4);
-      }
       float p_acc = 0.0f;
-      for (int32_t t : acc) {
+      for (int32_t t : Accepted(target, i)) {
         if (t >= 1 && t <= 5) p_acc += o.tone_probs[t - 1];
       }
       o.tone_prob = Platt(p_acc);
@@ -231,6 +267,272 @@ class ProsodyScorer::Impl {
     double p = std::min(std::max(static_cast<double>(prob), 1e-6), 1 - 1e-6);
     double lg = std::log(p / (1 - p));
     return 1.0 / (1.0 + std::exp(-(platt_[0] * lg + platt_[1])));
+  }
+
+  // softmax with the model's temperature
+  std::array<float, 5> Softmax5(const float *logits) const {
+    std::array<float, 5> z;
+    float m = -INFINITY, sum = 0.0f;
+    for (int k = 0; k != 5; ++k) {
+      z[k] = logits[k] / temperature_;
+      m = std::max(m, z[k]);
+    }
+    for (int k = 0; k != 5; ++k) {
+      z[k] = std::exp(z[k] - m);
+      sum += z[k];
+    }
+    for (int k = 0; k != 5; ++k) z[k] /= sum;
+    return z;
+  }
+
+  // the tones accepted for syllable i
+  std::set<int32_t> Accepted(const Target &target, int32_t i) const {
+    const TargetSyllable &s = target.syllables[i];
+    std::set<int32_t> acc = {s.tone};
+    acc.insert(s.tone_alts.begin(), s.tone_alts.end());
+    if (s.tone == 5) {
+      // a neutral tone may be read with its full tone ...
+      if (rules_.count("neutral") && s.tone_lexical && s.tone_lexical != 5) {
+        acc.insert(s.tone_lexical);
+      }
+      // ... and after tones 1, 2, 4 and 5 it is a short fall, which the
+      // model cannot tell from a reduced tone 4
+      if (rules_.count("neutral4") && i > 0) {
+        int32_t prev = target.syllables[i - 1].tone;
+        if (prev == 1 || prev == 2 || prev == 4 || prev == 5) acc.insert(4);
+      }
+    }
+    if (rules_.count("yibu") && s.tone == 2 &&
+        (s.text == "\xE4\xB8\x80" || s.text == "\xE4\xB8\x8D")) {  // 一 不
+      acc.insert(4);
+    }
+    return acc;
+  }
+
+  // ---- the one-syllable head (pronunciada/prosody/isolated.py)
+  struct Trees {
+    std::vector<int32_t> feature, left, right, roots, cls;  // feature -1: a leaf
+    std::vector<double> threshold, baseline;
+    std::vector<float> value;
+    double logit_shift = 0.0;
+  };
+
+  static std::vector<double> MedianFilter(const std::vector<double> &x, int32_t k) {
+    int32_t n = static_cast<int32_t>(x.size()), h = k / 2;
+    std::vector<double> out(n), w(k);
+    for (int32_t i = 0; i != n; ++i) {
+      for (int32_t j = 0; j != k; ++j) {
+        w[j] = x[std::min(std::max(i + j - h, 0), n - 1)];
+      }
+      std::nth_element(w.begin(), w.begin() + h, w.end());
+      out[i] = w[h];
+    }
+    return out;
+  }
+
+  // np.interp for increasing xp
+  static double Interp(double x, const std::vector<double> &xp,
+                       const std::vector<double> &fp) {
+    if (x <= xp.front()) return fp.front();
+    if (x >= xp.back()) return fp.back();
+    size_t j = std::upper_bound(xp.begin(), xp.end(), x) - xp.begin() - 1;
+    double slope = (fp[j + 1] - fp[j]) / (xp[j + 1] - xp[j]);
+    return slope * (x - xp[j]) + fp[j];
+  }
+
+  // NumPy's pairwise summation (the head splits on the last digits of some
+  // means, so the order of the additions matters)
+  template <typename R>
+  static R SumNp(const R *a, size_t n) {
+    if (n < 8) {
+      R r = 0;
+      for (size_t i = 0; i != n; ++i) r += a[i];
+      return r;
+    }
+    if (n <= 128) {
+      R r[8];
+      for (int k = 0; k != 8; ++k) r[k] = a[k];
+      size_t i = 8, stop = n - (n % 8);
+      for (; i < stop; i += 8) {
+        for (int k = 0; k != 8; ++k) r[k] += a[i + k];
+      }
+      R res = ((r[0] + r[1]) + (r[2] + r[3])) + ((r[4] + r[5]) + (r[6] + r[7]));
+      for (; i < n; ++i) res += a[i];
+      return res;
+    }
+    size_t n2 = n / 2;
+    n2 -= n2 % 8;
+    return SumNp(a, n2) + SumNp(a + n2, n - n2);
+  }
+
+  static double Mean(const double *v, int32_t n) {
+    return SumNp(v, static_cast<size_t>(n)) / n;
+  }
+
+  // least-squares slope over time steps of 10 ms
+  static double Slope(const double *y, int32_t n) {
+    if (n < 2) return 0.0;
+    double tm = 0.005 * (n - 1), ym = Mean(y, n), num = 0.0, den = 0.0;
+    for (int32_t i = 0; i != n; ++i) {
+      double dt = 0.01 * i - tm;
+      num += dt * (y[i] - ym);
+      den += dt * dt;
+    }
+    return num / den;
+  }
+
+  // Fills *o from the head; false when it does not apply (no model in the
+  // bundle, or an expected tone outside 1-4).
+  bool IsolatedHead(const std::vector<std::array<float, 5>> &ps,
+                    const PitchTrack &tr, const SyllableWindow &w,
+                    const TargetSyllable &s, SyllableProsody *o) const {
+    if (head_.roots.empty() || ps.size() != 5) return false;
+    std::set<int32_t> acc;
+    if (s.tone > 0) acc.insert(s.tone);
+    for (int32_t t : s.tone_alts) {
+      if (t > 0) acc.insert(t);
+    }
+    if (acc.empty()) return false;
+    for (int32_t t : acc) {
+      if (t < 1 || t > 4) return false;
+    }
+    std::vector<double> x;
+    // the sequence model's probabilities at each register, and their maxima
+    for (const auto &p : ps) {
+      for (int k = 0; k != 5; ++k) {
+        x.push_back(std::log(std::min(std::max(p[k], 1e-4f), 1.0f)));
+      }
+    }
+    for (int k = 0; k != 5; ++k) {
+      float m = ps[0][k];
+      for (const auto &p : ps) m = std::max(m, p[k]);
+      x.push_back(std::log(std::min(std::max(m, 1e-4f), 1.0f)));
+    }
+    // the pitch contour over the voiced stretch around the syllable
+    const int32_t kBefore = 30, kAfter = 60;
+    int32_t lo = std::max(0, w.start - kBefore);
+    int32_t hi = std::min(tr.NumFrames(), w.end + kAfter);
+    int32_t ws = w.start - lo, we = w.end - lo;
+    int32_t a = -1, b = -1;
+    {
+      // runs of voiced frames, joined over gaps of up to 3 frames
+      int32_t rs = -1, prev = -1;
+      auto close = [&](int32_t r0, int32_t r1) {
+        if (r1 > ws - 5 && r0 < we + 5) {
+          if (a < 0) a = r0;
+          b = r1;
+        }
+      };
+      for (int32_t i = lo; i < hi; ++i) {
+        if (!(tr.voiced[i] && tr.f0[i] > 0)) continue;
+        int32_t j = i - lo;
+        if (rs < 0) {
+          rs = j;
+        } else if (j - prev > 4) {
+          close(rs, prev + 1);
+          rs = j;
+        }
+        prev = j;
+      }
+      if (rs >= 0) close(rs, prev + 1);
+    }
+    int32_t nv = 0;
+    if (a >= 0) {
+      for (int32_t i = a; i != b; ++i) nv += tr.voiced[lo + i] && tr.f0[lo + i] > 0;
+    }
+    if (a < 0 || nv < 5) {
+      x.insert(x.end(), 31, 0.0);
+      x.push_back(1.0);
+    } else {
+      int32_t n = b - a;
+      std::vector<double> xp, fp, st(n);
+      double vp = 0.0;
+      {
+        for (int32_t i = 0; i != n; ++i) {
+          int32_t t = lo + a + i;
+          if (tr.voiced[t] && tr.f0[t] > 0) {
+            xp.push_back(i);
+            fp.push_back(12.0f * std::log2(std::max(tr.f0[t], 1.0f) / 100.0f));
+          }
+        }
+        // the voicing mean is taken in single precision
+        vp = SumNp(&tr.voicing[lo + a], static_cast<size_t>(n)) / static_cast<float>(n);
+      }
+      for (int32_t i = 0; i != n; ++i) st[i] = Interp(i, xp, fp);
+      // octave jumps repaired against a wide median, then smoothed
+      std::vector<double> med = MedianFilter(st, 15);
+      for (int32_t i = 0; i != n; ++i) {
+        if (st[i] - med[i] > 9) {
+          st[i] -= 12;
+        } else if (med[i] - st[i] > 9) {
+          st[i] += 12;
+        }
+      }
+      st = MedianFilter(st, 5);
+      double m = Mean(st.data(), n);
+      std::vector<double> c(n), grid(n);
+      for (int32_t i = 0; i != n; ++i) {
+        c[i] = st[i] - m;
+        grid[i] = i;
+      }
+      double pts[12];
+      double step = (n - 1) / 11.0;
+      for (int k = 0; k != 12; ++k) {
+        pts[k] = Interp(k == 11 ? n - 1 : k * step, grid, c);
+      }
+      int32_t third = std::max(2, n / 3);
+      int32_t im = static_cast<int32_t>(std::min_element(c.begin(), c.end()) - c.begin());
+      int32_t ix = static_cast<int32_t>(std::max_element(c.begin(), c.end()) - c.begin());
+      double mn = c[im], mx = c[ix];
+      int32_t n1 = std::min(third, n);
+      int32_t m0 = std::min(third, n), m1 = std::min(2 * third, n);
+      int32_t l0 = std::max(n - third, 0);
+      x.insert(x.end(), pts, pts + 12);
+      for (int k = 0; k != 5; ++k) x.push_back(pts[k + 1] - pts[k]);
+      x.push_back(mx - mn);
+      x.push_back(static_cast<double>(im) / n);
+      x.push_back(static_cast<double>(ix) / n);
+      x.push_back(Mean(c.data(), n1) - mn);
+      x.push_back(Mean(c.data() + l0, n - l0) - mn);
+      x.push_back(Slope(c.data(), n1) / 50);
+      x.push_back(Slope(c.data() + m0, m1 - m0) / 50);
+      x.push_back(Slope(c.data() + l0, n - l0) / 50);
+      x.push_back(std::log(static_cast<double>(n)));
+      x.push_back(static_cast<double>(nv) / n);
+      x.push_back(vp);
+      x.push_back(pts[11] - pts[0]);
+      x.push_back(im < n - 1 ? *std::max_element(c.begin() + im, c.end()) - mn : 0.0);
+      x.push_back(*std::max_element(c.begin(), c.begin() + im + 1) - mn);
+      x.push_back(0.0);
+    }
+    // the trees: one per tone and round
+    std::vector<double> raw = head_.baseline;
+    for (size_t i = 0; i != head_.roots.size(); ++i) {
+      int32_t node = head_.roots[i];
+      for (int d = 0; d != 64 && head_.feature[node] >= 0; ++d) {
+        node = x[head_.feature[node]] <= head_.threshold[node] ? head_.left[node]
+                                                               : head_.right[node];
+      }
+      raw[head_.cls[i]] += head_.value[node];
+    }
+    double top = *std::max_element(raw.begin(), raw.end()), sum = 0.0;
+    for (double &v : raw) {
+      v = std::exp(v - top);
+      sum += v;
+    }
+    int32_t best = 0;
+    for (int k = 0; k != 4; ++k) {
+      o->tone_probs[k] = static_cast<float>(raw[k] / sum);
+      if (raw[k] > raw[best]) best = k;
+    }
+    o->tone_probs[4] = 0.0f;
+    o->tone_heard = best + 1;
+    double p = 0.0;
+    for (int32_t t : acc) p += raw[t - 1] / sum;
+    p = std::min(std::max(std::min(1.0, p), 1e-6), 1 - 1e-6);
+    o->tone_prob = 1.0 / (1.0 + std::exp(-(std::log(p / (1 - p)) + head_.logit_shift)));
+    o->tone_scored = true;
+    return true;
   }
 
   // Word-relative cues for the syllables of one word: log duration and log
@@ -358,6 +660,8 @@ class ProsodyScorer::Impl {
   std::vector<std::string> layers_;
   std::vector<float> bank_, window_;
   int32_t bank_bins_ = 0;
+  std::vector<double> offsets_;  // assumed registers of a one-syllable prompt
+  Trees head_;
 };
 
 ProsodyScorer::ProsodyScorer() : impl_(std::make_unique<Impl>()) {}

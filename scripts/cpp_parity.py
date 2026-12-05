@@ -272,6 +272,11 @@ def main() -> None:
                          "(checks what only short clips trigger, e.g. the French carriers)")
     ap.add_argument("--words", type=int, default=2,
                     help="with --short: how many of the target's first words to keep (1 checks the one-word rule)")
+    ap.add_argument("--manifest", type=Path, default=None,
+                    help="score these recordings instead of FLEURS: JSON lines with path and text (the first "
+                         "--clips of them); e.g. one-character Mandarin recordings for the one-syllable tone model")
+    ap.add_argument("--lead-in", dest="lead_in", action="store_true",
+                    help="with the lead-in recordings switched on on both sides (PRONUNCIADA_CARRIER=1, --lead-in 1)")
     ap.add_argument("--digits", action="store_true",
                     help="only clips whose prompt contains a number (FLEURS train, sorted by id)")
     ap.add_argument("--binary", type=Path, default=CACHE / "build/pronunciada/csrc/pronunciada-score")
@@ -289,7 +294,8 @@ def main() -> None:
     model = a.model or CACHE / "model" / ("model.q4.scoring.onnx" if a.tone else "model.q4.onnx")
     bundle = a.bundle or CACHE / "bundles" / f"pronunciada-{lang}.bin"
     work = a.work or CACHE / "parity" / (lang + ("-full" if a.full else "-tone" if a.tone else "")
-                                         + (("-short" + ("" if a.words == 2 else str(a.words))) if a.short else "") + ("-digits" if a.digits else ""))
+                                         + (("-short" + ("" if a.words == 2 else str(a.words))) if a.short else "") + ("-digits" if a.digits else "")
+                                         + ("-leadin" if a.lead_in else "") + ("-" + a.manifest.stem if a.manifest else ""))
     out = a.out or ROOT / "results" / f"cpp_parity_{lang}.md"
     work.mkdir(parents=True, exist_ok=True)
 
@@ -318,8 +324,14 @@ def main() -> None:
         kw = dict(prosody=False, delivery=False)
         config = "Scorer(lang, frontend=False, prosody=False, delivery=False), PRONUNCIADA_SENTENCE_HEAD=0"
     os.environ.update(env)
+    if a.lead_in:
+        os.environ["PRONUNCIADA_CARRIER"] = "1"
     ref_scorer = Scorer(lang, frontend=False, **kw)
-    clips = pick_clips(lang, a.clips, a.digits)
+    if a.manifest:
+        rows = [json.loads(x) for x in a.manifest.read_text(encoding="utf-8").splitlines() if x.strip()]
+        clips = [{"id": Path(r["path"]).stem, "audio": r["path"], "text": r["text"]} for r in rows[:a.clips]]
+    else:
+        clips = pick_clips(lang, a.clips, a.digits)
     refs, items, self_diff, direct = [], [], [], []
     r20_words = 0
     if a.tone:
@@ -389,6 +401,8 @@ def main() -> None:
             cmd += ["--prosody", "0"]
         if not a.full:
             cmd += ["--delivery", "0"]
+        if a.lead_in:
+            cmd += ["--lead-in", "1"]
         if a.threads:
             cmd += ["--num-threads", str(a.threads)]
         t = time.perf_counter()

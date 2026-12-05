@@ -21,9 +21,11 @@ struct EdgePadOptions {
   double noise_db = 12.0;
 };
 
-// French: a clip whose speech is short is heard after each of a few native
-// recordings (pronunciada/audio.py carriers); the model's output is averaged
-// over them and cut back to the clip's own frames.
+// A clip whose speech is short is heard after each of a few native recordings
+// (pronunciada/audio.py carriers); the model's output is averaged over them
+// and cut back to the clip's own frames. Always on for French; for the other
+// languages that ship recordings it is on when asked for
+// (PronunciationScorerConfig::lead_in).
 struct CarrierOptions {
   std::vector<std::vector<float>> recordings;  // 16 kHz, whole 20 ms frames
   double max_speech_s = 1.2;  // longer clips are not touched
@@ -34,6 +36,9 @@ struct AcousticOutput {
   int32_t num_frames = 0;
   int32_t vocab = 0;
   std::vector<float> log_probs;  // [num_frames][vocab]
+  // With lead-in recordings: the model's output for the clip on its own
+  // (the no-speech decision is taken on it). Empty otherwise.
+  std::vector<float> log_probs_alone;
   // extra graph outputs that were asked for: name -> [num_frames][dim]
   std::map<std::string, std::vector<float>> layers;
   std::map<std::string, int32_t> layer_dim;
@@ -52,9 +57,11 @@ struct ModelRun {
 };
 
 // What the model has to be run on for one recording: one run, or one per
-// carrier recording (French short clips), whose outputs are averaged.
+// lead-in recording (short clips), whose outputs are averaged, followed by a
+// run of the clip on its own.
 struct ModelPlan {
   std::vector<ModelRun> runs;
+  int32_t alone = -1;  // index of the run of the clip on its own, or -1
   std::vector<float> fbank;  // the recording's own features
   int32_t num_fbank = 0;
 };

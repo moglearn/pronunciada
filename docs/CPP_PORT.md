@@ -111,6 +111,28 @@ Two marks the Python scorer reads from the prompt text are taken as data, becaus
 no text: `"uncertain": true` on a word whose pronunciation is a guess, and `"oov": true` on a German
 word read by letter rules. `scripts/make_cpp_demo.py` shows how a target is made with them.
 
+### 5 December: short prompts
+
+The C++ core has what the package gained for short prompts:
+
+- **One-word prompts and short phrases.** A one-word prompt's sentence probability is the word's;
+  a phrase of at most 4 words or 8 syllables may not score above the mean of its words.
+- **One-syllable Mandarin prompts** (issue 12). The tone model runs once per assumed pitch
+  register and a small tree model reads those outputs with the shape of the pitch contour
+  (`pronunciada/prosody/isolated.py`; bundle entries `prosody/isolated/*`). The trees split on the
+  last digits of some averages, so the C++ code adds in NumPy's order.
+- **Lead-in recordings as an option.** French uses them by default, as before. English, German,
+  Spanish, Italian, Russian, Japanese and Mandarin bundles now carry theirs (`carrier/opt_in` = 1)
+  and use them when the scorer is created with `lead_in = 1` (`--lead-in 1` in the tool,
+  `PRONUNCIADA_CARRIER=1` in Python).
+- **No speech.** With lead-in recordings the no-speech decision is taken on the clip alone, as in
+  Python: the plan has one more model run for it. Per-character and tone values go to the floor too.
+
+Parity (30 clips each unless said, tolerance 1e-4): French one-word clips 2.6e-7; English, Mandarin
+one-word and Japanese two-word clips with lead-in recordings 2.9e-6 at most; full sentences in
+English, German and Mandarin unchanged (1.3e-6 at most). One-syllable Mandarin, 120 Common Voice
+one-character recordings: 119 within the tolerance, one tone probability off by 8e-4.
+
 ## 2. Why this cut
 
 "Posteriors only" came first because it is the largest piece that needs nothing new from
