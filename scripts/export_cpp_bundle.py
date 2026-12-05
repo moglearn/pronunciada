@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import struct
 import sys
 from pathlib import Path
@@ -245,11 +246,11 @@ def build(lang: str) -> Bundle:
     return b
 
 
-def _attr_head(b: Bundle, prefix: str, name: str) -> None:
+def _attr_head(b: Bundle, prefix: str, name: str, heads=None) -> None:
     """One coaching attribute head (pronunciada/attr_heads.py): columns, standardisation, softmax layer."""
     from pronunciada import attr_heads as AH
 
-    m = AH.shipped().heads[name]
+    m = (heads or AH.shipped()).heads[name]
     b.array(prefix + "cols", m["cols"].astype(np.int32))
     b.array(prefix + "ctx", np.array([1 if m["ctx"] else 0], np.int32))
     for k in ("mu", "sd", "W", "b"):
@@ -402,7 +403,7 @@ def add_heads(b: Bundle, lang: str) -> None:
         b.lines(p + "members", mem)
         b.lines(p + "member_class", cls)
         b.text(p + "head", e["head"])
-        _attr_head(b, p + "attr/", e["head"])
+        _attr_head(b, p + "attr/", e["head"], CH.heads_for(e))
     add_lang_identity(b, lang)
     add_carriers(b, lang)
     add_length(b, lang)
@@ -620,9 +621,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lang", required=True)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--permissive", action="store_true",
+                    help="ko / zh: the aspiration head fitted without share-alike data (PRONUNCIADA_PERMISSIVE=1); "
+                         "the file is written as pronunciada-<lang>-permissive.bin")
     a = ap.parse_args()
+    if a.permissive:
+        os.environ["PRONUNCIADA_PERMISSIVE"] = "1"
     b = build(a.lang)
-    dest = a.out / f"pronunciada-{a.lang}.bin"
+    dest = a.out / f"pronunciada-{a.lang}{'-permissive' if a.permissive else ''}.bin"
     n = b.write(dest)
     print(f"{dest}  {n / 1e6:.2f} MB  {len(b.entries)} entries")
 

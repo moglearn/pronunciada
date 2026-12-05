@@ -160,6 +160,14 @@ same basis on which the three adapters are treated as CC BY-SA: `data/coach/iden
 (primary stress of the reference; one model shared by en de es it pt ru), and
 `data/coach/attr_heads.npz` (attributes of the reference sounds; FLEURS train of all ten
 languages; read by scoring for ja ko ru zh). How to classify them is open question 4.
+
+A way round the question for Korean and Mandarin (issue #14): `data/coach/aspirated_head.npz` is
+the aspiration head of `attr_heads.npz` refitted on seven languages only (en zh ja es fr de ko,
+no it / pt / ru data; `bench/coach/fit_aspirated_clean.py`), Apache-2.0 with no open question.
+With `PRONUNCIADA_PERMISSIVE=1`, or `scripts/export_cpp_bundle.py --permissive` for the C++ core,
+scoring reads it instead of `attr_heads.npz`; a Korean bundle built that way holds no file with
+an open question. It is off by default because the published figures were measured with
+`attr_heads.npz`. Measured difference: `results/issue14_aspiration_head.md`.
 Per-file licence and provenance of every file a scoring bundle ships:
 `pronunciada/data/LICENSES_SHIPPED.json`.
 

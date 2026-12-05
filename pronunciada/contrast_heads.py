@@ -10,6 +10,12 @@ validation; bench/round17/fit.py). sigmoid(z) is "the feature was realised as ex
   coaching score are unchanged;
 * coaching reads z for the aspiration / palatalisation feature tips (pronunciada.coach).
 Parameters: pronunciada/data/coach/contrast_heads.json. Switch: PRONUNCIADA_HEAD_CAPS=0.
+
+PRONUNCIADA_PERMISSIVE=1: Korean and Mandarin aspiration is read from data/coach/aspirated_head.npz
+instead of attr_heads.npz. That head is fitted on seven languages whose reference sounds do not
+come from a share-alike lexicon (bench/coach/fit_aspirated_clean.py; docs/LICENSING.md section 5),
+with its own s0 and coaching bars (the entry's "permissive" block). Off by default: the published
+benchmark figures are those of attr_heads.npz.
 """
 from __future__ import annotations
 
@@ -32,10 +38,32 @@ def _config() -> dict:
         return {}
 
 
+def permissive() -> bool:
+    return os.environ.get("PRONUNCIADA_PERMISSIVE", "0") == "1"
+
+
 def entries(lang: str) -> list[dict]:
     if os.environ.get("PRONUNCIADA_HEAD_CAPS", "1") == "0":
         return []
-    return list(_config().get("langs", {}).get(lang, []))
+    out = []
+    for e in _config().get("langs", {}).get(lang, []):
+        alt = e.get("permissive")
+        if alt:
+            e = {k: v for k, v in e.items() if k != "permissive"}
+            if permissive():
+                e.update(alt)
+        out.append(e)
+    return out
+
+
+@lru_cache(maxsize=4)
+def _head_file(name: str):
+    return AH.AttrHeads.load(resources.files("pronunciada").joinpath("data/coach").joinpath(name))
+
+
+def heads_for(e: dict):
+    """The attribute heads an entry reads: its own file (entry "file") or attr_heads.npz."""
+    return _head_file(e["file"]) if e.get("file") else AH.shipped()
 
 
 @lru_cache(maxsize=1)
@@ -72,8 +100,7 @@ def evidence(lang: str, ipa: list[str], V: np.ndarray, tense=None) -> dict:
     """{contrast: z per sound (NaN where the sound is not a member)} for the language's entries.
     tense: per sound RefPhone.tense (Korean; the "tense" entry reads it)."""
     E = entries(lang)
-    heads = AH.shipped() if E else None
-    if not E or heads is None:
+    if not E:
         return {}
     C = AH.context_vectors(V)
     out = {}
@@ -91,7 +118,8 @@ def evidence(lang: str, ipa: list[str], V: np.ndarray, tense=None) -> dict:
         mem = set(e["members"])
         idx = [i for i, p in enumerate(ipa) if p in mem]
         z = np.full(len(ipa), np.nan)
-        if idx:
+        heads = heads_for(e)
+        if idx and heads is not None:
             P = heads.predict(V, idx, C)
             for i, p in zip(idx, P):
                 cls = AH.labels(ipa[i]).get(e["head"])

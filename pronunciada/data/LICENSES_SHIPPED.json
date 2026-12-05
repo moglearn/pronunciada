@@ -1513,6 +1513,14 @@
    "share_alike_question": true
   },
   {
+   "path": "coach/aspirated_head.npz",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) train of en zh ja es fr de ko (training), FLEURS validation (leak check, thresholds); labels: aspiration of the front-end's reference stops and affricates",
+   "basis": "bench/coach/fit_aspirated_clean.py (the 'aspirated' head of attr_heads.npz refitted by the same rule on seven languages: 2,500 sounds each; issue #14)",
+   "notes": "No it / pt / ru data: the references of the seven training languages come from the project's own rules (ko), CMUdict (en, BSD-2-Clause), ipa-dict (de / fr / es, MIT), pyopenjtalk (ja) and pypinyin (zh), none of them share-alike. Read by scoring for ko and zh in place of attr_heads.npz when PRONUNCIADA_PERMISSIVE=1 (scripts/export_cpp_bundle.py --permissive); not read by default.",
+   "share_alike_question": false
+  },
+  {
    "path": "coach/ko_identity.npz",
    "licence": "Apache-2.0",
    "source": "FLEURS ko train + Zeroth-Korean train (OpenSLR 40, CC BY 4.0)",
@@ -1673,6 +1681,14 @@
    "basis": "bench/coach/fit_r4.py heads (train_rows reads the FLEURS-train dump of all ten languages; the cached dump holds 200 clips each of en zh ja es fr de it pt ru ko)",
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for ja, ko, ru, zh.",
    "share_alike_question": true
+  },
+  {
+   "path": "coach/aspirated_head.npz",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) train of en zh ja es fr de ko (training), FLEURS validation (leak check, thresholds); labels: aspiration of the front-end's reference stops and affricates",
+   "basis": "bench/coach/fit_aspirated_clean.py (the 'aspirated' head of attr_heads.npz refitted by the same rule on seven languages: 2,500 sounds each; issue #14)",
+   "notes": "No it / pt / ru data: the references of the seven training languages come from the project's own rules (ko), CMUdict (en, BSD-2-Clause), ipa-dict (de / fr / es, MIT), pyopenjtalk (ja) and pypinyin (zh), none of them share-alike. Read by scoring for ko and zh in place of attr_heads.npz when PRONUNCIADA_PERMISSIVE=1 (scripts/export_cpp_bundle.py --permissive); not read by default.",
+   "share_alike_question": false
   },
   {
    "path": "coach/identity/zh.npz",
@@ -2139,6 +2155,14 @@
    "basis": "bench/coach/fit_r4.py heads (train_rows reads the FLEURS-train dump of all ten languages; the cached dump holds 200 clips each of en zh ja es fr de it pt ru ko)",
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for ja, ko, ru, zh.",
    "share_alike_question": true
+  },
+  "coach/aspirated_head.npz": {
+   "path": "coach/aspirated_head.npz",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) train of en zh ja es fr de ko (training), FLEURS validation (leak check, thresholds); labels: aspiration of the front-end's reference stops and affricates",
+   "basis": "bench/coach/fit_aspirated_clean.py (the 'aspirated' head of attr_heads.npz refitted by the same rule on seven languages: 2,500 sounds each; issue #14)",
+   "notes": "No it / pt / ru data: the references of the seven training languages come from the project's own rules (ko), CMUdict (en, BSD-2-Clause), ipa-dict (de / fr / es, MIT), pyopenjtalk (ja) and pypinyin (zh), none of them share-alike. Read by scoring for ko and zh in place of attr_heads.npz when PRONUNCIADA_PERMISSIVE=1 (scripts/export_cpp_bundle.py --permissive); not read by default.",
+   "share_alike_question": false
   },
   "coach/contrast_heads.json": {
    "path": "coach/contrast_heads.json",

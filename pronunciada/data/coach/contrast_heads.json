@@ -23,6 +23,16 @@
      "careful": 0.25332702968226206,
      "balanced": 0.33131554413088954,
      "eager": 0.47951996894713506
+    },
+    "permissive": {
+     "file": "aspirated_head.npz",
+     "s0": -2.610359774462472,
+     "slope": 0.5,
+     "coach": {
+      "careful": 0.2829221963694675,
+      "balanced": 0.34412072143891487,
+      "eager": 0.47933155239915476
+     }
     }
    },
    {
@@ -109,7 +119,17 @@
      "balanced": null,
      "eager": null
     },
-    "coach_note": "OMPAL dev: no bar reaches 0.7 precision on French learners' consonant errors (best 0.67 at 0.05, 12 characters); coaching off"
+    "coach_note": "OMPAL dev: no bar reaches 0.7 precision on French learners' consonant errors (best 0.67 at 0.05, 12 characters); coaching off",
+    "permissive": {
+     "file": "aspirated_head.npz",
+     "s0": -2.2847010078906553,
+     "slope": 0.5,
+     "coach": {
+      "careful": null,
+      "balanced": null,
+      "eager": null
+     }
+    }
    }
   ]
  },
