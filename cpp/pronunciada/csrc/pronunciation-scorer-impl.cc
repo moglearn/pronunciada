@@ -736,6 +736,11 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
 // greedy reading has fewer than a fifth as many sounds as the text, or no more
 // sounds than the text while no expected sound reaches a posterior of 0.3
 // (pronunciada.scorer._not_heard; PRONUNCIADA_NOT_HEARD=0 turns it off).
+// A prompt of at most this many words, or this many syllables, is a short
+// phrase (pronunciada/scorer.py SHORT_PROMPT_WORDS, SHORT_PROMPT_SYLLABLES).
+static const int32_t kShortPromptWords = 4;
+static const int32_t kShortPromptSyllables = 8;
+
 static bool NotHeard(const float *lp, int32_t T, int32_t V,
                      const std::vector<double> &peak_post, int32_t n_ref) {
   const char *off = std::getenv("PRONUNCIADA_NOT_HEARD");
@@ -1523,6 +1528,27 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     r.total = sc[3];
   }
   r.prob = Sigmoid(BlendLogit(sent_zl, Minimum(sent_zs, sent_zl), s));
+  if (nw == 1) {
+    // One word: the sentence is that word. The sentence heads were trained on
+    // sentences and do not read the word result. Accuracy may only be lowered,
+    // to the word's 0-10 accuracy; total moves with it (scorer.py _one_word).
+    r.prob = r.words[0].prob;
+    if (scores) {
+      double acc = Clip(wscore[0] / 10.0, 0.0, 1.0);
+      if (IsFinite(acc) && r.accuracy >= 0.0 && acc < r.accuracy) {
+        if (r.total >= 0.0) r.total = Clip(r.total + acc - r.accuracy, 0.0, 1.0);
+        r.accuracy = acc;
+      }
+    }
+  } else if (nw > 1 && (nw <= kShortPromptWords ||
+                        static_cast<int32_t>(target.syllables.size()) <=
+                            kShortPromptSyllables)) {
+    // A short phrase: the probability may not exceed the mean of the word
+    // probabilities (scorer.py _short_phrase).
+    double sum = 0.0;
+    for (const auto &w : r.words) sum += w.prob;
+    r.prob = std::min(r.prob, sum / nw);
+  }
   r.completeness = nw ? 1.0 - static_cast<double>(n_omitted) / nw : 0.0;
   if (NotHeard(lp, T, V, tab.num.at("peak_post"), n)) {
     // noise or silence instead of the text: the calibrators were fitted on

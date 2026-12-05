@@ -270,6 +270,8 @@ def main() -> None:
     ap.add_argument("--short", type=float, default=0.0,
                     help="cut each clip to this many seconds of speech and keep the target's first two words "
                          "(checks what only short clips trigger, e.g. the French carriers)")
+    ap.add_argument("--words", type=int, default=2,
+                    help="with --short: how many of the target's first words to keep (1 checks the one-word rule)")
     ap.add_argument("--digits", action="store_true",
                     help="only clips whose prompt contains a number (FLEURS train, sorted by id)")
     ap.add_argument("--binary", type=Path, default=CACHE / "build/pronunciada/csrc/pronunciada-score")
@@ -287,7 +289,7 @@ def main() -> None:
     model = a.model or CACHE / "model" / ("model.q4.scoring.onnx" if a.tone else "model.q4.onnx")
     bundle = a.bundle or CACHE / "bundles" / f"pronunciada-{lang}.bin"
     work = a.work or CACHE / "parity" / (lang + ("-full" if a.full else "-tone" if a.tone else "")
-                                         + ("-short" if a.short else "") + ("-digits" if a.digits else ""))
+                                         + (("-short" + ("" if a.words == 2 else str(a.words))) if a.short else "") + ("-digits" if a.digits else ""))
     out = a.out or ROOT / "results" / f"cpp_parity_{lang}.md"
     work.mkdir(parents=True, exist_ok=True)
 
@@ -334,7 +336,7 @@ def main() -> None:
             sp = speech_frames(wav)
             lead = sp[0] if sp else 0
             wav = wav[: (lead + int(round(a.short * 50)) + 10) * 320].copy()
-            target["words"] = target["words"][:2]
+            target["words"] = target["words"][:a.words]
             c = dict(c, id=c["id"] + "-short")
         rft = reference_from_target(target, lang)
         flags = UW.flags(rft)
