@@ -74,3 +74,13 @@ def test_strictness_is_clamped_or_refused():
     for bad in (float("nan"), None, "strict"):
         with pytest.raises(ValueError, match="strictness"):
             clip_strictness(bad)
+
+
+def test_words_in_another_script_are_skipped_with_a_warning():
+    """A Latin-script name in a Russian sentence is not scored; the reference says so (as ja / ko / zh do)."""
+    from pronunciada.text import get_g2p
+
+    ref = get_g2p("ru")("У меня NASA книг")
+    assert [w.text for w in ref.words] == ["У", "меня", "книг"] and "skipped:NASA" in ref.warnings
+    assert list(get_g2p("ru")("Привет, мир!").warnings) == []
+    assert list(get_g2p("en")("Hello world, it's fine.").warnings) == []

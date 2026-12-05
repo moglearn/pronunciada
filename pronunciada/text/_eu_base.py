@@ -253,15 +253,33 @@ class EuG2P(G2P):
 
     def words(self, text: str, warnings: list[str]) -> list[C.W]:
         out: list[C.W] = []
+        seen = bytearray(len(text))
         for tok in C.tokenize(text, self.rx, self._abbr_dot):
+            a, b = tok.span
+            seen[a:b] = b"\x01" * (b - a)
             items = self.expand_token(tok, warnings)
             if not items:
                 if tok.kind != "sym":
                     warnings.append(f"skipped:{tok.text}")
                 continue
+            n_warn = len(warnings)
             w = self.build_word(tok, items, warnings)
             if w.phones:
                 out.append(w)
+            elif len(warnings) == n_warn and tok.kind != "sym":
+                warnings.append(f"skipped:{tok.text}")      # a word no sounds could be found for
+        # letters the tokenizer never matched (another script: "NASA" in a Russian sentence) are not scored;
+        # say so, as the Japanese / Korean / Mandarin front-ends do
+        i, n = 0, len(text)
+        while i < n:
+            if not seen[i] and text[i].isalpha():
+                j = i
+                while j < n and not seen[j] and text[j].isalpha():
+                    j += 1
+                warnings.append(f"skipped:{text[i:j]}")
+                i = j
+            else:
+                i += 1
         return out
 
     def __call__(self, text: str) -> Reference:

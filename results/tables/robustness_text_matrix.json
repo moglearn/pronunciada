@@ -1,0 +1,2662 @@
+{
+ "en": {
+  "integer": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 13,
+   "said": "I have 7 books"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "I have 42 books"
+  },
+  "large": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "I have 1250 books"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "I have 3.5 books"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "I have 3,5 books"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "I have 12,000 books"
+  },
+  "year": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 22,
+   "said": "I have 1999 books"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "I have 3rd books"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 19,
+   "said": "I have 50 % books"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "I have $ 5 books"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "I have 5 € books"
+  },
+  "time": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 19,
+   "said": "I have 3 45 books"
+  },
+  "date": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 32,
+   "said": "I have 12 05 2026 books"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 50,
+   "said": "I have 555 0199 books"
+  },
+  "range": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "I have 5 7 books"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "I have 1 2 books"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "I have 3 books"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "I have XIV books"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 13,
+   "said": "I have Dr. books"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "I have NASA books"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 13,
+   "said": "I have U.S.A. books"
+  },
+  "email": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 24,
+   "said": "I have bob @ example com books"
+  },
+  "url": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 25,
+   "said": "I have https example com books"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "I have hello books"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "I have books"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 13,
+   "said": "I have pizza books"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 19,
+   "said": "I have Michael Johnson books"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "I have books"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "I have books"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "I have books"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "I have books"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "I have café books"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 13,
+   "said": "I have o'clock books"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "I have well-known books"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "I have yes books"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "I have books"
+  },
+  "units": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 20,
+   "said": "I have 5 kg books"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 22,
+   "said": "I have 20 ° C books"
+  },
+  "math": {
+   "status": "ok",
+   "words": 8,
+   "sounds": 25,
+   "said": "I have 2 + 2 = 4 books"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 15,
+   "said": "I have R & D books"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "I have and or books"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 15,
+   "said": "I have snake case books"
+  },
+  "html": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 15,
+   "said": "I have b x b books"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 179,
+   "said": "I have 12345678901234567890 books"
+  }
+ },
+ "de": {
+  "integer": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "Ich habe 7 Bücher"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 24,
+   "said": "Ich habe 42 Bücher"
+  },
+  "large": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 30,
+   "said": "Ich habe 1250 Bücher"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 22,
+   "said": "Ich habe 3.5 Bücher"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 22,
+   "said": "Ich habe 3,5 Bücher"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 29,
+   "said": "Ich habe 12,000 Bücher"
+  },
+  "year": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 37,
+   "said": "Ich habe 1999 Bücher"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "Ich habe 3 rd Bücher"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 25,
+   "said": "Ich habe 50 % Bücher"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 20,
+   "said": "Ich habe $ 5 Bücher"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 18,
+   "said": "Ich habe 5 € Bücher"
+  },
+  "time": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 28,
+   "said": "Ich habe 3 45 Bücher"
+  },
+  "date": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 43,
+   "said": "Ich habe 12 05 2026 Bücher"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 58,
+   "said": "Ich habe 555 0199 Bücher"
+  },
+  "range": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 20,
+   "said": "Ich habe 5 7 Bücher"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 17,
+   "said": "Ich habe 1 2 Bücher"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "Ich habe 3 Bücher"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "Ich habe XIV Bücher"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "Ich habe Dr. Bücher"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Ich habe NASA Bücher"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Ich habe U.S.A. Bücher"
+  },
+  "email": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 28,
+   "said": "Ich habe bob @ example com Bücher"
+  },
+  "url": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 26,
+   "said": "Ich habe https example com Bücher"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "Ich habe hello Bücher"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ich habe Bücher"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Ich habe pizza Bücher"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 24,
+   "said": "Ich habe Michael Johnson Bücher"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ich habe Bücher"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ich habe Bücher"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ich habe Bücher"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ich habe Bücher"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Ich habe café Bücher"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "Ich habe o'clock Bücher"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "Ich habe well-known Bücher"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "Ich habe yes Bücher"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ich habe Bücher"
+  },
+  "units": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 23,
+   "said": "Ich habe 5 kg Bücher"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 24,
+   "said": "Ich habe 20 ° C Bücher"
+  },
+  "math": {
+   "status": "ok",
+   "words": 8,
+   "sounds": 27,
+   "said": "Ich habe 2 + 2 = 4 Bücher"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 18,
+   "said": "Ich habe R & D Bücher"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 15,
+   "said": "Ich habe and or Bücher"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 20,
+   "said": "Ich habe snake case Bücher"
+  },
+  "html": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 18,
+   "said": "Ich habe b x b Bücher"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 190,
+   "said": "Ich habe 12345678901234567890 Bücher"
+  }
+ },
+ "es": {
+  "integer": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tengo 7 libros"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 23,
+   "said": "Tengo 42 libros"
+  },
+  "large": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 32,
+   "said": "Tengo 1250 libros"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 25,
+   "said": "Tengo 3.5 libros"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 24,
+   "said": "Tengo 3,5 libros"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 18,
+   "said": "Tengo 12,000 libros"
+  },
+  "year": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 37,
+   "said": "Tengo 1999 libros"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "Tengo 3 rd libros"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 28,
+   "said": "Tengo 50 % libros"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 23,
+   "said": "Tengo $ 5 libros"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "Tengo 5 € libros"
+  },
+  "time": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 29,
+   "said": "Tengo 3 45 libros"
+  },
+  "date": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 34,
+   "said": "Tengo 12 05 2026 libros"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 52,
+   "said": "Tengo 555 0199 libros"
+  },
+  "range": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "Tengo 5 7 libros"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "Tengo 1 2 libros"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tengo 3 libros"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 19,
+   "said": "Tengo XIV libros"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 17,
+   "said": "Tengo Dr. libros"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tengo NASA libros"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 16,
+   "said": "Tengo U.S.A. libros"
+  },
+  "email": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 30,
+   "said": "Tengo bob @ example com libros"
+  },
+  "url": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 25,
+   "said": "Tengo https example com libros"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 14,
+   "said": "Tengo hello libros"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 11,
+   "said": "Tengo libros"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tengo pizza libros"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 23,
+   "said": "Tengo Michael Johnson libros"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 11,
+   "said": "Tengo libros"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 11,
+   "said": "Tengo libros"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 11,
+   "said": "Tengo libros"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 11,
+   "said": "Tengo libros"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tengo café libros"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 16,
+   "said": "Tengo o'clock libros"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 19,
+   "said": "Tengo well-known libros"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 14,
+   "said": "Tengo yes libros"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 11,
+   "said": "Tengo libros"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 26,
+   "said": "Tengo 5 kg libros"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 23,
+   "said": "Tengo 20 ° C libros"
+  },
+  "math": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 31,
+   "said": "Tengo 2 + 2 = 4 libros"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 14,
+   "said": "Tengo R & D libros"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "Tengo and or libros"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "Tengo snake case libros"
+  },
+  "html": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 15,
+   "said": "Tengo b x b libros"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 161,
+   "said": "Tengo 12345678901234567890 libros"
+  }
+ },
+ "fr": {
+  "integer": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "J'ai 7 livres"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "J'ai 42 livres"
+  },
+  "large": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 18,
+   "said": "J'ai 1250 livres"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 19,
+   "said": "J'ai 3.5 livres"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 19,
+   "said": "J'ai 3,5 livres"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 27,
+   "said": "J'ai 12,000 livres"
+  },
+  "year": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 26,
+   "said": "J'ai 1999 livres"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "J'ai 3 rd livres"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "J'ai 50 % livres"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "J'ai $ 5 livres"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "J'ai 5 € livres"
+  },
+  "time": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "J'ai 3 45 livres"
+  },
+  "date": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 23,
+   "said": "J'ai 12 05 2026 livres"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 33,
+   "said": "J'ai 555 0199 livres"
+  },
+  "range": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "J'ai 5 7 livres"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 10,
+   "said": "J'ai 1 2 livres"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "J'ai 3 livres"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 12,
+   "said": "J'ai XIV livres"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 12,
+   "said": "J'ai Dr. livres"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "J'ai NASA livres"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "J'ai U.S.A. livres"
+  },
+  "email": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 24,
+   "said": "J'ai bob @ example com livres"
+  },
+  "url": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 19,
+   "said": "J'ai https example com livres"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "J'ai hello livres"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "J'ai livres"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "J'ai pizza livres"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "J'ai Michael Johnson livres"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "J'ai livres"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "J'ai livres"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "J'ai livres"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "J'ai livres"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "J'ai café livres"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "J'ai o'clock livres"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "J'ai well-known livres"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 7,
+   "said": "J'ai yes livres"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "J'ai livres"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "J'ai 5 kg livres"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 15,
+   "said": "J'ai 20 ° C livres"
+  },
+  "math": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 22,
+   "said": "J'ai 2 + 2 = 4 livres"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 11,
+   "said": "J'ai R & D livres"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 9,
+   "said": "J'ai and or livres"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 13,
+   "said": "J'ai snake case livres"
+  },
+  "html": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "J'ai b x b livres"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 118,
+   "said": "J'ai 12345678901234567890 livres"
+  }
+ },
+ "it": {
+  "integer": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ho 7 libri"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 17,
+   "said": "Ho 42 libri"
+  },
+  "large": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 28,
+   "said": "Ho 1250 libri"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 22,
+   "said": "Ho 3.5 libri"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 22,
+   "said": "Ho 3,5 libri"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 31,
+   "said": "Ho 12,000 libri"
+  },
+  "year": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 31,
+   "said": "Ho 1999 libri"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "Ho 3 rd libri"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 23,
+   "said": "Ho 50 % libri"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "Ho $ 5 libri"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "Ho 5 € libri"
+  },
+  "time": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 23,
+   "said": "Ho 3 45 libri"
+  },
+  "date": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 33,
+   "said": "Ho 12 05 2026 libri"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 48,
+   "said": "Ho 555 0199 libri"
+  },
+  "range": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "Ho 5 7 libri"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "Ho 1 2 libri"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "Ho 3 libri"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 12,
+   "said": "Ho XIV libri"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 8,
+   "said": "Ho Dr libri"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 16,
+   "said": "Ho NASA libri"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 12,
+   "said": "Ho U.S.A. libri"
+  },
+  "email": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 27,
+   "said": "Ho bob @ example com libri"
+  },
+  "url": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 21,
+   "said": "Ho https example com libri"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "Ho hello libri"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "Ho libri"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "Ho pizza libri"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "Ho Michael Johnson libri"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "Ho libri"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "Ho libri"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "Ho libri"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "Ho libri"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 10,
+   "said": "Ho café libri"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 11,
+   "said": "Ho o'clock libri"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Ho well-known libri"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "Ho yes libri"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 6,
+   "said": "Ho libri"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 22,
+   "said": "Ho 5 kg libri"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 17,
+   "said": "Ho 20 ° C libri"
+  },
+  "math": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 28,
+   "said": "Ho 2 + 2 = 4 libri"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "Ho R & D libri"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "Ho and or libri"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "Ho snake case libri"
+  },
+  "html": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "Ho b x b libri"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 167,
+   "said": "Ho 12345678901234567890 libri"
+  }
+ },
+ "pt": {
+  "integer": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 14,
+   "said": "Tenho 7 livros"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 22,
+   "said": "Tenho 42 livros"
+  },
+  "large": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 31,
+   "said": "Tenho 1250 livros"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 26,
+   "said": "Tenho 3.5 livros"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 26,
+   "said": "Tenho 3,5 livros"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 33,
+   "said": "Tenho 12,000 livros"
+  },
+  "year": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 36,
+   "said": "Tenho 1999 livros"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Tenho 3 rd livros"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 27,
+   "said": "Tenho 50 % livros"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 22,
+   "said": "Tenho $ 5 livros"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "Tenho 5 € livros"
+  },
+  "time": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 28,
+   "said": "Tenho 3 45 livros"
+  },
+  "date": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 35,
+   "said": "Tenho 12 05 2026 livros"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 52,
+   "said": "Tenho 555 0199 livros"
+  },
+  "range": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "Tenho 5 7 livros"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Tenho 1 2 livros"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 14,
+   "said": "Tenho 3 livros"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 16,
+   "said": "Tenho XIV livros"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tenho Dr. livros"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 14,
+   "said": "Tenho NASA livros"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tenho U.S.A. livros"
+  },
+  "email": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 28,
+   "said": "Tenho bob @ example com livros"
+  },
+  "url": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 23,
+   "said": "Tenho https example com livros"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "Tenho hello livros"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tenho pizza livros"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 22,
+   "said": "Tenho Michael Johnson livros"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 14,
+   "said": "Tenho café livros"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 15,
+   "said": "Tenho o'clock livros"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 18,
+   "said": "Tenho well-known livros"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "Tenho yes livros"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "Tenho 5 kg livros"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 20,
+   "said": "Tenho 20 ° C livros"
+  },
+  "math": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 30,
+   "said": "Tenho 2 + 2 = 4 livros"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "Tenho & D livros"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "Tenho and or livros"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "Tenho snake case livros"
+  },
+  "html": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "Tenho b x b livros"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 2,
+   "sounds": 10,
+   "said": "Tenho livros"
+  }
+ },
+ "ru": {
+  "integer": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "У меня 7 книг"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "У меня 42 книг"
+  },
+  "large": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 32,
+   "said": "У меня 1250 книг"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 27,
+   "said": "У меня 3.5 книг"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 27,
+   "said": "У меня 3,5 книг"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 32,
+   "said": "У меня 12,000 книг"
+  },
+  "year": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 41,
+   "said": "У меня 1999 книг"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "У меня 3 книг"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 25,
+   "said": "У меня 50 % книг"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 19,
+   "said": "У меня $ 5 книг"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 17,
+   "said": "У меня 5 € книг"
+  },
+  "time": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 20,
+   "said": "У меня 3 45 книг"
+  },
+  "date": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 39,
+   "said": "У меня 12 05 2026 книг"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 42,
+   "said": "У меня 555 0199 книг"
+  },
+  "range": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 15,
+   "said": "У меня 5 7 книг"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "У меня 1 2 книг"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "У меня 3 книг"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "email": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "url": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "У меня Москва книг"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "У меня 5 книг"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 23,
+   "said": "У меня 20 ° книг"
+  },
+  "math": {
+   "status": "ok",
+   "words": 8,
+   "sounds": 30,
+   "said": "У меня 2 + 2 = 4 книг"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 10,
+   "said": "У меня & книг"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "html": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "У меня книг"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 167,
+   "said": "У меня 12345678901234567890 книг"
+  }
+ },
+ "ja": {
+  "integer": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 20,
+   "said": "本 が 7 冊 あり ます"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 23,
+   "said": "本 が 42 冊 あり ます"
+  },
+  "large": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 30,
+   "said": "本 が 1250 冊 あり ます"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 8,
+   "sounds": 24,
+   "said": "本 が 3 . 5 冊 あり ます"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 21,
+   "said": "本 が 3 5 冊 あり ます"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 27,
+   "said": "本 が 12,000 冊 あり ます"
+  },
+  "year": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 35,
+   "said": "本 が 1999 冊 あり ます"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 19,
+   "said": "本 が 3 冊 あり ます"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 27,
+   "said": "本 が 50 % 冊 あり ます"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 18,
+   "said": "本 が 5 冊 あり ます"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 18,
+   "said": "本 が 5 冊 あり ます"
+  },
+  "time": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 26,
+   "said": "本 が 3 45 冊 あり ます"
+  },
+  "date": {
+   "status": "ok",
+   "words": 9,
+   "sounds": 39,
+   "said": "本 が 12 0 5 2026 冊 あり ます"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 10,
+   "sounds": 35,
+   "said": "本 が 555- 0 1 9 9 冊 あり ます"
+  },
+  "range": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 22,
+   "said": "本 が 5-7 冊 あり ます"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 7,
+   "sounds": 21,
+   "said": "本 が 1 2 冊 あり ます"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 19,
+   "said": "本 が -3 冊 あり ます"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "email": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 19,
+   "said": "本 が @ 冊 あり ます"
+  },
+  "url": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 21,
+   "said": "本 が 東京 冊 あり ます"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "units": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 18,
+   "said": "本 が 5  冊 あり ます"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 20,
+   "said": "本 が 20 冊 あり ます"
+  },
+  "math": {
+   "status": "ok",
+   "words": 9,
+   "sounds": 27,
+   "said": "本 が 2 + 2 4 冊 あり ます"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 20,
+   "said": "本 が & 冊 あり ます"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "html": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 16,
+   "said": "本 が 冊 あり ます"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 9,
+   "sounds": 80,
+   "said": "本 が 123456789 0 123456789 0 冊 あり ます"
+  }
+ },
+ "ko": {
+  "integer": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "책이 7 권 있어요"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "책이 42 권 있어요"
+  },
+  "large": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 24,
+   "said": "책이 1250 권 있어요"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "책이 3.5 권 있어요"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "책이 3,5 권 있어요"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "책이 12,000 권 있어요"
+  },
+  "year": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 28,
+   "said": "책이 1999 권 있어요"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 16,
+   "said": "책이 3 권 있어요"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 24,
+   "said": "책이 50% 권 있어요"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "책이 5 권 있어요"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "책이 5 권 있어요"
+  },
+  "time": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 22,
+   "said": "책이 3 45 권 있어요"
+  },
+  "date": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 32,
+   "said": "책이 12 05 2026 권 있어요"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 31,
+   "said": "책이 555 0199 권 있어요"
+  },
+  "range": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 19,
+   "said": "책이 5 7 권 있어요"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 17,
+   "said": "책이 1 2 권 있어요"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "책이 3 권 있어요"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "email": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "url": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "책이 서울 권 있어요"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "책이 5 권 있어요"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "책이 20 권 있어요"
+  },
+  "math": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 17,
+   "said": "책이 2 2 4 권 있어요"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "html": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 13,
+   "said": "책이 권 있어요"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 59,
+   "said": "책이 12345678901234567890 권 있어요"
+  }
+ },
+ "zh": {
+  "integer": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 11,
+   "said": "我 有 7 本书"
+  },
+  "two digits": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 14,
+   "said": "我 有 42 本书"
+  },
+  "large": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 20,
+   "said": "我 有 1250 本书"
+  },
+  "decimal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 17,
+   "said": "我 有 3.5 本书"
+  },
+  "decimal comma": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 13,
+   "said": "我 有 3 5 本书"
+  },
+  "thousands": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 18,
+   "said": "我 有 12,000 本书"
+  },
+  "year": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 27,
+   "said": "我 有 1999 本书"
+  },
+  "ordinal": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "我 有 3 本书"
+  },
+  "percent": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 19,
+   "said": "我 有 50% 本书"
+  },
+  "currency $": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 10,
+   "said": "我 有 5 本书"
+  },
+  "currency €": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 10,
+   "said": "我 有 5 本书"
+  },
+  "time": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 17,
+   "said": "我 有 3 45 本书"
+  },
+  "date": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 33,
+   "said": "我 有 12 05 2026 本书"
+  },
+  "phone": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 26,
+   "said": "我 有 555 0199 本书"
+  },
+  "range": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 12,
+   "said": "我 有 5 7 本书"
+  },
+  "fraction": {
+   "status": "ok",
+   "words": 5,
+   "sounds": 14,
+   "said": "我 有 1 2 本书"
+  },
+  "negative": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "我 有 3 本书"
+  },
+  "roman": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "abbreviation": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "acronym": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "initials": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "email": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "url": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "hashtag": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "emoji": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "latin word": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "english name": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "cyrillic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "kanji": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 15,
+   "said": "我 有 東京 本书"
+  },
+  "hangul": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "arabic": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "accented": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "apostrophe": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "hyphenated": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "quotes": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "ellipsis": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "units": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 10,
+   "said": "我 有 5 本书"
+  },
+  "temperature": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 12,
+   "said": "我 有 20 本书"
+  },
+  "math": {
+   "status": "ok",
+   "words": 6,
+   "sounds": 13,
+   "said": "我 有 2 2 4 本书"
+  },
+  "ampersand": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "slash": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "underscore": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "html": {
+   "status": "ok",
+   "words": 3,
+   "sounds": 9,
+   "said": "我 有 本书"
+  },
+  "long number": {
+   "status": "ok",
+   "words": 4,
+   "sounds": 51,
+   "said": "我 有 12345678901234567890 本书"
+  }
+ }
+}
