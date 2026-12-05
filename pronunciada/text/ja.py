@@ -122,13 +122,18 @@ class JaG2P(G2P):
         readings, exactly as pyopenjtalk-plus does for a call without text. Call with self._lock held."""
         pj = self._pj
         orig = getattr(pj, "read_unknown_kanji", None)
-        if orig is None:
-            return pj.run_frontend(seg, **FRONTEND_OPTIONS)
-        pj.read_unknown_kanji = _unihan_only(orig)
+        if orig is not None:
+            pj.read_unknown_kanji = _unihan_only(orig)
         try:
             return pj.run_frontend(seg, **FRONTEND_OPTIONS)
+        except RuntimeError as e:             # Open JTalk refuses a very long stretch without a break
+            if "too long" in str(e):
+                raise ValueError(f"text is too long for the Japanese front-end ({len(seg)} characters "
+                                 "in one stretch); split it into sentences") from None
+            raise
         finally:
-            pj.read_unknown_kanji = orig
+            if orig is not None:
+                pj.read_unknown_kanji = orig
 
     # ------------------------------------------------------------ main
     def __call__(self, text: str) -> Reference:

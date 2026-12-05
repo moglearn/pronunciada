@@ -26,6 +26,10 @@ def __getattr__(name):
         from . import scorer
 
         return getattr(scorer, name)
+    if name == "AudioError":
+        from . import audio
+
+        return audio.AudioError
     if name in ("score_phones", "phones_for", "phones_from_kana", "phones_from_pinyin"):  # pronunciada.core
         from . import core
 
@@ -36,4 +40,4 @@ def __getattr__(name):
 __all__ = ["Scorer", "score", "score_phones", "phones_for", "phones_from_kana", "phones_from_pinyin",
            "SentenceResult", "WordResult", "SyllableResult",
            "PhoneResult",
-           "Reference", "__version__"]
+           "Reference", "AudioError", "__version__"]

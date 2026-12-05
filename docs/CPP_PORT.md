@@ -100,6 +100,13 @@ Still not ported, none of them a score: coaching (tips and sound feedback, inclu
 signal-to-noise estimate is ported because the stress rule reads it), the explain-away second pass
 (off by default in every language), and resampling (input must be 16 kHz).
 
+A recording with no speech in it is handled as in Python since issue #13: when the model's own
+reading of the audio has fewer than a fifth as many sounds as the text (or, for a very short text,
+no expected sound is heard clearly), every probability is the floor, every word is `omitted`, the
+0-1 scores are 0 and the result carries the warning "none of the text's sounds was heard".
+Checked against Python on the issue's clip, white noise, digital silence and a real recording
+(identical decisions; real recording within 1.1e-7). `PRONUNCIADA_NOT_HEARD=0` turns it off.
+
 Two marks the Python scorer reads from the prompt text are taken as data, because the device has
 no text: `"uncertain": true` on a word whose pronunciation is a guess, and `"oov": true` on a German
 word read by letter rules. `scripts/make_cpp_demo.py` shows how a target is made with them.

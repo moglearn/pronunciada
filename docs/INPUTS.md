@@ -1,0 +1,76 @@
+# What you can pass in, and what comes back when it is wrong
+
+`Scorer.score(audio, text)` and `pronunciada.score(audio, text, lang)` accept the inputs below.
+Anything else gets an error that says what is wrong, before the speech model runs.
+
+## Audio
+
+| You pass | What happens |
+|---|---|
+| a path (`str` or `pathlib.Path`), file bytes, or an open file | read with libsndfile: WAV, FLAC, Ogg and MP3 |
+| `(samples, sample_rate)` | resampled to 16 kHz; rates from 1,000 to 768,000 Hz |
+| a NumPy array or a list of samples | taken as 16 kHz |
+| two channels, as `[n, 2]` or `[2, n]` | averaged to mono |
+| integer samples (`int16`, `int32`, `uint8`) | scaled to -1..1; unsigned samples are centred first |
+| floats that still hold integer values (int16 data cast to float) | rescaled, not clipped |
+| NaN or infinite samples | replaced (NaN by 0, infinities by full scale) |
+
+Errors are `pronunciada.AudioError`, a subclass of `ValueError`:
+
+- `audio is None`, `audio is empty (0 bytes)`
+- `WebM/Matroska audio is not supported` (also MP4/M4A, AAC, AMR, CAF). A browser's
+  `MediaRecorder` produces WebM or MP4. Record WAV in the page, convert on your server, or
+  decode it yourself and pass `(samples, sample_rate)`.
+- `could not read the audio` for bytes that are not an audio file
+- `sample rate must be a whole number of Hz ...`
+- a missing path raises `FileNotFoundError`
+
+A recording longer than 120 s is refused too (`audio is N s long; the limit is 120 s`): memory
+grows quickly with length. Score long readings sentence by sentence, or set
+`PRONUNCIADA_MAX_AUDIO_S`.
+
+A recording that loads but cannot be scored well is not an error. That includes an empty take
+(no samples at all), which is scored as silence. Look at `result.audio`:
+
+```python
+res = scorer.score(wav, text)
+res.audio["issues"]             # e.g. ['too_noisy'], ['mostly_silence'], ['not_heard']
+res.audio["retry_recommended"]  # True -> ask for another take instead of showing a score
+```
+
+`not_heard` means the recording holds none of the text's sounds (noise, silence, a cough). Every
+score is then 0 and every word is `omitted`.
+
+## Text
+
+| You pass | What happens |
+|---|---|
+| a `str` | scored |
+| `bytes` | read as UTF-8 |
+| a number | written out and read as a number ("1234") |
+| zero-width spaces, soft hyphens, direction marks, a byte-order mark | removed (they used to split words) |
+| control characters, tabs, line breaks | treated as spaces |
+| full-width Latin letters and digits (Ｈｅｌｌｏ) | read as plain ones, in languages written with spaces |
+
+Errors:
+
+- `ValueError: text is empty` (also for text that is only spaces or invisible characters)
+- `ValueError: no scorable sounds in ...` when nothing in the text can be read in this language
+  (only punctuation or emoji, or the wrong script)
+- `ValueError: text is N characters long; the limit is 10000`
+- `ValueError: text has a run of N letters with no space` (limit 100 letters)
+- `TypeError: text must be a str` for a list, a dict or another object
+
+Words the front-end cannot read are skipped and named in `result.warnings` (`no_pron:寿司`,
+`oov:zxqv` for a word read by letter rules). Markup is not removed: strip HTML tags before scoring.
+
+## Other arguments
+
+- `lang`: a code such as `en`, `en-US`, `zh-CN`, `pt-BR`; an unknown one raises `ValueError`
+  listing the supported languages.
+- `strictness`: 0 (lenient) to 1 (strict).
+
+## Servers
+
+`pronunciada serve` answers 400 with the same messages for unusable audio, 422 for unusable text,
+and 413 for a body over its size limit. One request is scored at a time, so memory stays bounded.

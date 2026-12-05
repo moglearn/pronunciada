@@ -29,6 +29,9 @@ from . import features as F
 from .types import PhoneResult, Reference, SentenceResult, SyllableResult, WordResult
 
 MIN_AUDIO_S = 0.25
+# Memory grows faster than the recording: about 1 GB at 10 s, 3 GB at 60 s, 7 GB at 180 s. A longer
+# recording is refused before the model runs. PRONUNCIADA_MAX_AUDIO_S sets another limit; 0 = none.
+MAX_AUDIO_S = 120.0
 SILENCE_PEAK = 1e-4
 
 
@@ -435,14 +438,15 @@ class Scorer:
             ref = text
             t = time.perf_counter()
         else:
-            if text is None or not str(text).strip():
-                raise ValueError("text is empty")
+            from .text import prepare_text
+
+            text = prepare_text(text, self.lang)
             if self.g2p is None:
                 if self._g2p_error is not None:
                     raise ImportError(str(self._g2p_error)) from self._g2p_error
                 raise ValueError("this Scorer has no text front-end (frontend=False): pass a Reference")
             t = time.perf_counter()
-            ref = self.g2p(str(text))
+            ref = self.g2p(text)
         ref.validate()
         if not ref.phones:
             raise ValueError(f"no scorable sounds in {getattr(ref, 'text', text)!r}")
@@ -452,6 +456,12 @@ class Scorer:
         wav = load_audio(audio)
         timing["load"] = (time.perf_counter() - t) * 1e3
         dur = len(wav) / SAMPLE_RATE
+        lim = _max_audio_s()
+        if lim and dur > lim:
+            from .audio import AudioError
+
+            raise AudioError(f"audio is {dur:.0f} s long; the limit is {lim:g} s (memory grows quickly with "
+                             "length). Score it in sentences, or set PRONUNCIADA_MAX_AUDIO_S")
         if dur < MIN_AUDIO_S:
             warnings.append(f"audio is very short ({dur:.2f} s)")
         if len(wav) == 0 or float(np.max(np.abs(wav))) < SILENCE_PEAK:
@@ -605,7 +615,22 @@ class Scorer:
                 cache["identity_cls"] = _ID.classes(ref, _ID._cal(self.lang), _ID._head(self.lang))[0]
         cache.update(ref=ref, ev=ev, tab=tab)
         cache.update(lpa=lpa, audio=aq)          # read by pronunciada.coach; no score uses them
-        if not np.isfinite(ev.L_can) or ev.L_can <= -1e5:
+        if _not_heard(lpa, tab, len(ref.phones)):
+            # issue #13: noise or silence instead of the prompt. The calibrators and the sentence heads were
+            # fitted on recordings in which somebody read the text; on noise they return mid-range values.
+            # Every level gets the floor probability, every word is marked omitted, the 0-1 scores are 0.
+            lo = float(C.logit(C.P_CLIP))
+            for k in ("s_zl", "s_zs", "w_zl", "w_zs"):
+                cache[k] = np.full_like(np.asarray(cache[k], dtype=np.float64), lo)
+            cache["sent_zl"] = cache["sent_zs"] = lo
+            cache["S"] = dict(cache["S"], completeness=np.zeros(1))
+            cache["W"] = dict(cache["W"], omitted_f=np.ones_like(np.asarray(cache["W"]["omitted_f"], dtype=np.float64)))
+            cache["not_heard"] = True
+            warnings.append("none of the text's sounds was heard (noise or silence); all scores are 0")
+            if aq is not None:
+                aq["issues"] = list(aq["issues"]) + ["not_heard"]
+                aq["retry_recommended"] = True
+        elif not np.isfinite(ev.L_can) or ev.L_can <= -1e5:
             # the expected sounds cannot all fit into the audio: nothing was said in a scorable
             # way, so every level gets the floor probability (the calibrators never saw the
             # llr = -1000 sentinel values and would extrapolate arbitrarily)
@@ -1055,6 +1080,10 @@ class Scorer:
             scores = _sentence_recal(self.sent_recal, scores, [sy.tone_prob for w in words for sy in w.syllables])
         if len(words) == 1:
             sp, scores = _one_word(words[0], c["w_reg"], scores)
+        if c.get("not_heard"):
+            sp, flu, comp, scores = float(C.P_CLIP), 0.0, 0.0, {k: 0.0 for k in scores}
+            for w in words:
+                w.prob, w.omitted, w.present_prob = float(C.P_CLIP), True, 0.0
         res = SentenceResult(self.lang, ref.text, sp, s, words, fluency=flu, completeness=comp,
                              warnings=list(c["warnings"]), scores=scores)
         if self.nativeness is not None:
@@ -1062,6 +1091,38 @@ class Scorer:
         res.audio = c.get("audio")
         res._pronunciada = c  # noqa: SLF001  (cached evidence for rescore / details)
         return res
+
+
+def _max_audio_s() -> float:
+    v = os.environ.get("PRONUNCIADA_MAX_AUDIO_S")
+    if v is None or not v.strip():
+        return MAX_AUDIO_S
+    try:
+        return max(0.0, float(v))
+    except ValueError:
+        return MAX_AUDIO_S
+
+
+NOT_HEARD = {"few_sounds": 0.2, "peak": 0.3}
+
+
+def _not_heard(lpa, tab, n_ref: int) -> bool:
+    """True when the recording holds none of the text's sounds (issue #13): the speech model's own
+    reading of the recording (greedy decode) has fewer than a fifth as many sounds as the text, or it
+    has no more sounds than the text and no expected sound reaches a posterior of 0.3 anywhere in its
+    span. Set on FLEURS validation of the ten languages, speechocean762 test learners and noise-only
+    recordings (bench/issue13, results/issue13_not_heard.md): 0 of 800 real sentence recordings, 1 of
+    400 cut-out single words, all 800 noise-only sentence prompts, 98 % of 800 noise-only word prompts.
+    Switch: PRONUNCIADA_NOT_HEARD=0."""
+    if os.environ.get("PRONUNCIADA_NOT_HEARD", "1") == "0" or n_ref == 0:
+        return False
+    from .acoustic import greedy_tokens
+
+    n_dec = len(greedy_tokens(lpa))
+    if n_dec < NOT_HEARD["few_sounds"] * n_ref:
+        return True
+    peak = np.nan_to_num(np.asarray(tab["peak_post"], dtype=np.float64))
+    return bool(n_dec <= n_ref and (len(peak) == 0 or float(peak.max()) < NOT_HEARD["peak"]))
 
 
 def _one_word(word, w_reg, scores: dict) -> tuple[float, dict]:

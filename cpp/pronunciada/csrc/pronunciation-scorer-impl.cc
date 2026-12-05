@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>  // NOLINT
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <utility>
 
@@ -729,6 +730,29 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
   if (n == 0 || peak < kSilencePeak) warn.push_back("audio is silent");
   r.warnings.insert(r.warnings.begin(), warn.begin(), warn.end());
   return r;
+}
+
+// True when the recording holds none of the text's sounds: the model's own
+// greedy reading has fewer than a fifth as many sounds as the text, or no more
+// sounds than the text while no expected sound reaches a posterior of 0.3
+// (pronunciada.scorer._not_heard; PRONUNCIADA_NOT_HEARD=0 turns it off).
+static bool NotHeard(const float *lp, int32_t T, int32_t V,
+                     const std::vector<double> &peak_post, int32_t n_ref) {
+  const char *off = std::getenv("PRONUNCIADA_NOT_HEARD");
+  if ((off && std::string(off) == "0") || n_ref <= 0) return false;
+  int32_t n_dec = 0, prev = -1;
+  for (int32_t t = 0; t != T; ++t) {
+    const float *row = lp + static_cast<size_t>(t) * V;
+    int32_t id = static_cast<int32_t>(std::max_element(row, row + V) - row);
+    if (id != prev && id >= 4) ++n_dec;  // ids 0-3 are not speech
+    prev = id;
+  }
+  if (n_dec < 0.2 * n_ref) return true;
+  double peak = 0.0;
+  for (double v : peak_post) {
+    if (std::isfinite(v)) peak = std::max(peak, v);
+  }
+  return n_dec <= n_ref && peak < 0.3;
 }
 
 PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
@@ -1500,6 +1524,27 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
   }
   r.prob = Sigmoid(BlendLogit(sent_zl, Minimum(sent_zs, sent_zl), s));
   r.completeness = nw ? 1.0 - static_cast<double>(n_omitted) / nw : 0.0;
+  if (NotHeard(lp, T, V, tab.num.at("peak_post"), n)) {
+    // noise or silence instead of the text: the calibrators were fitted on
+    // recordings in which somebody read the text and return mid-range values
+    // here. Every level gets the floor probability, every word is omitted.
+    const double lo = 1e-4;
+    r.prob = lo;
+    r.completeness = 0.0;
+    for (double *v : {&r.accuracy, &r.fluency, &r.prosodic, &r.total}) {
+      if (*v >= 0.0) *v = 0.0;
+    }
+    for (auto &w : r.words) {
+      w.prob = lo;
+      w.present_prob = 0.0;
+      w.omitted = true;
+    }
+    for (auto &sd : r.sounds) {
+      sd.prob = sd.prob_lenient = sd.prob_strict = lo;
+    }
+    r.warnings.push_back("none of the text's sounds was heard (noise or "
+                         "silence); all scores are 0");
+  }
   double t2 = NowMs();
   r.ms_align = t1 - t0;
   r.ms_score = t2 - t1;

@@ -775,6 +775,19 @@ speech seconds per syllable on FLEURS validation; Japanese counts morae).
 | `too_quiet` | mean level of the speech frames | < -69.1 dBFS |
 | `too_short` | speech seconds / what the prompt needs | < 0.716 |
 | `mostly_silence` | speech share of the recording, or less than 0.3 s of speech | < 0.312 |
+| `not_heard` | the speech model found none of the text's sounds (see below) | n/a |
+
+The noise floor (10th percentile) is read from frames above -90 dBFS, so zero padding at the
+start of a recording does not count as a quiet room.
+
+**`not_heard`** is the one issue that needs the speech model, so it is added after scoring. It
+fires when the model's own reading of the recording has fewer than a fifth as many sounds as the
+text, or has no more sounds than the text and none of the expected sounds reaches a posterior of
+0.3. Then nobody read the text: `prob`, every word and sound, `completeness`, `fluency` and all
+four `scores` are 0 (0.0001 for probabilities), every word is `omitted`, and `warnings` says so.
+Without this rule such recordings got mid-range values, because the score models were only ever
+fitted on recordings of people reading the text (issue #13). Measured in
+`results/issue13_not_heard.md`. `PRONUNCIADA_NOT_HEARD=0` turns it off.
 
 Set from data (`bench/coach/audio_gate.py`): each threshold is the 0.4 % tail of FLEURS
 validation (normal audio), so together they flag 1.6 % of it (target < 2 %; Japanese 9.4 %,
@@ -787,8 +800,8 @@ was not added: the gate reports `lead_sil_s` / `trail_sil_s` instead.
 
 ## 6. How an app should use this
 
-1. Check `result.audio["retry_recommended"]` first. `clipped`, `too_quiet`, `mostly_silence`,
-   `too_short`: ask for a new recording before showing pronunciation feedback; `too_noisy`:
+1. Check `result.audio["retry_recommended"]` first. `not_heard`, `clipped`, `too_quiet`,
+   `mostly_silence`, `too_short`: ask for a new recording before showing pronunciation feedback; `too_noisy`:
    suggest a quieter place. Low scores on such audio are more often the recording than the speaker.
 2. **If the app knows which pair of sounds it is teaching** (a minimal-pair drill: ship / sheep,
    bed / bad): call `result.contrast(word_index, phone_index, against=...)` on the target sound and

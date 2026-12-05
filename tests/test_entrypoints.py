@@ -300,7 +300,9 @@ def test_server_errors(server):
     assert _req(server, "/v1/score?text=hi&lang=xx", wav, ct)[0] == 400
     assert _req(server, "/v1/score?text=hi&strictness=2", wav, ct)[0] == 400
     st, d = _req(server, "/v1/score?text=hi", b"not audio", ct)
-    assert st == 400 and "decode" in d["error"]
+    assert st == 400 and "could not read the audio" in d["error"]
+    st, d = _req(server, "/v1/score?text=hi", b"\x1aE\xdf\xa3" + b"x" * 500, {"Content-Type": "audio/webm"})
+    assert st == 400 and "WebM" in d["error"] and "WAV" in d["error"]     # what a browser's MediaRecorder sends
     assert _req(server, "/v1/score?text=hi", b"x" * 300_000, ct)[0] == 413
     assert _req(server, "/v1/score")[0] == 405
     assert _req(server, "/healthz", b"", method="POST")[0] == 405

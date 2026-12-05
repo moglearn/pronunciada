@@ -188,13 +188,12 @@ def phones_for(text: str, lang: str) -> dict:
     for the languages and fixes enabled now). Runs the layer-2 text front-end (lexicons, dictionaries) and the
     number speller; not part of the on-device core. See docs/TEXT_LAYERS.md."""
     from . import r20 as R20
-    from .text import get_g2p, normalize_lang
+    from .text import get_g2p, normalize_lang, prepare_text
 
     lang = normalize_lang(lang)
-    if text is None or not str(text).strip():
-        raise ValueError("text is empty")
+    text = prepare_text(text, lang)
     g2p = get_g2p(lang)
-    ref = g2p(str(text))
+    ref = g2p(text)
     ref.validate()
     alts = {}
     if R20.any_on(lang):

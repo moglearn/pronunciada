@@ -1,0 +1,150 @@
+{
+ "rule": "see pronunciada.scorer.NOT_HEARD",
+ "groups": [
+  {
+   "kind": "noise",
+   "unit": "sentence",
+   "n": 800,
+   "not_heard": 1.0,
+   "not_heard_n": 800,
+   "any_issue": 1.0,
+   "mean_total": 0.0,
+   "sentence_prob_ge_0.5": 0.0,
+   "not_heard_by_lang": {
+    "de": 1.0,
+    "en": 1.0,
+    "es": 1.0,
+    "fr": 1.0,
+    "it": 1.0,
+    "ja": 1.0,
+    "ko": 1.0,
+    "pt": 1.0,
+    "ru": 1.0,
+    "zh": 1.0
+   }
+  },
+  {
+   "kind": "noise",
+   "unit": "word",
+   "n": 800,
+   "not_heard": 0.9812,
+   "not_heard_n": 785,
+   "any_issue": 1.0,
+   "mean_total": 0.01,
+   "sentence_prob_ge_0.5": 0.0063,
+   "not_heard_by_lang": {
+    "de": 1.0,
+    "en": 1.0,
+    "es": 0.95,
+    "fr": 0.963,
+    "it": 0.95,
+    "ja": 1.0,
+    "ko": 0.988,
+    "pt": 1.0,
+    "ru": 0.963,
+    "zh": 1.0
+   }
+  },
+  {
+   "kind": "said",
+   "unit": "learner",
+   "n": 400,
+   "not_heard": 0.0,
+   "not_heard_n": 0,
+   "any_issue": 0.0,
+   "mean_total": 0.74,
+   "sentence_prob_ge_0.5": 0.84,
+   "not_heard_by_lang": {
+    "en": 0.0
+   }
+  },
+  {
+   "kind": "said",
+   "unit": "sentence",
+   "n": 400,
+   "not_heard": 0.0,
+   "not_heard_n": 0,
+   "any_issue": 0.0225,
+   "mean_total": 0.79,
+   "sentence_prob_ge_0.5": 0.9975,
+   "not_heard_by_lang": {
+    "de": 0.0,
+    "en": 0.0,
+    "es": 0.0,
+    "fr": 0.0,
+    "it": 0.0,
+    "ja": 0.0,
+    "ko": 0.0,
+    "pt": 0.0,
+    "ru": 0.0,
+    "zh": 0.0
+   }
+  },
+  {
+   "kind": "said",
+   "unit": "word",
+   "n": 400,
+   "not_heard": 0.0025,
+   "not_heard_n": 1,
+   "any_issue": 0.1075,
+   "mean_total": 0.78,
+   "sentence_prob_ge_0.5": 0.8975,
+   "not_heard_by_lang": {
+    "de": 0.0,
+    "en": 0.025,
+    "es": 0.0,
+    "fr": 0.0,
+    "it": 0.0,
+    "ja": 0.0,
+    "ko": 0.0,
+    "pt": 0.0,
+    "ru": 0.0,
+    "zh": 0.0
+   }
+  },
+  {
+   "kind": "wrong",
+   "unit": "sentence",
+   "n": 400,
+   "not_heard": 0.0025,
+   "not_heard_n": 1,
+   "any_issue": 0.245,
+   "mean_total": 0.44,
+   "sentence_prob_ge_0.5": 0.0025,
+   "not_heard_by_lang": {
+    "de": 0.0,
+    "en": 0.0,
+    "es": 0.025,
+    "fr": 0.0,
+    "it": 0.0,
+    "ja": 0.0,
+    "ko": 0.0,
+    "pt": 0.0,
+    "ru": 0.0,
+    "zh": 0.0
+   }
+  },
+  {
+   "kind": "wrong",
+   "unit": "word",
+   "n": 400,
+   "not_heard": 0.08,
+   "not_heard_n": 32,
+   "any_issue": 0.2175,
+   "mean_total": 0.51,
+   "sentence_prob_ge_0.5": 0.0375,
+   "not_heard_by_lang": {
+    "de": 0.1,
+    "en": 0.125,
+    "es": 0.0,
+    "fr": 0.1,
+    "it": 0.05,
+    "ja": 0.05,
+    "ko": 0.025,
+    "pt": 0.1,
+    "ru": 0.125,
+    "zh": 0.125
+   }
+  }
+ ]
+}

@@ -100,7 +100,9 @@ class App:
             raise HTTPError(400, "audio is required")
         try:
             wav = load_audio(audio)
-        except Exception as e:                # noqa: BLE001  (soundfile raises several types)
+        except ValueError as e:               # AudioError: says what is wrong (WebM from a browser, empty, ...)
+            raise HTTPError(400, str(e)) from None
+        except Exception as e:                # noqa: BLE001
             raise HTTPError(400, f"could not decode the audio ({type(e).__name__}); send WAV / FLAC / OGG") from None
         with self._lock:
             try:
@@ -113,7 +115,7 @@ class App:
                 raise HTTPError(501, f"{lang} needs an optional package: {e}{hint}") from None
             try:
                 return sc.score((wav, 16000), text, strictness=strictness)
-            except ValueError as e:
+            except (ValueError, TypeError) as e:
                 raise HTTPError(422, str(e)) from None
 
     # ------------------------------------------------------------------------- endpoints

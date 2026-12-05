@@ -42,7 +42,13 @@ def sigmoid(z):
 
 
 def clip_strictness(s: float) -> float:
-    return float(min(max(float(s), S_MIN), S_MAX))
+    try:
+        s = float(s)
+    except (TypeError, ValueError):
+        raise ValueError(f"strictness must be a number from 0 to 1, got {s!r}") from None
+    if s != s:                                   # NaN would make every probability NaN
+        raise ValueError("strictness must be a number from 0 to 1, got NaN")
+    return float(min(max(s, S_MIN), S_MAX))
 
 
 def blend_logit(z_len, z_str, s: float):

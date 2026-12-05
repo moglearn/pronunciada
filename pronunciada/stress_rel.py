@@ -47,7 +47,9 @@ def params(lang: str) -> dict | None:
 def utterance_context(words_span: list[tuple[float, float]], n_syl: int, trk, audio: dict | None) -> dict:
     sp = [(a, b) for a, b in words_span if b > a]
     span = (max(b for _, b in sp) - min(a for a, _ in sp)) if sp else 0.0
-    return {"rate": n_syl / span if span > 0 else np.nan, "snr_db": (audio or {}).get("snr_db"),
+    au = audio or {}
+    # the model was fitted on the floor that counts digital silence (quality.measure)
+    return {"rate": n_syl / span if span > 0 else np.nan, "snr_db": au.get("snr_all_frames_db", au.get("snr_db")),
             "trk": trk}
 
 

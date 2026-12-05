@@ -8,11 +8,14 @@ Measurements (20 ms non-overlapping frames, levels in dB relative to full scale 
 RMS):
   clipped_share   share of samples that sit at the clip level (|x| >= 0.99) or in a flat run of
                   >= 3 samples at the recording's own peak (clipped, then rescaled)
-  noise_db        10th percentile frame level (the quiet floor)
+  noise_db        10th percentile frame level (the quiet floor), over frames above -90 dB
+                  (digital silence is padding, not the room's floor)
   speech_db       mean level of the speech frames
-  snr_db          p95 - p10 of the frame levels (loud speech over the quiet floor; an SNR
+  snr_db          p95 - noise_db of the frame levels (loud speech over the quiet floor; an SNR
                   estimate that needs no voice-activity decision; white noise at 0 / 5 / 10 dB
                   SNR reads about 5 / 9 / 14 dB)
+  snr_all_frames_db  the same with digital silence counted in the floor: the value the stress
+                  model (pronunciada.stress_rel) was fitted on, kept so its scores do not move
   speech_s        frames above the speech threshold (max(p95 - 30 dB, noise + 35 % of the
                   p95 - noise range)), with gaps < 100 ms bridged
   speech_share    speech_s / duration
@@ -29,7 +32,11 @@ import numpy as np
 
 SR = 16000
 FRAME = 320                      # 20 ms
+DIGITAL_SILENCE_DB = -90.0
 ISSUES = ("clipped", "too_noisy", "too_quiet", "too_short", "mostly_silence")
+# "not_heard" is added by the scorer after the speech model has run (pronunciada.scorer._not_heard): the
+# recording holds none of the text's sounds. It cannot be told from the waveform alone.
+MODEL_ISSUES = ("not_heard",)
 
 # median speech seconds per prompt syllable (Japanese: per mora) on FLEURS validation
 SEC_PER_SYL = {"de": 0.183, "en": 0.192, "es": 0.154, "fr": 0.171, "it": 0.173, "ja": 0.122, "ko": 0.167, "pt": 0.167, "ru": 0.158, "zh": 0.185}
@@ -89,19 +96,25 @@ def measure(wav, n_syllables: int | None = None, lang: str | None = None) -> dic
     out = {"duration_s": round(dur, 3), "clipped_share": _clipped_share(wav),
            "peak_dbfs": float(20 * np.log10(max(float(np.abs(wav).max()) if len(wav) else 0.0, 1e-9)))}
     if len(db) == 0:
-        out.update(noise_db=None, speech_db=None, snr_db=None, speech_s=0.0, speech_share=0.0,
+        out.update(noise_db=None, speech_db=None, snr_db=None, snr_all_frames_db=None, speech_s=0.0, speech_share=0.0,
                    lead_sil_s=dur, trail_sil_s=0.0, expected_s=None, speech_ratio=None)
         return out
     p10, p95 = float(np.percentile(db, 10)), float(np.percentile(db, 95))
+    # the noise floor is read from frames that hold a signal: digital silence (zero padding, a muted
+    # start) is not the room's floor, and counting it made a noise-only recording that starts with
+    # 0.24 s of zeros read as 76 dB SNR (issue #13). The speech threshold below keeps all frames.
+    live = db[db > DIGITAL_SILENCE_DB]
+    n10 = float(np.percentile(live, 10)) if len(live) >= 5 else p10
     thr = max(p95 - 30.0, p10 + 0.35 * (p95 - p10))
     sp = _bridge(db >= thr, 5)
-    if p95 < -90:                                   # digital silence
+    if p95 < DIGITAL_SILENCE_DB:                    # digital silence
         sp[:] = False
     n_sp = int(sp.sum())
     speech_db = float(db[sp].mean()) if n_sp else None
-    snr = (p95 - p10) if n_sp else None
+    snr = (p95 - n10) if n_sp else None
     idx = np.flatnonzero(sp)
-    out.update(noise_db=p10, speech_db=speech_db, snr_db=snr, speech_s=n_sp * FRAME / SR,
+    out.update(noise_db=n10, speech_db=speech_db, snr_db=snr,
+               snr_all_frames_db=(p95 - p10) if n_sp else None, speech_s=n_sp * FRAME / SR,
                speech_share=n_sp / len(db),
                lead_sil_s=float(idx[0] * FRAME / SR) if n_sp else dur,
                trail_sil_s=float(dur - (idx[-1] + 1) * FRAME / SR) if n_sp else 0.0)

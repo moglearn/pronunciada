@@ -10,18 +10,47 @@ import numpy as np
 SAMPLE_RATE = 16000
 NUM_MEL_BINS = 80
 FRAME_SHIFT = 0.01          # fbank frame shift, seconds
+FLOAT_PCM_PEAK = 4.0        # float samples above this are taken to be unscaled integer PCM
+MIN_RATE, MAX_RATE = 1000, 768000
+
+
+class AudioError(ValueError):
+    """The audio could not be read, or is not something a score can be made from."""
 
 
 def _to_mono_float(wav: np.ndarray) -> np.ndarray:
-    wav = np.asarray(wav)
-    if np.issubdtype(wav.dtype, np.integer):
+    try:
+        wav = np.asarray(wav)
+    except Exception as e:                           # ragged nested lists and the like
+        raise AudioError(f"audio samples are not a numeric array: {e}") from None
+    if wav.dtype == object or not (np.issubdtype(wav.dtype, np.number) or wav.dtype == np.bool_):
+        raise AudioError(f"audio samples must be numbers, got dtype {wav.dtype}")
+    if np.issubdtype(wav.dtype, np.complexfloating):
+        raise AudioError("audio samples must be real numbers, got complex")
+    if np.issubdtype(wav.dtype, np.unsignedinteger):
+        # unsigned PCM (8-bit WAV data) is centred on half the range, not on zero
+        half = float(np.iinfo(wav.dtype).max // 2 + 1)
+        wav = (wav.astype(np.float64) - half) / half
+    elif np.issubdtype(wav.dtype, np.integer):
         wav = wav.astype(np.float32) / float(np.iinfo(wav.dtype).max + 1)
     if wav.ndim == 2:
         # soundfile gives [n, ch]; accept [ch, n] too when channels is the short side.
         wav = wav.mean(axis=1) if wav.shape[0] >= wav.shape[1] else wav.mean(axis=0)
     elif wav.ndim != 1:
-        raise ValueError(f"expected 1-D or 2-D audio, got shape {wav.shape}")
-    return wav.astype(np.float32, copy=False)
+        raise AudioError(f"expected 1-D or 2-D audio, got shape {wav.shape}")
+    wav = wav.astype(np.float32, copy=False)
+    if wav.size and not np.isfinite(wav).all():
+        # a NaN or infinity in the buffer would turn every score into NaN
+        wav = np.nan_to_num(wav, nan=0.0, posinf=1.0, neginf=-1.0)
+    if wav.size:
+        peak = float(np.abs(wav).max())
+        if peak > FLOAT_PCM_PEAK:
+            # far outside [-1, 1]: clipping would leave a square wave. Whole numbers are integer PCM
+            # cast to float without dividing (int16, then int32); anything else is scaled to its peak
+            whole = bool(np.all(wav[:4096] == np.round(wav[:4096])))
+            wav = wav / (32768.0 if whole and peak <= 32768.0 else
+                         2147483648.0 if whole and peak <= 2147483648.0 else peak)
+    return wav
 
 
 def resample(wav: np.ndarray, sr_in: int, sr_out: int = SAMPLE_RATE) -> np.ndarray:
@@ -33,27 +62,75 @@ def resample(wav: np.ndarray, sr_in: int, sr_out: int = SAMPLE_RATE) -> np.ndarr
     return resample_poly(wav.astype(np.float64), f.numerator, f.denominator).astype(np.float32)
 
 
+_CONTAINERS = ((b"\x1aE\xdf\xa3", 0, "WebM/Matroska"), (b"ftyp", 4, "MP4/M4A"), (b"#!AMR", 0, "AMR"),
+               (b"\xff\xf1", 0, "AAC"), (b"\xff\xf9", 0, "AAC"), (b"caff", 0, "CAF"))
+
+
+def _rate(sr) -> int:
+    try:
+        ok = float(sr) == int(sr) and MIN_RATE <= int(sr) <= MAX_RATE
+    except (TypeError, ValueError, OverflowError):
+        ok = False
+    if not ok:
+        raise AudioError(f"sample rate must be a whole number of Hz between {MIN_RATE} and {MAX_RATE}, got {sr!r}")
+    return int(sr)
+
+
+def _read_file(src):
+    import soundfile as sf
+
+    head = b""
+    if isinstance(src, (bytes, bytearray, memoryview)):
+        data = bytes(src)
+        if not data:
+            raise AudioError("audio is empty (0 bytes)")
+        head, src = data[:16], io.BytesIO(data)
+    elif isinstance(src, (str, os.PathLike)):
+        src = os.fspath(src)
+        if not os.path.exists(src):
+            raise FileNotFoundError(f"audio file not found: {src}")
+        if os.path.isdir(src):
+            raise AudioError(f"audio path is a folder, not a file: {src}")
+        with open(src, "rb") as f:
+            head = f.read(16)
+    elif not hasattr(src, "read"):
+        raise AudioError(
+            f"audio must be a path, file bytes, a file object, a NumPy array or (array, sample_rate); got {type(src).__name__}")
+    try:
+        return sf.read(src, dtype="float32", always_2d=False)
+    except AudioError:
+        raise
+    except Exception as e:
+        kind = next((k for magic, at, k in _CONTAINERS if head[at:at + len(magic)] == magic), None)
+        if kind:
+            raise AudioError(
+                f"{kind} audio is not supported (a browser's MediaRecorder produces it): send WAV, FLAC, "
+                "Ogg or MP3, or decode it first and pass the samples as (array, sample_rate)") from None
+        why = str(e).split(": ", 1)[-1] if "Error opening" in str(e) else str(e)
+        raise AudioError(f"could not read the audio (WAV, FLAC, Ogg and MP3 are supported): {why}") from None
+
+
 def load_audio(src, sr: int | None = None) -> np.ndarray:
     """Return float32 mono 16 kHz audio in [-1, 1].
 
-    `src` may be a path, raw file bytes, a (array, sample_rate) tuple, or a bare array
-    (then `sr` gives its rate; default 16 kHz).
-    """
-    if isinstance(src, tuple) and len(src) == 2:
+    `src` may be a path, raw file bytes, a file object, a (array, sample_rate) tuple, or a bare
+    array or list of samples (then `sr` gives its rate; default 16 kHz). Raises AudioError (a
+    ValueError) for audio that cannot be read, FileNotFoundError for a missing path. A recording
+    with no samples comes back empty and is scored as silence."""
+    if src is None:
+        raise AudioError("audio is None")
+    if isinstance(src, tuple) and len(src) == 2 and np.ndim(src[1]) == 0 and np.ndim(src[0]) >= 1:
         wav, sr_in = src
         wav = _to_mono_float(wav)
-    elif isinstance(src, np.ndarray):
-        wav, sr_in = _to_mono_float(src), (sr or SAMPLE_RATE)
+    elif isinstance(src, (np.ndarray, list, tuple)):
+        wav, sr_in = _to_mono_float(src), (SAMPLE_RATE if sr is None else sr)
     else:
-        import soundfile as sf
-
-        if isinstance(src, (bytes, bytearray, memoryview)):
-            src = io.BytesIO(bytes(src))
-        elif isinstance(src, (str, os.PathLike)):
-            src = os.fspath(src)
-        wav, sr_in = sf.read(src, dtype="float32", always_2d=False)
+        wav, sr_in = _read_file(src)
         wav = _to_mono_float(wav)
-    wav = resample(wav, int(sr_in), SAMPLE_RATE)
+    sr_in = _rate(sr_in)
+    if wav.size == 0:                     # an empty take is scored (as silence), not refused
+        return np.zeros(0, np.float32)
+    wav = resample(wav, sr_in, SAMPLE_RATE)
     return np.clip(wav, -1.0, 1.0)
 
 

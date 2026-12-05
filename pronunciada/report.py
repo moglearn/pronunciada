@@ -24,6 +24,7 @@ AUDIO_ISSUES = {
     "too_quiet": "the recording is very quiet; move closer to the microphone",
     "too_short": "less speech than the text needs; was the whole sentence recorded?",
     "mostly_silence": "the recording is mostly silence",
+    "not_heard": "none of the text's sounds was heard: noise or silence instead of speech",
 }
 
 _SGR = {"bold": "1", "dim": "2", "under": "4", "green": "32", "amber": "33", "red": "31",
