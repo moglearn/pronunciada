@@ -24,7 +24,7 @@ The page is then in `cpp/build-wasm-simd/install/bin/wasm/`.
 | `index.html`, `app.js`, `pronunciada.js` | small | the page |
 | `pronunciada-wasm-main.js`, `pronunciada-wasm-main.wasm` | 0.1 MB, 13.1 MB | the scorer |
 | `ort/` (`ort.wasm.min.mjs`, `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm`, `README.txt`) | 14.9 MB | onnxruntime-web (MIT), used only when the page is cross-origin isolated |
-| `models/pronunciada-<lang>.bin` | 3.1 to 9.0 MB each | the ten language files |
+| `models/pronunciada-<lang>.bin` | 3.1 to 10.7 MB each | the ten language files |
 | `sentences.json`, `samples/` | 0.1 MB, 3.6 MB | the ready-made sentences and the "measure this device" recordings |
 | `_headers` | small | the two headers below, for hosts that read this file |
 

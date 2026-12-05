@@ -59,6 +59,7 @@ install(
     "index.html"
     "app.js"
     "pronunciada.js"
+    "logo-light.svg"
     "selftest.html"
     "selftest.js"
     "_headers"
