@@ -71,7 +71,7 @@ def needs_embeddings(lang: str) -> bool:
     stem = os.environ.get(_KIND_ENV[k][0], default_model(lang))
     p = Path(stem + ".json") if os.sep in stem else DATA / f"{stem}.json"
     try:
-        return bool(json.loads(p.read_text()).get("inputs", {}).get("zemb"))
+        return bool(json.loads(p.read_text(encoding="utf-8")).get("inputs", {}).get("zemb"))
     except OSError:
         return False
 
@@ -87,7 +87,7 @@ def tone_needs_embeddings() -> bool:
     stem = os.environ.get("PRONUNCIADA_TONE_MODEL", TONE_MODEL)
     p = Path(stem + ".json") if os.sep in stem else DATA / f"{stem}.json"
     try:
-        return bool(json.loads(p.read_text()).get("inputs", {}).get("zemb"))
+        return bool(json.loads(p.read_text(encoding="utf-8")).get("inputs", {}).get("zemb"))
     except OSError:
         return False
 
@@ -165,7 +165,7 @@ class ProsodyScorer:
         if os.sep in stem:     # a path stem outside the package (experiments, retired models)
             d, stem = Path(stem).parent, Path(stem).name
         self.data_dir, self.stem = d, stem
-        self.meta = json.load(open(d / f"{stem}.json"))
+        self.meta = json.loads((d / f"{stem}.json").read_text(encoding="utf-8"))
         self.sess = _session(d / f"{stem}.onnx", threads)
         self.inputs = self.meta.get("inputs", {})     # tone v3: extra frame inputs
         if self.inputs.get("zemb"):                   # ZIPA-activation variant: fixed PCA

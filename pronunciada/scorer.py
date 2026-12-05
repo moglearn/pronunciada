@@ -245,20 +245,20 @@ class Scorer:
         if selected_model(self.lang) != default_model(self.lang):   # its own channel calibrator
             pm = _d / "prosody" / f"{self.lang}.{selected_model(self.lang)}.json"
             pp = pm if pm.exists() else pp
-        self.pros_cal = json.loads(pp.read_text()) if pp.exists() else None
+        self.pros_cal = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else None
         # omission channel (round 4): P(word was said at all), pooled over languages
         # (bench/calib/fit_omission.py); replaces the hard llr_del rule for WordResult.omitted
         # round 7: Mandarin sentence accuracy / prosodic scores recalibrated on OMPAL DEV learners
         # (bench/calib/fit_sentence_zh.py); other languages and other scores unchanged
         pr7 = _d / f"sentence_{self.lang}_recal.json"
-        self.sent_recal = json.loads(pr7.read_text()) if pr7.exists() else None
+        self.sent_recal = json.loads(pr7.read_text(encoding="utf-8")) if pr7.exists() else None
         if self.sent_recal and self.sent_recal.get("tone_model"):
             from .prosody import selected_tone_model
 
             if self.sent_recal["tone_model"] != selected_tone_model():
                 self.sent_recal = None        # fitted on another tone model's outputs
         po = _d / "omission.json"
-        self.omit_cal = json.loads(po.read_text()) if po.exists() else None
+        self.omit_cal = json.loads(po.read_text(encoding="utf-8")) if po.exists() else None
         # explain-away second pass (round 3): config "explain_away" {threshold, max_passes, enabled}
         ea = {"threshold": 0.3, "max_passes": 2, **cfg.get("explain_away", {})}
         # round 19: on by default for the languages listed in config "explain_away.langs" (de)

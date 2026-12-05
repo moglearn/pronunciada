@@ -86,3 +86,21 @@ port = srv.server_address[1]
 ```
 
 This is how `tests/test_entrypoints.py` runs it.
+
+## The model file, offline machines and containers
+
+The package holds everything except the speech model (52 MB), which is downloaded once, on the first
+`Scorer(...)`, to `~/.cache/pronunciada/models/zipa-small-crctc-500k/model.q4.onnx`. The download is
+checked against a recorded SHA-256 and retried twice; nothing else is fetched at run time.
+
+- **A different folder:** set `PRONUNCIADA_CACHE`. The process must be able to write there: on first
+  use the scorer also saves its own prepared copy of the model.
+- **No internet access (or a read-only home folder):** fetch the file on another machine and copy it
+  to the path above, or bake it into the image at build time:
+
+      RUN python -c "import pronunciada; pronunciada.Scorer('en')"
+
+- **When it fails**, `pronunciada.ModelDownloadError` names the address it tried and the path where
+  the file belongs.
+- **Several workers starting together** each download to their own temporary file, so they cannot
+  damage each other's copy.

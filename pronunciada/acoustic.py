@@ -686,22 +686,68 @@ def cache_root(cache_dir: str | None = None) -> str:
     return cache_dir or os.environ.get("PRONUNCIADA_CACHE") or os.path.expanduser("~/.cache/pronunciada")
 
 
+class ModelDownloadError(RuntimeError):
+    """The speech model could not be fetched or stored. The message says where the file belongs."""
+
+
+DOWNLOAD_TIMEOUT_S = 60         # per connection and per read, not for the whole file
+DOWNLOAD_TRIES = 3
+
+
 def _download(url: str, dest: str, sha256: str | None = None) -> None:
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    part = dest + ".part"
+    """Fetch `url` to `dest`: written beside it under a name of this process and moved into place when
+    complete (and checked), so a half-written file is never used and two processes cannot spoil each
+    other's download. A failed connection is tried again; the error names the place for a manual copy."""
+    name, folder = os.path.basename(dest), os.path.dirname(dest)
+    part = f"{dest}.{os.getpid()}.part"
+    try:
+        os.makedirs(folder, exist_ok=True)
+        open(part, "wb").close()
+    except OSError as e:
+        raise ModelDownloadError(
+            f"cannot write the model file {name} to {folder} ({e}). Set PRONUNCIADA_CACHE to a folder this "
+            f"process can write to, or put the file there yourself.") from e
+    import time
+    import urllib.error
     import urllib.request          # only when downloading: ~14 ms of import time otherwise
 
     req = urllib.request.Request(url, headers={"User-Agent": "pronunciada"})
-    with urllib.request.urlopen(req) as r, open(part, "wb") as f:
-        while True:
-            chunk = r.read(1 << 20)
-            if not chunk:
-                break
-            f.write(chunk)
+    last: Exception | None = None
+    for attempt in range(DOWNLOAD_TRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=DOWNLOAD_TIMEOUT_S) as r, open(part, "wb") as f:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+            last = None
+            break
+        except Exception as e:  # noqa: BLE001  (no network, a timeout, a cut connection, a full disk)
+            last = e
+            code = getattr(e, "code", None)
+            if isinstance(code, int) and 400 <= code < 500 and code not in (408, 429):
+                break                                   # the address is wrong or refused: trying again cannot help
+            if isinstance(e, OSError) and not isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError)):
+                break                                   # the disk, not the network
+            if attempt + 1 < DOWNLOAD_TRIES:
+                time.sleep(2.0 * (attempt + 1))
+    if last is not None:
+        _remove_quietly(part)
+        raise ModelDownloadError(
+            f"could not download {name} from {url} ({type(last).__name__}: {last}). On a machine without "
+            f"internet access, download that address elsewhere and save it as {dest}.") from last
     if sha256 is not None and _sha256(part) != sha256:
-        os.remove(part)
-        raise ValueError(f"{os.path.basename(dest)}: the download does not match its recorded SHA-256")
+        _remove_quietly(part)
+        raise ValueError(f"{name}: the download does not match its recorded SHA-256")
     os.replace(part, dest)
+
+
+def _remove_quietly(path: str) -> None:
+    try:
+        os.remove(path)
+    except OSError:
+        pass
 
 
 def ensure_model_file(name: str, file: str, cache_dir: str | None = None) -> str:
@@ -723,6 +769,17 @@ def ensure_model_file(name: str, file: str, cache_dir: str | None = None) -> str
         else:
             _download(HF_URL.format(name=name, file=file), path)
     return path
+
+
+BUNDLED_TOKENS = "zipa-small-crctc-500k"    # its tokens.txt is pronunciada/data/zipa_tokens.txt, byte for byte
+
+
+def tokens_file(name: str, cache_dir: str | None = None) -> str:
+    """The model's token list. The default model's list ships in the package, so only the model file
+    itself is ever downloaded; another model's list comes from its repository."""
+    if name == BUNDLED_TOKENS:
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zipa_tokens.txt")
+    return ensure_model_file(name, "tokens.txt", cache_dir)
 
 
 def check_runtime(precision: str, ort_version: str) -> None:
@@ -768,7 +825,7 @@ class AcousticModel:
                 model_path = ensure_model_file(name, PRECISION_FILES[precision], cache_dir)
         self.embeddings = False
         self.embed_outputs = embed_outputs_for(embeddings) if embeddings else {}
-        tok_path = ensure_model_file(name, "tokens.txt", cache_dir)
+        tok_path = tokens_file(name, cache_dir)
 
         ort.set_default_logger_severity(3)
 

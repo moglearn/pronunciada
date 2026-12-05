@@ -27,7 +27,7 @@ N_FEATURES = 25 + 5 + 12 + 5 + 14 + 1
 def _model(data_dir: str):
     d = Path(data_dir)
     z = np.load(d / f"{STEM}.npz")
-    meta = json.loads((d / f"{STEM}.json").read_text())
+    meta = json.loads((d / f"{STEM}.json").read_text(encoding="utf-8"))
     return {k: z[k] for k in z.files}, meta
 
 

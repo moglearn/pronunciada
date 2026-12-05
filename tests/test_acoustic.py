@@ -111,3 +111,34 @@ def test_token_remap(acoustic_model):
         assert out[0, 0] == 0.5 and out[0, 5] == -np.inf
     finally:
         m._remap = saved
+
+
+def test_download_failure_says_where_the_file_belongs(tmp_path, monkeypatch):
+    import time
+
+    import pronunciada
+    from pronunciada import acoustic as A
+
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    dest = tmp_path / "cache" / "m" / "f.bin"
+    with pytest.raises(pronunciada.ModelDownloadError, match="save it as") as e:
+        A._download((tmp_path / "missing.bin").as_uri(), str(dest))
+    assert str(dest) in str(e.value)
+    assert os.listdir(dest.parent) == []                  # no half-written file is left behind
+
+
+def test_download_to_a_folder_that_cannot_be_written(tmp_path):
+    from pronunciada import acoustic as A
+
+    blocker = tmp_path / "cache"
+    blocker.write_text("a file where the folder should be")
+    with pytest.raises(A.ModelDownloadError, match="PRONUNCIADA_CACHE"):
+        A._download((tmp_path / "x").as_uri(), str(blocker / "m" / "f.bin"))
+
+
+def test_the_default_model_reads_the_token_list_shipped_in_the_package(tmp_path):
+    from pronunciada import acoustic as A
+
+    p = A.tokens_file("zipa-small-crctc-500k", str(tmp_path))
+    assert os.path.basename(p) == "zipa_tokens.txt" and os.path.exists(p)
+    assert os.listdir(tmp_path) == []                     # nothing was downloaded
