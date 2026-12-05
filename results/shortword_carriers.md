@@ -43,8 +43,9 @@ benchmark figures were measured without it.
   words below 0.5.
 - More wrong words are accepted in English (6 to 10 %), German (2 to 7 %) and Italian (2 to 4 %).
 - A short clip costs six model runs instead of one.
-- The words are cut out of sentences read by native speakers. Words recorded on their own, and
-  learners, were not tested here.
+- The words are cut out of sentences read by native speakers, which is harsher than a word said on
+  its own. On real single-word recordings the problem is smaller and the recordings help less:
+  `results/shortword_real.md`. Learners were not tested.
 - 100 words per language: a difference of two or three words is noise.
 
 ## The noise rule and short clips

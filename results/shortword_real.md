@@ -1,0 +1,99 @@
+# Short prompts on real recordings
+
+`results/shortword_carriers.md` tested words cut out of sentences. This page tests what an app records:
+a word, or a phrase of two to four words, said on its own. The clips are Common Voice 22.0 recordings
+(CC0) whose whole sentence is one word or a short phrase, read by native speakers. They were picked and
+split by speaker into a development half and a held-out half before anything was scored. Everything
+below is the development half; the held-out half has not been looked at.
+
+"Said" scores a clip against its own text. "Wrong" scores it against another prompt of the same set.
+"With lead-in" is `PRONUNCIADA_CARRIER=1`.
+
+## Single words
+
+| Language | Clips | Different prompts | Said, below 0.5 | Wrong, accepted | AUC | With lead-in: said below 0.5 | wrong accepted | AUC |
+|---|---|---|---|---|---|---|---|---|
+| English | 250 | 58 | 6.4 % | 6.4 % | 0.980 | 5.2 % | 8.4 % | 0.982 |
+| German | 62 | 55 | 9.7 % | 3.2 % | 0.973 | 6.5 % | 3.2 % | 0.983 |
+| Spanish | 250 | 16 | 6.4 % | 6.0 % | 0.959 | 6.4 % | 8.0 % | 0.958 |
+| French | 110 | 86 | 2.7 % | 8.2 % | 0.981 | 0.9 % | 6.4 % | 0.991 |
+| Portuguese | 200 | 200 | 1.0 % | 1.5 % | 0.999 | 1.0 % | 1.5 % | 0.999 |
+| Russian | 200 | 196 | 4.0 % | 0.5 % | 0.997 | 4.5 % | 0.5 % | 0.997 |
+| Japanese | 200 | 199 | 8.5 % | 9.6 % | 0.964 | 8.5 % | 10.6 % | 0.965 |
+
+English and Spanish are mostly the digits, yes and no from clips nobody has voted on, and some of
+those clips hold no audible word: of the 16 Spanish clips scored below 0.5, 6 were marked "no speech
+heard". Portuguese, Russian, Japanese and French are mostly validated clips of many different words.
+
+What this shows:
+
+- Real lone words score better than words cut out of sentences (English 6.4 % against 20 %, Russian
+  4 % against 8 %, Portuguese 1 %).
+- The lead-in recordings help French and German here and change little elsewhere. They mainly repair
+  the abrupt cuts of the other test.
+- Japanese is the weak language: 8.5 % of correct words score below 0.5 and 10 % of wrong words pass.
+
+## Phrases of two to four words
+
+| Language | Clips | Different prompts | Said, below 0.5 | Wrong, accepted | AUC | With lead-in: said below 0.5 | wrong accepted | AUC |
+|---|---|---|---|---|---|---|---|---|
+| English | 100 | 100 | 2.0 % | 5.0 % | 0.991 | 2.0 % | 6.0 % | 0.991 |
+| German | 100 | 100 | 0.0 % | 29.0 % | 1.000 | 0.0 % | 29.0 % | 1.000 |
+| Spanish | 97 | 97 | 2.1 % | 0.0 % | 0.995 | 2.1 % | 0.0 % | 0.995 |
+| French | 99 | 99 | 0.0 % | 6.1 % | 1.000 | 0.0 % | 6.1 % | 1.000 |
+| Italian | 89 | 89 | 0.0 % | 5.6 % | 1.000 | 0.0 % | 5.6 % | 1.000 |
+| Portuguese | 100 | 100 | 0.0 % | 15.0 % | 1.000 | 0.0 % | 15.0 % | 1.000 |
+| Russian | 94 | 94 | 0.0 % | 5.3 % | 1.000 | 0.0 % | 5.3 % | 1.000 |
+| Japanese | 100 | 100 | 6.0 % | 14.0 % | 0.950 | 6.0 % | 12.0 % | 0.951 |
+| Korean | 21 | 21 | 0.0 % | 38.1 % | 1.000 | 0.0 % | 38.1 % | 1.000 |
+| Mandarin | 89 | 89 | 1.1 % | 6.7 % | 0.992 | 1.1 % | 6.7 % | 0.993 |
+
+Correct phrases are scored below 0.5 in at most 2 % of clips, except Japanese (6 %). The weak side is
+the other one: a completely different phrase gets an overall score of 0.5 or more in 29 % of German,
+15 % of Portuguese, 14 % of Japanese and 38 % of Korean clips (21 Korean clips only). The overall
+score of a multi-word prompt comes from models trained on sentences; the word scores are the ones to
+read for "was this said".
+
+## The audio check on short prompts (fixed)
+
+`audio["issues"]` reported `mostly_silence` on most single-word takes: one word in a two-second
+recording is mostly silence by share. An app that follows `retry_recommended` would have asked for a
+new take about half the time. For a prompt expected to take at most 1.5 s the check now goes by
+whether the speech the prompt needs is there.
+
+| Language | Single words | flagged before | after | Phrases | flagged before | after |
+|---|---|---|---|---|---|---|
+| English | 300 | 71 % | 0.3 % | 200 | 17 % | 0 % |
+| German | 147 | 68 % | 0.7 % | 200 | 15 % | 0 % |
+| Spanish | 300 | 67 % | 0 % | 200 | 19 % | 0 % |
+| French | 214 | 63 % | 0 % | 200 | 17 % | 0 % |
+| Italian | | | | 200 | 16 % | 0.5 % |
+| Portuguese | 300 | 45 % | 0 % | 200 | 13 % | 1 % |
+| Russian | 300 | 61 % | 0 % | 200 | 15 % | 0.5 % |
+| Japanese | 300 | 48 % | 0.3 % | 200 | 14 % | 1 % |
+| Korean | | | | 41 | 7 % | 0 % |
+| Mandarin | | | | 200 | 10 % | 0 % |
+
+The 1,600 noise-only recordings of issue #13 are all still caught, by the no-speech rule or by the
+audio check. Scores do not change.
+
+## Japanese, in progress
+
+About 40 % of the correct Japanese words scored below 0.5 fail on the vowel-length check. On a lone
+word the speech model rarely marks a vowel as long, and the check compares each vowel with the clip's
+own typical vowel, which on a two-vowel word is the vowel itself. Of 41 correct words that got a
+length penalty, 71 % ended below 0.5. A length model trained on 4,983 real short prompts brought
+correct single words below 0.5 from 7.5 % to 5.3 %, but it also caught fewer planted length errors at
+the word level (48 % against 71 %), so it is not adopted. The rest of the Japanese failures come from
+one slightly low sound pulling the whole word down, which is the next thing to look at.
+
+## Reproduce
+
+    python bench/shortword/cv_scan.py en,de,es,fr,pt,ru,ja        # which clips are single words
+    python bench/shortword/cv_pick.py ru:test:0 ...               # download the picked clips
+    python bench/shortword/cv_phrases.py en,de,es,fr,it,pt,ru,ja,ko,zh-CN
+    python -m bench.shortword.real run [--set phrases]
+    python -m bench.shortword.real report [--set phrases]
+    python bench/shortword/gate.py en,de,...                      # the audio check, no speech model needed
+
+The three download scripts run from `$PRONUNCIADA_CACHE/shortword/cv/`.

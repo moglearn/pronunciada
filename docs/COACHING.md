@@ -775,6 +775,12 @@ speech seconds per syllable on FLEURS validation; Japanese counts morae).
 | `too_quiet` | mean level of the speech frames | < -69.1 dBFS |
 | `too_short` | speech seconds / what the prompt needs | < 0.716 |
 | `mostly_silence` | speech share of the recording, or less than 0.3 s of speech | < 0.312 |
+
+For a prompt expected to take at most 1.5 s (a word or a short phrase), `mostly_silence` does not go by the
+share: one word in a two-second take is mostly silence. It fires only when the speech is shorter than both 0.3 s
+and 0.716 of what the prompt needs. On real single-word recordings (Common Voice, seven languages) the old rule
+flagged 45 to 71 % of takes and the new one 0 to 2 %; the noise-only recordings of issue #13 are all still
+caught (`results/shortword_real.md`).
 | `not_heard` | the speech model found none of the text's sounds (see below) | n/a |
 
 The noise floor (10th percentile) is read from frames above -90 dBFS, so zero padding at the

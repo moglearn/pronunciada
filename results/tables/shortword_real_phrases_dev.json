@@ -1,0 +1,202 @@
+{
+ "en": {
+  "n": 100,
+  "words": 100,
+  "off": {
+   "said_below_half": 0.02,
+   "said_median": 0.9675294401699422,
+   "wrong_accepted": 0.05,
+   "auc": 0.9905,
+   "said_rejected_at_5pct_wrong": 0.02,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.02,
+   "said_median": 0.9687258591408567,
+   "wrong_accepted": 0.06,
+   "auc": 0.9905,
+   "said_rejected_at_5pct_wrong": 0.02,
+   "not_heard": 0.0
+  }
+ },
+ "de": {
+  "n": 100,
+  "words": 100,
+  "off": {
+   "said_below_half": 0.0,
+   "said_median": 0.9825331103229877,
+   "wrong_accepted": 0.29,
+   "auc": 0.9999,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.0,
+   "said_median": 0.9828712626200862,
+   "wrong_accepted": 0.29,
+   "auc": 0.9999,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  }
+ },
+ "es": {
+  "n": 97,
+  "words": 97,
+  "off": {
+   "said_below_half": 0.020618556701030927,
+   "said_median": 0.9795119511440868,
+   "wrong_accepted": 0.0,
+   "auc": 0.9948985014347965,
+   "said_rejected_at_5pct_wrong": 0.010309278350515464,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.020618556701030927,
+   "said_median": 0.9795119511440868,
+   "wrong_accepted": 0.0,
+   "auc": 0.9951110638750132,
+   "said_rejected_at_5pct_wrong": 0.010309278350515464,
+   "not_heard": 0.0
+  }
+ },
+ "fr": {
+  "n": 99,
+  "words": 99,
+  "off": {
+   "said_below_half": 0.0,
+   "said_median": 0.9813881472794299,
+   "wrong_accepted": 0.06060606060606061,
+   "auc": 0.9997959391898786,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.0,
+   "said_median": 0.9796603609744687,
+   "wrong_accepted": 0.06060606060606061,
+   "auc": 0.9996939087848179,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  }
+ },
+ "it": {
+  "n": 89,
+  "words": 89,
+  "off": {
+   "said_below_half": 0.0,
+   "said_median": 0.9674766326769515,
+   "wrong_accepted": 0.056179775280898875,
+   "auc": 0.9998737533139755,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.0,
+   "said_median": 0.9674766326769515,
+   "wrong_accepted": 0.056179775280898875,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  }
+ },
+ "pt": {
+  "n": 100,
+  "words": 100,
+  "off": {
+   "said_below_half": 0.0,
+   "said_median": 0.9679836803370394,
+   "wrong_accepted": 0.15,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.0,
+   "said_median": 0.9679836803370394,
+   "wrong_accepted": 0.15,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  }
+ },
+ "ru": {
+  "n": 94,
+  "words": 94,
+  "off": {
+   "said_below_half": 0.0,
+   "said_median": 0.9626135778363747,
+   "wrong_accepted": 0.05319148936170213,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.0,
+   "said_median": 0.9601682136742604,
+   "wrong_accepted": 0.05319148936170213,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  }
+ },
+ "ja": {
+  "n": 100,
+  "words": 100,
+  "off": {
+   "said_below_half": 0.06,
+   "said_median": 0.9730935068886095,
+   "wrong_accepted": 0.14,
+   "auc": 0.9501,
+   "said_rejected_at_5pct_wrong": 0.06,
+   "not_heard": 0.02
+  },
+  "on": {
+   "said_below_half": 0.06,
+   "said_median": 0.9739339861408087,
+   "wrong_accepted": 0.12,
+   "auc": 0.9512,
+   "said_rejected_at_5pct_wrong": 0.07,
+   "not_heard": 0.02
+  }
+ },
+ "ko": {
+  "n": 21,
+  "words": 21,
+  "off": {
+   "said_below_half": 0.0,
+   "said_median": 0.9759223786159829,
+   "wrong_accepted": 0.38095238095238093,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.0,
+   "said_median": 0.9759223786159829,
+   "wrong_accepted": 0.38095238095238093,
+   "auc": 1.0,
+   "said_rejected_at_5pct_wrong": 0.0,
+   "not_heard": 0.0
+  }
+ },
+ "zh": {
+  "n": 89,
+  "words": 89,
+  "off": {
+   "said_below_half": 0.011235955056179775,
+   "said_median": 0.9772284613219866,
+   "wrong_accepted": 0.06741573033707865,
+   "auc": 0.992298952152506,
+   "said_rejected_at_5pct_wrong": 0.011235955056179775,
+   "not_heard": 0.0
+  },
+  "on": {
+   "said_below_half": 0.011235955056179775,
+   "said_median": 0.9772284613219866,
+   "wrong_accepted": 0.06741573033707865,
+   "auc": 0.992803938896604,
+   "said_rejected_at_5pct_wrong": 0.011235955056179775,
+   "not_heard": 0.0
+  }
+ }
+}

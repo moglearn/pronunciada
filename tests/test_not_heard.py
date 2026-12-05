@@ -94,3 +94,20 @@ def test_very_long_audio_is_refused_before_the_model_runs(monkeypatch):
     monkeypatch.setenv("PRONUNCIADA_MAX_AUDIO_S", "5")
     with pytest.raises(pronunciada.AudioError, match="limit is 5 s"):
         sc.score(long[: 6 * 16000], "hello")
+
+
+def test_a_lone_word_is_not_mostly_silence():
+    """One word in a two-second take is mostly silence by share; the check goes by the speech the prompt needs."""
+    from pronunciada import quality as Q
+
+    rng = np.random.default_rng(0)
+    sr = 16000
+    room = lambda s: (rng.standard_normal(int(s * sr)) * 1e-4).astype(np.float32)        # noqa: E731
+    tone = lambda s: (0.1 * np.sin(2 * np.pi * 180 * np.arange(int(s * sr)) / sr)).astype(np.float32)  # noqa: E731
+    take = np.concatenate([room(1.0), tone(0.35), room(1.0)])
+    word = Q.check(take, 1, "en")
+    assert word["speech_share"] < Q.THRESHOLDS["speech_share"] and "mostly_silence" not in word["issues"]
+    assert "mostly_silence" in Q.check(take, 20, "en")["issues"]                    # a sentence prompt: as before
+    assert "mostly_silence" in Q.check(take)["issues"]                              # no prompt: as before
+    assert "mostly_silence" in Q.check(np.zeros(2 * sr, np.float32), 1, "en")["issues"]            # nothing said
+    assert "mostly_silence" in Q.check(np.concatenate([room(1.0), tone(0.2), room(1.0)]), 3, "en")["issues"]

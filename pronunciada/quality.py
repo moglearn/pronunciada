@@ -34,6 +34,7 @@ SR = 16000
 FRAME = 320                      # 20 ms
 DIGITAL_SILENCE_DB = -90.0
 ISSUES = ("clipped", "too_noisy", "too_quiet", "too_short", "mostly_silence")
+SHORT_PROMPT_S = 1.5         # prompts expected to take at most this long: mostly_silence goes by the speech needed
 # "not_heard" is added by the scorer after the speech model has run (pronunciada.scorer._not_heard): the
 # recording holds none of the text's sounds. It cannot be told from the waveform alone.
 MODEL_ISSUES = ("not_heard",)
@@ -140,7 +141,13 @@ def issues(m: dict, thresholds: dict | None = None) -> list[str]:
         out.append("too_quiet")
     if m["speech_ratio"] is not None and m["speech_ratio"] < t["speech_ratio"]:
         out.append("too_short")
-    if m["speech_share"] < t["speech_share"] or m["speech_s"] < t["min_speech_s"]:
+    exp = m.get("expected_s")
+    if exp is not None and exp <= SHORT_PROMPT_S:
+        # a word or short phrase: one word in a two-second take is mostly silence by share, and a word like
+        # "two" is shorter than min_speech_s. Judge by whether the speech the prompt needs is there
+        if m["speech_s"] < min(t["min_speech_s"], t["speech_ratio"] * exp):
+            out.append("mostly_silence")
+    elif m["speech_share"] < t["speech_share"] or m["speech_s"] < t["min_speech_s"]:
         out.append("mostly_silence")
     return out
 
