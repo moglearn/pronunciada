@@ -76,6 +76,7 @@ def test_speech_is_not_touched(tts):
     assert not any(w.omitted for w in res.words)
 
 
+@pytest.mark.model
 def test_very_long_audio_is_refused_before_the_model_runs(monkeypatch):
     import numpy as np
     import pytest
