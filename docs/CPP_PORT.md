@@ -127,6 +127,10 @@ The C++ core has what the package gained for short prompts:
   `PRONUNCIADA_CARRIER=1` in Python).
 - **No speech.** With lead-in recordings the no-speech decision is taken on the clip alone, as in
   Python: the plan has one more model run for it. Per-character and tone values go to the floor too.
+  The rule stands down when the waveform shows clean voiced speech (the package's audio check and
+  the pitch track, `AudioIssue` and `ClearSpeech` in `pronunciation-scorer-impl.cc`); on 60
+  one-character Mandarin recordings, 39 of them ones the first version of the rule fired on, the
+  decision is the same as Python's on all 60.
 
 Parity (30 clips each unless said, tolerance 1e-4): French one-word clips 2.6e-7; English, Mandarin
 one-word and Japanese two-word clips with lead-in recordings 2.9e-6 at most; full sentences in

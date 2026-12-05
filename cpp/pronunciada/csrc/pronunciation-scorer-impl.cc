@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <limits>
+#include <map>
 #include <utility>
 
 #include "pronunciada/csrc/pronunciation-aligner.h"
@@ -767,6 +768,104 @@ static bool NotHeard(const float *lp, int32_t T, int32_t V,
     if (std::isfinite(v)) peak = std::max(peak, v);
   }
   return n_dec <= n_ref && peak < 0.3;
+}
+
+// Whether the audio check of the package (pronunciada/quality.py: measure,
+// issues) raises anything for this recording: clipped, too noisy, too quiet,
+// too short for the prompt, or mostly silence.
+static bool AudioIssue(const float *wav, int32_t n, int32_t n_syllables,
+                       const std::string &lang) {
+  const int32_t kFrame = 320;
+  const double kDigitalSilenceDb = -90.0;
+  auto round4 = [](double v) { return std::nearbyint(v * 1e4) / 1e4; };
+  // clipped: samples at the rail, or runs of three at the recording's peak
+  {
+    float peak = 0.0f;
+    for (int32_t i = 0; i != n; ++i) peak = std::max(peak, std::fabs(wav[i]));
+    float near = static_cast<float>(static_cast<double>(peak) * 0.999);
+    std::vector<char> bad(n, 0);
+    for (int32_t i = 0; i != n; ++i) bad[i] = std::fabs(wav[i]) >= 0.99f;
+    if (peak >= 0.1f) {
+      for (int32_t i = 2; i < n; ++i) {
+        if (std::fabs(wav[i]) >= near && std::fabs(wav[i - 1]) >= near &&
+            std::fabs(wav[i - 2]) >= near) {
+          bad[i] = bad[i - 1] = bad[i - 2] = 1;
+        }
+      }
+    }
+    int64_t count = 0;
+    for (char b : bad) count += b;
+    if (n && round4(static_cast<double>(count) / n) > 0.002) return true;
+  }
+  int32_t nf = n / kFrame;
+  if (nf == 0) return true;
+  std::vector<double> db(nf), buf(kFrame);
+  for (int32_t f = 0; f != nf; ++f) {
+    for (int32_t i = 0; i != kFrame; ++i) buf[i] = wav[f * kFrame + i];
+    double m = SumPairwise(buf) / kFrame;
+    for (double &v : buf) v = (v - m) * (v - m);
+    db[f] = 10.0 * std::log10(SumPairwise(buf) / kFrame + 1e-12);
+  }
+  double p10 = Quantile(db, 0.10), p95 = Quantile(db, 0.95);
+  std::vector<double> live;
+  for (double v : db) {
+    if (v > kDigitalSilenceDb) live.push_back(v);
+  }
+  double n10 = live.size() >= 5 ? Quantile(live, 0.10) : p10;
+  double thr = std::max(p95 - 30.0, p10 + 0.35 * (p95 - p10));
+  std::vector<char> sp(nf, 0);
+  int32_t prev = -1;
+  for (int32_t f = 0; f != nf; ++f) {
+    if (!(db[f] >= thr)) continue;
+    sp[f] = 1;
+    // gaps of up to 5 frames between speech frames are bridged
+    if (prev >= 0 && f - prev > 1 && f - prev <= 6) {
+      for (int32_t k = prev + 1; k != f; ++k) sp[k] = 1;
+    }
+    prev = f;
+  }
+  if (p95 < kDigitalSilenceDb) std::fill(sp.begin(), sp.end(), 0);
+  int32_t n_sp = 0;
+  std::vector<double> sdb;
+  for (int32_t f = 0; f != nf; ++f) {
+    if (sp[f]) {
+      ++n_sp;
+      sdb.push_back(db[f]);
+    }
+  }
+  double speech_s = round4(n_sp * kFrame / 16000.0);
+  if (n_sp) {
+    if (round4(p95 - n10) < 12.1) return true;                    // too noisy
+    if (round4(SumPairwise(sdb) / n_sp) < -69.1) return true;     // too quiet
+  }
+  if (n_syllables <= 0) {
+    return round4(static_cast<double>(n_sp) / nf) < 0.312 || speech_s < 0.3;
+  }
+  static const std::map<std::string, double> kSecPerSyllable = {
+      {"de", 0.183}, {"en", 0.192}, {"es", 0.154}, {"fr", 0.171}, {"it", 0.173},
+      {"ja", 0.122}, {"ko", 0.167}, {"pt", 0.167}, {"ru", 0.158}, {"zh", 0.185}};
+  auto it = kSecPerSyllable.find(lang);
+  double exp = round4(n_syllables * (it == kSecPerSyllable.end() ? 0.2 : it->second));
+  if (round4(speech_s / exp) < 0.716) return true;                // too short
+  if (exp <= 1.5) return speech_s < std::min(0.3, 0.716 * exp);   // a word: is its speech there
+  return round4(static_cast<double>(n_sp) / nf) < 0.312 || speech_s < 0.3;
+}
+
+// True when the waveform itself shows that somebody spoke: the audio check
+// raises nothing and the pitch tracker finds an unbroken voiced stretch of
+// 50 ms or more. The no-speech rule does not fire on such a recording
+// (pronunciada/scorer.py _clear_speech).
+static bool ClearSpeech(const float *wav, int32_t n, int32_t n_syllables,
+                        const std::string &lang, const PitchTrack &track) {
+  const char *off = std::getenv("PRONUNCIADA_NOT_HEARD_WAVEFORM");
+  if (off && std::string(off) == "0") return false;
+  if (AudioIssue(wav, n, n_syllables, lang)) return false;
+  int32_t run = 0, best = 0;
+  for (int32_t i = 0; i != track.NumFrames(); ++i) {
+    run = (track.voiced[i] && track.f0[i] > 0) ? run + 1 : 0;
+    best = std::max(best, run);
+  }
+  return best >= 5;
 }
 
 PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
@@ -1569,6 +1668,13 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     Evidence ev0 = ScoreSlots(lp0, T, V, slots, tokens_, false, insertion_);
     Table tab0 = PhoneTable(lp0, T, V, target, ev0, ctx, dur);
     not_heard = NotHeard(lp0, T, V, tab0.num.at("peak_post"), n);
+  }
+  if (not_heard && samples && !pitch_taps_.empty()) {
+    if (!have_track) track = TrackPitch(samples, num_samples, pitch_taps_, pitch_skip_);
+    if (ClearSpeech(samples, num_samples,
+                    static_cast<int32_t>(target.syllables.size()), lang_, track)) {
+      not_heard = false;
+    }
   }
   if (not_heard) {
     // noise or silence instead of the text: the calibrators were fitted on

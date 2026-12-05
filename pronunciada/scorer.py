@@ -627,6 +627,11 @@ class Scorer:
             lpa0 = self._posteriors(wav, {}, use_carriers=False)[0]
             ev0 = score_reference(lpa0, ref, insertion=self.lang == "ko" or (self.lang == "ja" and _r19("step")))
             nh = _not_heard(lpa0, F.phone_table(lpa0, ref, ev0, self.native, dur), len(ref.phones))
+        if nh and _clear_speech(wav, aq, len(ref.syllables), self.lang):
+            # The waveform holds clean voiced speech: somebody spoke, so "no speech" is the wrong answer
+            # even if the speech model made little of it (it hears some lone syllables poorly: a
+            # one-vowel Mandarin syllable such as 五 or 二). The recording is scored as usual.
+            nh = False
         if nh:
             # issue #13: noise or silence instead of the prompt. The calibrators and the sentence heads were
             # fitted on recordings in which somebody read the text; on noise they return mid-range values.
@@ -1126,7 +1131,31 @@ def _max_audio_s() -> float:
         return MAX_AUDIO_S
 
 
-NOT_HEARD = {"few_sounds": 0.2, "peak": 0.3}
+NOT_HEARD = {"few_sounds": 0.2, "peak": 0.3, "voiced_frames": 5}
+
+
+def _clear_speech(wav, aq, n_syllables: int, lang: str) -> bool:
+    """True when the waveform itself shows that somebody spoke: the audio check (pronunciada.quality)
+    raises nothing and the pitch tracker finds an unbroken voiced stretch of at least 50 ms. The no-speech
+    rule does not fire on such a recording. Every noise-only recording of bench/issue13 fails one of the
+    two (stationary noise and hum fail the audio check, clicks have no voiced stretch), so they are
+    treated as before; on real single-word recordings (Common Voice, bench/issue13/short_real.py) the
+    rule's false alarms on one-character Mandarin prompts fall from 18 % to 4 %.
+    Switch: PRONUNCIADA_NOT_HEARD_WAVEFORM=0 (the rule as it was)."""
+    if os.environ.get("PRONUNCIADA_NOT_HEARD_WAVEFORM", "1") == "0":
+        return False
+    if aq is None:
+        from . import quality as Q
+
+        aq = Q.check(wav, n_syllables, lang)
+    if aq.get("issues"):
+        return False
+    from .prosody.f0 import track
+
+    tr = track(np.asarray(wav, dtype=np.float32))
+    v = np.asarray(tr.voiced, dtype=bool) & (np.asarray(tr.f0) > 0)
+    edges = np.flatnonzero(np.diff(np.concatenate([[0], v.astype(np.int8), [0]])))
+    return bool(len(edges) and int((edges[1::2] - edges[::2]).max()) >= NOT_HEARD["voiced_frames"])
 
 
 def _not_heard(lpa, tab, n_ref: int) -> bool:

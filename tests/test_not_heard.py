@@ -111,3 +111,27 @@ def test_a_lone_word_is_not_mostly_silence():
     assert "mostly_silence" in Q.check(take)["issues"]                              # no prompt: as before
     assert "mostly_silence" in Q.check(np.zeros(2 * sr, np.float32), 1, "en")["issues"]            # nothing said
     assert "mostly_silence" in Q.check(np.concatenate([room(1.0), tone(0.2), room(1.0)]), 3, "en")["issues"]
+
+
+def test_clear_speech_needs_a_clean_voiced_stretch():
+    """The no-speech rule stands down only for a waveform with clean voiced sound in it."""
+    import numpy as np
+
+    from pronunciada.scorer import _clear_speech
+
+    sr = 16000
+    rng = np.random.default_rng(0)
+    floor = (rng.standard_normal(2 * sr) * 10 ** (-70 / 20)).astype(np.float32)
+    t = np.arange(int(0.4 * sr)) / sr
+    vowel = sum(np.sin(2 * np.pi * 140 * k * t) / k for k in range(1, 9)) * np.hanning(len(t)) * 0.1
+    spoken = floor.copy()
+    spoken[sr // 2: sr // 2 + len(t)] += vowel.astype(np.float32)
+    assert _clear_speech(spoken, None, 1, "zh")
+    # stationary noise: the audio check objects
+    assert not _clear_speech((rng.standard_normal(2 * sr) * 10 ** (-30 / 20)).astype(np.float32), None, 1, "zh")
+    # clicks: loud enough, never voiced
+    clicks = floor.copy()
+    for i in (4000, 12000, 20000, 28000):
+        clicks[i:i + 80] += (rng.standard_normal(80) * np.hanning(80) * 0.2).astype(np.float32)
+    assert not _clear_speech(clicks, None, 1, "zh")
+    assert not _clear_speech(np.zeros(2 * sr, np.float32), None, 1, "zh")
