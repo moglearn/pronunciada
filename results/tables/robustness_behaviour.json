@@ -1,0 +1,637 @@
+{
+ "en": {
+  "as read": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.899,
+   "total": 0.772,
+   "words_ok": 0.962,
+   "omitted": 0.015,
+   "completeness": 0.985,
+   "prob_ge_half": 1.0,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.0,
+   "missing_word": 0.25
+  },
+  "said twice": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.151,
+   "total": 0.507,
+   "words_ok": 0.808,
+   "omitted": 0.006,
+   "completeness": 0.994,
+   "prob_ge_half": 0.0,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.75,
+   "missing_word": 0.15
+  },
+  "first half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.199,
+   "total": 0.467,
+   "words_ok": 0.264,
+   "omitted": 0.669,
+   "completeness": 0.331,
+   "prob_ge_half": 0.0,
+   "flagged": 0.9,
+   "issue_counts": {
+    "too_short": 18
+   },
+   "extra_speech": 0.0,
+   "missing_word": 1.0
+  },
+  "second half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.217,
+   "total": 0.444,
+   "words_ok": 0.268,
+   "omitted": 0.655,
+   "completeness": 0.345,
+   "prob_ge_half": 0.05,
+   "flagged": 0.95,
+   "issue_counts": {
+    "too_short": 19,
+    "too_quiet": 1
+   },
+   "extra_speech": 0.05,
+   "missing_word": 1.0
+  },
+  "restart": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.421,
+   "total": 0.602,
+   "words_ok": 0.9,
+   "omitted": 0.01,
+   "completeness": 0.99,
+   "prob_ge_half": 0.35,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.5,
+   "missing_word": 0.15
+  },
+  "extra speech after": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.392,
+   "total": 0.617,
+   "words_ok": 0.879,
+   "omitted": 0.011,
+   "completeness": 0.989,
+   "prob_ge_half": 0.3,
+   "flagged": 0.05,
+   "issue_counts": {
+    "mostly_silence": 1
+   },
+   "extra_speech": 0.9,
+   "missing_word": 0.2
+  },
+  "extra speech before": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.423,
+   "total": 0.627,
+   "words_ok": 0.918,
+   "omitted": 0.007,
+   "completeness": 0.993,
+   "prob_ge_half": 0.45,
+   "flagged": 0.05,
+   "issue_counts": {
+    "mostly_silence": 1
+   },
+   "extra_speech": 0.95,
+   "missing_word": 0.15
+  },
+  "other sentence": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.136,
+   "total": 0.438,
+   "words_ok": 0.214,
+   "omitted": 0.493,
+   "completeness": 0.507,
+   "prob_ge_half": 0.05,
+   "flagged": 0.45,
+   "issue_counts": {
+    "too_short": 8,
+    "too_quiet": 1
+   },
+   "extra_speech": 0.25,
+   "missing_word": 0.95
+  },
+  "other language": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.074,
+   "total": 0.421,
+   "words_ok": 0.131,
+   "omitted": 0.56,
+   "completeness": 0.44,
+   "prob_ge_half": 0.0,
+   "flagged": 0.3,
+   "issue_counts": {
+    "too_short": 6
+   },
+   "extra_speech": 0.35,
+   "missing_word": 1.0
+  },
+  "long pause inside": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.821,
+   "total": 0.747,
+   "words_ok": 0.96,
+   "omitted": 0.012,
+   "completeness": 0.988,
+   "prob_ge_half": 0.9,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.0,
+   "missing_word": 0.2
+  },
+  "fast": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.879,
+   "total": 0.79,
+   "words_ok": 0.948,
+   "omitted": 0.014,
+   "completeness": 0.986,
+   "prob_ge_half": 0.95,
+   "flagged": 0.2,
+   "issue_counts": {
+    "too_short": 4
+   },
+   "extra_speech": 0.0,
+   "missing_word": 0.25
+  },
+  "slow": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.849,
+   "total": 0.723,
+   "words_ok": 0.972,
+   "omitted": 0.011,
+   "completeness": 0.989,
+   "prob_ge_half": 0.9,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.05,
+   "missing_word": 0.2
+  }
+ },
+ "es": {
+  "as read": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.984,
+   "total": 0.819,
+   "words_ok": 0.997,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 1.0,
+   "flagged": 0.0
+  },
+  "said twice": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.094,
+   "total": 0.471,
+   "words_ok": 0.876,
+   "omitted": 0.004,
+   "completeness": 0.996,
+   "prob_ge_half": 0.0,
+   "flagged": 0.0
+  },
+  "first half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.181,
+   "total": 0.545,
+   "words_ok": 0.279,
+   "omitted": 0.64,
+   "completeness": 0.36,
+   "prob_ge_half": 0.0,
+   "flagged": 1.0
+  },
+  "second half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.186,
+   "total": 0.562,
+   "words_ok": 0.242,
+   "omitted": 0.676,
+   "completeness": 0.324,
+   "prob_ge_half": 0.0,
+   "flagged": 0.95
+  },
+  "restart": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.409,
+   "total": 0.543,
+   "words_ok": 0.968,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 0.25,
+   "flagged": 0.0
+  },
+  "extra speech after": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.289,
+   "total": 0.508,
+   "words_ok": 0.941,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 0.1,
+   "flagged": 0.0
+  },
+  "extra speech before": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.332,
+   "total": 0.505,
+   "words_ok": 0.933,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 0.25,
+   "flagged": 0.0
+  },
+  "other sentence": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.127,
+   "total": 0.465,
+   "words_ok": 0.183,
+   "omitted": 0.356,
+   "completeness": 0.644,
+   "prob_ge_half": 0.05,
+   "flagged": 0.4
+  },
+  "other language": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.114,
+   "total": 0.456,
+   "words_ok": 0.083,
+   "omitted": 0.581,
+   "completeness": 0.419,
+   "prob_ge_half": 0.0,
+   "flagged": 0.4
+  },
+  "long pause inside": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.977,
+   "total": 0.747,
+   "words_ok": 0.997,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 1.0,
+   "flagged": 0.0
+  },
+  "fast": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.982,
+   "total": 0.837,
+   "words_ok": 0.995,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 1.0,
+   "flagged": 0.1
+  },
+  "slow": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.979,
+   "total": 0.784,
+   "words_ok": 0.998,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 1.0,
+   "flagged": 0.0
+  }
+ },
+ "ja": {
+  "as read": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.952,
+   "total": 0.808,
+   "words_ok": 0.975,
+   "omitted": 0.001,
+   "completeness": 0.999,
+   "prob_ge_half": 1.0,
+   "flagged": 0.05
+  },
+  "said twice": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.256,
+   "total": 0.5,
+   "words_ok": 0.691,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 0.15,
+   "flagged": 0.05
+  },
+  "first half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.242,
+   "total": 0.596,
+   "words_ok": 0.306,
+   "omitted": 0.613,
+   "completeness": 0.387,
+   "prob_ge_half": 0.0,
+   "flagged": 0.85
+  },
+  "second half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.224,
+   "total": 0.589,
+   "words_ok": 0.247,
+   "omitted": 0.687,
+   "completeness": 0.313,
+   "prob_ge_half": 0.0,
+   "flagged": 1.0
+  },
+  "restart": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.716,
+   "total": 0.63,
+   "words_ok": 0.912,
+   "omitted": 0.001,
+   "completeness": 0.999,
+   "prob_ge_half": 0.9,
+   "flagged": 0.05
+  },
+  "extra speech after": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.292,
+   "total": 0.511,
+   "words_ok": 0.797,
+   "omitted": 0.003,
+   "completeness": 0.997,
+   "prob_ge_half": 0.2,
+   "flagged": 0.1
+  },
+  "extra speech before": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.297,
+   "total": 0.504,
+   "words_ok": 0.76,
+   "omitted": 0.001,
+   "completeness": 0.999,
+   "prob_ge_half": 0.2,
+   "flagged": 0.1
+  },
+  "other sentence": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.099,
+   "total": 0.465,
+   "words_ok": 0.13,
+   "omitted": 0.313,
+   "completeness": 0.687,
+   "prob_ge_half": 0.0,
+   "flagged": 0.25
+  },
+  "other language": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.079,
+   "total": 0.442,
+   "words_ok": 0.135,
+   "omitted": 0.558,
+   "completeness": 0.442,
+   "prob_ge_half": 0.0,
+   "flagged": 0.4
+  },
+  "long pause inside": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.92,
+   "total": 0.728,
+   "words_ok": 0.974,
+   "omitted": 0.001,
+   "completeness": 0.999,
+   "prob_ge_half": 0.95,
+   "flagged": 0.0
+  },
+  "fast": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.94,
+   "total": 0.807,
+   "words_ok": 0.965,
+   "omitted": 0.005,
+   "completeness": 0.995,
+   "prob_ge_half": 1.0,
+   "flagged": 0.5
+  },
+  "slow": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.923,
+   "total": 0.758,
+   "words_ok": 0.974,
+   "omitted": 0.003,
+   "completeness": 0.997,
+   "prob_ge_half": 1.0,
+   "flagged": 0.05
+  }
+ },
+ "zh": {
+  "as read": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.96,
+   "total": 0.803,
+   "words_ok": 0.984,
+   "omitted": 0.008,
+   "completeness": 0.993,
+   "prob_ge_half": 1.0,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.0,
+   "missing_word": 0.1
+  },
+  "said twice": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.136,
+   "total": 0.459,
+   "words_ok": 0.829,
+   "omitted": 0.0,
+   "completeness": 1.0,
+   "prob_ge_half": 0.05,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.75,
+   "missing_word": 0.0
+  },
+  "first half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.234,
+   "total": 0.587,
+   "words_ok": 0.254,
+   "omitted": 0.702,
+   "completeness": 0.298,
+   "prob_ge_half": 0.0,
+   "flagged": 0.95,
+   "issue_counts": {
+    "too_short": 19
+   },
+   "extra_speech": 0.0,
+   "missing_word": 1.0
+  },
+  "second half only": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.215,
+   "total": 0.566,
+   "words_ok": 0.219,
+   "omitted": 0.706,
+   "completeness": 0.294,
+   "prob_ge_half": 0.0,
+   "flagged": 1.0,
+   "issue_counts": {
+    "too_short": 20
+   },
+   "extra_speech": 0.0,
+   "missing_word": 1.0
+  },
+  "restart": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.503,
+   "total": 0.597,
+   "words_ok": 0.949,
+   "omitted": 0.013,
+   "completeness": 0.988,
+   "prob_ge_half": 0.45,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.4,
+   "missing_word": 0.1
+  },
+  "extra speech after": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.358,
+   "total": 0.522,
+   "words_ok": 0.884,
+   "omitted": 0.008,
+   "completeness": 0.993,
+   "prob_ge_half": 0.25,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 1.0,
+   "missing_word": 0.1
+  },
+  "extra speech before": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.394,
+   "total": 0.538,
+   "words_ok": 0.923,
+   "omitted": 0.008,
+   "completeness": 0.993,
+   "prob_ge_half": 0.35,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.7,
+   "missing_word": 0.1
+  },
+  "other sentence": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.09,
+   "total": 0.451,
+   "words_ok": 0.105,
+   "omitted": 0.454,
+   "completeness": 0.546,
+   "prob_ge_half": 0.0,
+   "flagged": 0.3,
+   "issue_counts": {
+    "too_short": 6
+   },
+   "extra_speech": 0.15,
+   "missing_word": 0.95
+  },
+  "other language": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.073,
+   "total": 0.429,
+   "words_ok": 0.084,
+   "omitted": 0.569,
+   "completeness": 0.431,
+   "prob_ge_half": 0.0,
+   "flagged": 0.35,
+   "issue_counts": {
+    "too_noisy": 3,
+    "too_short": 4
+   },
+   "extra_speech": 0.1,
+   "missing_word": 1.0
+  },
+  "long pause inside": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.92,
+   "total": 0.734,
+   "words_ok": 0.976,
+   "omitted": 0.008,
+   "completeness": 0.993,
+   "prob_ge_half": 0.95,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.0,
+   "missing_word": 0.1
+  },
+  "fast": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.957,
+   "total": 0.816,
+   "words_ok": 0.975,
+   "omitted": 0.009,
+   "completeness": 0.991,
+   "prob_ge_half": 1.0,
+   "flagged": 0.2,
+   "issue_counts": {
+    "too_short": 4
+   },
+   "extra_speech": 0.0,
+   "missing_word": 0.15
+  },
+  "slow": {
+   "n": 20,
+   "errors": 0,
+   "prob": 0.952,
+   "total": 0.777,
+   "words_ok": 0.981,
+   "omitted": 0.008,
+   "completeness": 0.993,
+   "prob_ge_half": 1.0,
+   "flagged": 0.0,
+   "issue_counts": {},
+   "extra_speech": 0.0,
+   "missing_word": 0.1
+  }
+ }
+}

@@ -70,8 +70,71 @@ Memory grows faster than the recording, so a recording over 120 s is now refused
 runs (`PRONUNCIADA_MAX_AUDIO_S` changes the limit). The longest recording in any benchmark set is
 78 s. Peak memory includes loading the model and the text front-end.
 
+## When the speaker does not simply read the prompt (`bench/robustness/behaviour.py`)
+
+20 native FLEURS recordings per language. Each cell is the mean sentence probability; no case raised an error.
+
+| What the speaker did | English | Spanish | Japanese | Mandarin |
+|---|---:|---:|---:|---:|
+| as read | 0.90 | 0.98 | 0.95 | 0.96 |
+| said twice | 0.15 | 0.09 | 0.26 | 0.14 |
+| first half only | 0.20 | 0.18 | 0.24 | 0.23 |
+| second half only | 0.22 | 0.19 | 0.22 | 0.21 |
+| restart | 0.42 | 0.41 | 0.72 | 0.50 |
+| extra speech after | 0.39 | 0.29 | 0.29 | 0.36 |
+| extra speech before | 0.42 | 0.33 | 0.30 | 0.39 |
+| other sentence | 0.14 | 0.13 | 0.10 | 0.09 |
+| other language | 0.07 | 0.11 | 0.08 | 0.07 |
+| long pause inside | 0.82 | 0.98 | 0.92 | 0.92 |
+| fast | 0.88 | 0.98 | 0.94 | 0.96 |
+| slow | 0.85 | 0.98 | 0.92 | 0.95 |
+
+- **Wrong content is rejected.** Half the sentence, a different sentence or a different language score
+  0.07 to 0.24, and the missing words are reported as `missing_word` in every half-sentence clip.
+- **Pauses and speed do not matter.** A 1.5 s pause in the middle, 25 % faster or 20 % slower move the
+  mean by at most 0.08.
+- **Extra speech lowers the sentence, not the words.** After a restart, a repeat or added words the
+  sentence probability falls to 0.09 to 0.72 while 69 to 97 % of the words still pass. `coaching()`
+  explains it with an `extra_speech` item in 75 to 100 % of the repeated or extended recordings
+  (English and Mandarin), and in 40 to 50 % of the restarts. An app that wants to forgive a false
+  start can use the word probabilities.
+- **The 0 to 1 `total` score stays near 0.45 on wrong content.** It was trained on recordings in which
+  the text was read. Use the probability, `completeness` or the omitted words to tell that the text
+  was not read.
+
+## Phones, codecs, rooms and background sound (`bench/robustness/channel.py`)
+
+20 native recordings per language. Mean change of the sentence probability, and how many of the 20
+moved by more than 0.1.
+
+| Condition | English | moved | Mandarin | moved |
+|---|---:|---:|---:|---:|
+| phone band (8 kHz) | -0.04 | 2 | -0.01 | 0 |
+| mp3 32 kbit/s | +0.00 | 0 | -0.00 | 0 |
+| aac 32 kbit/s | -0.00 | 0 | -0.01 | 0 |
+| opus 12 kbit/s | -0.00 | 0 | -0.01 | 0 |
+| opus 6 kbit/s | -0.06 | 4 | -0.02 | 0 |
+| clipped (x8) | +0.01 | 0 | -0.00 | 0 |
+| fan noise, 15 dB | -0.01 | 0 | -0.02 | 0 |
+| fan noise, 5 dB | -0.00 | 3 | -0.07 | 5 |
+| second voice, 15 dB | -0.04 | 3 | -0.20 | 10 |
+| second voice, 5 dB | -0.34 | 14 | -0.58 | 18 |
+| tones, 10 dB | -0.01 | 0 | -0.01 | 0 |
+| room echo, small room (RT60 0.4 s, direct 10 dB above) | +0.00 | 0 | -0.01 | 0 |
+| room echo, living room (0.6 s, 5 dB) | -0.01 | 0 | -0.02 | 0 |
+| room echo, hall (0.9 s, 0 dB) | -0.05 | 5 | -0.11 | 6 |
+| room echo, far from the microphone (0.9 s, -10 dB) | -0.42 | 18 | -0.74 | 19 |
+
+- **Safe:** MP3 and AAC at 32 kbit/s, Opus at 12 kbit/s, hard clipping, a fan at 15 dB, steady tones,
+  and echo in a small room or a living room.
+- **Small loss:** a telephone band (8 kHz), Opus at 6 kbit/s, a hall, a fan at 5 dB.
+- **Scores collapse, and the audio check does not notice:** a speaker far from the microphone in an
+  echoing room, and a second person talking nearly as loudly (5 dB below; in Mandarin already at
+  15 dB below). Neither is detected today. Apps should ask for a phone held close and no one else
+  talking.
+
 ## Not covered
 
-- Other languages for the conditions table (English only).
-- Real phone microphones, room echo, music or a second voice in the background.
-- Recordings with speech in a different language from the prompt.
+- Recordings from real phone microphones in real rooms (the conditions above are simulated).
+- Real music.
+- The conditions tables in the other eight languages.

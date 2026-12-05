@@ -3,8 +3,8 @@
 `results/shortword_carriers.md` tested words cut out of sentences. This page tests what an app records:
 a word, or a phrase of two to four words, said on its own. The clips are Common Voice 22.0 recordings
 (CC0) whose whole sentence is one word or a short phrase, read by native speakers. They were picked and
-split by speaker into a development half and a held-out half before anything was scored. Everything
-below is the development half; the held-out half has not been looked at.
+split by speaker into a development half and a held-out half before anything was scored. Tables
+are the development half unless they say held-out.
 
 "Said" scores a clip against its own text. "Wrong" scores it against another prompt of the same set.
 "With lead-in" is `PRONUNCIADA_CARRIER=1`.
@@ -98,15 +98,22 @@ whether the speech the prompt needs is there.
 The 1,600 noise-only recordings of issue #13 are all still caught, by the no-speech rule or by the
 audio check. Scores do not change.
 
-## Japanese, in progress
+## Japanese
 
-About 40 % of the correct Japanese words scored below 0.5 fail on the vowel-length check. On a lone
-word the speech model rarely marks a vowel as long, and the check compares each vowel with the clip's
-own typical vowel, which on a two-vowel word is the vowel itself. Of 41 correct words that got a
-length penalty, 71 % ended below 0.5. A length model trained on 4,983 real short prompts brought
-correct single words below 0.5 from 7.5 % to 5.3 %, but it also caught fewer planted length errors at
-the word level (48 % against 71 %), so it is not adopted. The rest of the Japanese failures come from
-one slightly low sound pulling the whole word down, which is the next thing to look at.
+Japanese is the one language where a correct lone word still fails often. Three causes were found.
+
+- **The written form.** A word written in kanji can have more than one reading, and on its own there
+  is no sentence to choose by. Correct words written only in kana scored below 0.5 in 3.3 % of clips;
+  words containing kanji in 10.1 %. Passing the kana reading of a single-word prompt
+  (`phones_from_kana`, or kana as the text) removes this cause.
+- **Vowel length.** On a lone word the speech model rarely marks a vowel as long, and the check
+  compares each vowel with the clip's own typical vowel, which on a two-vowel word is the vowel
+  itself. Of 41 correct words that got a length penalty, 71 % ended below 0.5. A length model trained
+  on 4,983 real short prompts was tried: over single words and phrases together it brought correct
+  prompts below 0.5 from 9.1 % to 6.8 % on the held-out half, but it separated planted length errors
+  from correct phrases less well (AUC down 0.035, past the 0.03 allowed before the run), so it is not
+  adopted. It is kept on a branch.
+- **One low sound.** In the remaining failures a single slightly low sound pulls the word down.
 
 ## Reproduce
 

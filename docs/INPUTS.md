@@ -64,14 +64,38 @@ Errors:
 Words the front-end cannot read are skipped and named in `result.warnings` (`no_pron:寿司`,
 `oov:zxqv` for a word read by letter rules). Markup is not removed: strip HTML tags before scoring.
 
-## Single words
+## Single words and short phrases
 
-A word recorded on its own is scored lower than the same word in a sentence. French has a fix on by
-default. For English, German, Spanish, Italian, Russian, Japanese and Mandarin, set
-`PRONUNCIADA_CARRIER=1`: clips with at most 1.2 s of speech are then heard after six short native
-recordings, which cut the share of correct words scored below 0.5 (for example English 20 % to 9 %,
-Mandarin 11 % to 1 %). It is a partial fix, and a short clip takes six model runs. Numbers and
-limits: [results/shortword_carriers.md](../results/shortword_carriers.md).
+A word or a phrase of two to four words recorded on its own is scored like any other prompt. On real
+single-word recordings by native speakers, 1 to 10 % of correct words score below 0.5 depending on
+the language (Portuguese 1 %, French 3 %, Russian 4 %, English and Spanish 6 %, Japanese 9 %,
+German 10 %). Numbers: [results/shortword_real.md](../results/shortword_real.md).
+
+- **Japanese: pass kana for a single word.** A lone word in kanji can have more than one reading and
+  there is no sentence to choose by. Correct words in kana fail 3 % of the time, words with kanji
+  10 %. Give the reading as the text, or use `phones_from_kana`.
+- **Lead-in recordings.** French hears a clip with at most 1.2 s of speech after six short native
+  recordings, by default. For English, German, Spanish, Italian, Russian, Japanese and Mandarin set
+  `PRONUNCIADA_CARRIER=1`. This mainly helps words that start or end abruptly, such as a word cut
+  out of a longer take; on words recorded on their own it helps French and German and changes little
+  elsewhere. A short clip then takes six model runs.
+  [results/shortword_carriers.md](../results/shortword_carriers.md)
+- **The sentence probability of a short phrase** is never above the mean of its word probabilities,
+  so a phrase with a wrong word does not pass on the strength of the others.
+
+## What the speaker and the room can do to a score
+
+Measured in [results/robustness_2026-12.md](../results/robustness_2026-12.md).
+
+- **Restarts, repeats and extra words** lower the sentence probability but not the word
+  probabilities; `coaching()` usually reports `extra_speech`. To forgive a false start, read the words.
+- **Reading only part of the text, other text or another language** scores low, with the unsaid words
+  marked `omitted`. The 0 to 1 `scores["total"]` does not fall as far: check `completeness` first.
+- **Pauses and speaking speed** do not matter to the probabilities.
+- **Compressed audio** (MP3, AAC, Opus down to 12 kbit/s), clipping, a fan and an ordinary room are
+  safe. A telephone band costs a few hundredths.
+- **Not detected:** a speaker far from the microphone in an echoing room, and a second person talking
+  close by. Both lower every score without an audio warning. Ask for the phone held close.
 
 ## Other arguments
 
