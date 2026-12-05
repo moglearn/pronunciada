@@ -443,7 +443,7 @@ def test_serve_rejects_unavailable_cuda_before_listening(monkeypatch, capsys):
 
 
 def test_diagnose_never_raises_and_hides_the_folder(tmp_path, monkeypatch):
-    from pronunciada.__main__ import diagnose, main
+    from pronunciada.__main__ import diagnose
 
     monkeypatch.setenv("PRONUNCIADA_NOT_HEARD", "1")
     monkeypatch.setenv("PRONUNCIADA_FAKE_API_KEY", "do-not-print")
@@ -453,6 +453,14 @@ def test_diagnose_never_raises_and_hides_the_folder(tmp_path, monkeypatch):
     assert "error: ValueError: unsupported language" in out
     assert "take.webm" in out and "private-folder" not in out
     assert "PRONUNCIADA_NOT_HEARD=1" in out and "do-not-print" not in out
+
+
+@pytest.mark.model
+def test_diagnose_reports_a_missing_file(tmp_path, capsys):
+    from pronunciada.__main__ import diagnose, main
+
+    missing = tmp_path / "private-folder" / "take.wav"
     out = diagnose(missing, "hello", "en")
     assert "error: FileNotFoundError" in out and "private-folder" not in out
     assert main(["diagnose", str(missing), "hello"]) == 0
+    assert capsys.readouterr().out.startswith("```text")
