@@ -1562,11 +1562,16 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     }
     for (auto &w : r.words) {
       w.prob = lo;
+      w.sounds_prob = lo;
       w.present_prob = 0.0;
       w.omitted = true;
     }
     for (auto &sd : r.sounds) {
       sd.prob = sd.prob_lenient = sd.prob_strict = lo;
+    }
+    for (auto &sy : r.syllables) {
+      if (sy.prob >= 0.0) sy.prob = lo;
+      if (sy.tone_prob >= 0.0) sy.tone_prob = lo;
     }
     r.warnings.push_back("none of the text's sounds was heard (noise or "
                          "silence); all scores are 0");

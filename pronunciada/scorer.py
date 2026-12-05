@@ -1102,6 +1102,11 @@ class Scorer:
             sp, flu, comp, scores = float(C.P_CLIP), 0.0, 0.0, {k: 0.0 for k in scores}
             for w in words:
                 w.prob, w.omitted, w.present_prob = float(C.P_CLIP), True, 0.0
+                for sy in w.syllables or []:     # Mandarin: the character score and the tone go with it
+                    if sy.prob is not None:
+                        sy.prob = float(C.P_CLIP)
+                    if sy.tone_prob is not None:
+                        sy.tone_prob = float(C.P_CLIP)
         res = SentenceResult(self.lang, ref.text, sp, s, words, fluency=flu, completeness=comp,
                              warnings=list(c["warnings"]), scores=scores)
         if self.nativeness is not None:
