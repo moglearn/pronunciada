@@ -10,7 +10,9 @@ body:
     id: case
     attributes:
       label: The case
-      description: Expected text, what the speaker actually said (native or learner, and their first language if known), and what Pronunciada reported. One reproducible example is useful; several of the same kind are better.
+      description: |
+        Expected text, what the speaker actually said (native or learner, and their first language if known), and what Pronunciada reported. One reproducible example is useful; several of the same kind are better.
+        From 1.1.8 on, please paste the output of: pronunciada diagnose AUDIO "TEXT" --lang xx
     validations: {required: true}
   - type: dropdown
     id: direction

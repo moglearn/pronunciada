@@ -88,6 +88,13 @@ def _parser() -> argparse.ArgumentParser:
     _execution_options(sv)
 
     sub.add_parser("mcp", help="Model Context Protocol server on stdio (needs the `mcp` package)")
+
+    dg = sub.add_parser("diagnose", help="everything a bug report needs about one recording, ready to paste")
+    dg.add_argument("audio")
+    dg.add_argument("text")
+    dg.add_argument("--lang", default="en")
+    dg.add_argument("--strictness", type=float, default=0.5)
+    _execution_options(dg)
     return ap
 
 
@@ -102,7 +109,7 @@ def _score(a):
 def cmd_score(a) -> int:
     try:
         res = _score(a)
-    except ValueError as e:
+    except (ValueError, TypeError, FileNotFoundError, ImportError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     items = tp = None
@@ -161,6 +168,81 @@ def cmd_check(a) -> int:
     return 0
 
 
+def diagnose(audio, text, lang: str = "en", strictness: float = 0.5, **scorer_kw) -> str:
+    """A plain-text block for a bug report: versions, settings, what the audio file is, what the
+    audio check measured and what was scored. Never raises: a failure is part of the report. The
+    audio's folder is left out (only the file name is shown)."""
+    import os
+    import platform
+
+    from . import __version__
+
+    def ver(mod):
+        try:
+            return __import__(mod).__version__
+        except Exception:                          # noqa: BLE001
+            return "not installed"
+
+    out = [f"pronunciada {__version__} | Python {platform.python_version()} | {platform.platform()}",
+           f"onnxruntime {ver('onnxruntime')} | numpy {ver('numpy')} | soundfile {ver('soundfile')}",
+           "model: " + ", ".join(f"{k}={v}" for k, v in sorted(scorer_kw.items()) if v is not None) or "model: defaults"]
+    if out[-1] == "model: ":
+        out[-1] = "model: defaults"
+    sw = {k: v for k, v in sorted(os.environ.items()) if k.startswith("PRONUNCIADA_")}
+    hide = ("KEY", "TOKEN", "SECRET", "PASSWORD")
+    out.append("switches: " + (", ".join(f"{k}={'(hidden)' if any(h in k for h in hide) else v}" for k, v in sw.items())
+                               or "none set"))
+    out.append(f"language: {lang}")
+    out.append(f"text: {text!r}")
+    name = os.path.basename(os.fspath(audio)) if isinstance(audio, (str, os.PathLike)) else type(audio).__name__
+
+    def where(e) -> str:                           # the message without the audio's folder
+        m = str(e)
+        return m.replace(os.fspath(audio), name) if isinstance(audio, (str, os.PathLike)) else m
+
+    try:
+        import soundfile as sf
+
+        info = sf.info(os.fspath(audio)) if isinstance(audio, (str, os.PathLike)) else None
+        if info is not None:
+            out.append(f"audio: {name}, {info.format}/{info.subtype}, {info.samplerate} Hz, {info.channels} ch, "
+                       f"{info.frames / max(info.samplerate, 1):.2f} s")
+        else:
+            out.append(f"audio: {name}")
+    except Exception as e:                         # noqa: BLE001
+        out.append(f"audio: {name} (not readable as a file: {type(e).__name__}: {where(e)})")
+    try:
+        from .scorer import Scorer
+        from .text import normalize_lang
+
+        res = Scorer(normalize_lang(lang), **scorer_kw).score(audio, text, strictness=strictness)
+    except Exception as e:                         # noqa: BLE001
+        out.append(f"error: {type(e).__name__}: {where(e)}")
+        return "\n".join(out)
+    au = res.audio or {}
+
+    def num(k, unit=""):
+        v = au.get(k)
+        return "-" if v is None else f"{v:.1f}{unit}"
+
+    out.append(f"audio check: issues {', '.join(au.get('issues') or []) or 'none'} | speech {num('speech_s', ' s')} | "
+               f"SNR {num('snr_db', ' dB')} | level {num('speech_db', ' dB')} | retry recommended: {au.get('retry_recommended')}")
+    sc = res.scores or {}
+    out.append(f"result: sentence {res.prob:.3f} at strictness {res.strictness:g} | "
+               + " ".join(f"{k} {v:.2f}" for k, v in sc.items()) + f" | completeness {res.completeness:.2f}")
+    out.append("words: " + ", ".join(f"{w.text} {w.prob:.2f}{' (omitted)' if w.omitted else ''}" for w in res.words))
+    out.append("sounds: " + " | ".join(" ".join(f"{p.ipa}:{p.prob:.2f}" for p in w.phones) for w in res.words))
+    out.append("warnings: " + ("; ".join(res.warnings) or "none"))
+    return "\n".join(out)
+
+
+def cmd_diagnose(a) -> int:
+    print("```text")
+    print(diagnose(a.audio, a.text, a.lang, a.strictness, precision=a.precision, threads=a.threads, device=a.device))
+    print("```")
+    return 0
+
+
 def cmd_langs(a) -> int:
     from .languages import languages
 
@@ -196,7 +278,7 @@ def cmd_mcp(a) -> int:
 def main(argv=None) -> int:
     a = _parser().parse_args(argv)
     return {"score": cmd_score, "check": cmd_check, "langs": cmd_langs, "serve": cmd_serve,
-            "mcp": cmd_mcp}[a.cmd](a)
+            "mcp": cmd_mcp, "diagnose": cmd_diagnose}[a.cmd](a)
 
 
 if __name__ == "__main__":

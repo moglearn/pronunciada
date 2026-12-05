@@ -440,3 +440,19 @@ def test_serve_rejects_unavailable_cuda_before_listening(monkeypatch, capsys):
     monkeypatch.setattr(server, "ThreadingHTTPServer", lambda *args: pytest.fail("opened socket"))
     assert main(["serve", "--device", "cuda"]) == 2
     assert "onnxruntime-gpu" in capsys.readouterr().err
+
+
+def test_diagnose_never_raises_and_hides_the_folder(tmp_path, monkeypatch):
+    from pronunciada.__main__ import diagnose, main
+
+    monkeypatch.setenv("PRONUNCIADA_NOT_HEARD", "1")
+    monkeypatch.setenv("PRONUNCIADA_FAKE_API_KEY", "do-not-print")
+    missing = tmp_path / "private-folder" / "take.webm"
+    out = diagnose(missing, "hello", "xx")
+    assert out.startswith("pronunciada ") and "onnxruntime" in out
+    assert "error: ValueError: unsupported language" in out
+    assert "take.webm" in out and "private-folder" not in out
+    assert "PRONUNCIADA_NOT_HEARD=1" in out and "do-not-print" not in out
+    out = diagnose(missing, "hello", "en")
+    assert "error: FileNotFoundError" in out and "private-folder" not in out
+    assert main(["diagnose", str(missing), "hello"]) == 0

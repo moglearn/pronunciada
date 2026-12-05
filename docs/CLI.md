@@ -9,6 +9,7 @@
 | `pronunciada langs` | supported languages and the extra each needs |
 | `pronunciada serve` | local HTTP server ([SERVER.md](SERVER.md)) |
 | `pronunciada mcp` | Model Context Protocol server on stdio ([MCP.md](MCP.md)) |
+| `pronunciada diagnose AUDIO "TEXT" --lang en` | everything a bug report needs about one recording, ready to paste |
 | `pronunciada --version` | version |
 
 ## `check`
@@ -98,6 +99,18 @@ pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --json 
  "words": [
   ...
 ```
+
+## `diagnose`
+
+```bash
+pronunciada diagnose clip.wav "The quick brown fox" --lang en
+```
+
+Prints a block to paste into an issue: the versions of Pronunciada, Python, ONNX Runtime and NumPy,
+the model settings, any `PRONUNCIADA_*` switch that is set, what the audio file is (format, sample
+rate, length), what the audio check measured, the scores of the sentence, each word and each sound,
+and the warnings. If scoring fails, the error is part of the block. Only the file's name is shown,
+not its folder. From Python: `pronunciada.__main__.diagnose(audio, text, lang)` returns the same text.
 
 ## `langs`
 
