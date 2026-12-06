@@ -16,7 +16,7 @@ body:
       label: What happened
       description: |
         The expected text, the command or code you ran, and the output. Attach a short recording if you are allowed to share it.
-        From 1.1.8 on, the quickest way is to paste the output of: pronunciada diagnose AUDIO "TEXT" --lang xx
+        From 1.2.0 on, the quickest way is to paste the output of: pronunciada diagnose AUDIO "TEXT" --lang xx
     validations: {required: true}
   - type: textarea
     id: expected
