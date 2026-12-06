@@ -18,7 +18,7 @@ B_NAMES = {"noise": "corpus noise", "neighbour": "neighbour of the change", "var
 
 def j(name):
     p = ROOT / "tables" / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def pct(v, ci=None, nd=1):

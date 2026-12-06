@@ -105,7 +105,7 @@ def main(argv=None) -> None:
            "pronunciada_matches_scoreboard": all(r.get("pronunciada_matches_table", True) for r in R["rows"]),
            "seconds": round(time.time() - t0), "protocol": __doc__.split("\n\n", 1)[1]}
     p = ROOT / "results" / "tables" / f"rivals_shared_{a.mode}.json"
-    old = json.loads(p.read_text()) if p.exists() else {}
+    old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     if old:                                               # keep tests run earlier with another --tests
         groups = {r["group"] for r in out["rows"]}
         out["rows"] = [r for r in old.get("rows", []) if r["group"] not in groups] + out["rows"]

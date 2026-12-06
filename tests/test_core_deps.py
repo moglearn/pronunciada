@@ -20,7 +20,7 @@ def _imported_top_level() -> set[str]:
 
 def test_scipy_not_imported_and_not_a_core_requirement():
     tomllib = pytest.importorskip("tomllib")
-    deps = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["dependencies"]
+    deps = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["dependencies"]
     names = {d.split(">")[0].split("=")[0].split("<")[0].strip().lower() for d in deps}
     assert "scipy" not in _imported_top_level()
     assert "scipy" not in names

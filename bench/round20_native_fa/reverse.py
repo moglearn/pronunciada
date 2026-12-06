@@ -36,7 +36,7 @@ def main():
             out[f"{lang}|{name}"] = {"changed": len(b), "raised": raised, "caught_lost": lost, "caught_gained": gained}
     worst = {}
     for gname in ("gate_check.json", "gate_fresh.json"):
-        G = json.loads((ROOT / "tables" / gname).read_text())
+        G = json.loads((ROOT / "tables" / gname).read_text(encoding="utf-8"))
         for lang, d in G.items():
             for tag, v in d.items():
                 if tag == "main":

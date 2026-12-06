@@ -53,7 +53,7 @@ def rows(lang: str, split: str):
     # plan wherever the front-end has not changed since; `same_plan` records it)
     plan = CA.make_plan(lang, CA.choose(lang, 250), g2p)["plan"]
     cached = CA.cache_dir(lang) / "plan_250.json"
-    same_plan = cached.exists() and json.loads(cached.read_text())["plan"] == json.loads(json.dumps(plan))
+    same_plan = cached.exists() and json.loads(cached.read_text(encoding="utf-8"))["plan"] == json.loads(json.dumps(plan))
     err, nat = defaultdict(list), defaultdict(list)
     skipped = defaultdict(int)
     one_way = defaultdict(set)
@@ -160,7 +160,7 @@ def main():
     warnings.simplefilter("ignore")
     langs = list(D.LANGS) if a.lang == "all" else a.lang.split(",")
     ap_ = Path("results/tables") / ("contrast_audit.json" if a.split == "validation" else "contrast_audit_test.json")
-    audit = json.loads(ap_.read_text()) if ap_.exists() else {}
+    audit = json.loads(ap_.read_text(encoding="utf-8")) if ap_.exists() else {}
     res = {"split": a.split, "protocol": __doc__.split("Output:")[0].strip(), "languages": {}}
     for lg in langs:
         res["languages"][lg] = analyse(lg, a.split, audit)

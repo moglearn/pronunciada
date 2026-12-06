@@ -51,7 +51,7 @@ def plan_for(lang, split, recs, g2p):
 
     p = cache_dir(lang) / "plan_250.json" if split == "validation" else root(split, lang, "plan") / "plan.json"
     if p.exists():
-        return json.loads(p.read_text())["plan"]
+        return json.loads(p.read_text(encoding="utf-8"))["plan"]
     plan = make_plan(lang, recs, g2p)
     p.write_text(json.dumps(plan, ensure_ascii=False))
     return plan["plan"]

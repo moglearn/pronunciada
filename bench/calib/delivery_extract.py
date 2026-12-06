@@ -43,7 +43,7 @@ def r4_calib_dir() -> str:
     cfg = d / "config.json"
     import json
 
-    c = json.loads(cfg.read_text())
+    c = json.loads(cfg.read_text(encoding="utf-8"))
     c.pop("sentence_model", None)
     cfg.write_text(json.dumps(c, indent=1))
     return str(d)

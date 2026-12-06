@@ -146,7 +146,7 @@ def main():
             print(lang, json.dumps({k: v for k, v in out[lang].items() if k != "coef"}), flush=True)
     save_json("prosody_combo.json", out)
     p = ship_dir() / "config.json"
-    cfg = json.loads(p.read_text())
+    cfg = json.loads(p.read_text(encoding="utf-8"))
     cfg["prosody_combo"] = {l: {"kind": v["kind"], "adopted": v["adopted"], "coef": v.get("coef"),
                                 "features": "[1, sounds word logit at s, logit(min prosody prob), n syllables]"}
                             for l, v in out.items()}

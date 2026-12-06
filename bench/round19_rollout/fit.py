@@ -433,7 +433,7 @@ def cmd_report(lang):
     """Dev and validation tables of the chosen rule (paired intervals); results/tables/round19_rollout_<lang>_dev.json."""
     from bench.round19_rollout.heldout import cmd_fleurs  # noqa: F401  (same guard code)
 
-    fit = json.loads((work(lang) / "fit.json").read_text())
+    fit = json.loads((work(lang) / "fit.json").read_text(encoding="utf-8"))
     cal = fit["cal"]
     off = cal["offset"]
     ctx = Ctx(lang)
@@ -465,7 +465,7 @@ def cmd_report(lang):
 
         tmp = work(lang) / "val_guards.json"
         _cf(lang, "val", str(tmp))
-        res["val"] = json.loads(tmp.read_text())
+        res["val"] = json.loads(tmp.read_text(encoding="utf-8"))
     finally:
         CO.load = keep
     # ship rule (coordinator): a significant check-fold gain (paired p < 0.05) AND no native row below 0.6 up

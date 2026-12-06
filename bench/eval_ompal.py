@@ -226,14 +226,14 @@ def ours_outputs(recs: list[dict]) -> tuple[dict, dict]:
     d = ours_dir(tm)
     latest = cache_root() / DATASET / "ours" / f"latest_{tm[0]}.json"
     if not d.exists() and latest.exists():
-        d = d.parent / json.loads(latest.read_text())["dir"]
+        d = d.parent / json.loads(latest.read_text(encoding="utf-8"))["dir"]
         print(f"note: pronunciada/ or the tone model changed since the last ours run; reporting {d.name}")
-    meta = json.loads((d / "_meta.json").read_text()) if (d / "_meta.json").exists() else {}
+    meta = json.loads((d / "_meta.json").read_text(encoding="utf-8")) if (d / "_meta.json").exists() else {}
     out = {}
     for r in recs:
         p = d / f"{r['id']}.json"
         if p.exists():
-            out[r["id"]] = json.loads(p.read_text())
+            out[r["id"]] = json.loads(p.read_text(encoding="utf-8"))
     meta["dir"] = d.name
     return out, meta
 
@@ -342,7 +342,7 @@ def azure_outputs(recs: list[dict], locale: str) -> dict:
         p = d / f"{r['id']}.json"
         if not p.exists():
             continue
-        raw = json.loads(p.read_text())
+        raw = json.loads(p.read_text(encoding="utf-8"))
         parsed = parse_response(raw["response"])
         o = {"status": parsed["status"], "latency_s": raw.get("latency_s"), "audio_dur": r["dur"]}
         if parsed["status"] == "Success":
@@ -369,7 +369,7 @@ def azure_usage(recs: list[dict]) -> dict:
         for r in recs:
             p = d / f"{r['id']}.json"
             if p.exists():
-                raw = json.loads(p.read_text())
+                raw = json.loads(p.read_text(encoding="utf-8"))
                 n += 1
                 secs += r["dur"]
                 statuses[str(raw["response"].get("RecognitionStatus"))] += 1
@@ -786,7 +786,7 @@ def markdown(R: dict) -> str:
     has_az = bool(locs)
     loc2 = locs[1] if len(locs) > 1 else None
     lab = R["labels"]
-    ag = json.loads((ROOT / "results" / "tables" / "ompal_manifest.json").read_text())["agreement"]
+    ag = json.loads((ROOT / "results" / "tables" / "ompal_manifest.json").read_text(encoding="utf-8"))["agreement"]
     from bench.ompal_build import CITATION, LICENCE
 
     L = [f"# OMPAL: French-speaking learners of Taiwan Mandarin, Pronunciada vs Azure\n",

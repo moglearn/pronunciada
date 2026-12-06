@@ -18,7 +18,7 @@ STAGES = ("load", "g2p", "fbank", "model", "adapter", "align", "features", "deli
 
 
 def _j(p):
-    return json.loads(Path(p).read_text())
+    return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
 def latency_md(P: dict) -> list[str]:

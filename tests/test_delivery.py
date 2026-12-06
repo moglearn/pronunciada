@@ -140,7 +140,7 @@ def test_sentence_model_per_language_config(tmp_path, tts):
     src = C.data_dir()
     d = tmp_path / "calib"
     shutil.copytree(src, d)
-    cfg = json.loads((d / "config.json").read_text())
+    cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
     cfg["sentence_model"] = {"en": "sentence_r4"}
     cfg.pop("word_score_model", None)
     cfg.pop("sentence_head", None)                    # round 19 English head (tests/test_sentence_head.py)

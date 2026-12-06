@@ -129,7 +129,7 @@ def test_cached_answer_written_at_once_with_version(tmp_path):
     assert len(files) == 1
     # server name-version, then the engine's `version` and `res` (as in the real answers)
     assert files[0].name.endswith("__speechocean762-0000__FAKE-chivox-dry-run_FAKE_FAKE.snt.json")
-    rec = json.loads(files[0].read_text())
+    rec = json.loads(files[0].read_text(encoding="utf-8"))
     assert rec["final"] == "answered" and rec["version"] == "FAKE-chivox-dry-run_FAKE_FAKE.snt" and rec["status"] == 200
 
 
@@ -232,7 +232,7 @@ def test_mp3_is_sent_and_recorded(tmp_path):
     st, _ = _run(_items(tmp_path, 1), root, t)
     sent = b64.b64decode(_tool_calls(t)[0]["body"]["params"]["arguments"]["audio_base64"])
     assert sent[:4] != b"RIFF" and (sent[:3] == b"ID3" or sent[0] == 0xFF)
-    rec = json.loads(next((root / "responses").rglob("*.json")).read_text())
+    rec = json.loads(next((root / "responses").rglob("*.json")).read_text(encoding="utf-8"))
     assert rec["sent_audio"]["format"].startswith("mp3")
     assert rec["request"]["options"]["mp3"]["bitrate"] == "64k"        # the MP3 settings are in the request hash
 
@@ -345,7 +345,7 @@ def test_fake_answers_in_the_real_layout(tmp_path):
     root = tmp_path / "root"
     _run(_items(tmp_path, 1) + _items(tmp_path, 1, "zh"), root, t)
     for f in (root / "responses").rglob("*.json"):
-        o = CX.outer(json.loads(f.read_text()))
+        o = CX.outer(json.loads(f.read_text(encoding="utf-8")))
         assert set(o) == {"app", "audio", "ccode", "eof", "request", "result", "time", "tokenId", "uuid"}
         d0 = o["result"]["details"][0]
         if o["request"]["coreType"] == "cn.sent.raw":

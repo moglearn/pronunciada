@@ -81,7 +81,7 @@ def _emit(**kw) -> None:
 
 
 def child(system: str, threads: int, clips_file: str) -> None:
-    clips = json.loads(Path(clips_file).read_text())
+    clips = json.loads(Path(clips_file).read_text(encoding="utf-8"))
     if system.startswith("pronunciada"):
         from pronunciada.scorer import Scorer
 
@@ -136,7 +136,7 @@ def weight_files(system: str) -> list[Path]:
 
     def snap(repo, names):
         d = hub / f"models--{repo.replace('/', '--')}"
-        rev = (d / "refs" / "main").read_text().strip()
+        rev = (d / "refs" / "main").read_text(encoding="utf-8").strip()
         return [(d / "snapshots" / rev / n).resolve() for n in names]
 
     py = _op040_py() if system == "openpronounce-0.4.0" else OP_PY
@@ -149,7 +149,7 @@ def weight_files(system: str) -> list[Path]:
     if system in ("openpronounce-default", "openpronounce-0.4.0"):
         files += _hf_weights(hub, "facebook/wav2vec2-large-960h")
         v = hub / "models--rhasspy--piper-voices"
-        rev = (v / "refs" / "main").read_text().strip()
+        rev = (v / "refs" / "main").read_text(encoding="utf-8").strip()
         files += [(v / "snapshots" / rev / "en" / "en_US" / "lessac" / "medium" / f).resolve()
                   for f in ("en_US-lessac-medium.onnx", "en_US-lessac-medium.onnx.json")]
     return files
@@ -164,7 +164,7 @@ def _op040_py() -> Path:
 def _hf_weights(hub: Path, repo: str) -> list[Path]:
     """The weight file transformers loads from a snapshot (safetensors when present, else the .bin)."""
     d = hub / f"models--{repo.replace('/', '--')}"
-    rev = (d / "refs" / "main").read_text().strip()
+    rev = (d / "refs" / "main").read_text(encoding="utf-8").strip()
     s = d / "snapshots" / rev
     for n in ("model.safetensors", "pytorch_model.bin"):
         if (s / n).exists():
@@ -236,7 +236,7 @@ def measure(system: str, threads: int, n: int) -> dict:
 
 
 def report() -> None:
-    rows = [json.loads(p.read_text()) for p in sorted(OUT.glob("*.json"))]
+    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(OUT.glob("*.json"))]
     print("| system | threads | load s | cold start s | p50 s/clip | p95 s/clip | RTF | peak RSS MB | weights MB | machine load |")
     print("|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
     for r in sorted(rows, key=lambda r: (SYSTEMS.index(r["system"]), r["threads"])):

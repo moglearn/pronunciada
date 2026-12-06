@@ -62,7 +62,7 @@ class PhoneDistance:
         self.table: dict[str, float] = {}
         if self.path.exists():
             try:
-                self.table = json.loads(self.path.read_text())
+                self.table = json.loads(self.path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 self.table = {}
         self._dirty = False
@@ -119,7 +119,7 @@ class PhoneDistance:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             merged: dict[str, float] = {}
             try:
-                merged = json.loads(self.path.read_text())
+                merged = json.loads(self.path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 pass
             merged.update(self.table)

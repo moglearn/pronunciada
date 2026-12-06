@@ -333,7 +333,7 @@ def f3(x):
 def report(R):
     from bench.pipeline.common import LANGS, repo_root
 
-    cfg = json.loads((__import__("pronunciada.calibrate", fromlist=["data_dir"]).data_dir() / "config.json").read_text())
+    cfg = json.loads((__import__("pronunciada.calibrate", fromlist=["data_dir"]).data_dir() / "config.json").read_text(encoding="utf-8"))
     L = ["# All 10 languages on FLEURS TEST (public API)\n",
          "`pronunciada.Scorer(lang).score(audio_path, text)` on native FLEURS test speech (correct prompts) and on "
          "controlled-error references of the same audio (bench.corrupt: phone_sub_near, phone_sub_far, phone_del, "
@@ -407,7 +407,7 @@ def report(R):
         L.append(sw)
     r1p = repo_root() / "results" / "tables" / "round1" / "languages.json"
     if r1p.exists():
-        R1 = json.loads(r1p.read_text())
+        R1 = json.loads(r1p.read_text(encoding="utf-8"))
         L.append("## 5. Rounds 2 + 3 vs round 1 — before → after (round 1 → current shipped)\n")
         L.append("Round 2 was designed AFTER the first held-out evaluation (these test tables motivated it); all "
                  "fitting and selection used train splits and FLEURS validation only (results/calibration.md §10). "
@@ -427,7 +427,7 @@ def report(R):
         s1p = repo_root() / "results" / "tables" / "round1" / "swap_ours_vs_azure.json"
         s2p = repo_root() / "results" / "tables" / "swap_ours_vs_azure.json"
         if s1p.exists() and s2p.exists():
-            S1, S2 = json.loads(s1p.read_text()), json.loads(s2p.read_text())
+            S1, S2 = json.loads(s1p.read_text(encoding="utf-8")), json.loads(s2p.read_text(encoding="utf-8"))
 
             def gv(r, k):
                 x = r["metrics"].get(k) if r else None
@@ -445,7 +445,7 @@ def report(R):
                              f"{gv(o1, f'{v}:sent_auc_prob'):.3f} → {gv(o2, f'{v}:sent_auc_prob'):.3f} ({gv(az, f'{v}:sent_auc_AccuracyScore'):.3f}) |")
             L.append("")
     exp_p = repo_root() / "results" / "tables" / "round3_explain" / "languages.json"
-    RX = json.loads(exp_p.read_text()) if exp_p.exists() else R
+    RX = json.loads(exp_p.read_text(encoding="utf-8")) if exp_p.exists() else R
     if RX.get("by_lang_no_explain"):
         L.append("## 6. Round 3 — designed after the earlier held-out evaluations\n")
         L.append("All round-3 fitting and selection used FLEURS validation and train splits only "
@@ -464,9 +464,9 @@ def report(R):
                 continue
             pj = tdir / f"prosody_{lang}.json"
             if pj.exists():
-                d = json.loads(pj.read_text())["dev_cv"]
+                d = json.loads(pj.read_text(encoding="utf-8"))["dev_cv"]
                 na = d["native_accept"]
-                L.append(f"| {lang} | {json.loads(pj.read_text())['kind']} | dev | " + " / ".join(
+                L.append(f"| {lang} | {json.loads(pj.read_text(encoding="utf-8"))['kind']} | dev | " + " / ".join(
                     f"{na[k]['before']:.3f}→{na[k]['after']:.3f}" for k in ("0.0", "0.5", "1.0"))
                     + f" | {d['prosodic_error']['product']['auc']:.3f} ({d['prosodic_error']['p_pros']['auc']:.3f}) | "
                       f"{d['prosodic_error']['product']['hit_at_5pct']:.3f} | {d['sound_error']['before']['auc']:.3f} → {d['sound_error']['after']['auc']:.3f} |")
@@ -496,7 +496,7 @@ def report(R):
         L.append("")
         s2p = repo_root() / "results" / "tables" / "round3_explain" / "swap_ours_vs_azure.json"
         if s2p.exists():
-            S2 = json.loads(s2p.read_text())
+            S2 = json.loads(s2p.read_text(encoding="utf-8"))
             if "ours_no_explain" in S2:
                 def gv(rr, k):
                     x = rr["metrics"].get(k) if rr else None

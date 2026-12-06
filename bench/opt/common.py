@@ -77,7 +77,7 @@ def load_spec(s: str | dict | None, default_name: str = "config") -> dict:
     elif s.strip().startswith("{"):
         spec = json.loads(s)
     else:
-        spec = json.loads(Path(s).expanduser().read_text())
+        spec = json.loads(Path(s).expanduser().read_text(encoding="utf-8"))
     spec.setdefault("code", "HEAD")
     spec.setdefault("precision", "int8")
     spec.setdefault("name", default_name)
@@ -170,7 +170,7 @@ def _tracked_and_new(root: Path) -> list[str]:
 def tree_id(tree: Path) -> str:
     m = tree / ".opt_tree_id"
     if m.exists():
-        return m.read_text().strip()
+        return m.read_text(encoding="utf-8").strip()
     return "path:" + str(tree.resolve())
 
 
@@ -256,7 +256,7 @@ def machine() -> dict:
 # ----------------------------------------------------------------------------- clips
 
 def clip_list() -> dict:
-    return json.loads(CLIPS_FILE.read_text())
+    return json.loads(CLIPS_FILE.read_text(encoding="utf-8"))
 
 
 def practice_clips(langs=LANGS, n: int | None = None) -> list[dict]:

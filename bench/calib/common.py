@@ -36,7 +36,7 @@ def save_json(name: str, obj) -> None:
 
 def load_json(name: str):
     p = tables_dir() / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def ship_dir() -> Path:

@@ -39,13 +39,13 @@ DESC = {"fp32": "fp32 (default)", "int8-dyn": "shipped dynamic int8 (MatMulInteg
 
 def _j(p):
     p = Path(p)
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def posterr() -> dict:
     out = {}
     for f in sorted(R.glob("posterr_*.json")):
-        out.update(json.loads(f.read_text())["results"])
+        out.update(json.loads(f.read_text(encoding="utf-8"))["results"])
     return out
 
 

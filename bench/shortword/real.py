@@ -32,7 +32,7 @@ def TAG() -> str:
 
 def manifest(lang: str, split: str) -> list[dict]:
     p = CV / f"{SET}_{CVL.get(lang, lang)}.jsonl"
-    rows = [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
+    rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
     return [r for r in rows if r["split"] == split]
 
 
@@ -81,7 +81,7 @@ def report(split: str):
         p = WORK / f"real{TAG()}_{lang}_{split}.json"
         if not p.exists() or not manifest(lang, split):
             continue
-        R = [r for r in json.loads(p.read_text()) if "error" not in r]
+        R = [r for r in json.loads(p.read_text(encoding="utf-8")) if "error" not in r]
         row = {"n": len(R), "words": len({r["text"].lower() for r in R})}
         for c in [c for c in ("off", "on") if any(f"said_{c}" in r for r in R)]:
             s = np.array([r[f"said_{c}"]["prob"] for r in R if "prob" in r.get(f"said_{c}", {})])

@@ -247,7 +247,7 @@ def side_result(nat, sw, heads):
     reference symbol is one of the contrast's members, same language (threshold for hit@5 % from
     those natives)."""
     out = {}
-    audit = json.loads(Path("results/tables/contrast_audit.json").read_text())["languages"]
+    audit = json.loads(Path("results/tables/contrast_audit.json").read_text(encoding="utf-8"))["languages"]
     for lang, cname, h in SIDE:
         if heads is None or h not in heads.heads:
             out[f"{lang}/{cname}"] = {"head": h, "note": "head not shipped"}

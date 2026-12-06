@@ -119,7 +119,7 @@ def diag(names) -> dict:
 
     items = cache_rows("dev")
     out = {}
-    models = {"shipped": None, **{n: json.loads((WORK / f"len2_{n}.json").read_text()) for n in names}}
+    models = {"shipped": None, **{n: json.loads((WORK / f"len2_{n}.json").read_text(encoding="utf-8")) for n in names}}
     for name, M in models.items():
         P = [shipped(it) if M is None else probs(it, M) for it in items]
         for src in ("cv", "fleurs"):

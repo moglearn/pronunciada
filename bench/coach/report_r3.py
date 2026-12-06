@@ -20,8 +20,8 @@ def ci(v):
 
 
 def main():
-    A = json.loads((T / "coaching_azure_yardstick.json").read_text())
-    R = json.loads((T / "coaching_r3.json").read_text())
+    A = json.loads((T / "coaching_azure_yardstick.json").read_text(encoding="utf-8"))
+    R = json.loads((T / "coaching_r3.json").read_text(encoding="utf-8"))
     md = Path("results/coaching.md").read_text(encoding="utf-8")
     rest = md[md.index("## Round 2"):]
     o = ["# Coaching feedback and audio-quality gate", "",

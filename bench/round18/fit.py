@@ -115,7 +115,7 @@ def dev_parts(lang):
                 near[v]["pos"].append(pz)
                 near[v]["neg"] += [(r["wp"][0.5][j], r["z"][j]) for j in range(len(r["span"])) if j not in hit]
     if lang == "ko":
-        tz = json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text())["langs"]["ko"]
+        tz = json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text(encoding="utf-8"))["langs"]["ko"]
         tz = [e for e in tz if e["contrast"] == "tense"]
         if tz:
             for d, v in tense_swaps(D, tz[0]).items():
@@ -278,7 +278,7 @@ def step_dev():
 
 def _cal(lang):
     p = Path(f"pronunciada/data/calib/contrast_word/{lang}.json")
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def test_audit(lang, cal):
@@ -294,7 +294,7 @@ def test_audit(lang, cal):
         for e in o["edits"]:
             edits[f"{e['contrast']}/{e['direction']}"].append((e["wp"][0.5][e["word"]], e["z"][e["word"]]))
     if lang == "ko":
-        tz = [e for e in json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text())["langs"]["ko"]
+        tz = [e for e in json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text(encoding="utf-8"))["langs"]["ko"]
               if e["contrast"] == "tense"]
         if tz:
             for d, v in tense_swaps(D, tz[0]).items():

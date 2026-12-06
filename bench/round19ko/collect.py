@@ -73,7 +73,7 @@ def items(name: str) -> list[dict]:
     if name == "audit-test":                      # HELD-OUT: contrast audit, FLEURS TEST (round-17 plan, read only)
         from bench.round17.collect import clips, root
 
-        plan = json.loads((root("test", "ko", "plan") / "plan.json").read_text())
+        plan = json.loads((root("test", "ko", "plan") / "plan.json").read_text(encoding="utf-8"))
         plan = plan.get("plan", plan)
         out = []
         for r in clips("ko", "test"):

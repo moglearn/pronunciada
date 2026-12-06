@@ -23,7 +23,7 @@ def main():
     wide = load_json("calib_wide.json")
     lev = load_json("calib_levels.json")
     bias = load_json("calib_bias.json")
-    cfg = json.loads((data_dir() / "config.json").read_text())
+    cfg = json.loads((data_dir() / "config.json").read_text(encoding="utf-8"))
     L = []
     add = L.append
     add("# Calibration layer: design as built and cross-validation evidence\n")

@@ -54,7 +54,7 @@ def _clips(set_name: str, lang: str, n: int):
         from bench.pipeline.common import cache_root
 
         man = cache_root() / "data" / "speechocean762" / "manifest.jsonl"
-        recs = [json.loads(l) for l in man.read_text().splitlines() if l.strip()]
+        recs = [json.loads(l) for l in man.read_text(encoding="utf-8").splitlines() if l.strip()]
         recs = [r for r in recs if r["split"] == "train"]
         pick = sorted(rng.choice(len(recs), min(n, len(recs)), replace=False))
         for i in pick:

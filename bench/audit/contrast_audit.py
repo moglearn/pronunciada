@@ -320,7 +320,7 @@ def run_lang(lang: str, n_clips: int, threads: int = 2, split: str = "validation
     g2p = get_g2p(lang)
     pp = d / f"plan_{n_clips}.json"
     if pp.exists():
-        plan = json.loads(pp.read_text())
+        plan = json.loads(pp.read_text(encoding="utf-8"))
     else:
         plan = make_plan(lang, recs, g2p)
         pp.write_text(json.dumps(plan, ensure_ascii=False))
@@ -412,7 +412,7 @@ def load(lang: str, n_clips: int) -> dict:
         r = pickle.loads(p.read_bytes())
         for k in rows:
             rows[k] += r[k]
-    plan = json.loads((d / f"plan_{n_clips}.json").read_text())
+    plan = json.loads((d / f"plan_{n_clips}.json").read_text(encoding="utf-8"))
     rows["n_sites"] = plan["n_sites"]
     ap = d / f"asp_{n_clips}.pkl"
     if ap.exists():

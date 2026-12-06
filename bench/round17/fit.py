@@ -253,7 +253,7 @@ def step_ja():
 
     D = prepare("ja", "validation")
     par_p = Path("pronunciada/data/length/ja.json")
-    par = json.loads(par_p.read_text())
+    par = json.loads(par_p.read_text(encoding="utf-8"))
     mem_all = set(members("ja", "vowel_length")) | set(members("ja", "gemination"))
     head = {"members": sorted(mem_all)}
     qs = np.r_[0.0005, 0.001, 0.002, 0.005, np.linspace(0.01, 0.99, 99), 0.995, 0.998, 0.999, 0.9995]

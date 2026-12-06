@@ -88,7 +88,7 @@ class LowMel:
         key = f"{ds}-{lang}-{split}"
         if key not in self.sets:
             self.sets[key] = (np.load(LOWMEL / f"{key}.npy", mmap_mode="r"),
-                              json.loads((LOWMEL / f"{key}.json").read_text()))
+                              json.loads((LOWMEL / f"{key}.json").read_text(encoding="utf-8")))
         arr, idx = self.sets[key]
         o, T = idx[u["id"]]
         return np.asarray(arr[o:o + T], dtype=np.float32)

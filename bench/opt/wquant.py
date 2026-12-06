@@ -175,7 +175,7 @@ def stats(n: int | None) -> None:
 
 class Stats:
     def __init__(self):
-        self.meta = json.loads((WQ / "hessians.json").read_text())
+        self.meta = json.loads((WQ / "hessians.json").read_text(encoding="utf-8"))
         self.z = np.load(WQ / "hessians.npz")
 
     def H(self, inp):
@@ -328,7 +328,7 @@ def load_recipe(r: str) -> tuple[str, dict]:
     for alt in (Path(__file__).resolve().parent / "wq_recipes" / f"{r}.json", WQ / "recipes" / f"{r}.json"):
         if not p.exists():
             p = alt
-    d = json.loads(p.read_text())
+    d = json.loads(p.read_text(encoding="utf-8"))
     return d.get("name", p.stem), d
 
 
@@ -595,7 +595,7 @@ def screen(recipes, n: int, out: str | None) -> None:
     R = S._ref(X)
     m = onnx.load(str(S.FP32))
     st = Stats()
-    res = json.loads(Path(out).read_text()) if out and Path(out).exists() else {}
+    res = json.loads(Path(out).read_text(encoding="utf-8")) if out and Path(out).exists() else {}
     for r in recipes:
         name, rec = load_recipe(r)
         t0 = time.time()
@@ -643,7 +643,7 @@ def sweep(labels, n: int, out: str, unit: str = "group", offset: int = 0) -> Non
     units: dict = {}
     for nd, w in matmuls(m):
         units.setdefault(group_of(nd.name) if unit == "group" else nd.name, []).append((nd.name, w))
-    res = json.loads(Path(out).read_text()) if Path(out).exists() else {"n_clips": len(X), "units": {}}
+    res = json.loads(Path(out).read_text(encoding="utf-8")) if Path(out).exists() else {"n_clips": len(X), "units": {}}
     for lab in labels:
         Q = quantise_all(m, {"default": SWEEP[lab]}, st)
         for u, nodes in sorted(units.items()):
@@ -686,7 +686,7 @@ def plan(budget_mb: float, name: str, options=("g4a", "g4a16", "r8"), ref="g4a",
             [WQ / f"sweep_{kind}.json"]
         out = {}
         for f in files:
-            for u, r in json.loads(f.read_text())["units"].items():
+            for u, r in json.loads(f.read_text(encoding="utf-8"))["units"].items():
                 o = out.setdefault(u, {"fp32_bytes": r["fp32_bytes"], "_acc": {}})
                 for lab, v in r.items():
                     if isinstance(v, dict) and "mean_kl" in v:

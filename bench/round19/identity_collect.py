@@ -36,7 +36,7 @@ def jobs(name):
 
         from bench.round19.cv_train import OUT_AUDIO
 
-        sel = json.loads((WORK / "cv_train_select.json").read_text())
+        sel = json.loads((WORK / "cv_train_select.json").read_text(encoding="utf-8"))
         import hashlib
 
         return [(f"cvtr-{c['stem']}", str(OUT_AUDIO / f"{c['stem']}.flac"), c["sentence"],

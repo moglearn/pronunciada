@@ -18,7 +18,7 @@ for lang in sys.argv[1].split(","):
     for setn in ("manifest", "phrases"):
         p = CV / f"{setn}_{cvl}.jsonl"
         if not p.exists(): continue
-        rows = [json.loads(x) for x in p.read_text().splitlines()][:300]
+        rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()][:300]
         a, b, n, ex = collections.Counter(), collections.Counter(), 0, []
         for r in rows:
             try:

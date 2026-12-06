@@ -209,12 +209,12 @@ def _outputs(run: Path) -> dict[str, Path]:
         out[f"dumps/{p.name}"] = p
     lat = c / "cv-real" / "ours" / "latest.json"
     if lat.exists():
-        d = c / "cv-real" / "ours" / json.loads(lat.read_text())["fingerprint"]
+        d = c / "cv-real" / "ours" / json.loads(lat.read_text(encoding="utf-8"))["fingerprint"]
         for p in sorted(d.glob("*.json")):
             if p.name != "_meta.json":
                 out[f"cv/{p.name}"] = p
     for lat in sorted((c / "ompal" / "ours").glob("latest_*.json")):
-        d = c / "ompal" / "ours" / json.loads(lat.read_text())["dir"]
+        d = c / "ompal" / "ours" / json.loads(lat.read_text(encoding="utf-8"))["dir"]
         for p in sorted(d.glob("*.json")):
             if p.name != "_meta.json":
                 out[f"ompal/{p.name}"] = p
@@ -222,7 +222,7 @@ def _outputs(run: Path) -> dict[str, Path]:
 
 
 def _load_any(p: Path):
-    return pickle.loads(p.read_bytes()) if p.suffix == ".pkl" else json.loads(p.read_text())
+    return pickle.loads(p.read_bytes()) if p.suffix == ".pkl" else json.loads(p.read_text(encoding="utf-8"))
 
 
 def identity(base: Path, cand: Path, tables_base: Path, tables_cand: Path, log=print) -> dict:
@@ -241,7 +241,7 @@ def identity(base: Path, cand: Path, tables_base: Path, tables_cand: Path, log=p
         if name not in tb or name not in tc:
             res["tables_differ"][name] = ["missing"]
             continue
-        d = deep_equal(json.loads(tb[name].read_text()), json.loads(tc[name].read_text()), name, limit=3)
+        d = deep_equal(json.loads(tb[name].read_text(encoding="utf-8")), json.loads(tc[name].read_text(encoding="utf-8")), name, limit=3)
         if d:
             res["tables_differ"][name] = d
     res["identical"] = not res["missing"] and not res["differ"] and not res["tables_differ"] and len(ob) > 0
@@ -362,7 +362,7 @@ def check(spec: dict, baseline: Path | None, parallel: int, serial: bool, class_
     from .suite import run_suite, step_times
 
     base = baseline or latest_baseline(spec["precision"])
-    bmeta = json.loads((base / "baseline.json").read_text())
+    bmeta = json.loads((base / "baseline.json").read_text(encoding="utf-8"))
     if bmeta["spec"]["precision"] != spec["precision"]:
         raise SystemExit(f"baseline precision {bmeta['spec']['precision']} != candidate {spec['precision']}")
     tree = materialize(spec["code"])
@@ -441,7 +441,7 @@ def screen(spec: dict, baseline: Path | None, log=print) -> dict:
         ob.update({k: v["on"] for k, v in pickle.loads(p.read_bytes()).items() if k in oc})
     P = paired(recs, oc, ob)
     reasons, moved = [], []
-    rb = {r["key"]: r for r in json.loads((base / "rows.json").read_text()) if r["area"] == "speechocean762"}
+    rb = {r["key"]: r for r in json.loads((base / "rows.json").read_text(encoding="utf-8")) if r["area"] == "speechocean762"}
     rc = {r["key"]: r for r in extract(run / "src" / "results" / "tables") if r["area"] == "speechocean762"}
     for k, b in rb.items():
         c = rc.get(k)
@@ -489,7 +489,7 @@ def tables_vs_rev(run: Path, rev: str, log=print) -> dict:
         T = Path(tmp) / "results" / "tables"
         R = run / "src" / "results" / "tables"
         for name in table_outputs():
-            a, b = json.loads((T / name).read_text()), json.loads((R / name).read_text())
+            a, b = json.loads((T / name).read_text(encoding="utf-8")), json.loads((R / name).read_text(encoding="utf-8"))
             only = sorted(set(a) - set(b)) if isinstance(a, dict) else []
             if isinstance(a, dict):
                 a = {k: v for k, v in a.items() if k in b}

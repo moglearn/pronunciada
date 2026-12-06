@@ -47,13 +47,13 @@ def load_train():
 
     vp = RD.feat_dir("train").parent / "voice_speechocean762_train.json"
     if vp.exists():
-        V = _j.loads(vp.read_text())
+        V = _j.loads(vp.read_text(encoding="utf-8"))
         d["voice"] = np.array([[V[u["id"]][k] for k in ("centroid_med_hz", "centroid_mean_hz", "rolloff85_med_hz")]
                                for u in U])
     d["worst"] = np.stack([worst_k(u["tab_num"], u["tab_names"]) for u in U])
     sd = Path.home() / ".cache" / "pronunciada" / "round19" / "english" / "download" / "scores-detail.json"
     if sd.exists():
-        R = _j.loads(sd.read_text())
+        R = _j.loads(sd.read_text(encoding="utf-8"))
         d["rater_sd"] = np.array([[np.std(R[u["id"].split("-")[1]][h]) for h in HEADS] for u in U])
     return d
 

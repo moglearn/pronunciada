@@ -52,11 +52,11 @@ def main() -> None:
     for lang in LANGS:
         f = T / f"cpp_parity_{lang}.json"
         if f.exists():
-            L.append(row(NAMES[lang], json.loads(f.read_text())))
+            L.append(row(NAMES[lang], json.loads(f.read_text(encoding="utf-8"))))
     for key, name in EXTRA.items():
         f = T / f"cpp_parity_{key}.json"
         if f.exists():
-            L.append(row(name, json.loads(f.read_text())))
+            L.append(row(name, json.loads(f.read_text(encoding="utf-8"))))
     L += ["", "## The five values that were over 1e-4 before 29 November, evening", "",
           "The first full run had one value over the tolerance in five places (table below). The C++ posteriors put "
           "into Python gave the C++ numbers on every one (`scripts/cpp_flip_check.py`), so the difference was in "

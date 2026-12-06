@@ -45,7 +45,7 @@ def main() -> None:
         pa = a_dir / "tables" / pb.name
         if not pa.exists():
             continue
-        A, B = dict(flat(json.loads(pa.read_text()))), dict(flat(json.loads(pb.read_text())))
+        A, B = dict(flat(json.loads(pa.read_text(encoding="utf-8")))), dict(flat(json.loads(pb.read_text(encoding="utf-8"))))
         if A == B:
             continue
         rows = []

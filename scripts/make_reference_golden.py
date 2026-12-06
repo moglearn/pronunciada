@@ -98,7 +98,7 @@ def main(argv=None) -> None:
     d = C.data_dir()
     ru, rw = RC.LevelModel(str(d / f"{uname}.npz")), RC.LevelModel(str(d / "word.npz"))
     uni, word = C.load_level(uname), C.load_level("word")
-    om = json.loads((d / "omission.json").read_text())
+    om = json.loads((d / "omission.json").read_text(encoding="utf-8"))
     for lang in a.langs.split(","):
         g2p, ad, native = get_g2p(lang), Adapter.load(lang), NativeStats.load(lang)
         clips = sorted(practice_clips([lang]), key=lambda c: (c["dur"], c["id"]))[:a.per_lang]

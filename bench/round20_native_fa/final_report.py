@@ -15,7 +15,7 @@ KINDS = ("sub_subtle", "sub_moderate", "sub_gross", "indel", "word_omission")
 
 
 def j(n):
-    return json.loads((ROOT / "tables" / n).read_text())
+    return json.loads((ROOT / "tables" / n).read_text(encoding="utf-8"))
 
 
 def sig(p):

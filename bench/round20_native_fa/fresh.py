@@ -44,7 +44,7 @@ def cv_candidates(lang):
 
     if lang == "de":
         D = patch_german()
-        L = json.loads((D.WORK / "lingolix_speakers.json").read_text())
+        L = json.loads((D.WORK / "lingolix_speakers.json").read_text(encoding="utf-8"))
         bad_spk, bad_clip = set(L["speakers"]), set(L["clips"])
         bad_sent = {D._norm(x["prompt"]) for x in D.lingolix_items()} | {D._norm(x["target"]) for x in D.lingolix_items()}
         durs = {}

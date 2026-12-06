@@ -24,14 +24,14 @@ LANGS = ("en", "de", "es", "it", "pt", "ru")
 
 def main(dry=False):
     init = ROOT / "pronunciada" / "prosody" / "__init__.py"
-    s = init.read_text()
+    s = init.read_text(encoding="utf-8")
     assert s.count('STRESS_MODEL = "stress"\n') == 1, "default already switched?"
     cal = ROOT / "pronunciada" / "data" / "calib" / "prosody"
     plan = []
     for lg in LANGS:
         cur, new = cal / f"{lg}.json", cal / f"{lg}.stress_v3.json"
-        old = json.loads(cur.read_text())
-        nj = json.loads(new.read_text())
+        old = json.loads(cur.read_text(encoding="utf-8"))
+        nj = json.loads(new.read_text(encoding="utf-8"))
         assert nj.get("prosody_model") == "stress_v3" and nj["prosody_model_meta"]["model"] == "stress_v3"
         assert "prosody_model" not in old and old["prosody_model_meta"]["model"] == "stress_multi"
         plan.append((lg, cur, new, old, nj))

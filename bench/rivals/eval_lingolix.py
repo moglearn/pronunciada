@@ -130,7 +130,7 @@ def main(argv=None) -> None:
 
     T = L.tests()
     OP = responses(a.mode)
-    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     res = {"tier1": {}, "tier2": {}}
     for lang in ("en", "fr", "es", "de"):
         if len(OP[f"tier1_{lang}"]) < len(T[f"tier1_{lang}"]):

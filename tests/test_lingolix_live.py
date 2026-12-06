@@ -50,7 +50,7 @@ def _run(todo, transport, root, sleeps=None, key=SECRET, **kw):
 # ── parsing ──
 
 def test_parse_fixture_like_the_benchmark_adapter():
-    raw = json.loads(FIXTURE.read_text())
+    raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
     words = LL.parse_response(raw, "The quick brown fox.", "en")
     assert [w["text"] for w in words] == ["The", "quick", "brown", "fox"]
     assert [w["score"] for w in words] == [0.96, 0.62, 0.0, 0.88]          # accuracy, already 0-1
@@ -75,7 +75,7 @@ def test_parse_fixture_like_the_benchmark_adapter():
     (lambda r: r.__setitem__("model_version", 3), "A6"),
 ])
 def test_unexpected_format_fails_loudly(mutate, assumption):
-    raw = json.loads(FIXTURE.read_text())
+    raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
     mutate(raw)
     with pytest.raises(LL.ResponseFormatError, match=assumption):
         LL.parse_response(raw, "The quick brown fox.", "en")
@@ -173,7 +173,7 @@ def test_client_error_is_a_failure_not_a_retry(tmp_path):
 
 def test_bad_response_stops_and_keeps_the_paid_answer(tmp_path):
     root = tmp_path / "cache"
-    raw = json.loads(FIXTURE.read_text())
+    raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
     raw["words"][0]["accuracy"] = 96
     fake = LL.FakeTransport(script={1: LL.Response(200, {}, json.dumps(raw).encode())})
     st = _run(_todo(_jobs(tmp_path, 2), root), fake, root)
@@ -237,7 +237,7 @@ def test_key_never_in_logs_or_cache(tmp_path, monkeypatch, capsys):
     assert any("runs" in p.parts for p in files) and len(list((tmp_path / "cache").rglob("responses/*/*.json"))) == 2
     for p in files:
         assert SECRET not in p.read_text(encoding="utf-8"), p
-    log = json.loads(next((tmp_path / "cache" / "runs").glob("*.json")).read_text())
+    log = json.loads(next((tmp_path / "cache" / "runs").glob("*.json")).read_text(encoding="utf-8"))
     assert log["counts"]["failed"] == 1 and "[REDACTED]" in log["failures"][0]["error"]
     assert log["git"]["commit"] and log["endpoint"].endswith(LL.ENDPOINT_PATH)
 
@@ -290,8 +290,8 @@ def test_dry_run_contacts_no_remote_host(tmp_path, monkeypatch, capsys):
     assert attempts == []
     assert seen["dry"] and seen["root"] == tmp_path / "cache" / LL.DRY_SUBDIR
     files = list((tmp_path / "cache" / LL.DRY_SUBDIR).rglob("*.json"))
-    assert files and all(SECRET not in p.read_text() for p in files)
-    assert all(json.loads(p.read_text()).get("response", {}).get("model_version", "FAKE-dry-run") == "FAKE-dry-run"
+    assert files and all(SECRET not in p.read_text(encoding="utf-8") for p in files)
+    assert all(json.loads(p.read_text(encoding="utf-8")).get("response", {}).get("model_version", "FAKE-dry-run") == "FAKE-dry-run"
                for p in files if "responses" in p.parts)
     assert not (tmp_path / "cache" / "responses").exists()               # never the real cache
     assert not (tmp_path / "cache" / LL.LEDGER).exists()                 # nor the real ledger
@@ -301,7 +301,7 @@ def test_dry_run_contacts_no_remote_host(tmp_path, monkeypatch, capsys):
                   if p.is_file()) == [LL.DRY_SUBDIR] * len([p for p in (tmp_path / "cache").rglob("*") if p.is_file()])
     jp, mp = LL.output_paths(True, tmp_path / "cache" / LL.DRY_SUBDIR)
     assert LL.ROOT / "results" not in jp.parents and LL.ROOT / "results" not in mp.parents
-    assert LL.BANNER in mp.read_text() and "DRY RUN, FAKE DATA" in capsys.readouterr().err
+    assert LL.BANNER in mp.read_text(encoding="utf-8") and "DRY RUN, FAKE DATA" in capsys.readouterr().err
 
 
 def test_fake_responses_follow_the_documented_format():

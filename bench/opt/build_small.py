@@ -152,7 +152,7 @@ def build(name: str) -> dict:
                             " initializer + DequantizeLinear + fp32 MatMul")
         save(m, d)
     elif name.startswith("mix-"):
-        lay = json.loads((CACHE / "opt" / "sensitivity" / f"{name[4:]}.json").read_text())
+        lay = json.loads((CACHE / "opt" / "sensitivity" / f"{name[4:]}.json").read_text(encoding="utf-8"))
         m = with_outputs(onnx.load(str(src)))
         b8 = set(lay["bits8"])
         all_mm = [n.name for n in m.graph.node if n.op_type == "MatMul" and

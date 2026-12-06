@@ -216,7 +216,7 @@ def candidates():
 def select(res=None):
     """Per candidate: the setting (one for all languages; c: per language) with the best mean
     near AUC among those meeting the native guards in every language."""
-    res = res or json.loads(out_path("candidates").read_text())
+    res = res or json.loads(out_path("candidates").read_text(encoding="utf-8"))
     base = res["base"]
 
     def ok(lang, m):

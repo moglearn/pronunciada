@@ -241,8 +241,8 @@ def build(lang: str, audio_dir: Path | None, show: int = 15) -> dict:
     import numpy as np
 
     full = LANGS[lang]
-    spk_meta = json.loads((base() / "raw" / "speakers.json").read_text())
-    index = json.loads((base() / "raw" / "audio_index.json").read_text())
+    spk_meta = json.loads((base() / "raw" / "speakers.json").read_text(encoding="utf-8"))
+    index = json.loads((base() / "raw" / "audio_index.json").read_text(encoding="utf-8"))
     drops, spk_drops, eligible_n = Counter(), Counter(), {}
     recs, examples = [], []
     out_dir = base() / "items" / lang

@@ -49,7 +49,7 @@ def test_stress_rel_factor():
 
     cal = SR.params("de")
     assert cal is not None and SR.params("it") is None      # English and Spanish have one since 29 Nov 2026
-    pros = json.loads(resources.files("pronunciada").joinpath("data/calib/prosody/de.json").read_text())
+    pros = json.loads(resources.files("pronunciada").joinpath("data/calib/prosody/de.json").read_text(encoding="utf-8"))
     rel = [0.8, 0.7, -10.0, 0.69, 25.0, 4.0]
     hi = SR.factor(cal, pros, [0.95, 0.9], rel, 0.5)
     lo = SR.factor(cal, pros, [0.02, 0.9], rel, 0.5)

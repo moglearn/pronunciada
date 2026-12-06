@@ -33,7 +33,7 @@ def so762() -> None:
     p = T / "rivals_so762.json"
     if not p.exists():
         return
-    J = json.loads(p.read_text())
+    J = json.loads(p.read_text(encoding="utf-8"))
     for mode in ("default", "fast", "student"):
         if mode not in J:
             continue
@@ -54,7 +54,7 @@ def shared() -> None:
         p = T / f"rivals_shared_{mode}.json"
         if not p.exists():
             continue
-        J = json.loads(p.read_text())
+        J = json.loads(p.read_text(encoding="utf-8"))
         print(f"\n### shared tests, OpenPronounce {mode}\n")
         print("| group | test | n | Pronunciada 1.0.2 | OpenPronounce 1.1.0 | difference (P - O) [95 % CI] | p | verdict |")
         print("|---|---|--:|---|---|---|--:|---|")
@@ -68,7 +68,7 @@ def lingolix() -> None:
     p = T / "rivals_lingolix.json"
     if not p.exists():
         return
-    J = json.loads(p.read_text())
+    J = json.loads(p.read_text(encoding="utf-8"))
     for mode in ("default", "fast", "student"):
         if mode not in J:
             continue
@@ -91,7 +91,7 @@ def ondevice() -> None:
     d = T / "ondevice"
     if not d.exists():
         return
-    rows = [json.loads(p.read_text()) for p in sorted(d.glob("*.json"))]
+    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.json"))]
     order = ("pronunciada-fp32", "pronunciada-int8", "openpronounce-default", "openpronounce-fast",
              "openpronounce-student")
     print("\n### on-device (first 200 speechocean762 test clips, CPU)\n")

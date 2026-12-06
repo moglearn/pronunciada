@@ -91,7 +91,7 @@ def _norm(s: str) -> str:
 def cmd_select() -> None:
     from bench.cv_build import nativeness, speaker_half
 
-    L = json.loads((WORK / "lingolix_speakers.json").read_text())
+    L = json.loads((WORK / "lingolix_speakers.json").read_text(encoding="utf-8"))
     bad_spk, bad_clip = set(L["speakers"]), set(L["clips"])
     bad_sent = {_norm(x["prompt"]) for x in lingolix_items()} | {_norm(x["target"]) for x in lingolix_items()}
     durs = {}
@@ -146,7 +146,7 @@ def cmd_fetch() -> None:
     from bench.cv_build import shard_url
     from bench.data.common import resample, write_flac
 
-    sel = json.loads((WORK / "cv_select.json").read_text())
+    sel = json.loads((WORK / "cv_select.json").read_text(encoding="utf-8"))
     todo = {c["stem"] for c in sel if not c["local"] and not (CV_AUDIO / f"{c['stem']}.flac").exists()}
     print("to fetch", len(todo), flush=True)
     if not todo:
@@ -256,7 +256,7 @@ def cmd_vocab(top: int = 40000) -> None:
 
 class Vocab:
     def __init__(self):
-        rows = json.loads((WORK / "vocab.json").read_text())
+        rows = json.loads((WORK / "vocab.json").read_text(encoding="utf-8"))
         self.by_ph: dict[tuple, list] = defaultdict(list)
         self.rows = []
         for w, ph, c in rows:
@@ -435,7 +435,7 @@ def cmd_build() -> None:
     g2p = get_g2p("de")
     vocab = Vocab()
     srcs = []
-    for c in json.loads((WORK / "cv_select.json").read_text()):
+    for c in json.loads((WORK / "cv_select.json").read_text(encoding="utf-8")):
         p = cv_audio(c["stem"])
         if p is None:
             continue

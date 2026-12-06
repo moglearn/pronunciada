@@ -136,7 +136,7 @@ def report():
         p = WORK / f"rows_{lang}.json"
         if not p.exists():
             continue
-        R = [r for r in json.loads(p.read_text()) if all("error" not in r[c] for c in ("off", "on"))]
+        R = [r for r in json.loads(p.read_text(encoding="utf-8")) if all("error" not in r[c] for c in ("off", "on"))]
         row = {"n_said": sum(r["kind"] == "said" for r in R), "n_wrong": sum(r["kind"] == "wrong" for r in R)}
         for c in ("off", "on"):
             s = np.array([r[c]["prob"] for r in R if r["kind"] == "said"])

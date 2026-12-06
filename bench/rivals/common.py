@@ -85,7 +85,7 @@ def cached_ok(system: str, task: dict) -> bool:
     if not p.exists():
         return False
     try:
-        return json.loads(p.read_text()).get("g2p") == task["g2p"]
+        return json.loads(p.read_text(encoding="utf-8")).get("g2p") == task["g2p"]
     except (OSError, ValueError):
         return False
 
@@ -179,7 +179,7 @@ def coverage(system: str) -> dict:
             if not p.exists():
                 c["missing"] += 1
                 continue
-            o = json.loads(p.read_text())
+            o = json.loads(p.read_text(encoding="utf-8"))
             if "error" in o:
                 c["error"] += 1
             else:

@@ -271,7 +271,7 @@ def _cached_ok(t: dict) -> bool:
     if not p.exists():
         return False
     try:
-        return json.loads(p.read_text()).get("g2p") == t["g2p"]
+        return json.loads(p.read_text(encoding="utf-8")).get("g2p") == t["g2p"]
     except (OSError, ValueError):
         return False
 
@@ -310,7 +310,7 @@ def baseline(dataset: str) -> dict:
     d = cache_dir(dataset)
     out = {}
     for p in d.glob("*.json"):
-        o = json.loads(p.read_text())
+        o = json.loads(p.read_text(encoding="utf-8"))
         out[o["id"]] = o
     return out
 
@@ -409,7 +409,7 @@ def _api(tag: str) -> dict:
 
 def _tables(name: str):
     p = ROOT / "results" / "tables" / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def _gop_arr(b: dict | None, key: str, n: int | None = None) -> np.ndarray:
@@ -1103,7 +1103,7 @@ def main(argv=None) -> None:
     ap.add_argument("--workers", type=int, default=3)
     a = ap.parse_args(argv)
     steps = a.steps.split(",")
-    R = json.loads(JSON_OUT.read_text()) if JSON_OUT.exists() else {}
+    R = json.loads(JSON_OUT.read_text(encoding="utf-8")) if JSON_OUT.exists() else {}
     if "run" in steps:
         R["run"] = run(a.workers)
     if "verify" in steps:

@@ -146,7 +146,7 @@ def cmd_fleurs():
             tmp = W / f"rollout_{a}_{b}.json"
             print(f"--- rollout rows {a} -> {b}")
             rollout_fleurs(LANG, "test", str(tmp))
-            res["rollout"][f"{b}-{a}"] = json.loads(tmp.read_text())
+            res["rollout"][f"{b}-{a}"] = json.loads(tmp.read_text(encoding="utf-8"))
     finally:
         CO.load = keep
     for a in ARMS:

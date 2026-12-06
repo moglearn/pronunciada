@@ -52,7 +52,7 @@ def test_dag_order_markers_and_env(tmp_path, monkeypatch):
     monkeypatch.setenv("LINGOLIX_API_KEY", "y")
     spec = {"name": "t", "code": "HEAD", "precision": "int8", "adapter_dir": str(tmp_path)}
     S.run_suite(spec, run, parallel=2, log=lambda *a: None)
-    T = {n: json.loads((run / "src" / "results" / "tables" / f"{n}.json").read_text()) for n in "abc"}
+    T = {n: json.loads((run / "src" / "results" / "tables" / f"{n}.json").read_text(encoding="utf-8")) for n in "abc"}
     assert T["c"]["t"] >= max(T["a"]["t"], T["b"]["t"])
     for n in "abc":
         assert (run / "logs" / f"{n}.done").exists()

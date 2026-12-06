@@ -154,7 +154,7 @@ def cmd_select(model_name="len_r19_model.json") -> None:
     from bench.round19_ja.collect import load
     from bench.round19_ja.unit_eval import fa_at, roc_auc, units_of
 
-    model = json.loads((WORK / model_name).read_text())
+    model = json.loads((WORK / model_name).read_text(encoding="utf-8"))
     dev = load("dev")
     nat = load("devnat")
     P_dev = sound_probs(dev, model)

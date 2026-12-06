@@ -174,7 +174,7 @@ def cmd_fetch(lang: str) -> None:
     from bench.cv_build import n_shards, shard_url
     from bench.data.common import resample, write_flac
 
-    sel = json.loads((work(lang) / "cv_select.json").read_text())
+    sel = json.loads((work(lang) / "cv_select.json").read_text(encoding="utf-8"))
     want = {c["stem"] for v in sel.values() for c in v}
     todo = {s for s in want if not (cv_audio_dir(lang) / f"{s}.flac").exists()}
     print(lang, "to fetch", len(todo), flush=True)
@@ -204,7 +204,7 @@ def cmd_fetch(lang: str) -> None:
 
 
 def cv_rows(lang: str, role: str) -> list[dict]:
-    sel = json.loads((work(lang) / "cv_select.json").read_text())
+    sel = json.loads((work(lang) / "cv_select.json").read_text(encoding="utf-8"))
     out = []
     for c in sel[role]:
         p = cv_audio_dir(lang) / f"{c['stem']}.flac"

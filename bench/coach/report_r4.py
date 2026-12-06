@@ -22,10 +22,10 @@ def pct(x):
 
 
 def main():
-    Hd = json.loads((T / "coaching_r4_heads.json").read_text())
-    G = json.loads((T / "coaching_r4_gates.json").read_text())
-    E = json.loads((T / "coaching_r4_heldout.json").read_text())
-    X = json.loads((T / "coaching_r4_examples.json").read_text())
+    Hd = json.loads((T / "coaching_r4_heads.json").read_text(encoding="utf-8"))
+    G = json.loads((T / "coaching_r4_gates.json").read_text(encoding="utf-8"))
+    E = json.loads((T / "coaching_r4_heldout.json").read_text(encoding="utf-8"))
+    X = json.loads((T / "coaching_r4_examples.json").read_text(encoding="utf-8"))
     o = [MARK, "",
          "**Question.** Most flagged sounds are reported as \"this sound was off\" because naming the exact "
          "replacement is fragile (round 2: 8 % of real English substitutions named). Can small heads on the "

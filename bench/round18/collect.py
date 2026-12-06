@@ -193,7 +193,7 @@ def jobs(name, lang):
         split = "validation" if name == "fleurs-val" else "test"
         recs = clips(lang, split)
         plan = plan_for(lang, split, recs, get_g2p(lang)) if split == "test" else \
-            json.loads((cache_dir(lang) / "plan_250.json").read_text())["plan"]
+            json.loads((cache_dir(lang) / "plan_250.json").read_text(encoding="utf-8"))["plan"]
         swaps = {}
         if split == "validation":
             from bench.calib.bias_grid import dev_swap

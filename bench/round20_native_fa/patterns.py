@@ -54,7 +54,7 @@ def families(lang: str) -> dict:
     from bench.round20_native_fa.taxonomy import share_ci
 
     rows = [json.loads(l) for l in (ROOT / "tables" / f"rows_{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
-    thr = 1 - json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text())["thr_score"]
+    thr = 1 - json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text(encoding="utf-8"))["thr_score"]
     fa = [r for r in rows if not r["label"] and r["err"] >= thr]
     out = {}
     for name, f in FAMILIES.items():
@@ -69,7 +69,7 @@ def families(lang: str) -> dict:
 
 def run(lang: str) -> dict:
     rows = [json.loads(l) for l in (ROOT / "tables" / f"rows_{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
-    tax = json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text())
+    tax = json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text(encoding="utf-8"))
     thr = 1 - tax["thr_score"]
     neg = [r for r in rows if not r["label"]]
     fa = [r for r in neg if r["err"] >= thr]

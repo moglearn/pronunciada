@@ -21,12 +21,12 @@ def pct(x):
 
 
 def main():
-    F = json.loads((T / "coaching_v2_fit.json").read_text())
-    H = json.loads((T / "coaching_v2_heldout.json").read_text())
-    HL = json.loads((T / "coaching_v2_heldout_leaky.json").read_text())
-    L1 = json.loads((T / "coaching_learners.json").read_text())
-    ST = json.loads((T / "coaching_stress.json").read_text()) if (T / "coaching_stress.json").exists() else None
-    M = json.loads(Path("pronunciada/data/coach/model.json").read_text())
+    F = json.loads((T / "coaching_v2_fit.json").read_text(encoding="utf-8"))
+    H = json.loads((T / "coaching_v2_heldout.json").read_text(encoding="utf-8"))
+    HL = json.loads((T / "coaching_v2_heldout_leaky.json").read_text(encoding="utf-8"))
+    L1 = json.loads((T / "coaching_learners.json").read_text(encoding="utf-8"))
+    ST = json.loads((T / "coaching_stress.json").read_text(encoding="utf-8")) if (T / "coaching_stress.json").exists() else None
+    M = json.loads(Path("pronunciada/data/coach/model.json").read_text(encoding="utf-8"))
     o = ["# Coaching feedback and audio-quality gate", "",
          "Design, schema and app guidance: [docs/COACHING.md](../docs/COACHING.md). Round 2 (this "
          "section) replaced the sound / Mandarin-tone operating point of round 1 (below) with one fitted "

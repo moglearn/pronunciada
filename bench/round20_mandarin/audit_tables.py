@@ -17,7 +17,7 @@ def main():
     work, lang, split, out = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
     arms = sys.argv[5:] or ["off", "r19", "new"]
     sub = "contrast_v1_test" if split == "test" else "contrast_v1"
-    R = {a: json.loads((work / f"report_{a}.json").read_text())["languages"][lang] for a in arms}
+    R = {a: json.loads((work / f"report_{a}.json").read_text(encoding="utf-8"))["languages"][lang] for a in arms}
     rows = {}
     for c, v in R[arms[0]]["contrasts"].items():
         for name, d in v.get("directions", {}).items():
@@ -39,7 +39,7 @@ def main():
             sys.argv = argv
             if env is None:
                 os.environ.pop("OUT", None)
-        for r in json.loads(tmp.read_text()):
+        for r in json.loads(tmp.read_text(encoding="utf-8")):
             rows[r["row"]][f"{b}-{a}"] = {"delta": r["delta"], "ci": r["ci"], "p": r["p"], "n_paired": r["n_edits_paired"]}
     for k, r in rows.items():
         print(f"{r['label']:55s} n {r['n']:3d} " + " ".join(f"{a} {r[a]:.3f}" for a in arms) + " | " +

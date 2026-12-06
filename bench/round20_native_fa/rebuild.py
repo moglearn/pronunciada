@@ -134,7 +134,7 @@ def fetch_dev(lang: str) -> None:
     from bench.data.common import resample, write_flac
 
     S = patch_rollout()
-    sel = json.loads((S.work(lang) / "cv_select.json").read_text())
+    sel = json.loads((S.work(lang) / "cv_select.json").read_text(encoding="utf-8"))
     todo = {c["stem"] for c in sel["dev"] if not (S.cv_audio_dir(lang) / f"{c['stem']}.flac").exists()}
     print(lang, "to fetch", len(todo), flush=True)
     try:

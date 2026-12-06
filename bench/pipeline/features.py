@@ -315,14 +315,14 @@ def build(dataset: str, langs: list[str], workers: int, force: bool):
     fd = feat_dir()
     (fd / "parts").mkdir(exist_ok=True)
     cov_path = repo_root() / "results" / "tables" / "alignment_coverage.json"
-    covs_all = json.loads(cov_path.read_text()) if cov_path.exists() else {}
+    covs_all = json.loads(cov_path.read_text(encoding="utf-8")) if cov_path.exists() else {}
     if dataset in EN_DATASETS:
         if "en" not in langs:
             return
         cfg = config("en")
         stamp = fd / f"{dataset}.cfg.json"
         out = fd / f"{dataset}.parquet"
-        if out.exists() and stamp.exists() and json.loads(stamp.read_text()) == cfg and not force:
+        if out.exists() and stamp.exists() and json.loads(stamp.read_text(encoding="utf-8")) == cfg and not force:
             log(f"{dataset}: up to date")
             return
         recs = records(dataset)
@@ -354,7 +354,7 @@ def build(dataset: str, langs: list[str], workers: int, force: bool):
         cfg = config(lang)
         part = fd / "parts" / f"{dataset}-{lang}.parquet"
         stamp = fd / "parts" / f"{dataset}-{lang}.cfg.json"
-        if part.exists() and stamp.exists() and json.loads(stamp.read_text()) == cfg and not force:
+        if part.exists() and stamp.exists() and json.loads(stamp.read_text(encoding="utf-8")) == cfg and not force:
             log(f"{dataset}/{lang}: up to date")
             continue
         recs = records(dataset, split=None if dataset == "fleurs-validation" else split, lang=lang)

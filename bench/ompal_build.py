@@ -177,12 +177,12 @@ def build() -> list[dict]:
     rd = repo_dir()
     if not (rd / "README.md").exists():
         sys.exit(f"{rd} missing; run `python -m bench.ompal_build --clone`")
-    nn = json.loads((rd / "non-native_scores.json").read_text())
-    nat = json.loads((rd / "native_scores.json").read_text())
-    detail = json.loads((rd / "non-native_scores-detail.json").read_text())
+    nn = json.loads((rd / "non-native_scores.json").read_text(encoding="utf-8"))
+    nat = json.loads((rd / "native_scores.json").read_text(encoding="utf-8"))
+    detail = json.loads((rd / "non-native_scores-detail.json").read_text(encoding="utf-8"))
     test_sets: dict[str, list[int]] = {}
     for k in range(1, 6):
-        for uid in json.loads((rd / "test" / f"test_{k}_scores.json").read_text()):
+        for uid in json.loads((rd / "test" / f"test_{k}_scores.json").read_text(encoding="utf-8")):
             test_sets.setdefault(uid, []).append(k)
     master = {**nn, **nat}
     wavs = {p.stem: p for p in (rd / "wav").glob("*/*.wav")}

@@ -85,7 +85,7 @@ def cmd_vocab(lang: str, top: int = 40000) -> None:
 
 class Vocab:
     def __init__(self, lang):
-        rows = json.loads((work(lang) / "vocab.json").read_text())
+        rows = json.loads((work(lang) / "vocab.json").read_text(encoding="utf-8"))
         self.by_ph: dict[tuple, list] = defaultdict(list)
         self.rows = []
         for w, ph, c in rows:

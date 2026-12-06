@@ -140,7 +140,7 @@ def test_golden_vectors_reproduce_exactly(lang):
             got = [(m.predict(_dec(r)) | m.logits(_dec(r))) if key == "sound_model" else m.logits(_dec(r))
                    for r in clip[key]["rows"]]
             assert _near(_enc(got), clip[key]["expected"]), (clip["id"], key)
-        om = json.loads((ROOT / clip["omission"]["file"]).read_text())
+        om = json.loads((ROOT / clip["omission"]["file"]).read_text(encoding="utf-8"))
         got = [RC.present_prob(om, _dec(x)) for x in clip["omission"]["llr_del"]]
         assert _near(got, clip["omission"]["expected"])
         from pronunciada.reference import pipeline as RP
@@ -216,7 +216,7 @@ def test_golden_vectors_match_production(lang):
             for i, exp_row in enumerate(clip[key]["expected"]):
                 for h, v in exp_row.items():
                     assert _same(out[h][i], _dec(v)), (clip["id"], key, h, i)
-        om = json.loads((ROOT / clip["omission"]["file"]).read_text())
+        om = json.loads((ROOT / clip["omission"]["file"]).read_text(encoding="utf-8"))
         prod = [_present_prob(om, np.array(_dec(x))) for x in clip["omission"]["llr_del"]]
         assert _near([float(x) for x in prod], clip["omission"]["expected"])
         # universal sound model + word model on production's own evidence and feature table

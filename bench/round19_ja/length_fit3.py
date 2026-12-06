@@ -76,7 +76,7 @@ def dev(names):
     rows = flat(load("dev"))
     out = {}
     for name in ["shipped"] + list(names):
-        M = None if name == "shipped" else json.loads((WORK / f"len3_{name}.json").read_text())
+        M = None if name == "shipped" else json.loads((WORK / f"len3_{name}.json").read_text(encoding="utf-8"))
         p = np.empty(len(rows))
         for c in ("v", "c"):
             ii = [k for k, x in enumerate(rows) if x[0] == c]

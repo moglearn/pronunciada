@@ -167,7 +167,7 @@ def _pros_cal(lang):
     if selected_model(lang) != default_model(lang):
         pm = d / f"{lang}.{selected_model(lang)}.json"
         pp = pm if pm.exists() else pp
-    return json.loads(pp.read_text()) if pp.exists() else None
+    return json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else None
 
 
 def add_word_channel(pros):

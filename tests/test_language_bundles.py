@@ -29,9 +29,9 @@ def test_bundle_alone_scores_identically(lang, tmp_path):
                        capture_output=True, text=True, timeout=1800, cwd=ROOT,
                        env={**__import__("os").environ, "PYTHONPATH": str(ROOT)})
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-3000:]
-    row = json.loads(table.read_text())["languages"][0]
+    row = json.loads(table.read_text(encoding="utf-8"))["languages"][0]
     assert row["check_identical"] and not row["unlisted_licence"]
-    man = json.loads((tmp_path / "b" / lang / "manifest.json").read_text())
+    man = json.loads((tmp_path / "b" / lang / "manifest.json").read_text(encoding="utf-8"))
     names = [f["file"] for f in man["files"]]
     assert f"adapters/{lang}.npz" in names and "zipa_tokens.txt" in names
     assert not [n for n in names if n.startswith(("lex/", "cjk/"))]

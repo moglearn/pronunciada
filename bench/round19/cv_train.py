@@ -25,8 +25,8 @@ SHARD_ROWS = 40000
 def select():
     from bench.cv_build import nativeness
 
-    L = json.loads((WORK / "lingolix_speakers.json").read_text())
-    bad_spk = set(L["speakers"]) | set(json.loads((CACHE / "speaker_map" / "de.json").read_text()))
+    L = json.loads((WORK / "lingolix_speakers.json").read_text(encoding="utf-8"))
+    bad_spk = set(L["speakers"]) | set(json.loads((CACHE / "speaker_map" / "de.json").read_text(encoding="utf-8")))
     for name in ("dev.tsv", "test.tsv"):
         bad_spk |= {r["client_id"] for r in read_tsv(CV_META / name)}
     bad_clip = set(L["clips"])
@@ -73,7 +73,7 @@ def fetch():
     from bench.cv_build import shard_url
     from bench.data.common import resample, write_flac
 
-    sel = json.loads((WORK / "cv_train_select.json").read_text())
+    sel = json.loads((WORK / "cv_train_select.json").read_text(encoding="utf-8"))
     todo = {c["stem"] for c in sel if not (OUT_AUDIO / f"{c['stem']}.flac").exists()}
     print("to fetch", len(todo), flush=True)
     with requests.get(shard_url("de", "train", 0), stream=True, timeout=120) as r:

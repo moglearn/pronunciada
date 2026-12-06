@@ -32,8 +32,8 @@ def rel_factor(rows, R):
     """The shipped reliability factor (runtime function), per row."""
     from pronunciada import stress_rel as SR
 
-    cal = json.loads(Path("pronunciada/data/calib/stress_rel/de.json").read_text())
-    pros = json.loads(Path("pronunciada/data/calib/prosody/de.json").read_text())
+    cal = json.loads(Path("pronunciada/data/calib/stress_rel/de.json").read_text(encoding="utf-8"))
+    pros = json.loads(Path("pronunciada/data/calib/prosody/de.json").read_text(encoding="utf-8"))
     return np.array([SR.factor(cal, pros, list(r["vals"]), list(x), 0.5) for r, x in zip(rows, R)])
 
 

@@ -87,7 +87,7 @@ def collect():
 
     cache = calib_cache() / "round8_ru" / "silero_votes.json"
     if cache.exists():
-        return json.loads(cache.read_text())
+        return json.loads(cache.read_text(encoding="utf-8"))
     srcs = sentences()
     votes = defaultdict(Counter)
     n = 0

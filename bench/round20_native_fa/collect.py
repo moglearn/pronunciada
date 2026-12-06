@@ -225,7 +225,7 @@ def main(argv=None):
         if any(codes):
             raise SystemExit(f"worker failed: {codes}")
         return
-    only = set(json.loads(Path(a.only).read_text())) if a.only else None
+    only = set(json.loads(Path(a.only).read_text(encoding="utf-8"))) if a.only else None
     for lang in a.lang.split(","):
         run(lang, a.part, a.limit, tag=a.tag, only=only, oracle=a.oracle)
 

@@ -20,18 +20,18 @@ BASE_BYTES = {"fp32": 260_267_872, "int8": 70_677_672}
 
 
 def _load(p: Path):
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def rows() -> list[dict]:
-    spec = json.loads((Path(__file__).with_name("candidates.json")).read_text())
+    spec = json.loads((Path(__file__).with_name("candidates.json")).read_text(encoding="utf-8"))
     R = opt_root() / "results"
     lat, rss = {}, {}
     for p in sorted((REPO / "results" / "tables").glob("opt_profile_cand_*.json")):
-        for x in json.loads(p.read_text())["paired"]:
+        for x in json.loads(p.read_text(encoding="utf-8"))["paired"]:
             lat.setdefault(x["b"], {})[f"{x['lang']} t{x['threads']}"] = x
     for p in sorted((REPO / "results" / "tables").glob("opt_rss_cand_*.json")):
-        d = json.loads(p.read_text())
+        d = json.loads(p.read_text(encoding="utf-8"))
         for x in d["results"]:
             rss.setdefault(x["config"], {})[x["threads"]] = x["after_n_mb"]
     base_rss = rss.get("fp32", {})

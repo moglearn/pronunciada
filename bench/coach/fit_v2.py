@@ -488,7 +488,7 @@ def fit_stress():
     add_word_channel(pros)
     pick, curve, met = pros_curve(pros, "stress", (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9))
     gp = Path("pronunciada/data/coach/gate.json")
-    g = json.loads(gp.read_text())
+    g = json.loads(gp.read_text(encoding="utf-8"))
     g["thresholds"]["stress_min_post"] = pick["bar"]
     g["thresholds"]["stress_confidence"] = round(pick["planted"]["precision"] or 0, 3)
     g["stress_model"] = selected_model("en")

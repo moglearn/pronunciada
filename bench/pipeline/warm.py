@@ -81,7 +81,7 @@ def main():
         rep = report()
         prev = repo_root() / "results" / "tables" / "warm.json"
         if prev.exists():
-            old = json.loads(prev.read_text())
+            old = json.loads(prev.read_text(encoding="utf-8"))
             rep["wall_s"] = old.get("wall_s")
         prev.parent.mkdir(parents=True, exist_ok=True)
         prev.write_text(json.dumps(rep, indent=1))

@@ -317,7 +317,7 @@ def cmd_sources():
     g2p = get_g2p("en")
     lex = g2p.lex
     pack = set(lex)
-    types = json.loads((OUT / "enlex_types.json").read_text())
+    types = json.loads((OUT / "enlex_types.json").read_text(encoding="utf-8"))
     rows = K.word_rows("en", None, fix_labels=True, measure=True)
     thr = K.threshold(rows)
     tok_w, fa_w = Counter(), Counter()

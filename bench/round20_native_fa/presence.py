@@ -21,7 +21,7 @@ def run(lang: str) -> dict:
     rows = [json.loads(l) for l in (ROOT / "tables" / f"rows_{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
     dump = K.dump_rec(lang)
     iw = {(r["item"], r["k"]): r["iw"] for r in K.word_rows(lang)}
-    thr = 1 - json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text())["thr_score"]
+    thr = 1 - json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text(encoding="utf-8"))["thr_score"]
 
     def pres(r):
         rec = dump[r["item"]]

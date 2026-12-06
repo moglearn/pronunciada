@@ -94,7 +94,7 @@ def select(loc: str) -> dict:
 
 
 def fetch(loc: str, workers: int) -> None:
-    sel = json.loads((root() / f"select_{loc}.json").read_text())
+    sel = json.loads((root() / f"select_{loc}.json").read_text(encoding="utf-8"))
     want = defaultdict(set)
     for side in ("nonnative", "native"):
         for r in sel[side]:
@@ -112,7 +112,7 @@ def fetch(loc: str, workers: int) -> None:
 def records(locales) -> None:
     out = []
     for loc in locales:
-        sel = json.loads((root() / f"select_{loc}.json").read_text())
+        sel = json.loads((root() / f"select_{loc}.json").read_text(encoding="utf-8"))
         for side in ("nonnative", "native"):
             for r in sel[side]:
                 p = CB.audio_path(loc, r["stem"])

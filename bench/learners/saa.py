@@ -80,7 +80,7 @@ def num(v):
 def flac_listing(dl: Path) -> dict:
     p = dl / "osf_flac_listing.json"
     if p.exists():
-        return json.loads(p.read_text())
+        return json.loads(p.read_text(encoding="utf-8"))
     import requests
 
     out, url = {}, FLAC_FOLDER + "?page%5Bsize%5D=100"

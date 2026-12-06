@@ -69,7 +69,7 @@ def collect(lang, tag="base", threads=2, n_clips=250):
     recs = choose(lang, n_clips)
     g2p = get_g2p(lang)
     pp = cache_dir(lang) / f"plan_{n_clips}.json"
-    plan = json.loads(pp.read_text()) if pp.exists() else make_plan(lang, recs, g2p)
+    plan = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else make_plan(lang, recs, g2p)
     sc = Scorer(lang, threads=threads)
     if os.environ.get("R16_A"):                  # measured pt nasal coda / it mid vowels
         for attr in ("measured_nasal", "measured_mid"):
@@ -576,7 +576,7 @@ def collect_test(lang, tag, threads=2, n_clips=250):
     g2p = get_g2p(lang)
     pp = work_dir() / f"plan_test_{lang}.json"
     if pp.exists():
-        plan = json.loads(pp.read_text())
+        plan = json.loads(pp.read_text(encoding="utf-8"))
     else:
         plan = make_plan(lang, recs, g2p)
         pp.write_text(json.dumps(plan, ensure_ascii=False))

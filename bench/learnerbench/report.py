@@ -349,7 +349,7 @@ def zipa_sys(recs: list[dict]) -> Sys | None:
         p = d / f"{r['id'].replace('/', '_')}.json"
         if not p.exists():
             continue
-        o = json.loads(p.read_text())
+        o = json.loads(p.read_text(encoding="utf-8"))
         if "error" in o:
             failed[r["labels"]["corpus"]] += 1
             sent[r["id"]] = FLOOR
@@ -505,7 +505,7 @@ def lingolix_sys(recs_by_corpus: dict) -> tuple[Sys, dict]:
     hp = work().parent / "third_party" / "lingolix_learner_live" / "per_item.jsonl"
     if hp.exists():
         n = 0
-        for line in hp.read_text().splitlines():
+        for line in hp.read_text(encoding="utf-8").splitlines():
             o = json.loads(line)
             sent[o["id"]] = None if o.get("sentence_score") is None else float(o["sentence_score"])
             n += 1
@@ -1254,7 +1254,7 @@ def main(argv=None) -> dict:
     S, prov = collect_systems(recs_by)
     order = list(S)
     TABLES.mkdir(parents=True, exist_ok=True)
-    (TABLES / "learner_benchmark_systems.json").write_text((Path(__file__).parent / "systems.json").read_text())
+    (TABLES / "learner_benchmark_systems.json").write_text((Path(__file__).parent / "systems.json").read_text(encoding="utf-8"))
     groups = set((a.only or "so762,errdet,ompal,suite,summary").split(","))
     rows = []
     vend = "chivox" if "chivox" in groups else "toneperfect" if "toneperfect" in groups else None

@@ -150,7 +150,7 @@ def posterr(specs, n, out) -> None:
     res = {"kind": "opt_posterr", "date": time.strftime("%Y-%m-%d %H:%M"), "n_clips": len(X), "results": {}}
     p = Path(out) if out else None
     if p and p.exists():
-        res = json.loads(p.read_text())
+        res = json.loads(p.read_text(encoding="utf-8"))
     for s in specs:
         name, path = s.split("=", 1)
         t0 = time.time()
@@ -220,7 +220,7 @@ def layouts() -> None:
     A = every MatMul of encoder stack 3 at 4 bits (the stack with the lowest KL per MB);
     B / C = groups at 4 bits in increasing order of mean KL per fp32 weight byte until 150 / 200 MB of
     fp32 weights are covered; everything else at 8 bits. Written to sensitivity/<A|B|C>.json."""
-    G = json.loads((SENS / "layers.json").read_text())["groups"]
+    G = json.loads((SENS / "layers.json").read_text(encoding="utf-8"))["groups"]
     rank = sorted(G, key=lambda g: G[g]["mean_kl"] / G[g]["fp32_bytes"])
     all_nodes = [n for g in G.values() for n in g["nodes"]]
 

@@ -30,7 +30,7 @@ def calib_dir_all() -> str:
     if d.exists():
         shutil.rmtree(d)
     shutil.copytree(ship_dir(), d, ignore=shutil.ignore_patterns("__pycache__"))
-    c = json.loads((d / "config.json").read_text())
+    c = json.loads((d / "config.json").read_text(encoding="utf-8"))
     c["word_score_model"] = {lg: "word_reg_r6" for lg in LANGS}
     (d / "config.json").write_text(json.dumps(c, indent=1))
     return str(d)
@@ -89,7 +89,7 @@ def main():
     save_json("round6_native_word.json", out)
     if a.write_config:
         p = ship_dir() / "config.json"
-        cfg = json.loads(p.read_text())
+        cfg = json.loads(p.read_text(encoding="utf-8"))
         cfg["word_score_model"] = {lg: "word_reg_r6" for lg, r in out["langs"].items() if r["adopt"]}
         cfg["word_score_model_note"] = (
             "round 6: reported 0-10 word score with word-pooled ZIPA stack-1 activations "

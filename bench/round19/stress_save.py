@@ -23,7 +23,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shift", type=float, default=1.0)
     a = ap.parse_args()
-    fit = json.loads((WORK / "stress_fit.json").read_text())["rel"]
+    fit = json.loads((WORK / "stress_fit.json").read_text(encoding="utf-8"))["rel"]
     rows = pickle.loads((WORK / "stress_rows.pkl").read_bytes())
     rows = [r for r in rows if (r["ref"] == "clean" or r["wrong"]) and r["fold"] == "fit"]
     R = np.array([[r["voiced_share"], r["voicing"], r["energy_db"], np.log(max(1, r["n_syl"])),

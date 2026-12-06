@@ -18,7 +18,7 @@ FILE = Path(__file__).resolve().parent / "candidates.json"
 
 
 def spec(name: str, code: str) -> dict:
-    d = json.loads(FILE.read_text())[name]
+    d = json.loads(FILE.read_text(encoding="utf-8"))[name]
     from .common import PRECISION_FILES, default_backbone
 
     # {M}/<download> = the plain downloaded file of that precision (restored from the cache's one file)

@@ -333,7 +333,7 @@ def refit_bias(adapter: str | None, vmin: float | None, workers: int, write: boo
     print(f"ru median {med:.4f} bias {b:+.6f} ({len(res)} utts, {len(zl)} sounds) {acc}", flush=True)
     if write:
         cfgp = ship_dir() / "config.json"
-        cfg = json.loads(cfgp.read_text())
+        cfg = json.loads(cfgp.read_text(encoding="utf-8"))
         cfg["bias"][LANG] = round(b, 6)
         cfgp.write_text(json.dumps(cfg, indent=1))
         tab["by_lang"][LANG] = {"utts": len(res), "sounds": int(len(zl)), "median_logit_s05": med, "bias": b,
@@ -354,7 +354,7 @@ def cv_ru(workers: int = 3):
     before, fp = E.ours_scores(recs)
     p = work_dir() / f"cv_ru_{E.fingerprint()}.json"
     if p.exists():
-        after = json.loads(p.read_text())
+        after = json.loads(p.read_text(encoding="utf-8"))
     else:
         clips = E.unique_clips(recs)
         with ProcessPoolExecutor(workers, initializer=E._init, initargs=("ru",)) as ex:
@@ -376,7 +376,7 @@ def cv_ru(workers: int = 3):
 
 
 def table(tags):
-    rows = [json.loads((work_dir() / f"summary_{t}.json").read_text()) for t in tags]
+    rows = [json.loads((work_dir() / f"summary_{t}.json").read_text(encoding="utf-8")) for t in tags]
     keys = ["near_n", "near_auc", "near_gt09", "near_median", "near_hit5", "near_right_word", "far_auc",
             "far_hit5", "native_words_s05", "native_sounds_s05", "native_fa60", "sound_auc", "word_auc",
             "stress_auc"]

@@ -84,7 +84,7 @@ def main(write=False):
     Path("results/tables/round19_ko3_raise.json").write_text(json.dumps({"variants": res, "chosen": best}, indent=1, default=float))
     if write:
         p = Path("pronunciada/data/calib/ko_identity_word.json")
-        par = json.loads(p.read_text())
+        par = json.loads(p.read_text(encoding="utf-8"))
         par["cap_up"] = best["cap"]
         par["raise_gate"] = best["gate"]
         p.write_text(json.dumps(par, indent=1, ensure_ascii=False))

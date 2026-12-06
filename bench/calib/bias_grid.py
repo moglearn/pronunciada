@@ -354,7 +354,7 @@ def select(lang, tag, base_tag, write_dir=None):
     R0 = load_run(lang, base_tag)
     b_ship = round(float(config()["bias"].get(lang, 0.0)), 6)
     pp = ship_dir() / "prosody" / f"{lang}.json"
-    cal0 = json.loads(pp.read_text()) if pp.exists() else None
+    cal0 = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else None
     if cal0 and cal0.get("experimental"):
         cal0 = None
     base = metrics(lang, R0["data"], b_ship, cal0)

@@ -21,10 +21,10 @@ def pct(x):
 
 
 def main():
-    G = json.loads((T / "coaching_gate.json").read_text())
-    L = json.loads((T / "coaching_learners.json").read_text()) if (T / "coaching_learners.json").exists() else None
-    AU = json.loads((T / "audio_gate.json").read_text()) if (T / "audio_gate.json").exists() else None
-    ID = json.loads((T / "coaching_identity.json").read_text()) if (T / "coaching_identity.json").exists() else None
+    G = json.loads((T / "coaching_gate.json").read_text(encoding="utf-8"))
+    L = json.loads((T / "coaching_learners.json").read_text(encoding="utf-8")) if (T / "coaching_learners.json").exists() else None
+    AU = json.loads((T / "audio_gate.json").read_text(encoding="utf-8")) if (T / "audio_gate.json").exists() else None
+    ID = json.loads((T / "coaching_identity.json").read_text(encoding="utf-8")) if (T / "coaching_identity.json").exists() else None
     th = G["thresholds"]
     o = ["# Coaching feedback and audio-quality gate", "",
          "Design and schema: [docs/COACHING.md](../docs/COACHING.md). Code: `pronunciada/coach.py`, "

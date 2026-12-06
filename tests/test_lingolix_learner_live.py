@@ -99,7 +99,7 @@ def test_nothing_sent_without_yes_and_cap(tmp_path, monkeypatch):
 
 
 def test_sentence_score_rule():
-    raw = json.loads(FIXTURE.read_text())
+    raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
     it = C.Item("heroico", "x", "s", Path("x"), raw["text"], "en")
     v = LX.view({"body": json.dumps(raw), "received_utc": "t"}, it)
     assert v["sentence"] == {"total": 71.0, "source": "overall"}
@@ -114,7 +114,7 @@ def test_per_item_file_and_no_credential_anywhere(tmp_path, capsys):
     _run(items, root, LX.fake_transport())
     A = C.collect_answers(LX, items, root)
     LX.after_report(A, root)
-    rows = [json.loads(x) for x in LX.per_item_path(root).read_text().splitlines()]
+    rows = [json.loads(x) for x in LX.per_item_path(root).read_text(encoding="utf-8").splitlines()]
     assert [r["id"] for r in rows] == sorted(i.id for i in items)
     assert set(rows[0]) == {"id", "speaker", "sentence_score", "sentence_score_source", "words", "model_version",
                             "received_utc"}

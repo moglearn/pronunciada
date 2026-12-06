@@ -35,8 +35,8 @@ def _jsonl(p: Path) -> dict:
 
 
 def tally(main_dir: Path, rc_dir: Path) -> dict:
-    A = json.loads((main_dir / "tables" / "scoreboard_tally.json").read_text())
-    B = json.loads((rc_dir / "tables" / "scoreboard_tally.json").read_text())
+    A = json.loads((main_dir / "tables" / "scoreboard_tally.json").read_text(encoding="utf-8"))
+    B = json.loads((rc_dir / "tables" / "scoreboard_tally.json").read_text(encoding="utf-8"))
     assert len(A) == len(B) == 84, (len(A), len(B))
     rows = []
     for a, b in zip(A, B):
@@ -98,8 +98,8 @@ def lingolix(main_ans: Path, rc_ans: Path) -> dict:
 
 
 def tier2x(main_dir: Path, rc_dir: Path) -> dict:
-    A = json.loads((main_dir / "tables" / "lingolix_live.json").read_text())
-    B = json.loads((rc_dir / "tables" / "lingolix_live.json").read_text())
+    A = json.loads((main_dir / "tables" / "lingolix_live.json").read_text(encoding="utf-8"))
+    B = json.loads((rc_dir / "tables" / "lingolix_live.json").read_text(encoding="utf-8"))
     out = {}
     for row in ("a", "b"):
         for k in ("pcc_utterance", "pcc_word"):

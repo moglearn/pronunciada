@@ -305,7 +305,7 @@ def parse_cached(dataset: str, split: str | None) -> Path:
             p = d / f"{r['id']}.json"
             if not p.exists():
                 continue
-            raw = json.loads(p.read_text())
+            raw = json.loads(p.read_text(encoding="utf-8"))
             fl = flatten(raw["response"], manifest_words(r))
             f.write(json.dumps({"id": r["id"], "locale": raw["locale"], **fl}, ensure_ascii=False) + "\n")
             n += 1

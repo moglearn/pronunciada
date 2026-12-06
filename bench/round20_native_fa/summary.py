@@ -11,7 +11,7 @@ from bench.round20_native_fa.rebuild import ROOT
 
 
 def load(lang):
-    return json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text())
+    return json.loads((ROOT / "tables" / f"taxonomy_{lang}.json").read_text(encoding="utf-8"))
 
 
 def main(argv=None):

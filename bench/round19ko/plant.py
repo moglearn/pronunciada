@@ -235,8 +235,8 @@ def sources():
     for r in records("fleurs-validation", lang="ko"):
         out.append({"src": "fleurs-val", "id": r["id"], "audio": r["audio"], "prompt": r["text"],
                     "speaker": f"fleurs-sent-{r['labels']['fleurs_id']}", "dur": r["dur"]})
-    pool = json.loads((work() / "cv_pool.json").read_text())["pool"]
-    stats = json.loads((work() / "cv_audio_stats.json").read_text())
+    pool = json.loads((work() / "cv_pool.json").read_text(encoding="utf-8"))["pool"]
+    stats = json.loads((work() / "cv_audio_stats.json").read_text(encoding="utf-8"))
     for p in pool:
         st = stats.get(p["stem"], {})
         if "error" in st or st.get("active_s", 0) < 0.3:

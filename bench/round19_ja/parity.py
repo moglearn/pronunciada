@@ -21,7 +21,7 @@ def main(argv=None):
     ap.add_argument("--tag", default="trees")
     ap.add_argument("-n", type=int, default=60)
     a = ap.parse_args(argv)
-    M = json.loads((WORK / f"wordcal_{a.tag}.json").read_text())
+    M = json.loads((WORK / f"wordcal_{a.tag}.json").read_text(encoding="utf-8"))
     dump = {json.loads(x)["id"]: json.loads(x) for x in open(a.dump, encoding="utf-8")}
     diffs = []
     for it in load("dev")[:a.n]:

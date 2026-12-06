@@ -27,7 +27,7 @@ TALLY: list[dict] = []
 
 def load(name):
     p = T / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def f3(x):

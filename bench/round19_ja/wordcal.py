@@ -174,7 +174,7 @@ def evaluate(kind: str) -> None:
     from bench.round19_ja.length_fit import native_word_rates
     from bench.round19_ja.unit_eval import paired, summary, units_of
 
-    M = json.loads((WORK / f"wordcal_{kind}.json").read_text())
+    M = json.loads((WORK / f"wordcal_{kind}.json").read_text(encoding="utf-8"))
     for which in ("dev",):
         items = load(which)
         nat = load("devnat")

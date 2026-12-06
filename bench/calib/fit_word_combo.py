@@ -92,7 +92,7 @@ def fleurs_rows():
     from pronunciada.calibrate import data_dir
 
     rows, meta = FP.cached_collect("zh", 200)
-    par = json.loads((data_dir() / "prosody" / "zh.json").read_text())
+    par = json.loads((data_dir() / "prosody" / "zh.json").read_text(encoding="utf-8"))
     assert par["prosody_model_meta"]["model"] == meta["model"], "zh.json is not fitted for this tone model"
     F = FP._feats(rows)
     pp = {s: FP._pp(par, F, s) for s in (0.0, 0.5, 1.0)}
@@ -253,7 +253,7 @@ def main():
         from pronunciada.calibrate import data_dir
 
         p = data_dir() / "word_combo.json"
-        cfg = json.loads(p.read_text()) if p.exists() else {}
+        cfg = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
         cfg["zh"] = {"kind": kind, "coef": coef.tolist(), "clip": CLIP, "tone_model": F["model"],
                      "features": "[1, logit sounds_prob(s), logit P_tone(s)" + (", logit x logit / clip]" if kind == "inter" else "]"),
                      "fit_on": "OMPAL DEV (28 learners) + FLEURS-zh validation (200 clips, fit_prosody rows)",

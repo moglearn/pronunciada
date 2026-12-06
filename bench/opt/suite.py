@@ -105,7 +105,7 @@ def prepare(spec: dict, run: Path) -> dict:
     run.mkdir(parents=True, exist_ok=True)
     meta_p = run / "run.json"
     if meta_p.exists():
-        meta = json.loads(meta_p.read_text())
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
         if meta["spec"] != spec:
             raise SystemExit(f"{run} holds a run of another configuration: {meta['spec']}")
         return meta
@@ -228,7 +228,7 @@ def step_times(run: Path) -> dict:
     p = run / "logs" / "steps.tsv"
     out = {}
     if p.exists():
-        for line in p.read_text().splitlines():
+        for line in p.read_text(encoding="utf-8").splitlines():
             name, rc, dt, start, load = line.split("\t")
             if rc == "0":
                 out[name] = {"s": int(dt), "start": start, "load_after": float(load)}

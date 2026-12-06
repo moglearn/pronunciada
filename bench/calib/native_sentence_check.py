@@ -32,7 +32,7 @@ def calib_dir_all_r5() -> str:
     if d.exists():
         shutil.rmtree(d)
     shutil.copytree(ship_dir(), d, ignore=shutil.ignore_patterns("__pycache__"))
-    c = json.loads((d / "config.json").read_text())
+    c = json.loads((d / "config.json").read_text(encoding="utf-8"))
     c.pop("sentence_model", None)
     (d / "config.json").write_text(json.dumps(c, indent=1))
     return str(d)
@@ -110,7 +110,7 @@ def main():
     save_json("round5_native.json", out)
     if a.write_config:
         p = ship_dir() / "config.json"
-        cfg = json.loads(p.read_text())
+        cfg = json.loads(p.read_text(encoding="utf-8"))
         if keep:
             cfg["sentence_model"] = {lg: "sentence_r4" for lg in keep}
         else:

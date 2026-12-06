@@ -56,7 +56,7 @@ def cmd_collect():
         return r
 
     CA.SPLIT = "validation"
-    plan = json.loads((CA.cache_dir(LANG) / "plan_250.json").read_text())
+    plan = json.loads((CA.cache_dir(LANG) / "plan_250.json").read_text(encoding="utf-8"))
     recs = CA.choose(LANG, 250)
     g2p = get_g2p(LANG)
     sc = Scorer(LANG, threads=2)

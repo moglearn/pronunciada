@@ -31,7 +31,7 @@ def save(name, obj):
 
 def load_json(name):
     p = tables_dir() / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 # ----------------------------------------------------------------------------- Part 2 English check
@@ -408,7 +408,7 @@ def report(langs):
         "speechocean762 / l2arctic / epadb test) was used for fitting, selection or any number below.\n")
     notes = tables_dir() / "notes_phase2.md"
     if notes.exists():
-        add(notes.read_text())
+        add(notes.read_text(encoding="utf-8"))
     w = load_json("warm.json")
     if w:
         add("## 1. Posterior cache\n")

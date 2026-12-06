@@ -53,7 +53,7 @@ def table(rows):
 
 
 def shipped_pp(F, s=0.5):
-    cal = json.loads(CAL.read_text())
+    cal = json.loads(CAL.read_text(encoding="utf-8"))
     b = cal["coef"]
     z = b[0] + b[1] * F[:, 0] + b[2] * F[:, 1] + b[3] * F[:, 2]
     zl, zs = z + cal["c_len"], np.minimum(z + cal["c_str"], z + cal["c_len"])

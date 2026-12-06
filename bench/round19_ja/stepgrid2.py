@@ -138,7 +138,7 @@ def compare():
     P = json.loads(open(Path_ws()).read())
     D = load("dev")
     EV = {id(w): word_ev(w, P) for r in D for w in r["words"]}
-    fin = json.loads((WORK / "stepgrid2.json").read_text())["final"]
+    fin = json.loads((WORK / "stepgrid2.json").read_text(encoding="utf-8"))["final"]
     A = units_of(apply(D, dict(P["cfg"]), P, EV), prob_fn=lambda w: w["base"])
     B = units_of(apply(D, fin, P, EV), prob_fn=lambda w: w["base"])
     print("paired (extended - candidate 2):", json.dumps(paired(A, B, 2000)))

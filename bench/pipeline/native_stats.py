@@ -80,7 +80,7 @@ def native_rows(lang, var_on, workers, force=False):
 
         import hashlib
 
-        v = json.dumps(json.loads(table_path(lang).read_text())["variants"], sort_keys=True)
+        v = json.dumps(json.loads(table_path(lang).read_text(encoding="utf-8"))["variants"], sort_keys=True)
         tag += "-" + hashlib.sha256(v.encode()).hexdigest()[:8]
     p = pipe_dir("native", lang) / f"train-{tag}.parquet"
     if p.exists() and not force:
@@ -174,7 +174,7 @@ def run_lang(lang, workers=6, force=False, eval_variants=False):
     dst = table_path(lang)
     out = repo_root() / "results" / "tables" / f"native_{lang}.json"
     if out.exists() and dst.exists() and not force:
-        old = json.loads(out.read_text())
+        old = json.loads(out.read_text(encoding="utf-8"))
         if old["meta"].get("g2p_version") == g2p_version(lang) and old["meta"].get("adapter") == adapter_tag(lang):
             log(f"[{lang}] native stats up to date")
             return old

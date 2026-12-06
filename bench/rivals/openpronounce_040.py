@@ -149,7 +149,7 @@ def import_so762() -> int:
     n = 0
     with open(raw_path("speechocean762"), "w", encoding="utf-8") as f:
         for p in sorted(src.glob("*.json")):
-            d = json.loads(p.read_text())
+            d = json.loads(p.read_text(encoding="utf-8"))
             t = tasks.get(d["id"])
             if t is None:
                 continue

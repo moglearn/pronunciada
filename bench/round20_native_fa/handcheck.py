@@ -91,7 +91,7 @@ def show(lang: str, n: int) -> None:
 
 
 def agree(lang: str) -> dict:
-    labels = json.loads((ROOT / "hand" / f"handlabels_{lang}.json").read_text())
+    labels = json.loads((ROOT / "hand" / f"handlabels_{lang}.json").read_text(encoding="utf-8"))
     s = sample(lang, len(labels))
     pairs = [(r["_bucket_FA"], labels[str(j)]) for j, r in enumerate(s) if str(j) in labels]
     n = len(pairs)

@@ -131,7 +131,7 @@ def jobs(name, per_lang=200):
 
         for lang in LANGS:
             recs = choose(lang, 250)
-            plan = json.loads((cache_dir(lang) / "plan_250.json").read_text())["plan"]
+            plan = json.loads((cache_dir(lang) / "plan_250.json").read_text(encoding="utf-8"))["plan"]
             by = {int(r["audio"].split(":")[2]): r for r in recs}
             paths = {r["audio"].split(":")[1] for r in recs}
             for path in sorted(paths):

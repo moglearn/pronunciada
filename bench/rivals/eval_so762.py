@@ -62,7 +62,7 @@ def collect(system: str) -> dict:
     for rec in load("speechocean762", split="test"):
         o = api[rec["id"]]
         p = d / f"{rec['id']}.json"
-        b = json.loads(p.read_text()) if p.exists() else {"error": "missing"}
+        b = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"error": "missing"}
         ok = "error" not in b
         cnt["op_scored" if ok else "op_failed"] += 1
         ref = build_ref("en", rec["text"])
@@ -177,7 +177,7 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     from bench.rivals.convert import SYSTEM
 
-    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     out["protocol"] = __doc__.split("\n\n", 1)[1]
     for mode in a.modes.split(","):
         out[mode] = evaluate(SYSTEM[mode])

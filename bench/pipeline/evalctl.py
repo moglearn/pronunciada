@@ -43,7 +43,7 @@ def _patch_phone_distance_save():
         self.path.parent.mkdir(parents=True, exist_ok=True)
         merged = {}
         try:
-            merged = _json.loads(self.path.read_text())
+            merged = _json.loads(self.path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             pass
         merged.update(self.table)

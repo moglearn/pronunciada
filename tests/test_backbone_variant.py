@@ -71,7 +71,7 @@ def test_every_output_set_maps_to_one_file(monkeypatch, tmp_path):
     assert calls[1:] == [list(A.ALL_LAYER_OUTPUTS.values())]       # built once, with every output
     # one model-sized file remains: the download is gone, the sidecar records both files
     assert sorted(os.listdir(d)) == sorted(["tokens.txt", UNION, UNION + ".json"])
-    meta = json.loads((d / (UNION + ".json")).read_text())
+    meta = json.loads((d / (UNION + ".json")).read_text(encoding="utf-8"))
     assert meta["source_size"] == 1 and meta["size"] == 2
     assert meta["source_sha256"] == hashlib.sha256(b"x").hexdigest()
     # not downloaded again while the variant is valid; a broken variant falls back to the download

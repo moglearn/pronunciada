@@ -14,7 +14,7 @@ from pathlib import Path
 
 
 def main() -> None:
-    rc = json.loads(Path(sys.argv[1]).read_text())
+    rc = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     keep = [x for x in sys.argv[2].split(",") if x]
     from bench.calib.common import load_json, save_json
 

@@ -107,9 +107,9 @@ def so762() -> dict:
     from bench.round20_native_fa import core as K
 
     d = ROOT / "so762cv" / "tables"
-    seq = json.loads((d / "round19_english_cv_seq.json").read_text())["t_ens3"]["mean"]
-    blend = json.loads((d / "round19_english_cv_blend.json").read_text())
-    lev = json.loads((d / "round19_english_cv_level.json").read_text())["t_ens3"]["mean"]
+    seq = json.loads((d / "round19_english_cv_seq.json").read_text(encoding="utf-8"))["t_ens3"]["mean"]
+    blend = json.loads((d / "round19_english_cv_blend.json").read_text(encoding="utf-8"))
+    lev = json.loads((d / "round19_english_cv_level.json").read_text(encoding="utf-8"))["t_ens3"]["mean"]
     out = {"note": "5-fold speaker-grouped CV on speechocean762 TRAIN, 3 seeds, children and others dealt separately"
                    " (bench/round19/data.folds); the shipped blends: sentence 0.35 x sequence head + 0.65 x trees,"
                    " sound 0.3, word 0.4",

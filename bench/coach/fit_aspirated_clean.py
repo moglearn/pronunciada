@@ -108,7 +108,7 @@ def caps():
     from bench.round17 import fit as R
 
     cfg_p = Path("pronunciada/data/coach/contrast_heads.json")
-    cfg = json.loads(cfg_p.read_text())
+    cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
     clean = AH.AttrHeads.load(OUT)
     full = AH.AttrHeads.load("pronunciada/data/coach/attr_heads.npz")
     rep = {"langs": {}}

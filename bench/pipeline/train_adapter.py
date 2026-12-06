@@ -269,7 +269,7 @@ def run_lang(lang: str, kinds=KINDS, force=False, workers=6):
     cand_dir = pipe_dir("adapters", lang)
     ver = g2p_version(lang)
     if out_json.exists() and not force:
-        old = json.loads(out_json.read_text())
+        old = json.loads(out_json.read_text(encoding="utf-8"))
         if old.get("g2p_version") == ver and old.get("hp") == HP and set(old["table"]) == {"raw", *kinds}:
             log(f"[{lang}] adapter selection up to date (g2p {ver}): {old['choice']}")
             return old
@@ -283,7 +283,7 @@ def run_lang(lang: str, kinds=KINDS, force=False, workers=6):
         p = cand_dir / f"{kind}-{ver}.npz"
         hp_ = cand_dir / f"{kind}-{ver}.json"
         if p.exists() and hp_.exists() and not force:
-            hist[kind] = json.loads(hp_.read_text())
+            hist[kind] = json.loads(hp_.read_text(encoding="utf-8"))
         else:
             net, h, best = train_one(kind, train, val)
             np.savez(p, **export(net))

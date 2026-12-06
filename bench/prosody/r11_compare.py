@@ -124,7 +124,7 @@ def cv(fp_old, fp_new):
         for r in EC.unique_clips(recs):
             p = root / fp / f"{r['id']}.json"
             if p.exists():
-                out[r["id"]] = json.loads(p.read_text())
+                out[r["id"]] = json.loads(p.read_text(encoding="utf-8"))
         return out
 
     O, N = load(fp_old), load(fp_new)

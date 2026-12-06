@@ -128,7 +128,7 @@ def main(argv=None) -> None:
     s = sp.add_parser("show")
     s.add_argument("src", nargs="+")
     a = ap.parse_args(argv)
-    text = "\n\n".join(render(json.loads(Path(p).read_text())) for p in (a.src if a.cmd == "show" else a.src))
+    text = "\n\n".join(render(json.loads(Path(p).read_text(encoding="utf-8"))) for p in (a.src if a.cmd == "show" else a.src))
     if a.cmd == "show":
         print(text)
     else:

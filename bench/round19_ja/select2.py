@@ -64,7 +64,7 @@ def length_probs(it, name):
         inp = dict(it["inp"], lpa=it["lpa"].astype(np.float32), fb=it["fb"].astype(np.float32),
                    slot_se=it["slot_se"].astype(np.int64))
         return L.score(it["ref"], inp, par, head_s=it.get("hs"))["prob"]
-    M = json.loads((WORK / f"len2_{name}.json").read_text())
+    M = json.loads((WORK / f"len2_{name}.json").read_text(encoding="utf-8"))
     idx, cls, rows, lab = rows_of(it)
     pr = [None] * len(it["ref"].phones)
     for c in ("v", "c"):
@@ -210,7 +210,7 @@ def round18_baseline():
 
 def grid(name: str) -> None:
     D = pickle.loads((WORK / f"sel2_{name}.pkl").read_bytes())
-    mc = json.loads((WORK / "sel2_match.json").read_text())
+    mc = json.loads((WORK / "sel2_match.json").read_text(encoding="utf-8"))
     b18 = round18_baseline()
     print("round18", json.dumps(b18), flush=True)
     nat_words = [w for r in D["devnat"] for w in r["words"]]

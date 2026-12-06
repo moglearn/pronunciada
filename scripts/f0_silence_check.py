@@ -36,7 +36,7 @@ def pick_clips(lang: str, n: int = 60) -> list[dict]:
 
     recs = sorted(load("fleurs", split="train", lang=lang), key=lambda r: r["id"])
     by_id = {r["id"]: r for r in recs}
-    practice = json.loads((ROOT / "bench/opt/clips.json").read_text())["practice"]["ids"][lang]
+    practice = json.loads((ROOT / "bench/opt/clips.json").read_text(encoding="utf-8"))["practice"]["ids"][lang]
     out = [by_id[i] for i in practice if i in by_id]
     rest = [r for r in recs if r["id"] not in set(practice)]
     order = np.random.default_rng(20261129 + LANGS.index(lang)).permutation(len(rest))
@@ -135,7 +135,7 @@ def parity(a) -> None:
     from pronunciada.scorer import Scorer
 
     path = OUT / "parity.json"
-    rows = json.loads(path.read_text()) if path.exists() else {}
+    rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     for lang in a.langs:
         sc_f, sc_d = Scorer(lang), Scorer(lang)      # one each: their own caches of posteriors
         per = []

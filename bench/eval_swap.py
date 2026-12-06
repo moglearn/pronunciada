@@ -112,7 +112,7 @@ def run_azure(split: str = "test", lang: str | None = None, limit: int | None = 
     lock = out / ".run.lock"
     if lock.exists():
         try:
-            pid = int(lock.read_text().strip())
+            pid = int(lock.read_text(encoding="utf-8").strip())
             os.kill(pid, 0)
             sys.exit(f"another run (pid {pid}) is active on {out}; not starting a second one")
         except (ValueError, ProcessLookupError, PermissionError):
@@ -260,7 +260,7 @@ def azure_outputs(records: list[dict]) -> dict:
         p = d / f"{r['id']}.json"
         if not p.exists():
             continue
-        raw = json.loads(p.read_text())
+        raw = json.loads(p.read_text(encoding="utf-8"))
         parsed = parse_response(raw["response"])
         o = {"status": parsed["status"], "latency_s": raw.get("latency_s"), "audio_dur": r["dur"],
              "locale": raw.get("locale")}

@@ -81,7 +81,7 @@ def test_save_load_roundtrip(tmp_path):
 
 def test_packaged_models_and_budget():
     d = C.data_dir()
-    cfg = json.loads((d / "config.json").read_text())
+    cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
     for lang in ("en", "zh", "es", "it", "ja", "ko", "fr", "de", "pt", "ru"):
         name, bias = C.sound_model_for(lang)
         assert (d / f"{name}.npz").exists()

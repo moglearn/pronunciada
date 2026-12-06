@@ -57,7 +57,7 @@ def select() -> dict:
     man = LX.tests()["tier1_ko"]
     bench_spk = {rows[m["cv_clip"]]["client_id"] for m in man if m["cv_clip"] in rows}
     bench_sent = {m["prompt"].strip() for m in man} | {m["target"].strip() for m in man}
-    smap = json.loads((CB.cache_root() / "speaker_map" / "ko.json").read_text())
+    smap = json.loads((CB.cache_root() / "speaker_map" / "ko.json").read_text(encoding="utf-8"))
     cvr = [json.loads(line) for line in (ROOT / "bench" / "data" / "cv_real" / "ko.jsonl").open(encoding="utf-8")]
     test_pseudo = {r["speaker"] for r in cvr if r["half"] == "test"}
     test_spk = {cid for cid, ps in smap.items() if ps in test_pseudo}
@@ -98,12 +98,12 @@ def fetch() -> None:
 
     from bench.data.common import resample, write_flac
 
-    pool = json.loads((work() / "cv_pool.json").read_text())["pool"]
+    pool = json.loads((work() / "cv_pool.json").read_text(encoding="utf-8"))["pool"]
     by = {}
     for p in pool:
         by.setdefault(p["split"], set()).add(p["stem"])
     stats_p = work() / "cv_audio_stats.json"
-    stats = json.loads(stats_p.read_text()) if stats_p.exists() else {}
+    stats = json.loads(stats_p.read_text(encoding="utf-8")) if stats_p.exists() else {}
     for split, stems in sorted(by.items()):
         todo = {s for s in stems if not (audio_dir() / f"{s}.flac").exists()}
         if not todo:

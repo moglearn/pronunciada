@@ -207,7 +207,7 @@ def run_ours(workers: int) -> None:
 
 
 def ours_scores(recs: list[dict]) -> tuple[dict, dict]:
-    meta = json.loads((work_dir() / "ours" / "latest.json").read_text())
+    meta = json.loads((work_dir() / "ours" / "latest.json").read_text(encoding="utf-8"))
     if meta["fingerprint"] != fingerprint():
         print(f"note: pronunciada/ changed since the ours run ({meta['fingerprint']} -> {fingerprint()})")
     d = work_dir() / "ours" / meta["fingerprint"]
@@ -215,7 +215,7 @@ def ours_scores(recs: list[dict]) -> tuple[dict, dict]:
     for r in recs:
         p = d / f"{r['id']}.json"
         if p.exists():
-            o = json.loads(p.read_text())
+            o = json.loads(p.read_text(encoding="utf-8"))
             if o["status"] == "Success":
                 o["score"] = o["total"] if o.get("total") is not None else o["prob"]
             else:
@@ -236,7 +236,7 @@ def azure_hours_sent() -> float:
     s = 0.0
     for c in AZURE_SEND:
         for p in azure_dir(c).glob("*.json"):
-            s += json.loads(p.read_text()).get("audio_dur", 0.0)
+            s += json.loads(p.read_text(encoding="utf-8")).get("audio_dur", 0.0)
     return s / 3600
 
 
@@ -335,7 +335,7 @@ def azure_scores(recs: list[dict]) -> dict:
         p = azure_dir(r["labels"]["corpus"]) / f"{r['id']}.json"
         if not p.exists():
             continue
-        resp = json.loads(p.read_text())["response"]
+        resp = json.loads(p.read_text(encoding="utf-8"))["response"]
         parsed = parse_response(resp)
         s = parsed.get("sentence") if parsed["status"] == "Success" else None
         v = None if s is None else s.get("PronScore")

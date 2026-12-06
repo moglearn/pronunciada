@@ -65,7 +65,7 @@ def pick_clips(lang: str, n: int, digits: bool = False) -> list[dict]:
         recs = [r for r in recs if re.search(r"\d", r["text"])]
         return recs[:n]
     by_id = {r["id"]: r for r in recs}
-    practice = json.loads((ROOT / "bench/opt/clips.json").read_text())["practice"]["ids"][lang]
+    practice = json.loads((ROOT / "bench/opt/clips.json").read_text(encoding="utf-8"))["practice"]["ids"][lang]
     out = [by_id[i] for i in practice if i in by_id]
     rest = [r for r in recs if r["id"] not in set(practice)]
     order = np.random.default_rng(20261129 + LANGS.index(lang)).permutation(len(rest))

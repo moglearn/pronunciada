@@ -123,7 +123,7 @@ def main():
     print("chosen", best)
     save_json("explain_away_dev.json", out)
     p = ship_dir() / "config.json"
-    cfg = json.loads(p.read_text())
+    cfg = json.loads(p.read_text(encoding="utf-8"))
     cfg["explain_away"] = ({"enabled": True, "threshold": float(best.split("/")[0]), "max_passes": int(best.split("/")[1])}
                            if best else {"enabled": False})
     p.write_text(json.dumps(cfg, indent=1))

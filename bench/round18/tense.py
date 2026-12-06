@@ -191,7 +191,7 @@ def main():
     print("best", {k: best[k] for k in ("q", "slope", "native_accept", "planted_auc", "dirs")})
     if adopt:
         p = Path("pronunciada/data/coach/contrast_heads.json")
-        m = json.loads(p.read_text())
+        m = json.loads(p.read_text(encoding="utf-8"))
         m["langs"]["ko"] = [e for e in m["langs"]["ko"] if e["contrast"] != "tense"] + [
             {"contrast": "tense", "head": "tense", "members": "RefPhone.tense", "s0": best["s0"], "slope": best["slope"],
              "cap": True, "coach": coach}]
@@ -201,7 +201,7 @@ def main():
 def test():
     """Held-out, once: FLEURS test (round-17 test clips, "after" = round-17 shipped state), tense swaps
     as on dev; before = without the tense cap, after = with the shipped parameters."""
-    m = json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text())
+    m = json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text(encoding="utf-8"))
     e = [x for x in m["langs"]["ko"] if x["contrast"] == "tense"][0]
     nat, planted = dev_rows("test")
     sw = swaps(nat)

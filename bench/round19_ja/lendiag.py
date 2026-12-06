@@ -34,7 +34,7 @@ def main(argv=None):
     dev = load("dev")
     models = {"shipped": shipped_probs(dev)}
     for m in names:
-        models[m] = sound_probs(dev, json.loads((WORK / m).read_text()))
+        models[m] = sound_probs(dev, json.loads((WORK / m).read_text(encoding="utf-8")))
     for name, P in models.items():
         for src in ("cv", "fleurs"):
             pos, neg, nj = [], [], 0

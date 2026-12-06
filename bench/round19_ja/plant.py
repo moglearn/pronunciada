@@ -340,7 +340,7 @@ def _seed(*k) -> int:
 def build(pool: str, n_fleurs: int | None = None) -> None:
     from bench.cv_build import text_rule
 
-    idx = Index(json.loads((WORK / "vocab.json").read_text()))
+    idx = Index(json.loads((WORK / "vocab.json").read_text(encoding="utf-8")))
     rows = [r for r in pool_rows(pool) if not text_rule(r["text"], "ja")]
     rng = random.Random(_seed("round19", pool))
     cv = [r for r in rows if r["source"] == "cv"]

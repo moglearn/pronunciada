@@ -523,7 +523,7 @@ def _delta(r):
 
 
 def report(R):
-    cfg = json.loads((__import__("pronunciada.calibrate", fromlist=["data_dir"]).data_dir() / "config.json").read_text())
+    cfg = json.loads((__import__("pronunciada.calibrate", fromlist=["data_dir"]).data_dir() / "config.json").read_text(encoding="utf-8"))
     shipped = cfg["sound_model"].get("en", cfg["universal_sound_model"])[-1]
     L = ["# English: pronunciada vs Azure Pronunciation Assessment\n",
          "All pronunciada numbers come from the public API (`pronunciada.Scorer(\"en\").score(audio_path, text)`, "
@@ -662,13 +662,13 @@ def report(R):
 
     r1p = repo_root() / "results" / "tables" / "round1" / "english_vs_azure.json"
     if r1p.exists() and so:
-        R1 = json.loads(r1p.read_text())
+        R1 = json.loads(r1p.read_text(encoding="utf-8"))
         L.append("## 6. Rounds 2 and 3 (word / sentence redesign, recalibration) — before → after on speechocean762 TEST\n")
         L.append("Round 2 was designed AFTER the first held-out evaluation (the test results motivated it); all "
                  "fitting and selection used train splits and FLEURS validation only (results/calibration.md §10). "
                  "Phone-level models are unchanged. Pearson [95 % CI]; Δ vs Azure with paired-bootstrap p.\n")
         r2p = repo_root() / "results" / "tables" / "round2" / "english_vs_azure.json"
-        R2 = json.loads(r2p.read_text()) if r2p.exists() else None
+        R2 = json.loads(r2p.read_text(encoding="utf-8")) if r2p.exists() else None
         L.append("Columns: round 1, round 2, round 3 (= current: round-2 models + re-fitted word calibration maps, "
                  "explain-away pass, prosody channel; designed after the earlier held-out evaluations).\n")
         L.append("| level | round 1 ours | round 2 ours | round 3 ours | Azure | round 3 Δ vs Azure, p |\n|---|---|---|---|---|---|")
@@ -694,7 +694,7 @@ def report(R):
                              f"{ca[lev][h]['mean_p']:.3f} / {ca[lev][h]['pos_rate']:.3f} | {f3(ca[lev][h]['auc'])} |")
             L.append("")
     rxp = repo_root() / "results" / "tables" / "round3_explain" / "english_vs_azure.json"
-    RX = json.loads(rxp.read_text()) if rxp.exists() else R
+    RX = json.loads(rxp.read_text(encoding="utf-8")) if rxp.exists() else R
     if RX.get("so762_no_explain") and RX.get("errdet_no_explain") and so:
         sx, ex, en_, so_x = RX["so762_no_explain"], RX["errdet_no_explain"], RX["errdet"], RX["so762"]
         L.append("## 8. Round 3: explain-away second pass — without → with (held-out)\n")
@@ -716,9 +716,9 @@ def report(R):
     if lj.exists() and az_md.exists():
         import re as _re
 
-        langs = json.loads(lj.read_text()).get("by_lang", {})
+        langs = json.loads(lj.read_text(encoding="utf-8")).get("by_lang", {})
         azl = {}
-        for line in az_md.read_text().splitlines():
+        for line in az_md.read_text(encoding="utf-8").splitlines():
             m = _re.match(r"\| ([a-z]{2})-[A-Z]{2} \| (\d+) \| ([\d.]+) \| ([\d.]+) \|", line)
             if m:
                 azl[m.group(1)] = (float(m.group(3)), float(m.group(4)))

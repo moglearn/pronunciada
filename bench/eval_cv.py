@@ -183,7 +183,7 @@ def azure_scores(recs: list[dict]) -> dict:
         p = d / f"{r['id']}.json"
         if not p.exists():
             continue
-        raw = json.loads(p.read_text())
+        raw = json.loads(p.read_text(encoding="utf-8"))
         resp = raw["response"]
         parsed = parse_response(resp) if "NBest" in resp or "RecognitionStatus" in resp else {"status": None}
         o = {"status": parsed["status"] or "unknown", "requests": raw.get("attempts", 1),
@@ -291,7 +291,7 @@ def ours_scores(recs: list[dict]) -> tuple[dict, str]:
     fp = fingerprint()
     latest = ours_root() / "latest.json"
     if latest.exists():
-        run_fp = json.loads(latest.read_text())["fingerprint"]
+        run_fp = json.loads(latest.read_text(encoding="utf-8"))["fingerprint"]
         if run_fp != fp:
             print(f"note: pronunciada/ changed since the last ours run ({run_fp} -> {fp}); "
                   f"reporting the outputs of {run_fp}", flush=True)
@@ -301,7 +301,7 @@ def ours_scores(recs: list[dict]) -> tuple[dict, str]:
     for r in unique_clips(recs):
         p = d / f"{r['id']}.json"
         if p.exists():
-            o = json.loads(p.read_text())
+            o = json.loads(p.read_text(encoding="utf-8"))
             if o["status"] != "Success":
                 o = {"status": o["status"], "error": o.get("error"),
                      **{k: 0.0 for k in (OURS_PRIMARY,) + OURS_SECONDARY}}
@@ -592,7 +592,7 @@ def report(locales) -> None:
                     print(f"{e['locale']:6s} {e['test']} [{HALF}] ours only {_auc_bad(y, a):.3f} (no Azure)")
         print(f"wrote results/tables/cv_real_{HALF}.json; azure usage {usage}")
         return
-    build = json.loads((CB.OUT_DIR / "build.json").read_text())
+    build = json.loads((CB.OUT_DIR / "build.json").read_text(encoding="utf-8"))
     (tables / "cv_real.json").write_text(json.dumps(
         {"fingerprint": fp, "pre_specified": {"ours": OURS_PRIMARY, "azure": AZ_PRIMARY, "metric": "AUC",
                                               "ci": "speaker bootstrap 95 %", "n_boot": N_BOOT},

@@ -120,7 +120,7 @@ def fires_new(r: dict) -> bool:
 
 
 def report(split: str, rule=fires) -> None:
-    R = [r for r in json.loads((OUT / f"short_real_{split}.json").read_text()) if "error" not in r]
+    R = [r for r in json.loads((OUT / f"short_real_{split}.json").read_text(encoding="utf-8")) if "error" not in r]
     print("lang   said: n  fired  of those scored>=0.5 | wrong: n fired | noise: n fired  not fired and scored>=0.5")
     tot = np.zeros(8, int)
     for lang in LANGS:
@@ -149,7 +149,7 @@ def main(argv=None):
         print("with the waveform condition")
         return report(a.split, fires_new)
     p = OUT / f"short_real_{a.split}.json"
-    rows = json.loads(p.read_text()) if p.exists() else []
+    rows = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
     for lang in a.langs.split(","):
         rows = [r for r in rows if r["lang"] != lang] + run(lang, a.split, a.n)
         p.write_text(json.dumps(rows, ensure_ascii=False))

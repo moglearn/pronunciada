@@ -250,7 +250,7 @@ def prosody_cal(lang):
     p = ship_dir() / "prosody" / f"{lang}.json"
     if not p.exists():
         return None
-    c = json.loads(p.read_text())
+    c = json.loads(p.read_text(encoding="utf-8"))
     return None if c.get("experimental") else c
 
 

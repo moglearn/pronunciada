@@ -99,7 +99,7 @@ def main():
             fl[r["lang"]].append(r)
     rep = {"extra_speech": {}, "delivery": {}, "delivery_rates": {}, "punct_stats": {}}
     mdl_path = Path("pronunciada/data/coach/model.json")
-    mdl = json.loads(mdl_path.read_text())
+    mdl = json.loads(mdl_path.read_text(encoding="utf-8"))
     ms = {}
     for l in LANGS:
         rows = fl[l]

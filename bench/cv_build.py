@@ -406,7 +406,7 @@ def n_shards(locale: str) -> dict:
         import requests
 
         p.write_text(requests.get(f"{HF}/n_shards.json", timeout=60).text)
-    return json.loads(p.read_text())[locale]
+    return json.loads(p.read_text(encoding="utf-8"))[locale]
 
 
 def shard_url(locale: str, split: str, k: int) -> str:
@@ -438,7 +438,7 @@ def invalidated_shard0_limit(locale: str, rows: list[dict]) -> int:
     cache = meta_dir(locale) / "invalidated_shard1_first.txt"
     if not cache.exists():
         cache.write_text(first_member(shard_url(locale, "invalidated", 1)))
-    name = cache.read_text().strip()
+    name = cache.read_text(encoding="utf-8").strip()
     for i, r in enumerate(rows):
         if r["path"] == name:
             # shard 0 holds at most SHARD_ROWS rows (en: rows 40000.. are in neither shard 0 nor
@@ -615,7 +615,7 @@ def _jsonable(o):
 
 
 def load_selection(loc: str) -> dict:
-    return json.loads((work_dir("select") / f"{loc}.json").read_text())
+    return json.loads((work_dir("select") / f"{loc}.json").read_text(encoding="utf-8"))
 
 
 def wanted(sel: dict) -> dict[tuple[str, int], set[str]]:
@@ -643,7 +643,7 @@ def _stream_shard(loc: str, split: str, shard: int, stems: set[str]) -> dict:
 
     todo = {s for s in stems if not audio_path(loc, s).exists()}
     stat_p = work_dir("fetch", loc) / f"{split}_{shard}.json"
-    stats = json.loads(stat_p.read_text()) if stat_p.exists() else {}
+    stats = json.loads(stat_p.read_text(encoding="utf-8")) if stat_p.exists() else {}
     if not todo:
         return {"split": split, "shard": shard, "fetched": 0, "missing": [], "bytes": 0, "cached": True}
     url = shard_url(loc, split, shard)
@@ -693,7 +693,7 @@ def audio_stats(loc: str) -> dict:
     out = {}
     for p in work_dir("fetch", loc).glob("*.json"):
         if p.name != "log.json":
-            out.update(json.loads(p.read_text()))
+            out.update(json.loads(p.read_text(encoding="utf-8")))
     return out
 
 
@@ -712,7 +712,7 @@ def step_fetch(locales, workers: int = 6) -> None:
         res = _stream_shard(loc, split, shard, stems)
         res["seconds"] = round(time.time() - t0, 1)
         logp = work_dir("fetch", loc) / "log.json"
-        log = json.loads(logp.read_text()) if logp.exists() else {}
+        log = json.loads(logp.read_text(encoding="utf-8")) if logp.exists() else {}
         if not res.get("cached"):
             log[f"{split}_{shard}"] = res
             logp.write_text(json.dumps(log))
@@ -729,7 +729,7 @@ def step_fetch(locales, workers: int = 6) -> None:
 def step_finalize(locales) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     bp = OUT_DIR / "build.json"
-    build = json.loads(bp.read_text()) if bp.exists() else {}
+    build = json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {}
     build["source"] = {"dataset": CV_VERSION, "license": LICENSE, "mirror": f"https://huggingface.co/datasets/{REPO}",
                        "revision": REV, "note": "mirror card states license cc0-1.0; TSVs from transcript/<locale>/, "
                                                 "audio from audio/<locale>/<split>/ tar shards"}
@@ -745,7 +745,7 @@ def step_finalize(locales) -> None:
         sel = load_selection(loc)
         st = audio_stats(loc)
         flog_p = work_dir("fetch", loc) / "log.json"
-        flog = json.loads(flog_p.read_text()) if flog_p.exists() else {}
+        flog = json.loads(flog_p.read_text(encoding="utf-8")) if flog_p.exists() else {}
         rows_out = []
         info = {"counts": sel["counts"], "region": sel["region"], "testB_eligibility": sel["testB_eligibility"],
                 **({"testAweak_eligibility": sel["testAweak_eligibility"]} if "testAweak_eligibility" in sel else {}),

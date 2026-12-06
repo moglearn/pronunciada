@@ -43,7 +43,7 @@ def guard_metrics(rows, k):
     from bench.metrics import roc_auc
 
     par = json.loads((FP.__file__ and __import__("pathlib").Path(FP.__file__).resolve().parents[2]
-                      / "pronunciada" / "data" / "calib" / "prosody" / "de.json").read_text())
+                      / "pronunciada" / "data" / "calib" / "prosody" / "de.json").read_text(encoding="utf-8"))
     F = FP._feats(rows)
     pp = FP._pp(par, F, 0.5)
     if k > 0:

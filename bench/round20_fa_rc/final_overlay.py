@@ -28,7 +28,7 @@ def main() -> None:
     off = [x for x in FIVE if x not in keep]
     assert "farc" in str(dst) and not dst.exists(), dst
     subprocess.run(["cp", "-a", str(src), str(dst)], check=True)
-    log = json.loads((aside / "overlay.json").read_text())
+    log = json.loads((aside / "overlay.json").read_text(encoding="utf-8"))
     restored = []
     for rel in log["moved_aside"]:
         if rel.endswith("(link removed)"):
