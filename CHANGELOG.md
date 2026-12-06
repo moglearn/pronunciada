@@ -3,7 +3,7 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-05)
 
 Scope: the library scores a reading against its text. Extras that did not meet that bar were removed.
 
