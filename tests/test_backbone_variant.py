@@ -50,7 +50,7 @@ def _fake_build(monkeypatch):
 
     monkeypatch.setattr(A, "write_with_graph_outputs", fake_write)
     monkeypatch.setattr(A, "_probe_outputs", lambda ort, path: [np.zeros(3, np.float32)])
-    monkeypatch.setattr(A, "_download", lambda url, dest: (_ for _ in ()).throw(AssertionError("no download")))
+    monkeypatch.setattr(A, "_download", lambda url, dest, **kw: (_ for _ in ()).throw(AssertionError("no download")))
     return calls
 
 

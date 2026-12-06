@@ -52,8 +52,6 @@ pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --lang 
   ^^^
 
   The  49%  [ð 48%]  [ə 48%]
-
-  → Listen to /ə/ in “The” and try it again; it did not sound quite right.
 ```
 
 Options:

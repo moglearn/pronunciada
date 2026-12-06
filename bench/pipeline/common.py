@@ -175,8 +175,8 @@ def build_ref(lang: str, text: str):
 
 
 def g2p_version(lang: str) -> str:
-    """Hash of the front-end source files: caches keyed on it are invalidated when the text
-    agent edits the front-end."""
+    """Hash of the front-end source files: caches keyed on it are invalidated when the
+    front-end is edited."""
     d = repo_root() / "pronunciada" / "text"
     h = hashlib.sha256()
     names = [f"{lang}.py", "ipa.py", "base.py"]

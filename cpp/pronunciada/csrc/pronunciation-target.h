@@ -5,6 +5,7 @@
 #ifndef PRONUNCIADA_CSRC_PRONUNCIATION_TARGET_H_
 #define PRONUNCIADA_CSRC_PRONUNCIATION_TARGET_H_
 
+#include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>
@@ -77,7 +78,19 @@ struct Target {
   std::vector<TargetSound> sounds;
 };
 
-// Returns false and fills *error for malformed JSON or a malformed target.
+// The most sounds a target (or one other reading of a word) may have. The
+// Python package refuses a prompt of more than 10,000 characters; a
+// recording of the longest length that is scored (120 s) holds far fewer
+// sounds than this.
+constexpr int32_t kMaxTargetSounds = 4000;
+
+// The error message for a target over the limit.
+std::string TooManySounds();
+
+// Returns false and fills *error for malformed JSON or a malformed target:
+// a word, a syllable or another reading of a word without sounds, a number
+// that is not finite or not in range where a whole number is expected, more
+// than kMaxTargetSounds sounds. Does not throw.
 bool ParseTarget(const std::string &json, Target *target, std::string *error);
 
 // The target with word `word` read as `reading` (indices rebuilt).
@@ -85,6 +98,15 @@ Target ReplaceWord(const Target &target, int32_t word, const WordReading &readin
 
 // s with the characters JSON requires escaped (no surrounding quotes)
 std::string JsonEscape(const std::string &s);
+
+// The number that the whole of s spells, read with '.' as the decimal point
+// whatever the program's locale is. False when s is not a number or does not
+// fit a double.
+bool ParseDouble(const std::string &s, double *value);
+
+// v printed with a printf format for one double ("%.17g", "%.2f"), with '.'
+// as the decimal point whatever the program's locale is.
+std::string FormatDouble(const char *format, double v);
 
 }  // namespace pronunciada
 

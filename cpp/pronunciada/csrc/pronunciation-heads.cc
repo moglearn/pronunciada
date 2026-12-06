@@ -43,7 +43,7 @@ void SoundVectors::SetContext() {
 
 void AttributeHead::Load(const Bundle &b, const std::string &p) {
   cols = b.Ints(p + "cols");
-  use_ctx = b.Ints(p + "ctx")[0] != 0;
+  use_ctx = b.Int(p + "ctx") != 0;
   mu = b.Floats(p + "mu");
   sd = b.Floats(p + "sd");
   w = b.Floats(p + "W");
@@ -71,12 +71,12 @@ std::vector<float> AttributeHead::Predict(const SoundVectors &sv, int32_t i) con
 
 void ContrastHeads::Load(const Bundle &b) {
   if (!b.Has("heads/count")) return;
-  int32_t n = b.Ints("heads/count")[0];
+  int32_t n = b.Int("heads/count");
   for (int32_t k = 0; k != n; ++k) {
     std::string p = "heads/" + std::to_string(k) + "/";
     Entry e;
     e.contrast = b.Text(p + "contrast");
-    e.cap = b.Ints(p + "cap")[0] != 0;
+    e.cap = b.Int(p + "cap") != 0;
     e.s0 = b.Scalar(p + "s0");
     e.slope = b.Scalar(p + "slope");
     if (e.contrast == "tense") {

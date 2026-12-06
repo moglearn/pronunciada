@@ -95,8 +95,7 @@ the versions was wrong. On Apple systems the C++ adapter now calls the same Acce
 (`PRONUNCIADA_USE_ACCELERATE`, on by default); other builds keep the portable product and can
 differ from Python in a posterior's last bits.
 
-Still not ported, none of them a score: coaching (tips and sound feedback, including 1.1.6's
-`result.contrast(...)` and `result.sound_feedback(...)`), the audio-quality gate (its
+Still not ported, none of them a score: the two-sound check `result.contrast(...)`, the audio-quality gate (its
 signal-to-noise estimate is ported because the stress rule reads it), the explain-away second pass
 (off by default in every language), and resampling (input must be 16 kHz).
 

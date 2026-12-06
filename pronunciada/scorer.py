@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import os
+import threading
 import time
 from collections import OrderedDict
 
@@ -26,6 +27,7 @@ import numpy as np
 
 from . import calibrate as C
 from . import features as F
+from ._overrides import env_number
 from .types import PhoneResult, Reference, SentenceResult, SyllableResult, WordResult
 
 MIN_AUDIO_S = 0.25
@@ -265,9 +267,12 @@ class Scorer:
             # lies in an uncertain band [lo, hi), with at most max_passes passes
             ea.update(ea.get("lang", {}).get(self.lang, {}))
         if os.environ.get("PRONUNCIADA_EA_BAND"):               # selection runs only
-            ea["band"] = [float(x) for x in os.environ["PRONUNCIADA_EA_BAND"].split(",")]
-        if os.environ.get("PRONUNCIADA_EA_PASSES"):
-            ea["max_passes"] = int(os.environ["PRONUNCIADA_EA_PASSES"])
+            try:
+                ea["band"] = [float(x) for x in os.environ["PRONUNCIADA_EA_BAND"].split(",")]
+            except ValueError:
+                raise ValueError("PRONUNCIADA_EA_BAND must be two numbers, e.g. 0.3,0.7") from None
+        if env_number("PRONUNCIADA_EA_PASSES", int) is not None:
+            ea["max_passes"] = env_number("PRONUNCIADA_EA_PASSES", int)
         if explain_away is not None:
             ea["enabled"] = bool(explain_away)
         self.ea = ea if ea.get("enabled") else None
@@ -298,7 +303,8 @@ class Scorer:
             except Exception as e:  # noqa: BLE001  (models are built concurrently; optional)
                 self.prosody_error = f"{type(e).__name__}: {e}"
         self._lp_cache: OrderedDict = OrderedDict()
-        self._cache_size = cache_size
+        self._cache_size = max(0, int(cache_size))
+        self._cache_lock = threading.Lock()      # score() may be called from several threads
 
     # ------------------------------------------------------------------ acoustic stage
     def _posteriors(self, wav: np.ndarray, timing: dict, use_carriers: bool = True):
@@ -306,10 +312,13 @@ class Scorer:
         number of carrier recordings it is heard after). use_carriers=False: the clip on its own."""
         cars = self._carriers(wav) if use_carriers else []
         key = hashlib.sha1(wav.tobytes()).hexdigest() + f":{len(cars)}"
-        if key in self._lp_cache:
-            self._lp_cache.move_to_end(key)
+        with self._cache_lock:
+            hit = self._lp_cache.get(key)
+            if hit is not None:
+                self._lp_cache.move_to_end(key)
+        if hit is not None:
             timing.update(fbank=0.0, model=0.0, adapter=0.0)
-            return self._lp_cache[key]
+            return hit
         from .audio import EDGE_FRAME, EDGE_TARGET_S, EDGE_TRIGGER_BY_LANG, EDGE_TRIGGER_S, SAMPLE_RATE, edge_pad
 
         t = time.perf_counter()
@@ -318,17 +327,17 @@ class Scorer:
         # model (issue #3). The model hears the clip with silence added up to EDGE_TARGET_S on each
         # side; its output is cut back to the clip's own frames, so every later stage, timestamps
         # included, sees the original timeline. PRONUNCIADA_EDGE_PAD (seconds, 0 = off) is for A/B runs.
-        ep = os.environ.get("PRONUNCIADA_EDGE_PAD")
-        et = os.environ.get("PRONUNCIADA_EDGE_TRIGGER")   # seconds; experiments only
-        trig = float(et) if et is not None else EDGE_TRIGGER_BY_LANG.get(self.lang, EDGE_TRIGGER_S)
-        k, m = edge_pad(wav, EDGE_TARGET_S if ep is None else float(ep), trigger_s=trig)
+        ep = env_number("PRONUNCIADA_EDGE_PAD")
+        et = env_number("PRONUNCIADA_EDGE_TRIGGER")       # seconds; experiments only
+        trig = et if et is not None else EDGE_TRIGGER_BY_LANG.get(self.lang, EDGE_TRIGGER_S)
+        k, m = edge_pad(wav, EDGE_TARGET_S if ep is None else max(0.0, ep), trigger_s=trig)
         n_out = self.am.num_output_frames(len(x))
         if cars:
             # issue #10: a lone short word is heard after native speech in the language (audio.carriers)
             from .audio import CARRIER_GAP_S
 
-            gs = os.environ.get("PRONUNCIADA_CARRIER_GAP")      # seconds; experiments only
-            gap = max(k, int(round((CARRIER_GAP_S if gs is None else float(gs)) * SAMPLE_RATE / EDGE_FRAME)))
+            gs = env_number("PRONUNCIADA_CARRIER_GAP")          # seconds; experiments only
+            gap = max(k, int(round((CARRIER_GAP_S if gs is None else max(0.0, gs)) * SAMPLE_RATE / EDGE_FRAME)))
             heads = [np.concatenate([c, np.zeros(gap * EDGE_FRAME, np.float32)]) for c in cars]
             runs = [(len(h) // EDGE_FRAME, self.am._features(np.concatenate(
                 [h, wav, np.zeros(m * EDGE_FRAME, np.float32)]))) for h in heads]
@@ -375,10 +384,14 @@ class Scorer:
         t = time.perf_counter()
         lpa = self.adapter(lp) if self.adapter is not None else lp
         timing["adapter"] = (time.perf_counter() - t) * 1e3
-        self._lp_cache[key] = (lpa, x, emb)
-        while len(self._lp_cache) > self._cache_size:
-            self._lp_cache.popitem(last=False)
-        return self._lp_cache[key]
+        out = (lpa, x, emb)
+        with self._cache_lock:
+            if self._cache_size:
+                self._lp_cache[key] = out
+                self._lp_cache.move_to_end(key)
+            while len(self._lp_cache) > self._cache_size:
+                self._lp_cache.popitem(last=False)
+        return out
 
     def _carriers(self, wav: np.ndarray) -> list:
         """The carrier recordings to put before `wav` (audio.carriers, issue #10), or []: only for a
@@ -394,6 +407,8 @@ class Scorer:
         asked = env is not None and env.strip().lower() in ("1", "on", "true", "yes")
         if env is not None and env.strip().lower() in ("", "1", "on", "true", "yes"):
             env = None                                # the shipped recordings
+        if env is not None and not all(os.path.isfile(p) for p in env.strip().split(os.pathsep) if p):
+            raise ValueError(f"PRONUNCIADA_CARRIER={env!r}: use 0, 1, or the path of a recording")
         # asked for by name: also the languages whose carriers are opt-in (audio.CARRIER_OPT_IN_LANGS)
         cars = carriers(self.lang, env.strip()) if env else carriers(self.lang, opt_in=asked)
         if not cars:
@@ -401,8 +416,8 @@ class Scorer:
         sp = speech_frames(wav)
         if sp is None:
             return []
-        ms = os.environ.get("PRONUNCIADA_CARRIER_MAX")
-        lim = CARRIER_MAX_SPEECH_S if ms is None else float(ms)
+        ms = env_number("PRONUNCIADA_CARRIER_MAX")
+        lim = CARRIER_MAX_SPEECH_S if ms is None else ms
         lead, trail, n = sp
         if (n - lead - trail) * EDGE_FRAME / SAMPLE_RATE > lim:
             return []
@@ -728,7 +743,9 @@ class Scorer:
         """Human-scale scores behind a result: per phone the 0-2 regression and both logits,
         per word the 0-10 accuracy regression, per sentence accuracy / fluency / prosodic /
         total on 0-10 (the speechocean762 scales)."""
-        c = result._pronunciada  # noqa: SLF001
+        c = getattr(result, "_pronunciada", None)
+        if c is None:
+            raise ValueError("result has no cached evidence (was it produced by Scorer.score?)")
         if c["s_reg"] is None:
             c["s_reg"] = self.sound.predict(c["tab"], heads=("reg",))["reg"]
         return {"phone_score": c["s_reg"], "phone_z_len": c["s_zl"], "phone_z_str": c["s_zs"],
@@ -1236,11 +1253,14 @@ def _num(x) -> float | None:
 # ----------------------------------------------------------------------------- convenience
 
 _SCORERS: dict = {}
+_SCORERS_LOCK = threading.Lock()
 
 
 def score(audio, text, lang: str, strictness: float = 0.5, **kw) -> SentenceResult:
     """One-call scoring; Scorer objects are cached per (lang, options)."""
     key = (lang, tuple(sorted(kw.items())))
-    if key not in _SCORERS:
-        _SCORERS[key] = Scorer(lang, **kw)
-    return _SCORERS[key].score(audio, text, strictness=strictness)
+    with _SCORERS_LOCK:                         # two threads asking at once build one scorer, not two
+        sc = _SCORERS.get(key)
+        if sc is None:
+            sc = _SCORERS[key] = Scorer(lang, **kw)
+    return sc.score(audio, text, strictness=strictness)

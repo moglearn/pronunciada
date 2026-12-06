@@ -45,7 +45,7 @@ def record(res) -> dict:
             "present": w.present_prob, "len": w.length_prob, "con": w.contrast_prob,
             "start": w.start, "end": w.end, "flag": flags[len(words)] if len(flags) == len(res.words) else None,
             "ph": [[p.ipa, round(p.prob, 4), p.length_expected,
-                    None if p.length_prob is None else round(p.length_prob, 5), p.heard,
+                    None if p.length_prob is None else round(p.length_prob, 5),
                     round(p.start, 3), round(p.end, 3)] for p in w.phones]})
     return {"prob": res.prob, "scores": res.scores, "words": words, "warnings": res.warnings,
             "ms": res.timing_ms.get("total")}

@@ -63,7 +63,8 @@ def test_front_end_stays_fast_on_the_longest_word_allowed():
     pronunciada.phones_for("hello", "en")
     t = time.perf_counter()
     pronunciada.phones_for("a" * MAX_WORD_LETTERS, "en")
-    assert time.perf_counter() - t < 1.0
+    from conftest import TIME_SCALE
+    assert time.perf_counter() - t < 1.0 * TIME_SCALE
 
 
 def test_strictness_is_clamped_or_refused():

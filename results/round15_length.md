@@ -176,7 +176,7 @@ after more work.
 * The coaching precision values assume that 5 % of judged sounds are wrong.
 * Japanese long vowels written as two moras (えい, おう after a consonant) are judged only where the
   front-end writes a single long vowel (`oː`); the others are not judged.
-* While this round ran, another agent's round-16 contrast caps changed the *shown* sound
+* While this round ran, the round-16 contrast caps (separate work) changed the *shown* sound
   probabilities of some languages. They do not touch word probabilities or anything the length
   channel reads. All before / after comparisons here are paired on the same tree.
 

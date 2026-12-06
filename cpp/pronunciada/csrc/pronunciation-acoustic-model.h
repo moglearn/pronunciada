@@ -97,6 +97,10 @@ class AcousticModel {
 
   bool HasOutput(const std::string &name) const;
 
+  // Size of the last dimension of the log_probs output as the model file
+  // declares it; 0 when the file does not fix it.
+  int32_t Vocab() const;
+
   // extra: names of further graph outputs to return (step 2; may be empty)
   AcousticOutput Run(const float *samples, int32_t n, const EdgePadOptions &pad,
                      const std::vector<std::string> &extra,

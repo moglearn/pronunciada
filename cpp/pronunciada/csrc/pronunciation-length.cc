@@ -207,7 +207,7 @@ double LengthChannel::Trees::Raw(const std::vector<double> &x) const {
 bool LengthChannel::Load(const Bundle &b, const std::vector<std::string> &tokens) {
   if (!b.Has("length/lang")) return false;
   for (size_t i = 0; i != tokens.size(); ++i) token_id_[tokens[i]] = i;
-  r19_labels_ = b.Ints("length/r19_labels")[0] != 0;
+  r19_labels_ = b.Int("length/r19_labels") != 0;
   for (auto *t : {&v_, &c_}) {
     std::string p = std::string("length/model/") + (t == &v_ ? "v" : "c") + "/";
     t->features = b.Lines(p + "features");

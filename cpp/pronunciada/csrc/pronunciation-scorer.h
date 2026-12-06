@@ -139,10 +139,19 @@ struct PronunciationResult {
   std::string ToJson() const;
 };
 
+/// No function of the class throws: Create returns nullptr, and the scoring
+/// functions return a result (or a Prepared) whose `error` says what went
+/// wrong: a malformed target, a target for another language, more than
+/// 4,000 sounds, a recording longer than 120 s, a sample rate other than
+/// 16000, a negative sample count, a model that does not match the bundle.
+///
+/// A scorer is used from one thread at a time. Separate scorers may be used
+/// from separate threads.
 class PronunciationScorer {
  public:
-  /// Returns nullptr (and logs why) when the configuration is not valid or a
-  /// file cannot be loaded.
+  /// Returns nullptr (and logs why) when the configuration is not valid, a
+  /// file cannot be loaded, or the bundle does not match the library or the
+  /// model.
   static std::unique_ptr<PronunciationScorer> Create(
       const PronunciationScorerConfig &config);
 
@@ -155,7 +164,8 @@ class PronunciationScorer {
 
   const std::string &Language() const;
 
-  /// samples: mono, 16 kHz, in [-1, 1] (values outside are clipped).
+  /// samples: mono, 16 kHz, in [-1, 1] (values outside are clipped; a value
+  /// that is not a number counts as silence).
   /// strictness: 0 lenient .. 1 strict.
   PronunciationResult Score(const float *samples, int32_t n,
                             int32_t sample_rate, const Target &target,

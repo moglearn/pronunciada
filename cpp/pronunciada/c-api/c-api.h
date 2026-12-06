@@ -12,6 +12,7 @@
 //   config.model = "model.q4.onnx";
 //   config.bundle = "pronunciada-en.bin";
 //   const PronunciadaScorer *scorer = PronunciadaCreateScorer(&config);
+//   if (!scorer) { ... the reason is on standard error ... }
 //   const PronunciadaResult *r =
 //       PronunciadaScore(scorer, samples, n, 16000, target_json, 0.5f);
 //   if (r && !r->error[0]) { ... r->prob, r->words[i].prob, r->sounds[j].prob ... }
@@ -22,6 +23,18 @@
 // with the matching Destroy function. New fields are only ever added at the
 // end of a result struct, and callers never allocate one, so a program built
 // against an older header keeps working.
+//
+// Failures. No function throws a C++ exception or ends the process on bad
+// input: a function that cannot do its work returns what its comment says
+// (NULL, "" or a result whose `error` is set).
+//
+// Threads. Use one scorer from one thread at a time: calls on the same
+// scorer must not overlap. Separate scorers may be used from separate
+// threads, and a result may be read and destroyed on any thread.
+//
+// Limits. A recording of up to 120 seconds and a target of up to 4,000
+// sounds are scored; beyond either, PronunciadaScore returns a result whose
+// `error` says so.
 
 #include <stdint.h>
 
@@ -39,6 +52,13 @@ extern "C" {
 #define PRONUNCIADA_API __attribute__((visibility("default")))
 #endif
 
+/// The one struct the caller allocates. Set every byte to zero first
+/// (memset, or `= {0}`), then set the fields you need: zero is the default of
+/// every field, and a field added by a later version of the library is then
+/// at its default too. Fields are only ever added at the end; none is removed
+/// or reordered. The library and the code that fills the struct must be
+/// built from the same version of this header: a program built with an older
+/// header passes a shorter struct than a newer library reads.
 typedef struct PronunciadaScorerConfig {
   /// The speech model, model.q4.onnx. A language that scores tones needs
   /// model.q4.scoring.onnx.
@@ -135,35 +155,50 @@ typedef struct PronunciadaResult {
 
 typedef struct PronunciadaScorer PronunciadaScorer;
 
-/// Returns NULL when the configuration is not valid or a file cannot be
-/// loaded (the reason is printed to standard error).
+/// Returns NULL when config is NULL or not valid, a file cannot be loaded,
+/// the bundle does not match this version of the library, or the model and
+/// the bundle do not belong together (the reason is printed to standard
+/// error).
 PRONUNCIADA_API const PronunciadaScorer *PronunciadaCreateScorer(
     const PronunciadaScorerConfig *config);
 
 /// The model and the bundle from memory (Android assets, WebAssembly).
-/// config->model and config->bundle are ignored.
+/// config->model and config->bundle are ignored. Both buffers are copied or
+/// read before the call returns. Returns NULL in the cases of
+/// PronunciadaCreateScorer, and when model or bundle is NULL.
 PRONUNCIADA_API const PronunciadaScorer *PronunciadaCreateScorerFromBuffers(
     const PronunciadaScorerConfig *config, const void *model,
     uint64_t model_size, const void *bundle, uint64_t bundle_size);
 
+/// Frees a scorer. NULL is allowed. Does not fail.
 PRONUNCIADA_API void PronunciadaDestroyScorer(const PronunciadaScorer *scorer);
 
 /// The language of the bundle, for example "en". Owned by the scorer.
+/// Returns "" when scorer is NULL.
 PRONUNCIADA_API const char *PronunciadaScorerLanguage(
     const PronunciadaScorer *scorer);
 
 /// Scores a recording against its expected sounds.
 ///
-/// @param samples      mono samples in [-1, 1]
-/// @param n            number of samples
+/// @param samples      mono samples in [-1, 1]; values outside are clipped,
+///                     and a value that is not a number counts as silence
+/// @param n            number of samples, at most 120 seconds of them
 /// @param sample_rate  must be 16000
 /// @param target_json  the "pronunciada-target" version 1 JSON object
 /// @param strictness   0 lenient .. 1 strict; 0.5 is the default operating point
-/// @return the result; free it with PronunciadaDestroyResult()
+/// @return the result; free it with PronunciadaDestroyResult().
+///
+/// On failure the result's `error` is not "" and says why: no scorer, no
+/// target or no samples given, n negative, a sample rate other than 16000, a
+/// recording that is too long, a target that is malformed, for another
+/// language or too long, or an error while scoring. Its counts are then 0,
+/// and `json` is {"error": "..."}. NULL is returned only when there is no
+/// memory left for the result itself.
 PRONUNCIADA_API const PronunciadaResult *PronunciadaScore(
     const PronunciadaScorer *scorer, const float *samples, int32_t n,
     int32_t sample_rate, const char *target_json, float strictness);
 
+/// Frees a result. NULL is allowed. Does not fail.
 PRONUNCIADA_API void PronunciadaDestroyResult(const PronunciadaResult *result);
 
 #ifdef __cplusplus

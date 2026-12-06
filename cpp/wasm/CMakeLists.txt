@@ -41,6 +41,26 @@ set(PRONUNCIADA_WASM_INITIAL_MEMORY "128MB" CACHE STRING "Initial WebAssembly me
 
 add_executable(pronunciada-wasm-main pronunciada-wasm-main.cc)
 target_link_libraries(pronunciada-wasm-main pronunciada-c-api)
+
+# C++ exceptions. Emscripten compiles `catch` out unless it is asked not to,
+# and a throw then aborts the whole module: the library's own error handling
+# (a malformed target, a bundle that does not match) needs this flag on our
+# code at compile time and on the module at link time. The prebuilt ONNX
+# Runtime library was built without it: it has throws and no catch of either
+# kind, so it links with both, and an error thrown inside it now reaches our
+# catch instead of aborting.
+#   -fwasm-exceptions  WebAssembly's own exceptions: no cost while nothing is
+#                      thrown; every browser that runs the SIMD build has them
+#   -fexceptions       through JavaScript: works everywhere, slower calls
+#   (empty)            off, as before
+set(PRONUNCIADA_WASM_EXCEPTIONS "-fwasm-exceptions" CACHE STRING
+  "Exception support of the WebAssembly build: -fwasm-exceptions, -fexceptions or empty")
+if(PRONUNCIADA_WASM_EXCEPTIONS)
+  foreach(t IN ITEMS pronunciada-core pronunciada-c-api pronunciada-wasm-main)
+    target_compile_options(${t} PRIVATE ${PRONUNCIADA_WASM_EXCEPTIONS})
+  endforeach()
+  target_link_options(pronunciada-wasm-main PRIVATE ${PRONUNCIADA_WASM_EXCEPTIONS})
+endif()
 # linker settings as separate arguments, so that a path with a space works
 target_link_options(pronunciada-wasm-main PRIVATE
   -sFORCE_FILESYSTEM=1

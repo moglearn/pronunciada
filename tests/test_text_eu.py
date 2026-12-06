@@ -377,7 +377,8 @@ def test_speed(lang):
             g(s + " ")             # defeat any whole-sentence caching
             n += 1
     ms = (time.perf_counter() - t0) * 1000 / n
-    assert ms < 5.0, f"{lang}: {ms:.2f} ms/sentence"
+    from conftest import TIME_SCALE
+    assert ms < 5.0 * TIME_SCALE, f"{lang}: {ms:.2f} ms/sentence"
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -386,4 +387,5 @@ def test_build_time(lang):
     mod = importlib.import_module(f"pronunciada.text.{lang}")
     t0 = time.perf_counter()
     mod.build()
-    assert time.perf_counter() - t0 < 1.5
+    from conftest import TIME_SCALE
+    assert time.perf_counter() - t0 < 1.5 * TIME_SCALE

@@ -15,7 +15,7 @@ from ctypes import POINTER, c_char_p, c_float, c_int32, c_uint64, c_void_p
 
 class Config(ctypes.Structure):
     _fields_ = [("model", c_char_p), ("bundle", c_char_p), ("num_threads", c_int32), ("provider", c_char_p),
-                ("debug", c_int32)]
+                ("debug", c_int32), ("lead_in", c_int32)]
 
 
 class Sound(ctypes.Structure):
@@ -73,7 +73,7 @@ def main():
     a = ap.parse_args()
 
     lib = load(a.lib)
-    config = Config(a.model.encode(), a.bundle.encode(), 0, b"cpu", 0)
+    config = Config(a.model.encode(), a.bundle.encode(), 0, b"cpu", 0, 0)
     scorer = lib.PronunciadaCreateScorer(ctypes.byref(config))
     if not scorer:
         raise SystemExit("could not create the scorer")
@@ -82,6 +82,8 @@ def main():
     with open(a.target, "rb") as f:
         target = f.read()
     res = lib.PronunciadaScore(scorer, buf, len(samples), rate, target, a.strictness)
+    if not res:
+        raise SystemExit("out of memory")
     r = res.contents
     if r.error:
         raise SystemExit(r.error.decode())

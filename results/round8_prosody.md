@@ -4,7 +4,7 @@ Dev only. Selection and evaluation used FLEURS validation; no held-out set was r
 candidates can be selected but are **not** defaults. The shipped `stress.onnx`, `pitch_ja.onnx`
 and `pronunciada/data/calib/prosody/<lang>.json` are unchanged: the "old" columns were measured
 with `fit_prosody --dry-run`. Russian numbers use whatever `pronunciada/text/ru.py` was in the tree
-at run time (another agent is changing it). Old and new were run back to back, so they are
+at run time (it is being changed in separate work). Old and new were run back to back, so they are
 comparable to each other but may move once that work lands.
 
 ## Recipe (`bench/prosody/prosody3.py`)

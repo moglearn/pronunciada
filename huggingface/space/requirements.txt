@@ -1,1 +1,1 @@
-pronunciada[zh,ja,numbers]>=1.0.0
+pronunciada[zh,ja]>=1.2.0,<2

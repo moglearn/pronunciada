@@ -11,3 +11,7 @@ LAUNCH_CHECKLIST.md
 huggingface/space/samples/
 LAUNCH_DRAFTS.md
 audition/
+build/
+dist/
+issue-replies/
+OVERNIGHT_REPORT.md

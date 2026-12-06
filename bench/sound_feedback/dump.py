@@ -168,7 +168,7 @@ def summarize(res, lang: str) -> tuple[dict, np.ndarray]:
            "first_in_syl": np.asarray(X["first_in_syl"]),
            "names": T.names, "L": [np.asarray(v, np.float32) for v in T.L], "n_alt": T.n_alt, "alt_w": T.alt_w,
            "L_can": float(ev.L_can),
-           "prob": np.array([p.prob for p in flat], np.float32), "api_heard": [p.heard for p in flat],
+           "prob": np.array([p.prob for p in flat], np.float32),
            "slot_heard": [s.heard for s in ev.slots], "alt_index": np.array([s.alt_index for s in ev.slots]),
            "start": np.array([s.start_frame for s in ev.slots]), "end": np.array([s.end_frame for s in ev.slots]),
            "llr_sub": np.asarray(tab["llr_sub"], np.float32), "llr_del": np.asarray(tab["llr_del"], np.float32),

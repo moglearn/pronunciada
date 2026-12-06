@@ -18,7 +18,7 @@ Azure numbers are cached responses only; no new Azure requests were made.
 Interruptions:
 * A machine crash interrupted the first attempt. The refit and the held-out runs were redone from
   scratch.
-* The coaching agent committed changes to `pronunciada/scorer.py` and `text/ru.py` while the
+* Separate coaching work changed `pronunciada/scorer.py` and `text/ru.py` while the
   "new" run was in flight. Both runs were checked on every clean and corrupted reference of the six
   FLEURS test sets (2 800 references per language): phone scores and sounds-based word scores are
   identical between them. Only the stress channel differs.

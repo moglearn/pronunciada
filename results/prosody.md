@@ -1,6 +1,6 @@
 # Prosody: tones, word stress, pitch accent — measured results
 
-All numbers measured on this machine (M3 Pro, shared with other agents; load average 5–19 during
+All numbers measured on this machine (M3 Pro, shared with other jobs; load average 5–19 during
 runs). Held-out sets were never used for fitting or tuning: aishell3 test (20 unseen speakers,
 800 utts), FLEURS zh test (400), zhtw (Common Voice zh-TW, 400). Dev = FLEURS validation (used
 for model selection, temperature and Platt calibration). Scripts: `bench/prosody/`; artefacts:

@@ -18,5 +18,5 @@ body:
     id: direction
     attributes:
       label: Direction
-      options: ["Correct speech was marked down", "A mistake was not caught", "The coaching tip was wrong", "Other"]
+      options: ["Correct speech was marked down", "A mistake was not caught", "Other"]
     validations: {required: true}

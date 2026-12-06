@@ -18,6 +18,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <exception>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -279,11 +280,11 @@ int DumpPitch(const std::string &bundle_path, const std::string &wav,
   int32_t n = static_cast<int32_t>(samples.size());
   pronunciada::PitchTrack tr = pronunciada::TrackPitch(
       samples.data(), n, bundle->Doubles("pitch/resample_taps"),
-      bundle->Ints("pitch/resample_skip")[0]);
+      bundle->Int("pitch/resample_skip"));
   int32_t T = tr.NumFrames();
   std::vector<float> ff = pronunciada::PitchFrameFeatures(tr);
   std::vector<float> reg = pronunciada::RegisterFeatures(ff, T);
-  int32_t bins = bundle->Shape("prosody/lowmel_bank")[0];
+  int32_t bins = bundle->Dim("prosody/lowmel_bank", 0);
   std::vector<float> bank = bundle->Floats("prosody/lowmel_bank");
   int32_t cols = static_cast<int32_t>(bank.size()) / bins;
   std::vector<float> mel = pronunciada::LowMelFeatures(
@@ -300,9 +301,7 @@ int DumpPitch(const std::string &bundle_path, const std::string &wav,
   return 0;
 }
 
-}  // namespace
-
-int main(int argc, char *argv[]) {
+int Main(int argc, char *argv[]) {
   std::map<std::string, std::string> opt;
   bool debug = false;
   bool benchmark = false;
@@ -434,4 +433,17 @@ int main(int argc, char *argv[]) {
   g_external = nullptr;
   g_external_holder.reset();
   return rc;
+}
+
+}  // namespace
+
+int main(int argc, char *argv[]) {
+  try {
+    return Main(argc, argv);
+  } catch (const std::exception &e) {
+    fprintf(stderr, "pronunciada-score: %s\n", e.what());
+  } catch (...) {
+    fprintf(stderr, "pronunciada-score: unknown error\n");
+  }
+  return 2;
 }

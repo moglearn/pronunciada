@@ -29,16 +29,20 @@ class Bundle {
 
   bool Has(const std::string &name) const;
 
-  // The accessors below abort with a message naming the entry when it is
-  // missing or has the wrong type: a bundle is built by our own script, so a
-  // mismatch is a packaging error, not user input.
+  // The accessors below throw std::runtime_error with a message naming the
+  // entry when it is missing or has the wrong type (a bundle that does not
+  // match the library). PronunciationScorer::Create catches it and fails.
   std::string Text(const std::string &name) const;
   std::vector<std::string> Lines(const std::string &name) const;
   std::vector<double> Doubles(const std::string &name) const;
   std::vector<float> Floats(const std::string &name) const;
   std::vector<int32_t> Ints(const std::string &name) const;
+  // The first value of an integer entry.
+  int32_t Int(const std::string &name) const;
   std::vector<uint32_t> U32(const std::string &name) const;
   std::vector<int32_t> Shape(const std::string &name) const;
+  // One dimension of an entry.
+  int32_t Dim(const std::string &name, size_t axis) const;
   double Scalar(const std::string &name) const;
 
   // Raw bytes of an entry (an embedded ONNX file, for example).

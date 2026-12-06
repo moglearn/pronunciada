@@ -3,13 +3,11 @@ from __future__ import annotations
 
 import html
 import json
-import os
 from functools import lru_cache
 from pathlib import Path
 
 import gradio as gr
 
-import pronunciada
 from pronunciada.scorer import Scorer
 
 HERE = Path(__file__).parent
@@ -19,7 +17,6 @@ LANGS = {
     "Português (Portuguese)": "pt", "Русский (Russian)": "ru", "한국어 (Korean)": "ko",
 }
 NO_SPACES = {"zh", "ja"}
-SENSITIVITY = {"Careful (fewer tips)": "careful", "Balanced": "balanced", "Eager (more tips)": "eager"}
 
 CSS = """
 .pr-wrap{font-size:15px;line-height:23px}
@@ -45,7 +42,7 @@ THEME = gr.themes.Base(
 
 @lru_cache(maxsize=3)
 def scorer(lang: str) -> Scorer:
-    return Scorer(lang, precision=os.environ.get("PRONUNCIADA_PRECISION", "int8"))
+    return Scorer(lang)        # the 52 MB model; PRONUNCIADA_PRECISION=fp32 selects the full one
 
 
 def _f(p) -> str:
@@ -56,8 +53,8 @@ def _low(p) -> bool:
     return p is not None and p < 0.5
 
 
-def render(res, lang: str, tips: list[dict]) -> str:
-    """The sentence with words below 0.5 in red, one line of scores, then the tips."""
+def render(res, lang: str) -> str:
+    """The sentence with words below 0.5 marked, one line of scores, then notes on tones and the recording."""
     e = html.escape
     sep = "" if lang in NO_SPACES else " "
     words, line, notes = [], [f"Sentence {_f(res.prob)}"], []
@@ -71,19 +68,18 @@ def render(res, lang: str, tips: list[dict]) -> str:
                 heard = f", tone {y.tone_heard} recognized" if y.tone_heard is not None else ""
                 notes.append(f"{e(y.text or '')}: tone {y.tone_expected} expected{heard}")
     out = [f'<div class="pr-wrap"><p class="pr-sent">{sep.join(words)}</p><p class="pr-score">{" · ".join(line)}</p>']
-    out += [f'<p class="pr-tip">{e(t["text"])}</p>' for t in tips if t.get("text")]
     if notes:
         out.append(f'<p class="pr-tip">{"; ".join(notes)}.</p>')
     audio = getattr(res, "audio", None)
     issues = audio.get("issues") if isinstance(audio, dict) else None
     if issues:
         out.append(f'<p class="pr-tip">Recording: {e(", ".join(issues))}.</p>')
-    out.append('<p class="pr-note">Probabilities that a human rater would accept the sentence and each word. Words below 0.5 are in red. '
+    out.append('<p class="pr-note">Probabilities that a human rater would accept the sentence and each word. Words below 0.5 are highlighted. '
                "Phoneme-level scores are in the JSON output.</p></div>")
     return "".join(out)
 
 
-def assess(audio, text, language, strictness, sensitivity):
+def assess(audio, text, language, strictness):
     if audio is None:
         raise gr.Error("Record or upload audio first.")
     if not (text or "").strip():
@@ -93,18 +89,11 @@ def assess(audio, text, language, strictness, sensitivity):
         res = scorer(lang).score(audio, text.strip(), strictness=float(strictness))
     except ValueError as err:
         raise gr.Error(f"Could not score this: {err}")
-    from pronunciada.tips import tips as make_tips
-
-    try:
-        items = res.coaching(max_items=6, sensitivity=SENSITIVITY[sensitivity])
-    except TypeError:
-        items = res.coaching(max_items=6)
-    tips = make_tips(items, max_tips=3, result=res)
     try:
         payload = json.loads(res.to_json())
     except Exception:
         payload = {"prob": res.prob, "words": [{"text": w.text, "prob": w.prob} for w in res.words]}
-    return render(res, lang, tips), payload
+    return render(res, lang), payload
 
 
 def examples():
@@ -115,7 +104,7 @@ def examples():
         meta = json.loads(meta_path.read_text())["meta"]
         name = next((k for k, v in LANGS.items() if v == meta["lang"]), None)
         if name:
-            rows.append([str(meta_path.with_suffix(".mp3")), meta["text"], name, 0.5, "Balanced"])
+            rows.append([str(meta_path.with_suffix(".mp3")), meta["text"], name, 0.5])
     return rows
 
 
@@ -135,7 +124,6 @@ with gr.Blocks(title="Pronunciada") as demo:
                              waveform_options=gr.WaveformOptions(waveform_color="#b9b4ae", waveform_progress_color="#000000"))
             with gr.Accordion("Settings", open=False):
                 strictness = gr.Slider(0, 1, value=0.5, step=0.05, label="Strictness (0 lenient, 1 strict)")
-                sensitivity = gr.Radio(list(SENSITIVITY), value="Balanced", label="Coaching tips")
             go = gr.Button("Score", variant="primary")
         with gr.Column(scale=6):
             report = gr.HTML(label="Result")
@@ -143,11 +131,11 @@ with gr.Blocks(title="Pronunciada") as demo:
                 raw = gr.JSON()
     rows = examples()
     if rows:
-        gr.Examples(rows, inputs=[audio, text, language, strictness, sensitivity], label="Samples from speechocean762, OMPAL and FLEURS (CC BY 4.0)")
+        gr.Examples(rows, inputs=[audio, text, language, strictness], label="Samples from speechocean762, OMPAL and FLEURS (CC BY 4.0)")
     gr.Markdown(
         "Recordings are scored on this Space's CPU and are not stored. The acoustic model is ZIPA (CC BY 4.0)."
     )
-    go.click(assess, [audio, text, language, strictness, sensitivity], [report, raw])
+    go.click(assess, [audio, text, language, strictness], [report, raw])
 
 if __name__ == "__main__":
     demo.launch(css=CSS, theme=THEME)

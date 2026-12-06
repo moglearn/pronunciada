@@ -1,5 +1,6 @@
 """Round 16: contrast-specific caps on the shown sound log-odds, and the measured alternatives."""
 import numpy as np
+import pytest
 
 from pronunciada import calibrate as C
 
@@ -36,6 +37,7 @@ def test_cap_is_monotone_in_the_evidence():
     assert z[0] >= z[1] >= z[2]
 
 
+@pytest.mark.model
 def test_scorer_keeps_coaching_inputs_uncapped():
     import pronunciada  # noqa: F401
     from pronunciada.scorer import Scorer

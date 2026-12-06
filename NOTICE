@@ -33,6 +33,14 @@ Runtime text packages (optional extras, installed separately)
   bundles Open JTalk / NAIST-jdic under BSD licenses). pyopenjtalk-plus also installs
   sudachipy + sudachidict-core (Apache-2.0), which Pronunciada does not use.
 
+C++ core and browser build (cpp/; fetched when building, not in this repository or in the Python package)
+  ONNX Runtime (MIT, (C) Microsoft Corporation), as the prebuilt libraries the sherpa-onnx project
+  publishes (github.com/csukuangfj/onnxruntime-libs), checked against a pinned SHA-256.
+  kaldi-native-fbank (Apache-2.0, github.com/csukuangfj/kaldi-native-fbank), which bundles
+  KISS FFT (BSD-3-Clause, (C) Mark Borgerding).
+  A binary or a web page built from cpp/ contains this code and must carry these notices. The
+  browser page also loads onnxruntime-web (MIT) when it runs the speech model on several threads.
+
 Models trained for this project (pronunciada/data; details per file in docs/LICENSING.md)
   Output adapters, stress models, attribute heads, length model: FLEURS (Google, CC BY 4.0).
   Sound / word / sentence calibrators: speechocean762 train (CC BY 4.0 on OpenSLR); the word

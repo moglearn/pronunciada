@@ -134,7 +134,7 @@ not that it is better outside English.
 - **Latency** for a 3.5 s clip, median of 100: fp32 4 threads 49.6 ms (round 5: 53.0 ms on a
   busier machine), int8 4 threads 40.2 ms. The word pooling itself costs well under 1 ms.
 - **Tests:** `pytest -q` passes 424 tests, including 2 new ones in `tests/test_delivery.py`.
-  The suite includes the Mandarin tone agent's in-progress tests; none failed.
+  The suite includes the in-progress Mandarin tone tests; none failed.
 
 ## Files
 

@@ -5,4 +5,4 @@ contact_links:
     about: Report it privately, not as a public issue.
   - name: Documentation
     url: https://github.com/moglearn/pronunciada#readme
-    about: Usage, the command line, the server and coaching are documented in the README and docs/.
+    about: Usage, the command line and the server are documented in the README and docs/.

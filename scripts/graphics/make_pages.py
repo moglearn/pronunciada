@@ -373,7 +373,7 @@ result = scorer.score("clip.wav", "我家有四口人")</pre>
 </div>"""
     return shell(path="docs/", title="Docs: install Pronunciada and score a recording", active="docs", main_class="docs",
                  desc="Install Pronunciada with pip and score a recording in three lines of Python. It covers ten languages and also runs from the "
-                      "command line, as a local HTTP server, in an Azure-compatible mode and as an MCP server.",
+                      "command line, as a local HTTP server and in an Azure-compatible mode.",
                  body=body, css=DOCS_CSS)
 
 

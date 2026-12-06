@@ -4,11 +4,15 @@
 
 #include "pronunciada/csrc/pronunciation-target.h"
 
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <exception>
+#include <locale>
 #include <map>
 #include <memory>
+#include <sstream>
 
 namespace pronunciada {
 
@@ -216,19 +220,40 @@ class JsonParser {
     // Python's json writes these for non-finite floats
     if (Literal("-Infinity")) {
       out->kind = Json::kNumber;
-      out->num = -1.0 / 0.0;
+      out->num = -HUGE_VAL;
       return true;
     }
     if (Literal("Infinity")) {
       out->kind = Json::kNumber;
-      out->num = 1.0 / 0.0;
+      out->num = HUGE_VAL;
       return true;
     }
-    const char *start = s_.c_str() + i_;
-    char *end = nullptr;
-    double v = strtod(start, &end);
-    if (end == start) return false;
-    i_ += static_cast<size_t>(end - start);
+    if (Literal("NaN")) {
+      out->kind = Json::kNumber;
+      out->num = std::nan("");
+      return true;
+    }
+    // a JSON number: -? digits (. digits)? ((e|E) (+|-)? digits)?
+    size_t j = i_;
+    auto digits = [&]() {
+      size_t a = j;
+      while (j < s_.size() && s_[j] >= '0' && s_[j] <= '9') ++j;
+      return j != a;
+    };
+    if (j < s_.size() && s_[j] == '-') ++j;
+    if (!digits()) return false;
+    if (j < s_.size() && s_[j] == '.') {
+      ++j;
+      if (!digits()) return false;
+    }
+    if (j < s_.size() && (s_[j] == 'e' || s_[j] == 'E')) {
+      ++j;
+      if (j < s_.size() && (s_[j] == '+' || s_[j] == '-')) ++j;
+      if (!digits()) return false;
+    }
+    double v = 0.0;
+    if (!ParseDouble(s_.substr(i_, j - i_), &v)) return false;
+    i_ = j;
     out->kind = Json::kNumber;
     out->num = v;
     return true;
@@ -242,10 +267,14 @@ std::string Str(const Json *j) {
   return (j && j->kind == Json::kString) ? j->str : std::string();
 }
 
-// null / absent -> fallback
-int32_t OptInt(const Json *j, int32_t fallback) {
-  return (j && j->kind == Json::kNumber) ? static_cast<int32_t>(j->num)
-                                         : fallback;
+// A whole number: null / absent -> fallback. False for a number that is not
+// finite or does not fit an int32.
+bool OptInt(const Json *j, int32_t fallback, int32_t *out) {
+  *out = fallback;
+  if (!j || j->kind != Json::kNumber) return true;
+  if (!(j->num >= -2147483648.0 && j->num <= 2147483647.0)) return false;
+  *out = static_cast<int32_t>(j->num);
+  return true;
 }
 
 bool ParseSyllables(const Json &syls, int32_t wi, std::vector<TargetSyllable> *syllables,
@@ -259,14 +288,27 @@ bool ParseSyllables(const Json &syls, int32_t wi, std::vector<TargetSyllable> *s
       if (!phones || phones->kind != Json::kArray) {
         return fail("a syllable has no 'phones' list");
       }
+      if (phones->arr.empty()) return fail("a syllable has no sounds");
+      if ((*sounds).size() + phones->arr.size() >
+          static_cast<size_t>(kMaxTargetSounds)) {
+        return fail(TooManySounds());
+      }
       TargetSyllable syl;
       syl.text = Str(sy.Find("text"));
       syl.word = wi;
-      syl.stress = OptInt(sy.Find("stress"), -1);
-      syl.tone = OptInt(sy.Find("tone"), 0);
-      syl.tone_lexical = OptInt(sy.Find("tone_lexical"), 0);
+      if (!OptInt(sy.Find("stress"), -1, &syl.stress) ||
+          !OptInt(sy.Find("tone"), 0, &syl.tone) ||
+          !OptInt(sy.Find("tone_lexical"), 0, &syl.tone_lexical)) {
+        return fail("a syllable's 'stress', 'tone' or 'tone_lexical' is not a whole number");
+      }
       if (const Json *ta = sy.Find("tone_alts")) {
-        for (const Json &x : ta->arr) syl.tone_alts.push_back(OptInt(&x, 0));
+        for (const Json &x : ta->arr) {
+          int32_t tone = 0;
+          if (!OptInt(&x, 0, &tone)) {
+            return fail("a syllable's 'tone_alts' entry is not a whole number");
+          }
+          syl.tone_alts.push_back(tone);
+        }
       }
       syl.first_sound = static_cast<int32_t>((*sounds).size());
       int32_t si = static_cast<int32_t>((*syllables).size());
@@ -285,7 +327,7 @@ bool ParseSyllables(const Json &syls, int32_t wi, std::vector<TargetSyllable> *s
           for (const Json &a : alts->arr) {
             if (a.kind != Json::kArray || a.arr.size() != 2 ||
                 a.arr[0].kind != Json::kString ||
-                a.arr[1].kind != Json::kNumber) {
+                a.arr[1].kind != Json::kNumber || a.arr[1].num != a.arr[1].num) {
               return fail("an 'alts' entry must be [ipa, log prior]");
             }
             s.alts.emplace_back(a.arr[0].str, a.arr[1].num);
@@ -301,7 +343,9 @@ bool ParseSyllables(const Json &syls, int32_t wi, std::vector<TargetSyllable> *s
 
 }  // namespace
 
-bool ParseTarget(const std::string &json, Target *t, std::string *error) {
+namespace {
+
+bool ParseTargetOrThrow(const std::string &json, Target *t, std::string *error) {
   auto fail = [error](const std::string &m) {
     if (error) *error = m;
     return false;
@@ -314,7 +358,9 @@ bool ParseTarget(const std::string &json, Target *t, std::string *error) {
   }
   const Json *fmt = root.Find("format");
   const Json *ver = root.Find("version");
-  if ((fmt && Str(fmt) != "pronunciada-target") || OptInt(ver, 1) != 1) {
+  int32_t version = 1;
+  if ((fmt && Str(fmt) != "pronunciada-target") || !OptInt(ver, 1, &version) ||
+      version != 1) {
     return fail("unsupported target format or version");
   }
   if (words->arr.empty()) return fail("target has no words");
@@ -334,9 +380,10 @@ bool ParseTarget(const std::string &json, Target *t, std::string *error) {
     const Json *unc = w.Find("uncertain");
     word.uncertain = unc && unc->kind == Json::kBool && unc->b;
     if (const Json *cs = w.Find("char_span")) {
-      if (cs->kind == Json::kArray && cs->arr.size() == 2) {
-        word.char_start = OptInt(&cs->arr[0], 0);
-        word.char_end = OptInt(&cs->arr[1], 0);
+      if (cs->kind == Json::kArray && cs->arr.size() == 2 &&
+          (!OptInt(&cs->arr[0], 0, &word.char_start) ||
+           !OptInt(&cs->arr[1], 0, &word.char_end))) {
+        return fail("a word's 'char_span' is not two whole numbers");
       }
     }
     const Json *oov = w.Find("oov");
@@ -348,9 +395,12 @@ bool ParseTarget(const std::string &json, Target *t, std::string *error) {
     if (const Json *alts = w.Find("alternatives")) {
       for (const Json &reading : alts->arr) {
         WordReading rd;
-        if (reading.kind != Json::kArray || reading.arr.empty() ||
-            !ParseSyllables(reading, 0, &rd.syllables, &rd.sounds, error)) {
-          return fail("a word's alternative reading is malformed");
+        if (reading.kind != Json::kArray || reading.arr.empty()) {
+          return fail("a word's alternative reading has no syllables");
+        }
+        std::string why;
+        if (!ParseSyllables(reading, 0, &rd.syllables, &rd.sounds, &why)) {
+          return fail("a word's alternative reading is malformed: " + why);
         }
         word.alternatives.push_back(std::move(rd));
       }
@@ -361,6 +411,65 @@ bool ParseTarget(const std::string &json, Target *t, std::string *error) {
     t->words.push_back(std::move(word));
   }
   return true;
+}
+
+}  // namespace
+
+bool ParseTarget(const std::string &json, Target *t, std::string *error) {
+  try {
+    return ParseTargetOrThrow(json, t, error);
+  } catch (const std::exception &e) {
+    if (error) *error = std::string("cannot read the target: ") + e.what();
+  } catch (...) {
+    if (error) *error = "cannot read the target";
+  }
+  return false;
+}
+
+std::string TooManySounds() {
+  return "the target has more than " + std::to_string(kMaxTargetSounds) +
+         " sounds; the limit is " + std::to_string(kMaxTargetSounds) +
+         ". Score it in sentences";
+}
+
+bool ParseDouble(const std::string &s, double *value) {
+  if (s.empty()) return false;
+  // whole numbers of up to 15 digits are exact without a conversion
+  if (s.size() <= 15 && s.find_first_not_of("0123456789") == std::string::npos) {
+    double v = 0.0;
+    for (char c : s) v = v * 10.0 + (c - '0');
+    *value = v;
+    return true;
+  }
+  std::istringstream is(s);
+  is.imbue(std::locale::classic());
+  double v = 0.0;
+  is >> v;
+  if (is.fail()) return false;
+  is.peek();
+  if (!is.eof()) return false;
+  *value = v;
+  return true;
+}
+
+std::string FormatDouble(const char *format, double v) {
+  char buf[64];
+  snprintf(buf, sizeof(buf), format, v);
+  // digits, sign and exponent are the same in every locale; whatever else
+  // the locale printed is its decimal point
+  std::string out;
+  bool point = false;
+  for (const char *p = buf; *p; ++p) {
+    char c = *p;
+    if ((c >= '0' && c <= '9') || c == '-' || c == '+' || c == 'e' || c == 'E') {
+      out.push_back(c);
+      point = false;
+    } else if (!point) {
+      out.push_back('.');
+      point = true;
+    }
+  }
+  return out;
 }
 
 Target ReplaceWord(const Target &t, int32_t wi, const WordReading &rd) {

@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <limits>
 #include <map>
+#include <stdexcept>
 #include <utility>
 
 #include "pronunciada/csrc/pronunciation-aligner.h"
@@ -30,6 +31,35 @@ double NowMs() {
   return std::chrono::duration<double, std::milli>(
              Clock::now().time_since_epoch())
       .count();
+}
+
+// The longest recording that is scored, in seconds: 120, as in the Python
+// package (pronunciada/scorer.py MAX_AUDIO_S). PRONUNCIADA_MAX_AUDIO_S sets
+// another limit; 0 = none.
+double MaxAudioS() {
+  const double kDefault = 120.0;
+  const char *v = std::getenv("PRONUNCIADA_MAX_AUDIO_S");
+  if (!v || !*v) return kDefault;
+  double x = 0.0;
+  if (!ParseDouble(v, &x) || x != x) return kDefault;
+  return std::max(0.0, x);
+}
+
+// False, with the Python package's message, for a recording over the limit.
+bool CheckDuration(double dur, std::string *error) {
+  double lim = MaxAudioS();
+  if (dur != dur || dur < 0) {
+    *error = "the duration of the audio is not a number of seconds";
+    return false;
+  }
+  if (lim > 0 && dur > lim) {
+    *error = "audio is " + FormatDouble("%.0f", dur) + " s long; the limit is " +
+             FormatDouble("%g", lim) +
+             " s (memory grows quickly with length). Score it in sentences, "
+             "or set PRONUNCIADA_MAX_AUDIO_S";
+    return false;
+  }
+  return true;
 }
 
 double Round3(double x) { return std::round(x * 1000.0) / 1000.0; }
@@ -74,6 +104,21 @@ double ApplyShift(double prob, double shift) {
 std::unique_ptr<PronunciationScorer::Impl> PronunciationScorer::Impl::Create(
     const PronunciationScorerConfig &config, const void *model,
     size_t model_size, const void *bundle, size_t bundle_size) {
+  // a bundle that does not match the library (an entry missing or of
+  // another type or size) fails here: nothing below is left to throw
+  try {
+    return CreateOrThrow(config, model, model_size, bundle, bundle_size);
+  } catch (const std::exception &e) {
+    fprintf(stderr, "pronunciada: cannot create the scorer: %s\n", e.what());
+  } catch (...) {
+    fprintf(stderr, "pronunciada: cannot create the scorer\n");
+  }
+  return nullptr;
+}
+
+std::unique_ptr<PronunciationScorer::Impl> PronunciationScorer::Impl::CreateOrThrow(
+    const PronunciationScorerConfig &config, const void *model,
+    size_t model_size, const void *bundle, size_t bundle_size) {
   auto impl = std::make_unique<Impl>();
   std::string error;
   impl->bundle_ = bundle ? Bundle::FromBuffer(bundle, bundle_size, &error)
@@ -104,16 +149,23 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   for (size_t i = 0; i != tokens_.size(); ++i) {
     token_id_[tokens_[i]] = static_cast<int32_t>(i);
   }
+  if (model_ && model_->Vocab() > 0 &&
+      static_cast<size_t>(model_->Vocab()) != tokens_.size()) {
+    throw std::runtime_error(
+        "the model has " + std::to_string(model_->Vocab()) +
+        " output tokens and the bundle has " + std::to_string(tokens_.size()) +
+        "; the two files do not belong together");
+  }
   pad_.target_s = b.Scalar("meta/edge_target_s");
   pad_.trigger_s = b.Scalar("meta/edge_trigger_s");
   pad_.rel_db = b.Scalar("meta/edge_rel_db");
   pad_.noise_db = b.Scalar("meta/edge_noise_db");
   bool lead_in = config.lead_in != 0 && b.Has("carrier/count");
-  if (lead_in && b.Has("carrier/opt_in") && b.Ints("carrier/opt_in")[0]) {
+  if (lead_in && b.Has("carrier/opt_in") && b.Int("carrier/opt_in")) {
     lead_in = config.lead_in > 0;
   }
   if (lead_in) {
-    int32_t nc = b.Ints("carrier/count")[0];
+    int32_t nc = b.Int("carrier/count");
     for (int32_t k = 0; k != nc; ++k) {
       carriers_.recordings.push_back(b.Floats("carrier/" + std::to_string(k)));
     }
@@ -134,7 +186,7 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   sentence_.Load(b, "sentence");
   universal_bias_ = b.Scalar("meta/universal_bias");
   sound_bias_ = b.Scalar("meta/sound_bias");
-  int32_t n_caps = b.Ints("caps/count")[0];
+  int32_t n_caps = b.Int("caps/count");
   if (n_caps) cap_features_ = b.Lines("caps/features");
   for (int32_t k = 0; k != n_caps; ++k) {
     std::string p = "caps/" + std::to_string(k) + "/";
@@ -167,7 +219,7 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   }
   if (b.Has("pitch/resample_taps")) {
     pitch_taps_ = b.Doubles("pitch/resample_taps");
-    pitch_skip_ = b.Ints("pitch/resample_skip")[0];
+    pitch_skip_ = b.Int("pitch/resample_skip");
   }
   if (prosody_ && (model_ || config.external_model)) {
     layers_ = prosody_->LayerOutputs();
@@ -193,6 +245,9 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   if (b.Has("layers/keys")) {
     std::vector<std::string> keys = b.Lines("layers/keys");
     std::vector<std::string> outs = b.Lines("layers/outputs");
+    if (outs.size() != keys.size()) {
+      throw std::runtime_error("bundle entries 'layers/keys' and 'layers/outputs' differ in length");
+    }
     for (size_t k = 0; k != keys.size(); ++k) layer_output_[keys[k]] = outs[k];
   }
   // ---- per-sound heads: they read encoder stacks 1, 3 and 5
@@ -200,7 +255,7 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   has_identity_ = identity_.Load(b);
   has_lang_id_ = lang_id_.Load(b, lang_);
   insertion_ = lang_ == "ko" || (lang_ == "ja" && b.Has("word_step/c0"));
-  word_alternatives_ = b.Has("meta/word_alternatives") && b.Ints("meta/word_alternatives")[0] != 0;
+  word_alternatives_ = b.Has("meta/word_alternatives") && b.Int("meta/word_alternatives") != 0;
   has_length_ = length_.Load(b, tokens_);
   if (b.Has("word_step/c0")) {
     for (const char *k : {"c0", "a_id", "k_id", "a_len", "k_len", "a_mm", "cap", "a_long",
@@ -209,6 +264,9 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
     }
     std::vector<std::string> ok = b.Lines("word_step/offset_keys");
     std::vector<double> ov = b.Doubles("word_step/offsets");
+    if (ov.size() != ok.size()) {
+      throw std::runtime_error("bundle entries 'word_step/offset_keys' and 'word_step/offsets' differ in length");
+    }
     for (size_t q = 0; q != ok.size(); ++q) step_offsets_[ok[q]] = ov[q];
     step_offset_global_ = b.Scalar("word_step/offset_global");
   }
@@ -447,6 +505,10 @@ bool PronunciationScorer::Impl::CheckTarget(const Target &target,
     *error = "no scorable sounds in the target";
     return false;
   }
+  if (static_cast<int32_t>(target.sounds.size()) > kMaxTargetSounds) {
+    *error = TooManySounds();
+    return false;
+  }
   for (const TargetSound &p : target.sounds) {
     std::vector<std::string> cps = SplitUtf8(p.ipa);
     if (cps.empty() || classes_.IsModifier(cps[0])) {
@@ -630,9 +692,17 @@ PronunciationScorer::Prepared PronunciationScorer::Impl::Prepare(
               "); resample before scoring";
     return p;
   }
+  if (n < 0 || (n > 0 && !samples)) {
+    p.error = "the number of samples is negative, or there are no samples";
+    return p;
+  }
+  if (!CheckDuration(static_cast<double>(n) / AcousticModel::kSampleRate, &p.error)) return p;
   if (!CheckTarget(target, &p.error)) return p;
   p.samples.assign(samples, samples + n);
-  for (float &v : p.samples) v = std::min(std::max(v, -1.0f), 1.0f);
+  for (float &v : p.samples) {
+    // a sample that is not a number counts as silence
+    v = std::isfinite(v) ? std::min(std::max(v, -1.0f), 1.0f) : 0.0f;
+  }
   p.plan = AcousticModel::Plan(p.samples.data(), n, pad_,
                                carriers_.recordings.empty() ? nullptr : &carriers_);
   p.outputs = layers_;
@@ -679,6 +749,12 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
   const float *wav = p.samples.data();
   int32_t n = static_cast<int32_t>(p.samples.size());
   AcousticOutput ac = AcousticModel::Combine(p.plan, outputs);
+  if (static_cast<size_t>(ac.vocab) != tokens_.size()) {
+    r.error = "the model gave " + std::to_string(ac.vocab) +
+              " output tokens and the bundle has " + std::to_string(tokens_.size()) +
+              "; the two files do not belong together";
+    return r;
+  }
   double t1 = NowMs();
   if (has_adapter_) {
     adapter_.Apply(&ac.log_probs, ac.num_frames, ac.vocab);
@@ -732,7 +808,8 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
   std::vector<std::string> warn;
   if (dur < kMinAudioS) {
     char buf[64];
-    snprintf(buf, sizeof(buf), "audio is very short (%.2f s)", dur);
+    snprintf(buf, sizeof(buf), "audio is very short (%s s)",
+             FormatDouble("%.2f", dur).c_str());
     warn.push_back(buf);
   }
   float peak = 0.0f;
@@ -873,6 +950,11 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     float strictness, const AcousticOutput *acoustic, const float *samples,
     int32_t num_samples, bool second) const {
   PronunciationResult r;
+  if (T < 0 || (T > 0 && !lp)) {
+    r.error = "the number of frames is negative, or there are no frames";
+    return r;
+  }
+  if (!CheckDuration(dur, &r.error)) return r;
   if (!CheckTarget(target, &r.error)) return r;
   int32_t V = static_cast<int32_t>(tokens_.size());
   std::vector<Slot> slots;

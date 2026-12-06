@@ -57,7 +57,11 @@ def _miscue_items(result, items=None):
 
     try:
         return coaching(result, sensitivity="balanced")
-    except (ValueError, RuntimeError):
+    except Exception as e:  # noqa: BLE001  (the scores are still valid; only the error labels are lost)
+        import warnings
+
+        warnings.warn(f"word-level findings unavailable ({type(e).__name__}: {e}); "
+                      "ErrorType is left at None for this result", RuntimeWarning, stacklevel=2)
         return None
 
 

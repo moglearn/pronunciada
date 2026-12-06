@@ -401,7 +401,7 @@ def report(R):
     sw = R.get("swap")
     L.append("## 4. Same clips, one word swapped in the text: ours vs Azure\n")
     if sw is None:
-        L.append("Not run: `results/azure_swap.md` and/or `bench/eval_swap.py` (the other agent's text-swap "
+        L.append("Not run: `results/azure_swap.md` and/or `bench/eval_swap.py` (the text-swap "
                  "benchmark) did not exist when this report was generated.\n")
     else:
         L.append(sw)

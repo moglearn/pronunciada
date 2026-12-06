@@ -16,7 +16,7 @@ pip install -e ".[all,dev]"
 pytest -q
 ```
 
-The first run downloads the acoustic model (about 260 MB) to `~/.cache/pronunciada`.
+The first run downloads the speech model (about 52 MB) to `~/.cache/pronunciada`.
 
 ## Types of contribution
 
@@ -52,7 +52,7 @@ the number of recordings and speakers, and a paired interval over speakers.
 - Do not add recordings or third-party data to the repository. Point to the source and its
   license instead, and add it to `docs/LICENSING.md`.
 - Avoid new runtime dependencies. The library depends on numpy, ONNX Runtime, kaldi-native-fbank and soundfile.
-- Leave out working files: planning notes, agent or chat logs, scratch scripts and large result dumps.
+- Leave out working files: planning notes, chat logs, scratch scripts and large result dumps.
   If a result table is worth keeping, add it under `results/` with a short write-up.
 
 ## License

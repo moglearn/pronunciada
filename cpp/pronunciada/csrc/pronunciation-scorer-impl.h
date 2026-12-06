@@ -32,9 +32,15 @@ namespace pronunciada {
 // evidence that is computed from the frame posteriors alone.
 class PronunciationScorer::Impl {
  public:
+  // Returns nullptr (the reason goes to standard error) when a file cannot
+  // be loaded or the bundle does not match the library or the model. Does
+  // not throw.
   static std::unique_ptr<Impl> Create(const PronunciationScorerConfig &config,
                                       const void *model, size_t model_size,
                                       const void *bundle, size_t bundle_size);
+  static std::unique_ptr<Impl> CreateOrThrow(const PronunciationScorerConfig &config,
+                                             const void *model, size_t model_size,
+                                             const void *bundle, size_t bundle_size);
 
   const std::string &Language() const { return lang_; }
 

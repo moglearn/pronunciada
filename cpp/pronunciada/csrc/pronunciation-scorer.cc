@@ -4,7 +4,10 @@
 
 #include "pronunciada/csrc/pronunciation-scorer.h"
 
+#include <cmath>
 #include <cstdio>
+#include <exception>
+#include <locale>
 #include <sstream>
 #include <utility>
 
@@ -44,20 +47,39 @@ std::string PronunciationScorerConfig::ToString() const {
 
 namespace {
 
+// 17 significant digits: the value reads back exactly. A value that is not
+// finite has no JSON spelling and is written as null.
 void Num(std::ostringstream &os, const char *key, double v, bool comma = true) {
-  char buf[40];
-  if (v != v) {
-    snprintf(buf, sizeof(buf), "null");
-  } else {
-    snprintf(buf, sizeof(buf), "%.17g", v);
+  os << "\"" << key << "\": "
+     << (std::isfinite(v) ? FormatDouble("%.17g", v) : std::string("null"))
+     << (comma ? ", " : "");
+}
+
+// f(), or a result whose error says what was thrown: no exception leaves the
+// scorer.
+template <typename Result, typename F>
+Result Guarded(F f) {
+  std::string what;
+  try {
+    return f();
+  } catch (const std::exception &e) {
+    what = e.what();
+  } catch (...) {
+    what = "unknown error";
   }
-  os << "\"" << key << "\": " << buf << (comma ? ", " : "");
+  Result r;
+  try {
+    r.error = "scoring failed: " + what;
+  } catch (...) {
+  }
+  return r;
 }
 
 }  // namespace
 
 std::string PronunciationResult::ToJson() const {
   std::ostringstream os;
+  os.imbue(std::locale::classic());
   os << "{";
   if (!error.empty()) {
     os << "\"error\": \"" << JsonEscape(error) << "\"}";
@@ -128,7 +150,7 @@ std::string PronunciationResult::ToJson() const {
       if (p.score >= 0) Num(os, "score", p.score);
       if (p.length_prob >= 0) {
         Num(os, "length_prob", p.length_prob);
-        os << "\"length_expected\": \"" << p.length_expected << "\", ";
+        os << "\"length_expected\": \"" << JsonEscape(p.length_expected) << "\", ";
       }
       Num(os, "llr_sub", p.llr_sub);
       Num(os, "llr_del", p.llr_del, false);
@@ -146,20 +168,29 @@ PronunciationScorer::~PronunciationScorer() = default;
 
 std::unique_ptr<PronunciationScorer> PronunciationScorer::Create(
     const PronunciationScorerConfig &config) {
-  if (!config.Validate()) return nullptr;
-  auto s = std::unique_ptr<PronunciationScorer>(new PronunciationScorer);
-  s->impl_ = Impl::Create(config, nullptr, 0, nullptr, 0);
-  if (!s->impl_) return nullptr;
-  return s;
+  try {
+    if (!config.Validate()) return nullptr;
+    auto s = std::unique_ptr<PronunciationScorer>(new PronunciationScorer);
+    s->impl_ = Impl::Create(config, nullptr, 0, nullptr, 0);
+    if (!s->impl_) return nullptr;
+    return s;
+  } catch (...) {
+    return nullptr;
+  }
 }
 
 std::unique_ptr<PronunciationScorer> PronunciationScorer::Create(
     const void *model, size_t model_size, const void *bundle,
     size_t bundle_size, const PronunciationScorerConfig &config) {
-  auto s = std::unique_ptr<PronunciationScorer>(new PronunciationScorer);
-  s->impl_ = Impl::Create(config, model, model_size, bundle, bundle_size);
-  if (!s->impl_) return nullptr;
-  return s;
+  try {
+    if (!bundle || (model_size && !model)) return nullptr;
+    auto s = std::unique_ptr<PronunciationScorer>(new PronunciationScorer);
+    s->impl_ = Impl::Create(config, model, model_size, bundle, bundle_size);
+    if (!s->impl_) return nullptr;
+    return s;
+  } catch (...) {
+    return nullptr;
+  }
 }
 
 const std::string &PronunciationScorer::Language() const {
@@ -170,36 +201,43 @@ PronunciationResult PronunciationScorer::Score(const float *samples, int32_t n,
                                                int32_t sample_rate,
                                                const Target &target,
                                                float strictness) const {
-  return impl_->Score(samples, n, sample_rate, target, strictness);
+  return Guarded<PronunciationResult>(
+      [&] { return impl_->Score(samples, n, sample_rate, target, strictness); });
 }
 
 PronunciationResult PronunciationScorer::Score(const float *samples, int32_t n,
                                                int32_t sample_rate,
                                                const std::string &target_json,
                                                float strictness) const {
-  Target target;
-  PronunciationResult r;
-  if (!ParseTarget(target_json, &target, &r.error)) return r;
-  return impl_->Score(samples, n, sample_rate, target, strictness);
+  return Guarded<PronunciationResult>([&] {
+    Target target;
+    PronunciationResult r;
+    if (!ParseTarget(target_json, &target, &r.error)) return r;
+    return impl_->Score(samples, n, sample_rate, target, strictness);
+  });
 }
 
 PronunciationScorer::Prepared PronunciationScorer::Prepare(
     const float *samples, int32_t n, int32_t sample_rate, const Target &target) const {
-  return impl_->Prepare(samples, n, sample_rate, target);
+  return Guarded<Prepared>(
+      [&] { return impl_->Prepare(samples, n, sample_rate, target); });
 }
 
 PronunciationResult PronunciationScorer::Finish(const Prepared &prepared,
                                                 const std::vector<ModelOutput> &outputs,
                                                 const Target &target,
                                                 float strictness) const {
-  return impl_->Finish(prepared, outputs, target, strictness);
+  return Guarded<PronunciationResult>(
+      [&] { return impl_->Finish(prepared, outputs, target, strictness); });
 }
 
 PronunciationResult PronunciationScorer::ScorePosteriors(
     const float *log_probs, int32_t num_frames, double duration_s,
     const Target &target, float strictness) const {
-  return impl_->ScorePosteriors(log_probs, num_frames, duration_s, target,
-                                strictness, nullptr, nullptr, 0);
+  return Guarded<PronunciationResult>([&] {
+    return impl_->ScorePosteriors(log_probs, num_frames, duration_s, target,
+                                  strictness, nullptr, nullptr, 0);
+  });
 }
 
 }  // namespace pronunciada

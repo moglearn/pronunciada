@@ -29,12 +29,12 @@ class ProsodyScorer::Impl {
     sess_ = std::make_unique<Ort::Session>(env_, onnx, n, so);
     tone_ = b.Text("prosody/kind") == "tone";
     platt_ = b.Doubles("prosody/platt");
-    ctx_len_ = b.Ints("prosody/ctx_len")[0];
+    ctx_len_ = b.Int("prosody/ctx_len");
     if (tone_) {
       temperature_ = static_cast<float>(b.Scalar("prosody/temperature"));
       for (const std::string &k : b.Lines("prosody/leniency")) rules_.insert(k);
     } else {
-      lang_id_ = b.Ints("prosody/lang_id")[0];  // -1: the model takes no language
+      lang_id_ = b.Int("prosody/lang_id");  // -1: the model takes no language
     }
     for (const std::string &k : b.Lines("prosody/inputs")) {
       reg_ = reg_ || k == "reg";
@@ -44,12 +44,12 @@ class ProsodyScorer::Impl {
     if (zemb_) {
       zemb_mu_ = b.Floats("prosody/zemb_mu");
       zemb_w_ = b.Floats("prosody/zemb_W");
-      zemb_dim_ = b.Shape("prosody/zemb_W")[1];
+      zemb_dim_ = b.Dim("prosody/zemb_W", 1);
       layers_ = b.Lines("prosody/zemb_outputs");
     }
     if (lowmel_) {
       bank_ = b.Floats("prosody/lowmel_bank");
-      bank_bins_ = b.Shape("prosody/lowmel_bank")[0];
+      bank_bins_ = b.Dim("prosody/lowmel_bank", 0);
       window_ = b.Floats("prosody/lowmel_window");
     }
     if (tone_ && b.Has("prosody/isolated/offsets")) {

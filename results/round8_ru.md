@@ -176,7 +176,7 @@ Reading the held-out results:
   the stricter sound channel evidently ranks those clips less well.
 * **cv-real "before".** This is the last full `bench.eval_cv` run (fingerprint 3afad851c345e9d4).
   The "after" was scored separately (`ru_round8 cv`) so that `cv_real.md` and the shared
-  `eval_cv` caches were not touched; another agent was editing `bench/eval_cv.py` at the time.
+  `eval_cv` caches were not touched; `bench/eval_cv.py` was being edited at the time.
   `results/cv_real.md` was regenerated afterwards (see the keep-or-revert decision).
 
 ### Keep-or-revert decision (rule fixed before computing)

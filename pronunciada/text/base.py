@@ -23,6 +23,8 @@ _ALIASES = {a: k for k, v in LANGS.items() for a in v}
 
 
 def normalize_lang(code: str) -> str:
+    if not isinstance(code, str):
+        raise ValueError(f"lang must be a language code such as 'en', not {code!r}; supported: {sorted(LANGS)}")
     key = code.strip().lower().replace("_", "-")
     if key not in _ALIASES:
         raise ValueError(f"unsupported language {code!r}; supported: {sorted(LANGS)}")

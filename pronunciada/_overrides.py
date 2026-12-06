@@ -24,6 +24,22 @@ import json
 import os
 from pathlib import Path
 
+def env_number(name: str, kind=float):
+    """The number in the environment variable `name`, or None when it is unset or empty. A value
+    that is not a number is an error that names the variable, instead of a bare ValueError from
+    deep inside a scoring call."""
+    v = os.environ.get(name)
+    if v is None or not v.strip():
+        return None
+    try:
+        x = kind(v)
+    except ValueError:
+        raise ValueError(f"{name}={v!r} is not a number") from None
+    if x != x or x in (float("inf"), float("-inf")):
+        raise ValueError(f"{name}={v!r} is not a finite number")
+    return x
+
+
 SESSION_KINDS = ("backbone", "sentence_head", "prosody")
 _ENUMS = {"graph_optimization_level": "GraphOptimizationLevel", "execution_mode": "ExecutionMode"}
 

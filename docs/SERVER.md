@@ -89,8 +89,9 @@ The package holds everything except the speech model (52 MB), which is downloade
 `Scorer(...)`, to `~/.cache/pronunciada/models/zipa-small-crctc-500k/model.q4.onnx`. The download is
 checked against a recorded SHA-256 and retried twice; nothing else is fetched at run time.
 
-- **A different folder:** set `PRONUNCIADA_CACHE`. The process must be able to write there: on first
-  use the scorer also saves its own prepared copy of the model.
+- **A different folder:** set `PRONUNCIADA_CACHE`. On first use the scorer also saves its own
+  prepared copy of the model there. If it cannot write (a read-only image), it prepares that copy in
+  memory on each start; the scores are the same.
 - **No internet access (or a read-only home folder):** fetch the file on another machine and copy it
   to the path above, or bake it into the image at build time:
 
@@ -100,3 +101,8 @@ checked against a recorded SHA-256 and retried twice; nothing else is fetched at
   the file belongs.
 - **Several workers starting together** each download to their own temporary file, so they cannot
   damage each other's copy.
+- **Errors:** a request that fails inside the server gets a short JSON error; the cause and a
+  traceback go to the server's own output. A model that is missing and cannot be downloaded is a 503.
+- **Slow clients:** a connection that sends nothing for 60 seconds is closed.
+
+All settings: [SETTINGS.md](SETTINGS.md).

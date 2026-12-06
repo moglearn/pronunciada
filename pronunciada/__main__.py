@@ -98,7 +98,7 @@ def _score(a):
 def cmd_score(a) -> int:
     try:
         res = _score(a)
-    except (ValueError, TypeError, FileNotFoundError, ImportError) as e:
+    except (ValueError, TypeError, OSError, ImportError, RuntimeError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     if a.json:
@@ -122,10 +122,10 @@ def cmd_check(a) -> int:
         return 2
     try:
         res = _score(a)
-    except (ValueError, FileNotFoundError, ImportError) as e:
+    except (ValueError, OSError, ImportError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    except RuntimeError as e:              # soundfile: unreadable / unsupported audio file
+    except RuntimeError as e:              # soundfile: unreadable / unsupported audio file; no model
         print(f"error: cannot score {a.audio!r}: {e}", file=sys.stderr)
         return 2
     if a.json:

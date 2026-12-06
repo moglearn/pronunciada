@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import sys
 import threading
+import traceback
 from email.parser import BytesParser
 from email.policy import HTTP
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -61,10 +62,6 @@ def _float(v, name: str, default: float) -> float:
     if not 0.0 <= x <= 1.0:
         raise HTTPError(400, f"{name} must be between 0 and 1")
     return x
-
-
-def _flag(v) -> bool:
-    return str(v).strip().lower() in ("1", "true", "yes", "on") if v is not None else False
 
 
 class App:
@@ -157,6 +154,9 @@ class App:
             raise HTTPError(400, str(e)) from None
 
 
+REQUEST_TIMEOUT_S = 60                  # per read on a connection
+
+
 def parse_multipart(body: bytes, ctype: str) -> tuple[dict, dict]:
     """multipart/form-data -> ({field: text}, {field: bytes}) with the standard library."""
     msg = BytesParser(policy=HTTP).parsebytes(b"Content-Type: " + ctype.encode("latin-1") + b"\r\n\r\n" + body)
@@ -181,6 +181,7 @@ def make_handler(app: App):
     class Handler(BaseHTTPRequestHandler):
         server_version = f"pronunciada/{__version__}"
         protocol_version = "HTTP/1.1"
+        timeout = REQUEST_TIMEOUT_S             # a client that stops sending does not hold a thread for ever
 
         def log_message(self, fmt, *args):     # request line only; never headers (keys) or bodies
             sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
@@ -202,6 +203,9 @@ def make_handler(app: App):
                         n = int(line.split(b";")[0].strip() or b"0", 16)
                     except ValueError:
                         raise HTTPError(400, "bad chunked encoding") from None
+                    if n < 0:                      # "-1" parses as a number; read(-1) would read without limit
+                        self.close_connection = True
+                        raise HTTPError(400, "bad chunked encoding")
                     if n == 0:
                         while self.rfile.readline(65537) not in (b"\r\n", b"\n", b""):
                             pass
@@ -209,7 +213,11 @@ def make_handler(app: App):
                     if len(out) + n > app.max_bytes:
                         self.close_connection = True
                         raise HTTPError(413, f"request body larger than {app.max_bytes} bytes")
-                    out += self.rfile.read(n)
+                    got = self.rfile.read(n)
+                    if len(got) != n:              # the client closed the connection mid-body
+                        self.close_connection = True
+                        raise HTTPError(400, "incomplete request body")
+                    out += got
                     self.rfile.readline(3)
             n = self.headers.get("Content-Length")
             if n is None:
@@ -218,6 +226,8 @@ def make_handler(app: App):
                 n = int(n)
             except ValueError:
                 raise HTTPError(400, "bad Content-Length") from None
+            if n < 0:
+                raise HTTPError(400, "bad Content-Length")
             if n > app.max_bytes:
                 self.close_connection = True
                 if n <= 4 * app.max_bytes:         # drain a moderately large body so the client sees the 413
@@ -261,8 +271,19 @@ def make_handler(app: App):
                 status, obj = self._route(method)
             except HTTPError as e:
                 status, obj = e.status, {"error": e.message}
+            except (TimeoutError, ConnectionError):
+                self.close_connection = True   # the client went quiet or went away: nothing to answer
+                return
             except Exception as e:             # noqa: BLE001
-                status, obj = 500, {"error": f"internal error ({type(e).__name__})"}
+                from .acoustic import ModelDownloadError
+
+                if isinstance(e, ModelDownloadError):     # the model is not on this machine and cannot be fetched
+                    status, obj = 503, {"error": str(e)}
+                else:
+                    status, obj = 500, {"error": f"internal error ({type(e).__name__})"}
+                # the cause goes to the server's own log, never to the client
+                sys.stderr.write(f"{self.address_string()} - {status} {type(e).__name__}: {e}\n")
+                traceback.print_exc(file=sys.stderr)
             if status >= 400 and method == "POST" and not self.close_connection:
                 self.close_connection = True   # unread body may remain; do not reuse the connection
             self._send(status, obj)

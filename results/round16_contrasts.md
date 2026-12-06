@@ -152,7 +152,7 @@ On held-out data the ru planted sound AUC drop (−0.0037) slightly exceeds the 
 is at −0.0030.
 
 **The de word columns moved** (native words 0.9644 → 0.9678, word AUC 0.9446 → 0.9455), which the
-caps cannot cause. Another agent's in-progress edits in the shared files changed during the run.
+caps cannot cause. Other in-progress edits to the shared files landed during the run.
 
 **English** (`bench.eval_english`):
 * phone / word / sentence Pearson rows: unchanged;

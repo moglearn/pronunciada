@@ -10,6 +10,7 @@
 const MODEL_URL = 'models/model.onnx';
 const TARGETS_URL = '';
 const MAX_TYPED = 200;
+const MAX_RECORD_MS = 30000;  // a recording is stopped and scored after this long
 
 const el = (id) => document.getElementById(id);
 const CACHE = 'pronunciada-cpp-v1';
@@ -23,6 +24,7 @@ const state = {
   scorerLang: null,
   samples: null,      // Float32Array at 16 kHz of the last recording
   recorder: null,
+  busy: false,        // a language is loading or a recording is being read or scored
   loadMs: null,
   ort: null,          // onnxruntime-web, when the threaded build is used
   session: null,      // its session of the speech model (shared by all languages)
@@ -94,7 +96,11 @@ async function fetchCached(url, label, total) {
     out.set(p, at);
     at += p.length;
   }
-  if (cache) {
+  // only the whole file is kept: a sign-in page of a public network also answers 200
+  const type = resp.headers.get('content-type') || '';
+  const whole = total ? got === total
+    : Number(resp.headers.get('content-length')) > 1e7 && !/^text\//i.test(type);
+  if (cache && whole) {
     try {
       await cache.put(url, new Response(out.slice()));
     } catch (e) {
@@ -102,6 +108,15 @@ async function fetchCached(url, label, total) {
     }
   }
   return out;
+}
+
+// a kept file that could not be used is dropped, so the next load downloads it again
+async function forget(url) {
+  try {
+    await (await caches.open(CACHE)).delete(url);
+  } catch (e) {
+    // no Cache Storage: nothing was kept
+  }
 }
 
 async function start() {
@@ -150,7 +165,10 @@ function language() {
   return state.data.languages.find((L) => L.lang === state.lang);
 }
 
+const NO_MODEL = 'The model could not be downloaded. Check the connection and reload the page.';
+
 async function chooseLanguage(lang) {
+  if (state.busy || state.recorder) return;
   state.lang = lang;
   state.sentence = 0;
   state.typed = null;
@@ -167,6 +185,8 @@ async function chooseLanguage(lang) {
   try {
     await loadScorer(lang);
     status('Ready. Press Record and read the sentence.');
+  } catch (e) {
+    status(NO_MODEL);
   } finally {
     setBusy(false);
   }
@@ -175,13 +195,15 @@ async function chooseLanguage(lang) {
 async function loadScorer(lang) {
   if (state.scorerLang === lang) return;
   const L = language();
+  const bundleUrl = `models/pronunciada-${lang}.bin`;
   const model = await fetchCached(MODEL_URL, 'the model', state.data.model_bytes);
-  const bundle = await fetchCached(`models/pronunciada-${lang}.bin`, L.name, L.bundle_bytes);
+  const bundle = await fetchCached(bundleUrl, L.name, L.bundle_bytes);
   status('Loading the model…');
   await new Promise((r) => setTimeout(r, 0));
   if (state.scorer) {
     state.scorer.free();
     state.scorer = null;
+    state.scorerLang = null;
   }
   const t = performance.now();
   if (!state.triedThreads) {
@@ -197,7 +219,17 @@ async function loadScorer(lang) {
   }
   if (!state.scorer) {
     state.threads = 1;
-    state.scorer = createPronunciationScorer(Module, model, bundle);
+    try {
+      state.scorer = createPronunciationScorer(Module, model, bundle);
+    } catch (e) {
+      // the speech model is known to be good when the threaded runtime loaded it
+      if (!state.session) {
+        await forget(MODEL_URL);
+        state.triedThreads = false;
+      }
+      await forget(bundleUrl);
+      throw e;
+    }
   }
   state.loadMs = performance.now() - t;
   state.scorerLang = lang;
@@ -281,17 +313,26 @@ el('typed').onsubmit = async (e) => {
   }
 };
 
+// One guard for everything that uses the scorer: while a language loads or a recording is read
+// or scored (busy), nothing else starts; while the microphone records, only Stop is offered.
 function setBusy(busy) {
+  state.busy = busy;
+  const held = busy || !!state.recorder;
   el('record').disabled = busy || !navigator.mediaDevices;
-  el('measure').disabled = busy;
-  el('again').disabled = busy || !state.samples;
+  el('measure').disabled = held;
+  el('again').disabled = held || !state.samples;
+  for (const b of el('langs').children) b.disabled = held;
 }
 
 // Any audio the browser can decode -> mono 16 kHz Float32Array
 async function decode(arrayBuffer) {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const audio = await ctx.decodeAudioData(arrayBuffer);
-  ctx.close();
+  let audio;
+  try {
+    audio = await ctx.decodeAudioData(arrayBuffer);
+  } finally {
+    ctx.close();
+  }
   const frames = Math.ceil(audio.duration * 16000);
   const off = new OfflineAudioContext(1, frames, 16000);
   const src = off.createBufferSource();
@@ -301,42 +342,76 @@ async function decode(arrayBuffer) {
   return (await off.startRendering()).getChannelData(0).slice();
 }
 
+// A recording or a file -> state.samples, then the score. A failure leaves the page as it was.
+async function readAndScore(getBuffer) {
+  setBusy(true);
+  try {
+    const samples = await decode(await getBuffer());
+    if (!samples.length) throw new Error('empty recording');
+    state.samples = samples;
+  } catch (e) {
+    status('This recording could not be read. Please try again.');
+    return;
+  } finally {
+    setBusy(false);
+  }
+  score();
+}
+
 async function recordClick() {
   if (state.recorder) {
-    state.recorder.stop();
+    if (state.recorder.state !== 'inactive') state.recorder.stop();
     return;
   }
+  if (state.busy) return;
   let stream;
+  setBusy(true);
   try {
     stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}});
   } catch (e) {
-    status('The microphone is not available: ' + e.message);
+    setBusy(false);
+    status('The microphone is not available. Allow microphone access, or use a sample sentence.');
     return;
   }
   const chunks = [];
-  const rec = new MediaRecorder(stream);
-  state.recorder = rec;
-  rec.ondataavailable = (e) => chunks.push(e.data);
-  rec.onstop = async () => {
+  let rec, limit = null;
+  try {
+    rec = new MediaRecorder(stream);
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = () => {
+      clearTimeout(limit);
+      stream.getTracks().forEach((t) => t.stop());
+      state.recorder = null;
+      el('record').textContent = 'Record';
+      el('record').classList.remove('rec');
+      readAndScore(() => new Blob(chunks).arrayBuffer());
+    };
+    rec.start();
+  } catch (e) {
     stream.getTracks().forEach((t) => t.stop());
-    state.recorder = null;
-    el('record').textContent = 'Record';
-    el('record').classList.remove('rec');
-    state.samples = await decode(await new Blob(chunks).arrayBuffer());
-    score();
-  };
-  rec.start();
+    setBusy(false);
+    status('This browser cannot record. Please use a file instead.');
+    return;
+  }
+  state.recorder = rec;
+  setBusy(false);
+  limit = setTimeout(() => {
+    if (state.recorder === rec && rec.state !== 'inactive') rec.stop();
+  }, MAX_RECORD_MS);
   el('record').textContent = 'Stop';
   el('record').classList.add('rec');
   status('Recording… press Stop when you have finished.');
 }
 el('record').onclick = recordClick;
 
-el('file').onchange = async (e) => {
+el('file').onchange = (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  state.samples = await decode(await f.arrayBuffer());
-  score();
+  if (state.busy || state.recorder) {
+    e.target.value = '';  // ignored; the same file can be chosen again afterwards
+    return;
+  }
+  readAndScore(() => f.arrayBuffer());
 };
 
 el('again').onclick = () => score();
@@ -350,6 +425,22 @@ function pct(p) {
 }
 
 async function score() {
+  if (state.busy || state.recorder || !state.samples) return;
+  if (!state.scorer || state.scorerLang !== state.lang) {
+    status(NO_MODEL);
+    return;
+  }
+  setBusy(true);
+  try {
+    await scoreNow();
+  } catch (e) {
+    status('Scoring failed. Please try again.');
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function scoreNow() {
   const L = language();
   const s = current();
   status('Scoring…');
@@ -358,7 +449,6 @@ async function score() {
   const r = await state.scorer.score(state.samples, 16000, s.target, 0.5);
   const ms = performance.now() - t;
   el('again').hidden = false;
-  el('again').disabled = false;
   if (r.error) {
     status(r.error);
     return;
@@ -439,9 +529,11 @@ function readWave(bytes) {
 }
 
 el('measure').onclick = async () => {
+  if (state.busy || state.recorder) return;
   setBusy(true);
   try {
     const lang = state.lang;
+    if (!state.scorer || state.scorerLang !== lang) throw new Error('the model is not loaded');
     const wav = readWave(new Uint8Array(await (await fetch(`samples/${lang}.wav`)).arrayBuffer()));
     const target = await (await fetch(`samples/${lang}.target.json`)).text();
     status('Measuring…');

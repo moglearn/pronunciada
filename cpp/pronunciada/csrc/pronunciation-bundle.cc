@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <stdexcept>
 
 namespace pronunciada {
 
@@ -27,8 +28,7 @@ enum Type : uint8_t {
 const int kItemSize[] = {1, 4, 8, 2, 4, 8, 1, 4};
 
 [[noreturn]] void Fatal(const std::string &name, const char *what) {
-  fprintf(stderr, "pronunciada bundle: entry '%s': %s\n", name.c_str(), what);
-  abort();
+  throw std::runtime_error("bundle entry '" + name + "' " + what);
 }
 
 template <typename T>
@@ -147,7 +147,7 @@ bool Bundle::Has(const std::string &name) const {
 
 const Bundle::Entry &Bundle::Get(const std::string &name) const {
   auto it = entries_.find(name);
-  if (it == entries_.end()) Fatal(name, "missing");
+  if (it == entries_.end()) Fatal(name, "is missing");
   return it->second;
 }
 
@@ -187,6 +187,12 @@ std::vector<int32_t> Bundle::Ints(const std::string &name) const {
                           e.nbytes / kItemSize[e.type]);
 }
 
+int32_t Bundle::Int(const std::string &name) const {
+  std::vector<int32_t> v = Ints(name);
+  if (v.empty()) Fatal(name, "is empty");
+  return v[0];
+}
+
 std::vector<uint32_t> Bundle::U32(const std::string &name) const {
   const Entry &e = Get(name);
   if (e.type != kUint32) Fatal(name, "is not uint32");
@@ -195,6 +201,12 @@ std::vector<uint32_t> Bundle::U32(const std::string &name) const {
 
 std::vector<int32_t> Bundle::Shape(const std::string &name) const {
   return Get(name).dims;
+}
+
+int32_t Bundle::Dim(const std::string &name, size_t axis) const {
+  const Entry &e = Get(name);
+  if (axis >= e.dims.size()) Fatal(name, "has too few dimensions");
+  return e.dims[axis];
 }
 
 double Bundle::Scalar(const std::string &name) const {

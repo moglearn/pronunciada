@@ -1,4 +1,4 @@
-"""Developer entry points: `pronunciada check` report, Azure-format output, HTTP server, MCP server.
+"""Developer entry points: `pronunciada check` report, Azure-format output, HTTP server.
 
 The report snapshots are rendered from stored results (tests/data/cli/*.json) of the suite's
 fox clip (macOS `say`, test_scorer.TEXT) scored against TEXT and against WRONG, so they do not
@@ -41,8 +41,9 @@ def _fixture(name):
 
 def _snap(name: str, text: str):
     p = DATA / name
-    if UPDATE or not p.exists():
+    if UPDATE:
         p.write_text(text, encoding="utf-8")
+    assert p.exists(), f"snapshot {name} is missing (set PRONUNCIADA_UPDATE_SNAPSHOTS=1 to write it)"
     assert text == p.read_text(encoding="utf-8")
 
 

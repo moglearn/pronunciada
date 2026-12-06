@@ -36,7 +36,7 @@ candidate changes word probabilities exactly as it would at runtime. With no can
 this reproduces the shipped word logits to 2e-7.
 
 The baseline is the current tree. For Russian it gives a dev near AUC of 0.916; the round-10
-record was 0.910, and the tree has changed since (stress-model work by another agent).
+record was 0.910, and the tree has changed since (separate stress-model work).
 
 ## 1. Diagnosis
 

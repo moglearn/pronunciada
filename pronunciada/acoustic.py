@@ -31,6 +31,19 @@ OWN_FILES = {
         "zipa-small-crctc-500k/model.q4.onnx",
         "17156f4e9342140d795fc24f65637a51109a0c5f4958771801f5fbfa4dc042d5"),
 }
+# ZIPA's own files of the default model: the commit they are fetched from and their SHA-256 (the
+# ones its repository lists), so that a download is the same bytes every time and is checked.
+PINNED_FILES = {
+    ("zipa-small-crctc-500k", "model.onnx"): (
+        "dfe87c97662606fa6db90ad06f627d4363314744",
+        "ec62e6f583cc3658c6a28a8841c65a6343e8c4b8b350ce1fd5bd8c717c280d96"),
+    ("zipa-small-crctc-500k", "model.fp16.onnx"): (
+        "dfe87c97662606fa6db90ad06f627d4363314744",
+        "d45770f69fe348cb60ffd3a6ce797d041ffeed83b939c480e0585ed8e3e4474d"),
+    ("zipa-small-crctc-500k", "model.int8.onnx"): (
+        "dfe87c97662606fa6db90ad06f627d4363314744",
+        "d0e28b68164e8b1fbd6105100c01798828aa0855000ce9bbbd1a2cec233adf13"),
+}
 # What a user can ask for. "q4" is the default since 1.1.5. The 71 MB "int8" file was removed in 1.1.5: q4 is smaller and scores
 # like the full model, int8 did not (results/small_model_2026-11-29.md). Its file name stays in
 # PRECISION_FILES so that the benchmark tools can still reproduce earlier tables (PRONUNCIADA_LEGACY_INT8=1).
@@ -136,7 +149,7 @@ def _read_varint(buf, i: int) -> tuple[int, int]:
         shift += 7
 
 
-def add_graph_outputs(model_bytes: bytes, names) -> bytes:
+def add_graph_outputs(model_bytes: bytes, names, element_type: int = 1) -> bytes:
     """Serialized ONNX ModelProto -> the same model with `names` (existing tensor names)
     appended to graph.output as float tensors of unspecified shape."""
     buf = memoryview(model_bytes)
@@ -154,7 +167,7 @@ def add_graph_outputs(model_bytes: bytes, names) -> bytes:
         elif wt == 2:
             ln, j = _read_varint(buf, i)
             if field == 7:
-                extra = b"".join(_ld(12, _value_info(n)) for n in names)
+                extra = b"".join(_ld(12, _value_info(n, element_type)) for n in names)
                 payload = bytes(buf[j:j + ln]) + extra
                 return bytes(buf[:start]) + _ld(7, payload) + bytes(buf[j + ln:])
             i = j + ln
@@ -280,7 +293,7 @@ def embedding_model_path(name: str, precision: str, cache_dir: str | None = None
     if override:
         dest = dest[:-5] + f"-metadata-{precision}.onnx"
     if not os.path.exists(dest) or os.path.getmtime(dest) < os.path.getmtime(src):
-        part = f"{dest}.{os.getpid()}.part"
+        part = _part(dest)
         try:
             if override:
                 write_with_graph_outputs(src, part, list(outputs.values()), use_metadata=True,
@@ -398,7 +411,7 @@ def build_union(name: str, precision: str, cache_dir: str | None = None) -> str:
 
     src = ensure_model_file(name, PRECISION_FILES[precision], cache_dir)
     dest = union_model_path(name, precision, cache_dir)
-    part = f"{dest}.{os.getpid()}.part"
+    part = _part(dest)
     try:
         if precision == "fp16":
             write_with_graph_outputs(src, part, list(ALL_LAYER_OUTPUTS.values()), element_type=10)
@@ -417,7 +430,7 @@ def build_union(name: str, precision: str, cache_dir: str | None = None) -> str:
         if os.path.exists(part):
             os.remove(part)
         raise
-    tmp = f"{_sidecar(dest)}.{os.getpid()}.part"
+    tmp = _part(_sidecar(dest))
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1)
     os.replace(tmp, _sidecar(dest))
@@ -465,7 +478,7 @@ def restore_download(name: str, precision: str, cache_dir: str | None = None, de
         raise FileNotFoundError(union)
     dest = dest or os.path.join(os.path.dirname(union), PRECISION_FILES[precision])
     extra = b"".join(_ld(12, _value_info(n, 10 if precision == "fp16" else 1)) for n in meta["outputs"])
-    part = f"{dest}.{os.getpid()}.part"
+    part = _part(dest)
     size = os.path.getsize(union)
     try:
         with open(union, "rb") as f:
@@ -641,7 +654,7 @@ def _preoptimized_session(ort, name: str, precision: str, cache_dir, so, provide
             return ort.InferenceSession(dest, so, providers=providers)
         except Exception:  # noqa: BLE001  (unreadable / other build: rebuilt below)
             so.graph_optimization_level = level
-    part = f"{dest}.{os.getpid()}.part"
+    part = _part(dest)
     so.optimized_model_filepath = part
     try:
         sess = ort.InferenceSession(union, so, providers=providers)
@@ -698,7 +711,7 @@ def _download(url: str, dest: str, sha256: str | None = None) -> None:
     complete (and checked), so a half-written file is never used and two processes cannot spoil each
     other's download. A failed connection is tried again; the error names the place for a manual copy."""
     name, folder = os.path.basename(dest), os.path.dirname(dest)
-    part = f"{dest}.{os.getpid()}.part"
+    part = _part(dest)
     try:
         os.makedirs(folder, exist_ok=True)
         open(part, "wb").close()
@@ -715,11 +728,16 @@ def _download(url: str, dest: str, sha256: str | None = None) -> None:
     for attempt in range(DOWNLOAD_TRIES):
         try:
             with urllib.request.urlopen(req, timeout=DOWNLOAD_TIMEOUT_S) as r, open(part, "wb") as f:
+                got = 0
                 while True:
                     chunk = r.read(1 << 20)
                     if not chunk:
                         break
                     f.write(chunk)
+                    got += len(chunk)
+                want = r.headers.get("Content-Length") if r.headers.get("Content-Encoding") is None else None
+                if want is not None and want.strip().isdigit() and int(want) != got:
+                    raise ConnectionError(f"the connection closed after {got} of {int(want)} bytes")
             last = None
             break
         except Exception as e:  # noqa: BLE001  (no network, a timeout, a cut connection, a full disk)
@@ -740,6 +758,14 @@ def _download(url: str, dest: str, sha256: str | None = None) -> None:
         _remove_quietly(part)
         raise ValueError(f"{name}: the download does not match its recorded SHA-256")
     os.replace(part, dest)
+
+
+def _part(dest: str) -> str:
+    """Name of the unfinished copy of `dest`: of this process and this thread, so that two loads
+    of the same model, in two processes or two threads, never write the same file."""
+    import threading
+
+    return f"{dest}.{os.getpid()}.{threading.get_ident()}.part"
 
 
 def _remove_quietly(path: str) -> None:
@@ -765,6 +791,10 @@ def ensure_model_file(name: str, file: str, cache_dir: str | None = None) -> str
             _download(own[0], path, sha256=own[1])
         elif file == PRECISION_FILES["q4"]:
             raise ValueError(f"precision 'q4' is not available for the model {name!r}")
+        elif (name, file) in PINNED_FILES:
+            rev, digest = PINNED_FILES[(name, file)]
+            _download(HF_URL.format(name=name, file=file).replace("/resolve/main/", f"/resolve/{rev}/"),
+                      path, sha256=digest)
         else:
             _download(HF_URL.format(name=name, file=file), path)
     return path
@@ -851,9 +881,30 @@ class AcousticModel:
                 try:
                     model_path = embedding_model_path(name, precision, cache_dir, self.embed_outputs)
                     self.embeddings = True
-                except (OSError, ValueError):
-                    pass        # fall back to the plain model: no embeddings, same log-probs
-            self.session = ort.InferenceSession(model_path, options(), providers=providers)
+                except (OSError, ValueError) as e:
+                    # The copy with the extra outputs cannot be written (a read-only model folder):
+                    # add the outputs in memory instead. Same graph, same numbers; only the load
+                    # holds the model twice for a moment. Never load without them: the sentence
+                    # score and several checks read these activations, so scores would change.
+                    if backbone_file() is not None:
+                        raise RuntimeError(
+                            f"cannot prepare the model file {model_path} with the outputs the scorer "
+                            f"needs ({type(e).__name__}: {e})") from e
+                    try:
+                        with open(model_path, "rb") as f:
+                            data = f.read()
+                        data = add_graph_outputs(data, list(ALL_LAYER_OUTPUTS.values()),
+                                                 element_type=10 if precision == "fp16" else 1)
+                        self.session = ort.InferenceSession(data, options(), providers=providers)
+                        del data
+                        self.embeddings = True
+                    except Exception as e2:  # noqa: BLE001
+                        raise RuntimeError(
+                            f"cannot load the model {model_path} with the outputs the scorer needs "
+                            f"({type(e2).__name__}: {e2}). Let Pronunciada write to its model folder once "
+                            f"(PRONUNCIADA_CACHE), or copy a folder prepared on another machine.") from e2
+            if self.session is None:
+                self.session = ort.InferenceSession(model_path, options(), providers=providers)
         self.tokens = load_tokens()
         with open(tok_path, encoding="utf-8") as f:
             model_tokens = [ln.split()[0] for ln in f if ln.strip()]

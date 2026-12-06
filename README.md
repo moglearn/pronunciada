@@ -111,11 +111,9 @@ pronunciada check clip.wav "It was a beautiful day for a float" --lang en
   It was a beautiful day for a float
            ~~~~~~~~~         ~ ^^^^^
 
-  beautiful  64%  b 92%  j 57%  u 62%  t 54%  [ə 53%]  f 83%  ə 63%  [l̴ 60%]
-  a          78%  [ɪ 56%]
-  float       9%  [f 84%]  [l 26%]  [oʊ 35%]  t 57%
-
-  → Let the air pass along the sides of the tongue for /l/ in “float”.
+  beautiful  64%  b 92%  j 57%  u 62%  t 54%  ə 53%  f 83%  ə 63%  l̴ 60%
+  a          78%  ɪ 56%
+  float       9%  f 84%  [l 26%]  [oʊ 35%]  t 57%
 ```
 
 </details>

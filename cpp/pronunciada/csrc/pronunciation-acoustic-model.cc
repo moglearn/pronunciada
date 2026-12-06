@@ -8,6 +8,7 @@
 #include <array>
 #include <cmath>
 #include <cstring>
+#include <stdexcept>
 
 #include "kaldi-native-fbank/csrc/online-feature.h"
 #include "onnxruntime_cxx_api.h"  // NOLINT
@@ -139,8 +140,17 @@ class AcousticModel::Impl {
     Ort::AllocatorWithDefaultOptions alloc;
     for (size_t i = 0; i != sess_->GetOutputCount(); ++i) {
       outputs_.push_back(sess_->GetOutputNameAllocated(i, alloc).get());
+      if (outputs_.back() == "log_probs") {
+        std::vector<int64_t> shape =
+            sess_->GetOutputTypeInfo(i).GetTensorTypeAndShapeInfo().GetShape();
+        if (!shape.empty() && shape.back() > 0) {
+          vocab_ = static_cast<int32_t>(shape.back());
+        }
+      }
     }
   }
+
+  int32_t Vocab() const { return vocab_; }
 
   bool HasOutput(const std::string &name) const {
     return std::find(outputs_.begin(), outputs_.end(), name) != outputs_.end();
@@ -162,8 +172,16 @@ class AcousticModel::Impl {
     auto res = sess_->Run(Ort::RunOptions{nullptr}, input_names, inputs.data(),
                           2, names.data(), names.size());
     ModelOutput out;
-    out.vocab = static_cast<int32_t>(res[0].GetTensorTypeAndShapeInfo().GetShape()[2]);
-    out.num_frames = static_cast<int32_t>(res[1].GetTensorData<int64_t>()[0]);
+    std::vector<int64_t> lp_shape = res[0].GetTensorTypeAndShapeInfo().GetShape();
+    if (lp_shape.size() != 3 || lp_shape[1] < 0 || lp_shape[2] <= 0) {
+      throw std::runtime_error("the model's log_probs output is not [1, frames, vocab]");
+    }
+    out.vocab = static_cast<int32_t>(lp_shape[2]);
+    int64_t frames = res[1].GetTensorData<int64_t>()[0];
+    if (frames < 0 || frames > lp_shape[1]) {
+      throw std::runtime_error("the model's log_probs_len does not fit its log_probs");
+    }
+    out.num_frames = static_cast<int32_t>(frames);
     const float *lp = res[0].GetTensorData<float>();
     out.log_probs.assign(lp, lp + static_cast<size_t>(out.num_frames) * out.vocab);
     for (size_t k = 0; k != extra.size(); ++k) {
@@ -180,6 +198,7 @@ class AcousticModel::Impl {
   Ort::Env env_;
   std::unique_ptr<Ort::Session> sess_;
   std::vector<std::string> outputs_;
+  int32_t vocab_ = 0;
 };
 
 AcousticModel::AcousticModel() : impl_(std::make_unique<Impl>()) {}
@@ -192,7 +211,7 @@ std::unique_ptr<AcousticModel> AcousticModel::Create(const std::string &path,
   auto m = std::unique_ptr<AcousticModel>(new AcousticModel);
   try {
     m->impl_->Init(&path, nullptr, 0, num_threads);
-  } catch (const Ort::Exception &e) {
+  } catch (const std::exception &e) {
     if (error) *error = std::string("cannot load the model: ") + e.what();
     return nullptr;
   }
@@ -205,12 +224,14 @@ std::unique_ptr<AcousticModel> AcousticModel::Create(const void *data, size_t n,
   auto m = std::unique_ptr<AcousticModel>(new AcousticModel);
   try {
     m->impl_->Init(nullptr, data, n, num_threads);
-  } catch (const Ort::Exception &e) {
+  } catch (const std::exception &e) {
     if (error) *error = std::string("cannot load the model: ") + e.what();
     return nullptr;
   }
   return m;
 }
+
+int32_t AcousticModel::Vocab() const { return impl_->Vocab(); }
 
 bool AcousticModel::HasOutput(const std::string &name) const {
   return impl_->HasOutput(name);
@@ -287,17 +308,32 @@ ModelPlan AcousticModel::Plan(const float *samples, int32_t n, const EdgePadOpti
 AcousticOutput AcousticModel::Combine(const ModelPlan &plan,
                                       const std::vector<ModelOutput> &outputs) {
   // each run cut to the clip's frames
+  if (plan.runs.empty() || outputs.size() != plan.runs.size()) {
+    throw std::runtime_error("one model output is needed per planned run");
+  }
   std::vector<AcousticOutput> outs;
   for (size_t r = 0; r != plan.runs.size(); ++r) {
     const ModelRun &run = plan.runs[r];
     const ModelOutput &mo = outputs[r];
+    if (mo.num_frames < 0 || mo.vocab <= 0 ||
+        mo.log_probs.size() != static_cast<size_t>(mo.num_frames) * mo.vocab) {
+      throw std::runtime_error("a model output's log_probs do not have [frames][vocab] values");
+    }
+    for (const auto &kv : mo.layers) {
+      auto d = mo.layer_dim.find(kv.first);
+      if (d == mo.layer_dim.end() || d->second <= 0 ||
+          kv.second.size() != static_cast<size_t>(mo.num_frames) * d->second) {
+        throw std::runtime_error("the model output '" + kv.first +
+                                 "' does not have [frames][dim] values");
+      }
+    }
     int32_t n = mo.num_frames, skip = run.skip, keep = run.keep;
     if (keep < 0) {
       skip = 0;
       keep = n;
     }
-    skip = std::min(skip, n);
-    keep = std::min(keep, n - skip);
+    skip = std::max(0, std::min(skip, n));
+    keep = std::max(0, std::min(keep, n - skip));
     AcousticOutput o;
     o.vocab = mo.vocab;
     o.num_frames = keep;
@@ -314,10 +350,23 @@ AcousticOutput AcousticModel::Combine(const ModelPlan &plan,
   AcousticOutput out = outs[0];
   size_t m = outs.size();
   if (plan.alone >= 0) {
+    if (static_cast<size_t>(plan.alone) >= outs.size()) {
+      throw std::runtime_error("the plan's own-clip run is out of range");
+    }
     out.log_probs_alone = std::move(outs[plan.alone].log_probs);
     m = plan.alone;
   }
   if (m > 1) {
+    for (size_t c = 1; c != m; ++c) {
+      bool same = outs[c].log_probs.size() == out.log_probs.size();
+      for (const auto &kv : out.layers) {
+        auto it = outs[c].layers.find(kv.first);
+        same = same && it != outs[c].layers.end() && it->second.size() == kv.second.size();
+      }
+      if (!same) {
+        throw std::runtime_error("the model outputs of the lead-in runs differ in size");
+      }
+    }
     // the model's hearing averaged over the carriers
     std::vector<double> st(m), e(m);
     for (size_t i = 0; i != out.log_probs.size(); ++i) {

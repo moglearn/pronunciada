@@ -110,7 +110,7 @@ bool Adapter::Load(const Bundle &b) {
   } else if (kind_ == "ctx") {
     w_ = b.Floats("adapter/W");  // [K][V][V] = [K * V][V]
     b_ = b.Floats("adapter/b");
-    k_ = b.Shape("adapter/W")[0];
+    k_ = b.Dim("adapter/W", 0);
   } else if (kind_ == "conv") {
     w1_ = b.Floats("adapter/W1");
     b1_ = b.Floats("adapter/b1");
@@ -118,7 +118,7 @@ bool Adapter::Load(const Bundle &b) {
     b2_ = b.Floats("adapter/b2");
     wo_ = b.Floats("adapter/Wo");
     bo_ = b.Floats("adapter/bo");
-    k_ = b.Shape("adapter/W1")[0];
+    k_ = b.Dim("adapter/W1", 0);
   } else {
     fprintf(stderr, "pronunciada: unknown adapter kind '%s'\n", kind_.c_str());
     return false;

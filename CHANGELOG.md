@@ -1,0 +1,67 @@
+# Changelog
+
+Each release has full notes, with the measurements behind every change, on the
+[releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
+
+## 1.2.0 (not released yet)
+
+Scope: the library scores a reading against its text. Extras that did not meet that bar were removed.
+
+**Removed** (still in 1.1.7)
+
+- `result.coaching()`, `pronunciada.tips`, `result.sound_feedback()` and the `--coach`,
+  `--sensitivity` and `--max-tips` options. Use the scores, and `result.contrast()` for a known pair
+  of sounds.
+- `PhoneResult.heard` (also the second entry of `NBestPhonemes` in the Azure layout, and `heard` in
+  the C header; C code must be rebuilt).
+- `pronunciada mcp` and the `mcp` extra.
+- `Scorer(device=...)` and `--device`. Pronunciada runs on the CPU.
+
+**Short prompts**
+
+- Mandarin: one-syllable prompts get their own tone model (#12).
+- One-word prompts: the sentence result follows the word. Short phrases: `result.prob` cannot be
+  higher than the mean of the word probabilities.
+- The audio check no longer reports `mostly_silence` for a lone word.
+- `PRONUNCIADA_CARRIER=1` extends the lone-word fix to seven more languages (off by default).
+
+**Recordings with no speech** score 0 and carry `not_heard` in `result.audio["issues"]` (#13).
+
+**Robustness**
+
+- Bad audio raises `pronunciada.AudioError` with the reason; NaN samples, 8-bit audio and odd text
+  input are handled. Limits: 10,000 characters per prompt, 120 seconds per recording.
+- A read-only model folder gives the same scores as a writable one. Before, the scorer silently fell
+  back to a reduced model there and scores changed.
+- One `Scorer` can be used from several threads.
+- Model downloads: fixed commit and SHA-256 for every file, a cut download is retried, a timeout and
+  a clear `ModelDownloadError`.
+- Server: body-size limit holds for chunked uploads, idle connections time out, failures are logged.
+- A setting that is not a number is reported by name. Supported settings: `docs/SETTINGS.md`.
+- C++ core: no exception crosses the C interface; malformed targets, oversized input and damaged
+  language files give an error instead of a crash; output does not depend on the system locale.
+- Windows: data files are read as UTF-8.
+
+**Licensing:** `PRONUNCIADA_PERMISSIVE=1` uses a Korean and Mandarin aspiration model trained without
+share-alike data (#14).
+
+## 1.1.7 (2026-11-30)
+
+Pitch tracking on recordings with digital silence fixed; every benchmark re-scored.
+
+## 1.1.6 (2026-11-29)
+
+`result.contrast()`: a strict two-way check of one sound.
+
+## 1.1.5 (2026-11-29)
+
+The 52 MB model (`q4`) is the default; the 71 MB model is removed. Lone French words fixed (#10).
+
+## 1.1.0 to 1.1.4 (2026-11-24 to 2026-11-29)
+
+Accuracy work across the ten languages, a score for each Mandarin character, the 52 MB model as an
+option. See the releases page.
+
+## 1.0.0 to 1.0.2 (2026-11-17 to 2026-11-19)
+
+First public releases.
