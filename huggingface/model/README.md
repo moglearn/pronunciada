@@ -158,10 +158,9 @@ The design is described in [docs/DESIGN.md](https://github.com/moglearn/pronunci
 - The tests on recordings of real learners cover 6 of the 10 languages: English, Mandarin, Spanish, German, French and Italian. For Japanese, Korean, Portuguese and Russian the evidence is native speech with altered text and Common Voice recordings judged by volunteers.
 - The benchmarks compare complete pronunciation-assessment systems: libraries, apps and cloud services. Research models built for a single task were not run, and neither were other commercial services such as SpeechSuper, Speechace and ELSA.
 - A native English speaker's words are marked down a little more often than by Azure. 2.7% of them score below 0.6 and Azure's figure is 2.2%. The difference is not statistically significant.
-- Coaching tips still appear on 9% to 38% of native speakers' sentences. The share depends on the language.
 - Italian double consonants and Portuguese nasal vowels are detected poorly, and Japanese pitch accent is not scored ([results/contrast_audit.md](https://github.com/moglearn/pronunciada/blob/main/results/contrast_audit.md)).
 - There are no packaged iOS or Android libraries yet. The C++ core has been run on macOS and in desktop and phone browsers.
-- The default model needs ONNX Runtime 1.23 or newer and has been tested on the CPU only. On a GPU, Pronunciada loads the full 260 MB model.
+- The default model needs ONNX Runtime 1.23 or newer. Pronunciada runs on the CPU; there is no GPU option.
 
 ## License
 

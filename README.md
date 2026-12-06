@@ -98,7 +98,7 @@ pronunciada check clip.wav "It was a beautiful day for a float" --lang en
 
 <br>
 
-![The command above running in a terminal and printing the scores for each word and sound.](docs/assets/terminal-1-1-7.webp)
+![The command above running in a terminal and printing the scores for each word and sound.](docs/assets/terminal-1-2-0.webp)
 
 <br>
 

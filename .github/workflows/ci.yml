@@ -30,6 +30,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[all,dev]"
+      # Errors only (syntax for the oldest supported Python, undefined names); style is not enforced.
+      - name: Lint
+        run: |
+          pip install ruff==0.17.6
+          ruff check --select E9,F63,F7,F82 --target-version py310 pronunciada tests
       - name: Cache the speech model
         uses: actions/cache@v4
         with:

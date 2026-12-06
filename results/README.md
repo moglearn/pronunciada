@@ -13,7 +13,8 @@ with the fp32 Scorer. What round 19 changed, with before / after rows and everyt
 got worse: [round19_integration.md](round19_integration.md); the Mandarin re-run, the tally and
 everything worse than 1.0.2: [round20_release_check.md](round20_release_check.md).
 
-The scoreboard and the README describe version 1.1.0, released on 2026-11-24. The numbers for 1.0.2 are
+The scoreboard and the README describe version 1.1.7 (2026-11-29, every benchmark re-scored:
+[f0_silence_2026-11.md](f0_silence_2026-11.md)); 1.2.0 changes no benchmark figure. The numbers for 1.0.2 are
 the scoreboard at tag `v1.0.2` (frozen run of 2026-11-17, after the license-clean refit:
 [licence_refit.md](licence_refit.md)).
 

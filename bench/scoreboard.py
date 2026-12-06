@@ -368,6 +368,7 @@ def speed(L):
             if a and b:
                 L.append(f"| {label} | {a['median_ms']:.0f} ms ({a['p95_ms']:.0f}) | {b['median_ms']:.0f} ms ({b['p95_ms']:.0f}) |")
         mb = sp.get("model_mb", {})
+        L += ["", "The README and the site quote 61 ms (4 threads) and 126 ms (1 thread) for the same model: that is the learner benchmark's timing run on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)). The two runs use different recordings and were made on different days; they agree within a few milliseconds."]
         L += ["", f"Acoustic model download on first use: {mb.get('model.q4.onnx', '–')} MB (the default) or "
               f"{mb.get('model.onnx', '–')} MB (the full model, `Scorer(lang, precision=\"fp32\")`); MB = 10^6 bytes. "
               "The model cache keeps one file per precision (the download with the extra encoder outputs declared, "
@@ -386,7 +387,7 @@ def speed(L):
               "fleurs-swap clips):", "", "| lang | Pronunciada median (median audio) | Azure median (mean audio) |",
               "|---|---|---|"] + rows
     L += ["", "What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first "
-          "model download, no audio leaves the device). Shipped package data ≈ 36 MB (coaching models ≈ 13 MB; "
+          "model download, no audio leaves the device). Shipped package data ≈ 36 MB (word-check models ≈ 13 MB; "
           "pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 11 MB; the rest ≈ 2 MB). "
           "No phone build exists yet; nothing has been timed on a phone.", ""]
 

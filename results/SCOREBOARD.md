@@ -432,6 +432,8 @@ End-to-end `Scorer.score` on 100 speechocean762 clips (mean 3.5 s of audio), lap
 | 52 MB model (default) | 64 ms (94) | 130 ms (193) |
 | full 260 MB model | 58 ms (87) | 109 ms (174) |
 
+The README and the site quote 61 ms (4 threads) and 126 ms (1 thread) for the same model: that is the learner benchmark's timing run on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)). The two runs use different recordings and were made on different days; they agree within a few milliseconds.
+
 Acoustic model download on first use: 52.3 MB (the default) or 260.3 MB (the full model, `Scorer(lang, precision="fp32")`); MB = 10^6 bytes. The model cache keeps one file per precision (the download with the extra encoder outputs declared, the same size), so that is also the size on disk.
 
 Longer clips next to Azure (not a controlled comparison: different clip sets of similar length; ours = FLEURS test, 3 processes with 1 thread each in parallel; Azure = REST round trip to westus incl. upload, fleurs-swap clips):
@@ -449,5 +451,5 @@ Longer clips next to Azure (not a controlled comparison: different clip sets of 
 | ru | 417 ms (11.1 s) | 2.25 s (10.9 s) |
 | ko | 395 ms (12.3 s) | 1.82 s (11.7 s) |
 
-What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first model download, no audio leaves the device). Shipped package data ≈ 36 MB (coaching models ≈ 13 MB; pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 11 MB; the rest ≈ 2 MB). No phone build exists yet; nothing has been timed on a phone.
+What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first model download, no audio leaves the device). Shipped package data ≈ 36 MB (word-check models ≈ 13 MB; pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 11 MB; the rest ≈ 2 MB). No phone build exists yet; nothing has been timed on a phone.
 
