@@ -76,23 +76,49 @@ adb shell "cd /data/local/tmp/pron && LD_LIBRARY_PATH=. ./pronunciada-score --mo
 The clips are the WAV files and target files the parity script writes
 (`~/.cache/pronunciada/cpp/parity/en/`), with a list file whose paths are relative.
 
-## An iPhone (about half a day)
+## An iPhone (measured 5 December 2026)
 
-An iPhone does not run command-line programs, so the measurement needs a one-screen app that calls
-the same benchmark through the C API and shows the JSON line.
+An iPhone does not run command-line programs, so `cpp/ios-bench/` is a one-screen app: it calls
+the command-line tool's benchmark on recordings packed into the app and shows the JSON lines.
 
-Needs:
+On an iPhone 17 Pro Max (iOS 27), with the 200 speechocean762 test sentences of the laptop timing
+(3.4 seconds on average), `model.q4.scoring.onnx` and the English file:
 
-1. Xcode with its licence accepted (`sudo xcodebuild -license accept`);
-2. an Apple ID signed in to Xcode (a free one is enough; the app then runs for 7 days);
-3. the phone connected, "Developer Mode" switched on (Settings, Privacy & Security), and the
-   computer trusted;
-4. ONNX Runtime for iOS, the build sherpa-onnx pins
-   (`onnxruntime-ios-static-xcframework-1.28.2.xcframework.zip` from the same place).
+| threads | per sentence, median | 90th percentile | faster than real time | peak memory |
+|---|---|---|---|---|
+| 4 | 84 ms | 110 ms | 39 x | 315 MB |
+| 6 | 90 ms | 116 ms | 37 x | 362 MB |
+| 2 | 110 ms | 141 ms | 30 x | 368 MB |
+| 1 | 137 ms | 174 ms | 24 x | 369 MB |
+| 4, second pass | 94 ms | 119 ms | 35 x | 369 MB |
+| 6, second pass | 94 ms | 121 ms | 35 x | 370 MB |
 
-Work: a CMake build of `cpp/` for iOS, the benchmark moved from the command-line tool into a
-function the app can call, a SwiftUI screen with one button, and the model, the language file and
-the clips added to the app as resources.
+The passes ran in that order in one launch, about four minutes after an earlier run, so the phone
+was warm; the second passes show what it settles to. The phone has two fast cores, and more than
+four threads does not help. The same list through the command-line tool on the laptop (Apple M3
+Pro): 59 x at four threads, 67 x at six.
+
+To repeat it:
+
+1. Xcode with an Apple ID signed in (a free one is enough; the app then opens for 7 days), the
+   phone connected with "Developer Mode" on (Settings, Privacy & Security);
+2. ONNX Runtime for iOS, the build sherpa-onnx pins
+   (`onnxruntime-ios-static-xcframework-1.28.2.xcframework.zip` from csukuangfj/onnxruntime-libs);
+3. a data folder with `model.q4.onnx` (a copy of `model.q4.scoring.onnx`), `pronunciada-en.bin` and
+   `clips/NNN.wav` with `clips/NNN.json` (16 kHz mono recordings and their expected sounds from
+   `phones_for`).
+
+```bash
+cmake -S cpp/ios-bench -B build-ios -G Xcode -DCMAKE_SYSTEM_NAME=iOS \
+    -DONNXRUNTIME_XCFRAMEWORK=<onnxruntime.xcframework> -DBENCH_DATA=<data folder>
+xcodebuild -project build-ios/PronunciadaBench.xcodeproj -scheme PronunciadaBench -configuration Release \
+    -destination "id=<the phone's identifier>" -allowProvisioningUpdates DEVELOPMENT_TEAM=<team> build
+xcrun devicectl device install app --device <identifier> build-ios/Release-iphoneos/PronunciadaBench.app
+xcrun devicectl device process launch --device <identifier> --console dev.pronunciada.bench
+```
+
+The first launch is refused until the developer profile is trusted on the phone (Settings, General,
+VPN & Device Management).
 
 ## First: the browser page (no app, no cable)
 

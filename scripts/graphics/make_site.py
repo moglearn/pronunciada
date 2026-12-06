@@ -225,7 +225,7 @@ def figure_pipeline() -> str:
             f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">{"".join(s)}</svg></div>')
 
 
-IPHONE_TIMES_REAL_TIME = 22     # measured 29 November 2026: an 11.2 s recording scored in 510 ms in Chrome on an iPhone, 4 threads (the browser page of cpp/wasm)
+IPHONE_TIMES_REAL_TIME = 39     # measured 5 December 2026: the timing app of cpp/ios-bench on an iPhone 17 Pro Max, 4 threads, the 200 sentences of the laptop timing (docs/CPP_PHONE_MEASUREMENT.md); 22 in Chrome on an iPhone, 29 November
 COST = ROOT / "results/tables/learner_benchmark_cost"
 
 
@@ -233,7 +233,7 @@ def figure_runs() -> str:
     """Where it runs, in the key-figures strip's own form."""
     quiet = json.loads((COST / "2026-12-05/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
     cells = [(f"{times_real_time(quiet)}<small>×</small>", "faster than real time on a laptop CPU"),
-             (f"{IPHONE_TIMES_REAL_TIME}<small>×</small>", "faster than real time on an iPhone, in the browser"),
+             (f"{IPHONE_TIMES_REAL_TIME}<small>×</small>", "faster than real time in an app on an iPhone"),
              ("0<small>bytes</small>", "of audio leave the device")]
     return ('<div class="card stats" style="grid-template-columns:1fr 1.15fr 1fr">'
             + "".join(f"<div><b>{n}</b><span>{label}</span></div>" for n, label in cells) + "</div>")
@@ -300,7 +300,7 @@ def runs() -> str:
     """Where it runs: three figures as page text on the gradient. The time per sentence is in the key figures and in the chart below."""
     quiet = json.loads((COST / "2026-12-05/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
     cells = [(f"{quiet['peak_rss_mb'] / 1000:.2f}<small> GB</small>", "of memory while it scores"),
-             (f"{IPHONE_TIMES_REAL_TIME}<small> ×</small>", "faster than real time on an iPhone, in the browser"),
+             (f"{IPHONE_TIMES_REAL_TIME}<small> ×</small>", "faster than real time in an app on an iPhone"),
              ("0<small> bytes</small>", "of audio leave the device")]
     return '<div class="runs">' + "".join(f"<div><b>{n}</b><span>{label}</span></div>" for n, label in cells) + "</div>"
 

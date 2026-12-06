@@ -66,6 +66,11 @@ Give the tool `models/model.q4.scoring.onnx` and `models/pronunciada-zh.bin`. Th
 a tone probability and a character score per syllable and a tone factor per word. `--tones 0`
 switches them off.
 
+## On an iPhone
+
+`ios-bench/` is a one-screen app that times the core on a phone; the steps and the numbers of an
+iPhone 17 Pro Max are in [docs/CPP_PHONE_MEASUREMENT.md](../docs/CPP_PHONE_MEASUREMENT.md).
+
 ## Timing
 
 ```bash
