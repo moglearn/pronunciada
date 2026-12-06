@@ -61,6 +61,7 @@ function compare(a, b) {
   };
   num(a.prob, b.prob);
   for (const f of ['accuracy', 'fluency', 'prosodic', 'total']) { field = 'sentence ' + f; num((a.scores || {})[f], (b.scores || {})[f]); }
+  num(a.nativeness, b.nativeness);
   if (a.words.length !== b.words.length) return {max: Infinity, over: 1, values, other: 1};
   a.words.forEach((w, k) => {
     const u = b.words[k];

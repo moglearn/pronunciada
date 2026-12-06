@@ -33,7 +33,7 @@ def test_sentence_total_adjustment_and_switch(tts, monkeypatch):
     en = pronunciada.Scorer("en", threads=2)                             # English: the output, no adjustment
     assert en.nativeness is not None and en.nativeness_adjust is None
     r_en = en.score((tts("The quick brown fox jumps over the lazy dog"), 16000), "The quick brown fox jumps over the lazy dog")
-    assert 0.0 <= of(r_en) <= 1.0 and "nativeness" not in r_en.to_dict()
+    assert 0.0 <= of(r_en) <= 1.0 and "nativeness" in r_en.to_dict() and r_en.nativeness == of(r_en)
     text = "Der schnelle braune Fuchs springt über den faulen Hund"
     wav = tts(text)                       # an English voice reading German: not native-like
     sc = pronunciada.Scorer("de", threads=2)

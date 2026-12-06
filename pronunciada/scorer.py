@@ -590,7 +590,6 @@ class Scorer:
 
             nu = self.nativeness.u(pooled, self.lang)
             cache["nativeness_u"] = nu
-            cache["nativeness_p"] = self.nativeness.prob(nu)
             if nu is not None and self.nativeness_adjust:
                 a = self.nativeness_adjust
                 pen = _nat_penalty(nu, a["start"], a["width"], a["max"])
@@ -1109,6 +1108,8 @@ class Scorer:
                         sy.tone_prob = float(C.P_CLIP)
         res = SentenceResult(self.lang, ref.text, sp, s, words, fluency=flu, completeness=comp,
                              warnings=list(c["warnings"]), scores=scores)
+        if self.nativeness is not None:
+            res.nativeness = self.nativeness.prob(c.get("nativeness_u"))
         res.audio = c.get("audio")
         res._pronunciada = c  # noqa: SLF001  (cached evidence for rescore / details)
         return res

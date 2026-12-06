@@ -176,6 +176,7 @@ A result also has:
 
 - the timing of every sound and word
 - fluency and completeness scores
+- how native the speaker sounds (`result.nativeness`)
 - for Mandarin, the tone heard on each syllable and a score for each character
 - warnings when a recording is clipped, noisy or mostly silence
 

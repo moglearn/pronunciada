@@ -354,7 +354,7 @@ def test_check_cli_live(fox_wav, capsys):
     assert "\x1b[" not in out and "cat" in out and "sentence" in out.splitlines()[0]
     assert main(["check", str(fox_wav), TEXT, "--json"]) == 0
     d = json.loads(capsys.readouterr().out)
-    assert d["lang"] == "en" and "coaching" not in d and "nativeness" not in d
+    assert d["lang"] == "en" and "coaching" not in d and "nativeness" in d
     assert main(["check", str(fox_wav), " "]) == 2
 
 

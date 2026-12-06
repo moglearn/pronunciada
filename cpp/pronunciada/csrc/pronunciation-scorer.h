@@ -42,7 +42,7 @@ struct PronunciationScorerConfig {
 
   /// Compute the human-scale scores that read the delivery of the sentence
   /// and the speech model's internal layers (0-10 sentence and word scores,
-  /// 0-2 sound scores). false skips them: probabilities only.
+  /// 0-2 sound scores, nativeness). false skips them: probabilities only.
   bool delivery = true;
 
   /// The caller runs the speech model itself (Prepare, then Finish), for
@@ -126,6 +126,8 @@ struct PronunciationResult {
   double fluency = -1.0;
   double prosodic = -1.0;
   double total = -1.0;
+  /// Probability that the speaker sounds native; -1 = not computed.
+  double nativeness = -1.0;
   std::vector<WordScore> words;
   std::vector<SyllableScore> syllables;
   std::vector<SoundScore> sounds;

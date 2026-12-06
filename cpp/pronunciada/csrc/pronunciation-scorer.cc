@@ -74,6 +74,7 @@ std::string PronunciationResult::ToJson() const {
     Num(os, "total", total, false);
     os << "}, ";
   }
+  if (nativeness >= 0) Num(os, "nativeness", nativeness);
   os << "\"warnings\": [";
   for (size_t i = 0; i != warnings.size(); ++i) {
     os << (i ? ", " : "") << "\"" << JsonEscape(warnings[i]) << "\"";

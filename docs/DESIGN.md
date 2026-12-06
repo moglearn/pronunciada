@@ -238,8 +238,8 @@ call actually does today:
   blended into the reported English 0–2 sound score (0.3) and 0–10 word score (0.4); every
   probability and the coaching inputs are unchanged (results/round19_english.md).
   `PRONUNCIADA_SENTENCE_HEAD=0` restores `sentence_r4` and the previous sound / word scores.
-- **Nativeness** (`nativeness.py`; it feeds the sentence
-  total in German, Spanish, French and Italian and is not an output of its own): a linear model on the pooled
+- **Nativeness** (`nativeness.py`; `SentenceResult.nativeness` in every language, and the sentence
+  total in German, Spanish, French and Italian): a linear model on the pooled
   activations of four encoder stacks, trained on Common Voice train-split speakers who declare a
   native or a non-native accent (German, French, English; `bench/cv_native.py`,
   `bench/calib/train_nativeness.py`). Its score is expressed in units of the language's FLEURS-train
@@ -251,7 +251,7 @@ call actually does today:
   recording is clearly non-native (config `nativeness`); native recordings keep their total (median
   change on FLEURS validation: German −0.19, Spanish 0, French −0.01). The cost is that the total
   separates accepted from rejected Common Voice recordings a little less well in German and Spanish
-  (0.76 → 0.71, 0.72 → 0.69). Inside the scorer the same score is also kept as a 0–1 probability that
+  (0.76 → 0.71, 0.72 → 0.69). `SentenceResult.nativeness` is the same score as a 0–1 probability that
   the speaker sounds native; on the held-out half of the Common Voice test it separates native from
   non-native speakers with AUC 0.78 (English) and 0.83 (German), against 0.60 and 0.63 for Azure's
   overall score. `PRONUNCIADA_NATIVENESS=0` turns it off.

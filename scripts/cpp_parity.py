@@ -149,6 +149,7 @@ def as_dict(res, scorer=None) -> dict:
     out = {"prob": res.prob, "completeness": res.completeness, "words": words}
     if det is not None:
         out.update({k: float(v) for k, v in res.scores.items()})
+        out["nativeness"] = res.nativeness
     return out
 
 
@@ -165,6 +166,7 @@ PROB_FIELDS = {  # label -> (level, key)
     "sentence: fluency (0-1)": ("sentence", "fluency"),
     "sentence: prosody (0-1)": ("sentence", "prosodic"),
     "sentence: total (0-1)": ("sentence", "total"),
+    "sentence: nativeness": ("sentence", "nativeness"),
     "word score (0-10)": ("word", "score"),
     "word: length factor": ("word", "length_prob"),
     "sound: length": ("phone", "length_prob"),

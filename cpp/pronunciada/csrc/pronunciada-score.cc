@@ -63,7 +63,7 @@ Options:
                       Prepare and Finish (the path of the threaded browser
                       build); the results are the same
   --delivery 0        skip the human-scale scores (0-10 sentence and word
-                      scores, 0-2 sound scores)
+                      scores, 0-2 sound scores, nativeness)
   --repeat N          score each clip N times and report the last (timing)
   --benchmark         with --list: after one warm-up pass, score every clip
                       --repeat times and print load time, time per clip

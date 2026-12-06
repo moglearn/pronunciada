@@ -493,10 +493,8 @@ code:
   `-DCMAKE_CXX_FLAGS="-nostdinc++ -isystem <SDK>/usr/include/c++/v1"` and set
   `DEVELOPER_DIR=/Library/Developer/CommandLineTools`.
 
-## 5 December: outputs removed
+## 5 December: output removed
 
-The per-sound "heard instead" string and the sentence's nativeness value are no longer part of the
-result, in Python and in the C++ core (`PronunciadaSound` lost its `heard` field, so code built
-against the old header must be rebuilt). The nativeness model still runs, because the sentence total
-of German, Spanish, French and Italian reads it. Earlier sections of this page mention both outputs
-as they were when written.
+The per-sound "heard instead" string is no longer part of the result, in Python and in the C++ core
+(`PronunciadaSound` lost its `heard` field, so code built against the old header must be rebuilt).
+Earlier sections of this page mention it as it was when written.
