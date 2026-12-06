@@ -426,7 +426,6 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <li>Other commercial services, such as SpeechSuper, Speechace and ELSA, were not tested.</li>
 <li>Italian double consonants and Portuguese nasal vowels are detected poorly, and Japanese pitch accent is not scored.</li>
 <li>There are no packaged iOS or Android libraries yet.</li>
-<li>Coaching tips still appear on some native speakers' sentences.</li>
 </ul>
 <p class="note">The <a href="https://github.com/moglearn/pronunciada#limits">README</a> has the full list.</p>
 </section>
@@ -452,8 +451,7 @@ result = pronunciada.score(
 
 result.prob                <span class="c"># 0.75, the sentence</span>
 result.words[7].prob       <span class="c"># 0.09, the word "float"</span>
-result.words[7].phones     <span class="c"># f 0.84, l 0.26, oʊ 0.35, t 0.57</span>
-result.coaching()          <span class="c"># what to fix, most important first</span></pre>
+result.words[7].phones     <span class="c"># f 0.84, l 0.26, oʊ 0.35, t 0.57</span></pre>
 </div>
 
 <dl class="facts">
