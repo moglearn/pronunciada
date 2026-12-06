@@ -38,7 +38,7 @@ Open source · 10 languages · runs on the device
 
 Pronunciada listens to someone read a sentence and scores each sound, each word and the whole sentence. In 163 comparisons with Azure and four other systems on recordings of real learners, it was significantly better in 119 and significantly worse in none.
 
-![Key figures: 119 significant wins and no significant loss against five other systems, 10 languages, a 52 MB model, 61 ms per sentence on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-119.jpg)
+![Key figures: 119 significant wins and no significant loss against five other systems, 10 languages, a 52 MB model, 65 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-119-rt.jpg)
 
 ## What is in this repository
 
@@ -116,11 +116,11 @@ Pronunciada runs on the device. No server is involved and the recording never le
 
 | | Size on disk | Memory | Time per sentence |
 | --- | ---: | ---: | ---: |
-| **Pronunciada** | **90 MB** | **0.33 GB** | **61 ms** |
-| OpenPronounce distilled | 396 MB | 1.43 GB | 131 ms |
-| OpenPronounce | 2,603 MB | 3.88 GB | 707 ms |
+| **Pronunciada** | **93 MB** | **0.36 GB** | **51 ms** |
+| OpenPronounce distilled | 396 MB | 1.43 GB | 129 ms |
+| OpenPronounce | 2,603 MB | 3.77 GB | 725 ms |
 
-Size on disk is everything a system loads. For Pronunciada that is the 52 MB speech model and what Pronunciada adds around it. Times are for the first 200 speechocean762 test sentences, 3.4 seconds long on average, on an Apple M3 Pro with four CPU threads.
+Size on disk is everything a system loads. For Pronunciada that is the 52 MB speech model and what Pronunciada adds around it. Times are for the first 200 speechocean762 test sentences, 3.4 seconds long on average, on an Apple M3 Pro with six CPU threads.
 
 - With one CPU thread the same sentences take 126 ms.
 - An 11-second recording took half a second in a phone's browser.

@@ -432,7 +432,7 @@ End-to-end `Scorer.score` on 100 speechocean762 clips (mean 3.5 s of audio), lap
 | 52 MB model (default) | 64 ms (94) | 130 ms (193) |
 | full 260 MB model | 58 ms (87) | 109 ms (174) |
 
-The README and the site quote 61 ms (4 threads) and 126 ms (1 thread) for the same model: that is the learner benchmark's timing run on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)). The two runs use different recordings and were made on different days; they agree within a few milliseconds.
+The README and the site quote 51 ms for the same model at 6 threads (57 ms at 4), measured on 5 December 2026 after the pitch tracker was made faster, and the benchmark page quotes 126 ms at 1 thread from 29 November: those are the learner benchmark's timing runs on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)). They use different recordings from the table above and were made on different days.
 
 Acoustic model download on first use: 52.3 MB (the default) or 260.3 MB (the full model, `Scorer(lang, precision="fp32")`); MB = 10^6 bytes. The model cache keeps one file per precision (the download with the extra encoder outputs declared, the same size), so that is also the size on disk.
 

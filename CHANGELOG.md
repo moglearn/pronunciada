@@ -3,6 +3,11 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
+## Unreleased
+
+- The pitch tracker is faster (one double-precision FFT for its correlation). Scores are unchanged on
+  every recording checked; a sentence takes about 3 ms less.
+
 ## 1.2.0 (2026-12-05)
 
 Scope: the library scores a reading against its text. Extras that did not meet that bar were removed.

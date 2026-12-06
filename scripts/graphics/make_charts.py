@@ -266,12 +266,12 @@ def speed_bars(ours: float, azure: float, label_w: int = 150):
 
 
 def cost_rows() -> list[tuple[str, float, float, float]]:
-    """(system, megabytes it loads, peak memory in MB, median milliseconds per sentence at 4 threads) from the bench.ondevice runs."""
+    """(system, megabytes it loads, peak memory in MB, median milliseconds per sentence at 6 threads) from the bench.ondevice runs."""
     import json
     cost = ROOT / "results/tables/learner_benchmark_cost"
     out = []
-    for name, f in (("Pronunciada", "quiet/pronunciada-q4__t4.json"), ("OpenPronounce distilled", "quiet/openpronounce-student__t4.json"),
-                    ("OpenPronounce", "rerun/openpronounce-default__t4.json")):
+    for name, f in (("Pronunciada", "2026-12-05/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
+                    ("OpenPronounce", "2026-12-05/openpronounce-default__t6.json")):
         j = json.loads((cost / f).read_text(encoding="utf-8"))
         out.append((name, j["weights_mb"], j["peak_rss_mb"], j["p50_s"] * 1000))
     return out
@@ -335,7 +335,7 @@ if __name__ == "__main__":
            out / "chart-speed-1-1-7.png", W, 36 + 26 + 26 + 2 * 54 + 34 + 106)
     c = cost_rows()
     render(page("What each open system needs to run", cost_bars(c),
-                "Lower is better. The first 200 speechocean762 test sentences, 3.4 seconds on average, on an Apple M3 Pro with four CPU threads. "
+                "Lower is better. The first 200 speechocean762 test sentences, 3.4 seconds on average, on an Apple M3 Pro with six CPU threads. "
                 "Size on disk is everything the system loads. Cloud services are not shown.", legend=()),
            out / "chart-cost.png", W, 36 + 26 + 26 + 30 + len(c) * 38 + 96)
     t = tally()

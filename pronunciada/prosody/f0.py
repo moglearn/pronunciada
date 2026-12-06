@@ -8,10 +8,13 @@ therefore starts at 10 ms frame 2 j + 3.
 Algorithm
 1. Downsample to 8 kHz (polyphase FIR), remove DC.
 2. For every frame, the YIN difference function d(tau) over a 40 ms window for lags up to
-   1/fmin.  Its cross-correlation term is summed directly in double precision and rounded to
-   single precision (_correlation), the same values as the C++ core: through a single-precision
-   FFT it carried rounding noise, and in digital silence, where the true value is exactly zero,
-   that noise decided the pitch.  Cumulative mean normalised difference d'(tau) (YIN step 3).
+   1/fmin.  Its cross-correlation term is computed in double precision and rounded to single
+   precision (_correlation): through a single-precision FFT it carried rounding noise, and in
+   digital silence, where the true value is exactly zero, that noise decided the pitch.  The
+   double-precision FFT used here gives exact zeros for an all-zero frame and otherwise the
+   directly summed value (the C++ core's) to the last bit, except for about one value in two
+   million that rounds one step the other way.  Cumulative mean normalised difference d'(tau)
+   (YIN step 3).
 3. Candidates: the K deepest local minima of d' inside [fs/fmax, fs/fmin] with parabolic
    interpolation.  Each candidate gets a local cost d' plus a small octave cost that favours
    higher frequencies (as in Praat) so sub-harmonic dips do not win ties.
@@ -75,20 +78,26 @@ def _frames(x: np.ndarray, T: int, length: int) -> np.ndarray:
     return fr, pad, np.arange(T) * hop
 
 
-# "fft": the earlier batched FFT correlation, kept only to measure what the change moves
-# (PRONUNCIADA_F0_FFT=1); "direct" is the default
-CORRELATION = "fft" if os.environ.get("PRONUNCIADA_F0_FFT", "") == "1" else "direct"
+# "fft64" (default): a double-precision FFT.  "direct": the same sum written out lag by lag, six
+# times slower (PRONUNCIADA_F0_DIRECT=1).  "fft": the earlier single-precision FFT, kept only to
+# measure what the change moved (PRONUNCIADA_F0_FFT=1).
+CORRELATION = ("fft" if os.environ.get("PRONUNCIADA_F0_FFT", "") == "1"
+               else "direct" if os.environ.get("PRONUNCIADA_F0_DIRECT", "") == "1" else "fft64")
 
 
 def _correlation(fr: np.ndarray, L: int) -> np.ndarray:
     """r[t, tau] = sum_j a[t, j] b[t, j + tau] for tau = 0..L, where b = fr[t] and a = its first WIN
-    samples; float32 like the FFT route it replaces."""
+    samples, computed in double precision and returned as float32."""
     if CORRELATION == "fft":
         Fa = np.fft.rfft(fr[:, :WIN], NFFT)
         Fb = np.fft.rfft(fr, NFFT)
         return np.fft.irfft(np.conj(Fa) * Fb, NFFT)[:, :L + 1]
-    a = fr[:, :WIN].astype(np.float64)
     b = fr.astype(np.float64)
+    if CORRELATION == "fft64":
+        Fa = np.fft.rfft(b[:, :WIN], NFFT)
+        Fb = np.fft.rfft(b, NFFT)
+        return np.fft.irfft(np.conj(Fa) * Fb, NFFT)[:, :L + 1].astype(np.float32)
+    a = b[:, :WIN]
     r = np.empty((fr.shape[0], L + 1), np.float32)
     for tau in range(L + 1):
         r[:, tau] = np.einsum("ij,ij->i", a, b[:, tau:tau + WIN])

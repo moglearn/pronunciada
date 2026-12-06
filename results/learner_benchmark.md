@@ -19,6 +19,26 @@ with `--only chivox` (Chivox) and `--only toneperfect` (TonePerfect). Generated 
 system, intervals and paired differences), `learner_benchmark_sample.json` / `_sample_tables.md`,
 `learner_benchmark_systems.json`, `learner_benchmark_cost/`.
 
+## Added on 5 December 2026: timing at six threads, after a faster pitch tracker
+
+The pitch tracker now computes its correlation with one double-precision FFT. On 1,200 recordings every
+pitch track is the same as before, and 300 scorings across the ten languages give the same scores, so no
+accuracy table here was run again. The three open systems of the README's table were timed again on the
+same evening with `bench/ondevice.py`, at four and at six threads, on the same 200 speechocean762 test
+sentences (`results/tables/learner_benchmark_cost/2026-12-05/`; the laptop was in ordinary use, load
+average 3 to 5).
+
+| system | 4 threads, median | 6 threads, median | audio seconds per second of computing, 4 / 6 threads |
+|---|---:|---:|---:|
+| Pronunciada, 52 MB model | 58 ms | 51 ms | 57 / 65 |
+| OpenPronounce distilled | 131 ms | 129 ms | 25 / 26 |
+| OpenPronounce | 734 ms | 725 ms | 4.6 / 4.6 |
+
+The README and the home page of the site now quote the six-thread column. Pronunciada 1.2.0 loads 93 MB
+of files and peaks at 0.36 GB of memory in this run; the 90 MB and 0.33 GB elsewhere in this file and on
+the benchmark pages are version 1.1.7, measured on 29 November. The one-thread times on the benchmark
+pages are also from 29 November and were not measured again.
+
 ## Added on 30 November 2026: Chivox on the full sets
 
 Until now Chivox had been measured on a free pilot of 299 speechocean762 and 299 OMPAL test recordings.
