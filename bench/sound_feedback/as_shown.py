@@ -26,7 +26,7 @@ from bench.sound_feedback.fit_feedback import apply, attach
 from bench.sound_feedback.learner_eval import SETS
 from bench.sound_feedback.rows import cmp, exact, is_sub, learner_rows
 from pronunciada import sound_evidence as SE
-from pronunciada.sound_feedback import DEFAULT_BARS, params
+from bench.sound_feedback.feedback import DEFAULT_BARS, params
 
 
 def main():

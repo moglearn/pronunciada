@@ -403,7 +403,6 @@ function showWord(r, k) {
   body.textContent = '';
   for (const p of r.words[k].phones) {
     const tr = document.createElement('tr');
-    // the exact sound heard is not shown (only the two-sound check may be, once it is ported)
     const cells = [[p.ipa, 'ipa'], [pct(p.prob), 'num'], [p.start.toFixed(2) + ' s', 'num'], [p.end.toFixed(2) + ' s', 'num']];
     for (const [text, cls] of cells) {
       const td = document.createElement('td');

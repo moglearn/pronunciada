@@ -3,7 +3,7 @@
     PYTHONHASHSEED=0 python -m bench.coach.tips_r19 [--workers 2]
 
 Nothing is fitted or selected. Every utterance is scored once (default strictness 0.5), coached
-at "balanced" (res.coaching(), unchanged), and turned into tips twice with max_tips=3:
+at "balanced" (_coaching(res), unchanged), and turned into tips twice with max_tips=3:
 before = tips(..., include_accepted=True) (no gate), after = tips(...) (the round-19 gate: a
 substitution / missing / mispronounced_word tip only when its sound or word has prob < 0.5).
 A "pronunciation tip" is a tip made from one of those kinds (feature and contrast claims are
@@ -27,6 +27,7 @@ import os
 import time
 
 import numpy as np
+from pronunciada.coach import coaching as _coaching
 
 LANGS = ("en", "zh", "ja", "es", "fr", "de", "it", "pt", "ru", "ko")
 PER_LANG = 250
@@ -45,7 +46,7 @@ def _scorer(lang):
 
 def _pron_tips(res, items):
     """{variant: [(kind, word index, flat sound index or None)]} of the pronunciation tips."""
-    from pronunciada.tips import PRONUNCIATION_KINDS, tips
+    from bench.coach.tips import PRONUNCIATION_KINDS, tips
 
     off = np.cumsum([0] + [len(w.phones) for w in res.words])
     out = {}
@@ -103,7 +104,7 @@ def _job(job):
                 res = sc.score(rec["audio"], rec["text"])
         except ValueError:
             continue
-        items = res.coaching(sensitivity="balanced")
+        items = _coaching(res, sensitivity="balanced")
         o = {"id": rec["id"], "tips": _pron_tips(res, items)}
         if kind != "fleurs":
             if kind == "so762":

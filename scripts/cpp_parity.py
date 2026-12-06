@@ -21,7 +21,7 @@ Two checks:
                  NumPy's in its last bit, which moves a capped Mandarin sound by about 2e-8)
     end to end   the C++ tool starts from the WAV file; tolerance --tol (1e-4)
 Compared: sentence probability; per word prob, sounds_prob, present_prob (and tone_prob); per sound
-prob, p_lenient, p_strict; per syllable tone_prob and the character score; timestamps and "heard".
+prob, p_lenient, p_strict; per syllable tone_prob and the character score; timestamps.
 
 The report also says how far the reference configuration is from the default product
 (Scorer(lang, frontend=False) with nothing switched off), per output.
@@ -137,7 +137,7 @@ def as_dict(res, scorer=None) -> dict:
                            "stress_prob": s.stress_prob,
                            "start": s.start, "end": s.end} for s in w.syllables],
             "phones": [{"ipa": p.ipa, "prob": p.prob, "p_lenient": p.features["p_lenient"],
-                        "p_strict": p.features["p_strict"], "start": p.start, "end": p.end, "heard": p.heard,
+                        "p_strict": p.features["p_strict"], "start": p.start, "end": p.end,
                         "llr_sub": p.features["llr_sub"], "llr_del": p.features["llr_del"],
                         "length_prob": getattr(p, "length_prob", None)} for p in w.phones]})
         words[-1]["length_prob"] = w.length_prob
@@ -149,7 +149,6 @@ def as_dict(res, scorer=None) -> dict:
     out = {"prob": res.prob, "completeness": res.completeness, "words": words}
     if det is not None:
         out.update({k: float(v) for k, v in res.scores.items()})
-        out["nativeness"] = res.nativeness
     return out
 
 
@@ -166,7 +165,6 @@ PROB_FIELDS = {  # label -> (level, key)
     "sentence: fluency (0-1)": ("sentence", "fluency"),
     "sentence: prosody (0-1)": ("sentence", "prosodic"),
     "sentence: total (0-1)": ("sentence", "total"),
-    "sentence: nativeness": ("sentence", "nativeness"),
     "word score (0-10)": ("word", "score"),
     "word: length factor": ("word", "length_prob"),
     "sound: length": ("phone", "length_prob"),
@@ -198,10 +196,10 @@ def _items(d: dict, level: str):
 
 
 def diff(a: dict, b: dict) -> dict:
-    """Per field: values compared and their absolute differences; plus mismatches of structure,
-    timestamps and "heard"."""
+    """Per field: values compared and their absolute differences; plus mismatches of structure
+    and timestamps."""
     out = {k: [] for k in PROB_FIELDS}
-    other = {"timestamps": 0, "timestamp_mismatch": 0, "heard": 0, "heard_mismatch": 0, "omitted_mismatch": 0,
+    other = {"timestamps": 0, "timestamp_mismatch": 0, "omitted_mismatch": 0,
              "tone_heard_mismatch": 0, "missing": 0}
     for label, (level, key) in PROB_FIELDS.items():
         xa, xb = list(_items(a, level)), list(_items(b, level))
@@ -220,9 +218,6 @@ def diff(a: dict, b: dict) -> dict:
             for k in ("start", "end"):
                 other["timestamps"] += 1
                 other["timestamp_mismatch"] += abs(float(p[k]) - float(q[k])) > 5e-4
-            if level == "phone":
-                other["heard"] += 1
-                other["heard_mismatch"] += p.get("heard") != q.get("heard")
             if level == "word":
                 other["omitted_mismatch"] += bool(p["omitted"]) != bool(q["omitted"])
             if level == "syllable" and p.get("tone_heard") is not None:
@@ -240,7 +235,7 @@ def summarise(diffs: list[dict], tol: float) -> dict:
     other = {k: int(sum(d["other"][k] for d in diffs)) for k in diffs[0]["other"]} if diffs else {}
     worst = float(max((r["max"] for r in rows.values()), default=0.0))
     ok = all(r["over_tol"] == 0 for r in rows.values()) and not any(
-        other.get(k) for k in ("timestamp_mismatch", "heard_mismatch", "omitted_mismatch", "tone_heard_mismatch",
+        other.get(k) for k in ("timestamp_mismatch", "omitted_mismatch", "tone_heard_mismatch",
                                "missing"))
     return {"rows": rows, "other": other, "max": worst, "tol": tol, "pass": bool(ok)}
 
@@ -251,7 +246,6 @@ def table(s: dict) -> str:
         lines.append(f"| {label} | {r['values']} | {r['max']:.2e} | {r['mean']:.2e} | {r['over_tol']} |")
     o = s["other"]
     lines.append(f"| timestamps | {o.get('timestamps', 0)} | | | {o.get('timestamp_mismatch', 0)} |")
-    lines.append(f"| \"heard instead\" | {o.get('heard', 0)} | | | {o.get('heard_mismatch', 0)} |")
     return "\n".join(lines)
 
 

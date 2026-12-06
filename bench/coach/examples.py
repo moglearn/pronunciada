@@ -13,7 +13,8 @@ from bench.pipeline.common import fleurs_validation_records, iter_parquet_audio,
 from bench.pipeline.evalctl import inventory
 from pronunciada import coach
 from pronunciada.scorer import Scorer
-from pronunciada.tips import tips
+from bench.coach.tips import tips
+from pronunciada.coach import coaching as _coaching
 
 PLAN = {"en": ["phone_sub_far", "stress"], "zh": ["tone", "phone_sub_far"], "es": ["phone_sub_far", "phone_sub_near"]}
 N_CLIPS = 200
@@ -36,7 +37,7 @@ def main():
             except NotApplicable:
                 continue
             res = sc.score(wav, cor.ref)
-            items = res.coaching()
+            items = _coaching(res)
             dg = [i for i in items if i["heard"] is not None]
             need = (lambda its: any(i["kind"] == "tone" and i["heard"] for i in its)) if lang == "zh" else \
                 (lambda its: sum(i["heard"] is not None for i in its) >= 1 and len(its) <= 6)

@@ -90,7 +90,6 @@ const PronunciadaResult *PronunciadaScore(const PronunciadaScorer *scorer,
     s.prob_strict = static_cast<float>(p.prob_strict);
     s.start = static_cast<float>(p.start);
     s.end = static_cast<float>(p.end);
-    s.heard = p.has_heard ? p.heard.c_str() : nullptr;
     s.contrast = static_cast<float>(p.contrast);
     h->sounds.push_back(s);
   }

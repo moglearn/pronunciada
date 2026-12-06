@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from bench.coach.gather import out_dir
+from pronunciada.coach import coaching as _coaching
 
 FOLD = {"ʌ": "ə", "ə˞": "ɜ˞", "ɒ": "ɑ"}
 _SC = {}
@@ -55,7 +56,7 @@ def _one(a):
     ref = res._pronunciada["ref"]  # noqa: SLF001
     out = {}
     for key, r in (("items", res), ("items_s1", _scorer(lang).rescore(res, 1.0))):
-        items = r.coaching()
+        items = _coaching(r)
         for it in items:
             it.pop("gate", None)
             if it["phone_index"] is not None:

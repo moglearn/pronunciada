@@ -1,5 +1,7 @@
 # Sound-level feedback: what is reliable and what is not (December 2026)
 
+> Note, 5 December 2026: coaching items, tips, delivery flags and the three-tier sound feedback were taken out of the library after 1.1.7. `result.contrast()` stays. This page is kept as the record of what was measured; the code it describes is in the 1.1.7 tag and under `bench/`.
+
 **In one paragraph.** Pronunciada can now answer "was it this sound or that one?" sharply, and it
 gives sound-level feedback in three tiers, each with a confidence that held up on recordings it had
 never seen. What it cannot do is name the exact sound a real learner said most of the time: the

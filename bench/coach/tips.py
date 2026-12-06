@@ -10,7 +10,7 @@ only when no diagnosed item is left to fill the cap.
 """
 from __future__ import annotations
 
-from . import articulatory as A
+from pronunciada import articulatory as A
 
 PLACE_WORDS = {
     "bilabial": "both lips", "labiodental": "the lower lip against the upper teeth",
@@ -120,7 +120,7 @@ def hint_tip(hint: dict, expected: str, word: str) -> dict:
     """{"tip_key", "text"} for a mouth-level hint of pronunciada.sound_feedback: {feature,
     expected, heard, direction} with the fine values of pronunciada.articulatory (height and
     backness by direction: +1 = it sounded more open / further back than expected)."""
-    from .attr_heads import MANNER
+    from pronunciada.attr_heads import MANNER
 
     f, e, x = hint["feature"], hint["expected"], hint["heard"]
     P = {"expected": expected, "word": word}
@@ -318,7 +318,7 @@ def tip_for(item: dict, syllable_text: str | None = None, words: list[str] | Non
         key = "punctuation.rushed"
         P["mark"] = "full stop" if item["punctuation"] == "stop" else "comma"
     elif k == "length":                  # round 15: expected / heard are "long" / "short"
-        from .text.ipa import is_vowel
+        from pronunciada.text.ipa import is_vowel
 
         ipa = item.get("expected_ipa") or ""
         vowel = is_vowel(ipa)

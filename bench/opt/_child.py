@@ -25,6 +25,7 @@ import json  # noqa: E402
 import os  # noqa: E402
 import resource  # noqa: E402
 import sys  # noqa: E402
+from pronunciada.coach import coaching as _coaching
 
 OPENED: set[str] = set()
 
@@ -84,7 +85,7 @@ def _outputs(sc, res) -> dict:
     d.pop("timing_ms", None)
     r0, r1 = sc.rescore(res, 0.0), sc.rescore(res, 1.0)
     rec = {"result": d, "s0": [w.prob for w in r0.words] + [r0.prob], "s1": [w.prob for w in r1.words] + [r1.prob],
-           "details": sc.details(res), "coaching": res.coaching()}
+           "details": sc.details(res), "coaching": _coaching(res)}
     try:
         from pronunciada.compat.azure import to_azure
 
@@ -92,9 +93,9 @@ def _outputs(sc, res) -> dict:
     except ImportError:
         pass
     try:
-        from pronunciada.tips import tips
+        from bench.coach.tips import tips
 
-        rec["tips"] = tips(res.coaching(), 3, res)
+        rec["tips"] = tips(_coaching(res), 3, res)
     except ImportError:
         pass
     return _plain(rec)

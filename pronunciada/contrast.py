@@ -24,7 +24,7 @@ flaps ...) except the competitor itself and "may be dropped"; the competitor sid
 sound. Nothing here changes any score: PhoneResult.prob, words and sentences do not read it.
 
 `table(result)` returns the whole per-sound candidate table (the "what it sounded like"
-evidence of pronunciada.sound_feedback). `chain_scores` also scores a sound inserted between two
+evidence read by bench/sound_feedback). `chain_scores` also scores a sound inserted between two
 positions; the package itself does not use that (extra-sound items were measured and left out,
 bench/sound_feedback/extra_sounds.py).
 """

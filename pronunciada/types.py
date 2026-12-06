@@ -109,7 +109,6 @@ class PhoneResult:
     prob: float                    # calibrated 0-1 probability this sound is acceptable
     start: float                   # seconds
     end: float
-    heard: str | None = None       # what it sounded like instead, when prob is low ("" = missing)
     features: dict = field(default_factory=dict)        # raw evidence, for debugging/benchmarks
     # round 15 length channel (languages that ship one): "long" / "short" and the probability
     # the sound was held for the right time; None where the channel does not judge the sound
@@ -166,16 +165,6 @@ class SentenceResult:
     # audio-quality gate (pronunciada.quality.check): measured values, "issues" and
     # "retry_recommended"; scores are returned either way. None when the check is disabled
     audio: dict | None = None
-    # 0-1 probability that the speaker sounds native (pronunciada.nativeness); None when it is
-    # switched off or the language has no reference. It does not rank learners among themselves
-    nativeness: float | None = None
-
-    def coaching(self, max_items: int | None = None, **gate) -> list[dict]:
-        """Structured coaching items, most important first (pronunciada.coach.coaching)."""
-        from .coach import coaching
-
-        return coaching(self, max_items=max_items, **gate)
-
     def contrast(self, word_index: int, phone_index: int, against: str | None = None) -> dict:
         """Strict two-way check of one sound: "was it the expected sound or `against`?"
         (pronunciada.contrast.contrast). Without `against`, the most likely other sound of the
@@ -185,15 +174,6 @@ class SentenceResult:
         from .contrast import contrast
 
         return contrast(self, word_index, phone_index, against)
-
-    def sound_feedback(self, **kw) -> dict:
-        """Sound-level feedback in three tiers with confidences: which sound was off, a
-        mouth-level hint and the exact sound heard, the last two given only when confident
-        (pronunciada.sound_feedback.sound_feedback). New in 1.1.6 and subject to change; the
-        stable call is contrast(). It reads the cached evidence and changes no score."""
-        from .sound_feedback import sound_feedback
-
-        return sound_feedback(self, **kw)
 
     def to_dict(self) -> dict:
         """Plain JSON-serialisable dict of every field (same as dataclasses.asdict)."""
@@ -211,8 +191,8 @@ class SentenceResult:
     @classmethod
     def from_dict(cls, d: dict) -> "SentenceResult":
         """Rebuild a result from to_dict() output (for display / conversion; it carries no cached
-        model evidence, so rescore() and coaching() need the original result). Unknown keys
-        (e.g. "coaching") are ignored."""
+        model evidence, so rescore() and contrast() need the original result). Unknown keys
+        are ignored."""
         def make(klass, x):
             names = {f.name for f in klass.__dataclass_fields__.values()}
             return klass(**{k: v for k, v in x.items() if k in names})

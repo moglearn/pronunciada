@@ -32,7 +32,7 @@ European lexicons); the acoustic model is downloaded separately at first use.
 | core + `[zh]` | 191,920 KiB | +42,436 KiB (jieba 37.5 MB, pypinyin 3.6 MB, opencc 1.2 MB) |
 | core + `[ja]` | 473,628 KiB | +324,144 KiB |
 | core + `[ja]`, then `pip uninstall sudachipy sudachidict-core` | 271,292 KiB | +121,808 KiB |
-| core + `[all]` (zh, ja, mcp) | 535,984 KiB | |
+| core + `[all]` (zh, ja) | 535,984 KiB | |
 | (former `[numbers]`: num2words 0.5.14 + docopt) | | 752 KiB, no longer used |
 
 | language | layer 1 (no extra) | layer 2 |

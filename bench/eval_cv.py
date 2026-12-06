@@ -50,6 +50,7 @@ import numpy as np
 
 from bench import cv_build as CB
 from bench.metrics import roc_auc
+from pronunciada.nativeness import of as _nat_of
 
 DATASET = "cv-real"
 AZURE_LOCALE = {"en": "en-US", "zh-CN": "zh-CN", "zh-TW": "zh-TW", "ja": "ja-JP", "es": "es-MX",
@@ -239,7 +240,7 @@ def summarize_result(res) -> dict:
             "fluency": None if flu is None else float(flu),
             "total": None if sc.get("total") is None else float(sc["total"]),
             "completeness": None if res.completeness is None else float(res.completeness),
-            "nativeness": None if getattr(res, "nativeness", None) is None else float(res.nativeness),
+            "nativeness": _nat_of(res),
             "n_words": len(wp), "warnings": list(res.warnings)}
 
 

@@ -13,6 +13,7 @@ import os
 import numpy as np
 
 from bench.round19.collect import manifest
+from pronunciada.coach import coaching as _coaching
 
 
 def run():
@@ -31,7 +32,7 @@ def run():
         rows = []
         for it in items:
             res = sc.score(it["audio"], it["target"])
-            co = res.coaching()
+            co = _coaching(res)
             stress_items = [(i.get("kind") if isinstance(i, dict) else getattr(i, "kind", None), str(i))
                             for i in (co.get("items", []) if isinstance(co, dict) else co)
                             if "stress" in str(i)]

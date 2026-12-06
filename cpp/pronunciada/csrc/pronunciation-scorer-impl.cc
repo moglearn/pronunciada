@@ -1316,7 +1316,8 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
       }
     }
     if (!nat_layers_.empty()) {
-      // how native the recording sounds, from the pooled layers
+      // how native the recording sounds, from the pooled layers; not an
+      // output, it only lowers the sentence total
       std::vector<double> x;
       bool all = true;
       for (const std::string &k : nat_layers_) {
@@ -1333,7 +1334,6 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
         double raw = 0.0;
         for (size_t i = 0; i != z.size(); ++i) raw += z[i] * nat_w_[i];
         double u = ((raw + nat_b_) - nat_ref_[0]) / nat_ref_[1];
-        r.nativeness = 1.0 / (1.0 + std::exp(-(nat_calib_[0] * u + nat_calib_[1])));
         if (!nat_penalty_.empty()) {
           double pen = nat_penalty_[2] *
                        Clip((nat_penalty_[0] - u) / nat_penalty_[1], 0.0, 1.0);
@@ -1404,8 +1404,6 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     p.prob_strict = Sigmoid(s_zs[i]);
     p.start = Round3(FrameToTime(e.start_frame));
     p.end = Round3(FrameToTime(e.end_frame));
-    p.has_heard = p.prob < 0.5;
-    if (p.has_heard && e.n_frames > 0) p.heard = e.heard;
     p.llr_sub = e.llr_sub;
     p.llr_del = e.llr_del;
     if (have_len && IsFinite(lres.prob[i])) {

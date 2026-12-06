@@ -8,8 +8,8 @@ Endpoints
   GET  /v1/languages            pronunciada.languages.languages()
   POST /v1/score                audio as multipart/form-data (file field "audio") or as the raw
                                 request body (audio/wav ...); fields text, lang (default en),
-                                coach (0/1), strictness (0-1), sensitivity, max_tips as form
-                                fields or query parameters -> pronunciada.report.payload JSON
+                                strictness (0-1) as form fields or query parameters
+                                -> pronunciada.report.payload JSON
   POST /speech/recognition/{conversation|interactive|dictation}/cognitiveservices/v1
         (only with azure_compat) Azure short-audio REST shape: ?language=en-US&format=detailed,
         header Pronunciation-Assessment = base64 JSON with ReferenceText -> Azure-shaped JSON
@@ -71,12 +71,11 @@ class App:
     """The request logic, independent of the HTTP plumbing (and testable on its own)."""
 
     def __init__(self, azure_compat: bool = False, max_bytes: int = DEFAULT_MAX_BYTES, threads: int | None = None,
-                 scorer_factory=None, *, precision: str | None = None, device: str = "cpu"):
+                 scorer_factory=None, *, precision: str | None = None):
         self.azure_compat = azure_compat
         self.max_bytes = int(max_bytes)
         self.threads = threads
         self.precision = precision
-        self.device = device
         self._lock = threading.Lock()         # one scoring at a time: bounded memory / CPU
         self._scorers: dict = {}
         self._factory = scorer_factory
@@ -88,7 +87,7 @@ class App:
             else:
                 from .scorer import Scorer
 
-                self._scorers[lang] = Scorer(lang, threads=self.threads, precision=self.precision, device=self.device)
+                self._scorers[lang] = Scorer(lang, threads=self.threads, precision=self.precision)
         return self._scorers[lang]
 
     def score(self, audio: bytes, text: str, lang: str, strictness: float):
@@ -134,14 +133,7 @@ class App:
         lang = _lang(fields.get("lang") or "en")
         strict = _float(fields.get("strictness"), "strictness", 0.5)
         res = self.score(audio, fields.get("text", ""), lang, strict)
-        sens = fields.get("sensitivity") or "balanced"
-        if sens not in ("careful", "balanced", "eager"):
-            raise HTTPError(400, "sensitivity must be careful, balanced or eager")
-        try:
-            max_tips = int(fields.get("max_tips") or 3)
-        except ValueError:
-            raise HTTPError(400, "max_tips must be an integer") from None
-        return payload(res, coach=_flag(fields.get("coach")), sensitivity=sens, max_tips=max_tips)
+        return payload(res)
 
     def azure(self, body: bytes, headers, query: dict) -> dict:
         from .compat import azure as AZ
@@ -292,8 +284,6 @@ def make_handler(app: App):
 
 def make_server(host: str = "127.0.0.1", port: int = 8765, **app_kw) -> ThreadingHTTPServer:
     app = App(**app_kw)
-    if app.device == "cuda":
-        app.scorer("en")  # Initialize the requested provider before opening the port.
     httpd = ThreadingHTTPServer((host, port), make_handler(app))
     httpd.daemon_threads = True
     return httpd

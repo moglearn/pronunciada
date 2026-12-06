@@ -74,7 +74,6 @@ std::string PronunciationResult::ToJson() const {
     Num(os, "total", total, false);
     os << "}, ";
   }
-  if (nativeness >= 0) Num(os, "nativeness", nativeness);
   os << "\"warnings\": [";
   for (size_t i = 0; i != warnings.size(); ++i) {
     os << (i ? ", " : "") << "\"" << JsonEscape(warnings[i]) << "\"";
@@ -131,12 +130,7 @@ std::string PronunciationResult::ToJson() const {
         os << "\"length_expected\": \"" << p.length_expected << "\", ";
       }
       Num(os, "llr_sub", p.llr_sub);
-      Num(os, "llr_del", p.llr_del);
-      if (p.has_heard) {
-        os << "\"heard\": \"" << JsonEscape(p.heard) << "\"";
-      } else {
-        os << "\"heard\": null";
-      }
+      Num(os, "llr_del", p.llr_del, false);
       os << "}";
     }
     os << "]}";

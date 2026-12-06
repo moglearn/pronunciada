@@ -201,7 +201,6 @@ typedef struct PronunciadaSound {
   float prob;               /* at the strictness of the call */
   float prob_lenient, prob_strict;
   float start, end;         /* seconds */
-  const char *heard;        /* what was heard instead, NULL when prob >= 0.5 */
   float contrast;           /* reserved: per-sound contrast score, -1 = not computed */
 } PronunciadaSound;
 
@@ -493,3 +492,11 @@ code:
 - When the command-line tools' C++ headers are shadowed by an incomplete folder, pass
   `-DCMAKE_CXX_FLAGS="-nostdinc++ -isystem <SDK>/usr/include/c++/v1"` and set
   `DEVELOPER_DIR=/Library/Developer/CommandLineTools`.
+
+## 5 December: outputs removed
+
+The per-sound "heard instead" string and the sentence's nativeness value are no longer part of the
+result, in Python and in the C++ core (`PronunciadaSound` lost its `heard` field, so code built
+against the old header must be rebuilt). The nativeness model still runs, because the sentence total
+of German, Spanish, French and Italian reads it. Earlier sections of this page mention both outputs
+as they were when written.

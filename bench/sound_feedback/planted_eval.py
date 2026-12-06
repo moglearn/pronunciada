@@ -27,7 +27,7 @@ from pronunciada import sound_evidence as SE
 
 def run_lang(lang: str, set_: str, per_clip: int) -> dict:
     from pronunciada import coach as Co
-    from pronunciada.sound_feedback import tiers_for
+    from bench.sound_feedback.feedback import tiers_for
 
     R = D.load(f"{set_}-{lang}", lpa=True)
     rows = []

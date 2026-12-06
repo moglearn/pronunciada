@@ -19,6 +19,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from pronunciada.nativeness import of as _nat_of
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -49,7 +50,7 @@ def pick_clips(lang: str, n: int = 60) -> list[dict]:
 def values(res, scorer) -> dict[str, float]:
     """Every compared number of a result, by path (the fields of the C++ parity check)."""
     det = scorer.details(res)
-    v = {"prob": res.prob, "nativeness": res.nativeness}
+    v = {"prob": res.prob, "nativeness": _nat_of(res)}
     v.update({f"scores.{k}": x for k, x in res.scores.items()})
     a = 0
     for i, w in enumerate(res.words):

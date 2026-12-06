@@ -46,7 +46,6 @@ def test_contract(scorer, fox):
         assert w.syllables and all(s.stress_expected is not None for s in w.syllables)
         for p in w.phones:
             assert 0 <= p.prob <= 1 and p.start <= p.end
-            assert (p.heard is None) == (p.prob >= 0.5)
     assert res.prob > 0.5                       # correct text, clean TTS speech
     json.dumps(dataclasses.asdict(res))         # serialisable
 

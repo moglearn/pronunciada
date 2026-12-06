@@ -67,9 +67,6 @@ typedef struct PronunciadaSound {
   /// Seconds.
   float start;
   float end;
-  /// What was heard instead: NULL when prob >= 0.5; "" means nothing was
-  /// heard (the sound is missing).
-  const char *heard;
   /// Reserved for the per-sound contrast score; -1 = not computed.
   float contrast;
 } PronunciadaSound;

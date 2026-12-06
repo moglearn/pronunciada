@@ -39,7 +39,6 @@ Arguments:
 | `layout` | `sdk` (default), `rest` | `sdk`: scores nested in `PronunciationAssessment` (Speech SDK JSON); `rest`: scores flat on each entry (REST short-audio JSON) |
 | `grading_system` | `HundredMark` (default), `FivePoint` | FivePoint = HundredMark / 20 |
 | `nbest_phoneme_count` | 5 | 0 drops `NBestPhonemes` |
-| `coaching_items` | `None` | reuse `result.coaching()` output; computed when the result carries its evidence |
 
 ## Field-by-field mapping
 
@@ -63,16 +62,16 @@ times 100, rounded to 0.1.
 | `Words[].Word` | present | the prompt word as written |
 | `Words[].Offset`, `Duration` | present | our alignment, ticks |
 | `Words[].AccuracyScore` | approximated | `WordResult.prob` x100: a probability that the word is acceptable, not a rating; it falls steeply on errors |
-| `Words[].ErrorType` | present | `Omission`: `omitted` or a `missing_word` coaching item; `Mispronunciation`: a `mispronounced_word` coaching item (without coaching evidence: prob < 0.5); `Insertion`: an `extra_speech` coaching item; else `None`. A word can have a low `AccuracyScore` and `ErrorType` `None` when no coaching item names an error in it: the coaching gate is tuned to keep false alarms on native speech low |
-| Insertion entries | approximated | one extra word per `extra_speech` item, `Word` = the heard IPA, `AccuracyScore` 0 |
+| `Words[].ErrorType` | present | `Omission`: a skipped word; `Mispronunciation`: the word-level check says the word was mispronounced (for a result rebuilt from JSON: prob < 0.5); `Insertion`: speech that is not in the text; else `None`. A word can have a low `AccuracyScore` and `ErrorType` `None`. |
+| Insertion entries | approximated | one extra word per stretch of speech outside the text, `Word` = its sounds in IPA, `AccuracyScore` 0 |
 | `Words[].Confidence` | not available | |
-| `Words[].Feedback.Prosody` (Break, Intonation) | not available | delivery flags are in our coaching items instead |
+| `Words[].Feedback.Prosody` (Break, Intonation) | not available | |
 | `Syllables[]` | present where we have them | from `WordResult.syllables`; `Syllable` = the concatenated IPA of its sounds, `Grapheme` = the syllable text when known (CJK) |
 | `Syllables[].AccuracyScore` | approximated | mean `prob` of its sounds x100 |
 | `Phonemes[].Phoneme` | present | our IPA symbol (ZIPA conventions, e.g. `ɹ`, `tʰ`, `aʊ`) |
 | `Phonemes[].Offset`, `Duration` | present | our alignment, ticks |
 | `Phonemes[].AccuracyScore` | present | `PhoneResult.prob` x100 |
-| `Phonemes[].NBestPhonemes[]` | approximated | the expected sound with `Score` = prob x100, then the heard sound (`PhoneResult.heard`, named only when prob < 0.5) with `Score` = (1 − prob) x100; ordered by `Score` |
+| `Phonemes[].NBestPhonemes[]` | approximated | one entry: the expected sound with `Score` = prob x100. Other candidates are not listed. |
 | tone (Mandarin), stress, length | not in the Azure shape | see the native JSON (`SyllableResult.tone_*`, `stress_*`, `PhoneResult.length_*`) |
 
 ## REST short-audio compatibility (`serve --azure-compat`)

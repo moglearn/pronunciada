@@ -6,7 +6,7 @@
 --dump scores the first N FLEURS validation clips per language with whatever `pronunciada`
 is first on sys.path (run it once with a copy of the package whose scorer.py / types.py are
 the pre-coaching versions from git, once with the current tree and --coach, which also calls
-result.coaching() and pronunciada.tips.tips() before reading the numbers) and writes every
+result.coaching() and bench.coach.tips.tips() before reading the numbers) and writes every
 sound / word / syllable / sentence probability and score as repr() strings. --compare
 reports any difference. Also times coaching() (median over clips, ms per 10 s of audio).
 """
@@ -18,6 +18,7 @@ import sys
 import time
 
 import numpy as np
+from pronunciada.coach import coaching as _coaching
 
 
 def _r(x):
@@ -38,12 +39,12 @@ def dump(out, use_coach, per_lang, langs=None):
             rec = by_row[row]
             res = sc.score(wav, rec["text"])
             if use_coach:
-                from pronunciada.tips import tips
+                from bench.coach.tips import tips
 
-                res.coaching()                       # warm caches
+                _coaching(res)                       # warm caches
                 t = time.perf_counter()
                 for _ in range(5):
-                    items = res.coaching()
+                    items = _coaching(res)
                     tips(items)
                 lat.append((time.perf_counter() - t) / 5 * 1e3 / (len(wav) / 16000 / 10))
             d = {"prob": _r(res.prob), "fluency": _r(res.fluency), "completeness": _r(res.completeness),

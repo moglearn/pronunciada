@@ -42,7 +42,7 @@ struct PronunciationScorerConfig {
 
   /// Compute the human-scale scores that read the delivery of the sentence
   /// and the speech model's internal layers (0-10 sentence and word scores,
-  /// 0-2 sound scores, nativeness). false skips them: probabilities only.
+  /// 0-2 sound scores). false skips them: probabilities only.
   bool delivery = true;
 
   /// The caller runs the speech model itself (Prepare, then Finish), for
@@ -63,10 +63,6 @@ struct SoundScore {
   double prob_strict = 0.0;
   double start = 0.0;  // seconds
   double end = 0.0;
-  /// What was heard instead; only set when prob < 0.5 (has_heard). An empty
-  /// string then means nothing was heard (the sound is missing).
-  bool has_heard = false;
-  std::string heard;
   /// Reserved for the per-sound contrast score; -1 = not computed.
   double contrast = -1.0;
   /// The sound on the experts' 0-2 scale (2 = right, 0 = wrong or missing).
@@ -130,8 +126,6 @@ struct PronunciationResult {
   double fluency = -1.0;
   double prosodic = -1.0;
   double total = -1.0;
-  /// Probability that the speaker sounds native; -1 = not computed.
-  double nativeness = -1.0;
   std::vector<WordScore> words;
   std::vector<SyllableScore> syllables;
   std::vector<SoundScore> sounds;

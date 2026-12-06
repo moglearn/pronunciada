@@ -9,8 +9,9 @@ for a non-native one.
 
 The scorer uses it for two things:
 
-* `SentenceResult.nativeness`, in every language with a reference: the probability (0-1) that the
-  speaker sounds native, a logistic function of u fitted on the training speakers out of fold;
+* a probability (0-1) that the speaker sounds native, a logistic function of u fitted on the
+  training speakers out of fold. It is not part of the result; the benchmark scripts read it with
+  `of(result)`;
 * in the languages listed under "langs" in config "nativeness", the 0-10 sentence total loses up to
   `max` points as u falls from `start` to `start - width`. Above `start` nothing changes, so native
   speakers keep their score.
@@ -66,3 +67,8 @@ def load(name: str | None, calib_dir=None) -> Nativeness | None:
 
     p = (Path(calib_dir) if calib_dir else C.data_dir()) / f"{name}.npz"
     return Nativeness(p) if p.exists() else None
+
+
+def of(result) -> float | None:
+    """The probability that the speaker of a live result sounds native (benchmark scripts only)."""
+    return (getattr(result, "_pronunciada", None) or {}).get("nativeness_p")

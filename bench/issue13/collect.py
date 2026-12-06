@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+from pronunciada.nativeness import of as _nat_of
 
 SR = 16000
 OUT = Path(os.environ.get("PRONUNCIADA_CACHE") or Path.home() / ".cache" / "pronunciada") / "issue13"
@@ -79,7 +80,7 @@ def row(sc, wav, text, **meta) -> dict:
     from pronunciada.acoustic import greedy_tokens
 
     return {**meta, "text": text, "prob": r.prob, "scores": r.scores, "completeness": r.completeness,
-            "fluency": r.fluency, "nativeness": r.nativeness,
+            "fluency": r.fluency, "nativeness": _nat_of(r),
             "word_prob": [w.prob for w in r.words], "present": [w.present_prob for w in r.words],
             "omitted": [bool(w.omitted) for w in r.words], "n_ref": len(c["ref"].phones),
             "n_dec": len(greedy_tokens(c["lpa"])), "n_frames": int(len(c["lpa"])),

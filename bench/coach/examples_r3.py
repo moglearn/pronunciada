@@ -11,7 +11,8 @@ import sys
 from bench.coach.dump_r3 import remove_word
 from bench.pipeline.common import fleurs_validation_records, iter_parquet_audio
 from pronunciada.scorer import Scorer
-from pronunciada.tips import tip_for
+from bench.coach.tips import tip_for
+from pronunciada.coach import coaching as _coaching
 
 WANT = ("mispronounced_word", "extra_speech", "long_pause", "pause_mid_phrase", "rushed_punctuation", "fast",
         "slow", "flat_pitch")
@@ -35,7 +36,7 @@ def main():
             for txt, removed in texts:
                 r = res if removed is None else sc.score(wav, txt)
                 words = [w.text for w in r.words]
-                for it in r.coaching(delivery="all"):
+                for it in _coaching(r, delivery="all"):
                     if it["kind"] in WANT and it["kind"] not in found:
                         it.pop("gate", None)
                         found[it["kind"]] = {"lang": lang, "id": rec["id"], "prompt": txt, "removed_word": removed,

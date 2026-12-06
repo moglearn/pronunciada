@@ -29,6 +29,7 @@ import os
 import sys
 
 import numpy as np
+from pronunciada.coach import coaching as _coaching
 
 
 def _clips(set_name: str, lang: str, n: int):
@@ -161,7 +162,7 @@ def dump(a):
             rec = {"id": cid, "text": text, "result": d,
                    "s0": [w.prob for w in sc.rescore(res, 0.0).words] + [sc.rescore(res, 0.0).prob],
                    "s1": [w.prob for w in sc.rescore(res, 1.0).words] + [sc.rescore(res, 1.0).prob],
-                   "details": sc.details(res), "coaching": res.coaching(),
+                   "details": sc.details(res), "coaching": _coaching(res),
                    "azure": to_azure(res)}
             f.write(json.dumps(_plain(rec), ensure_ascii=False) + "\n")
             n_done += 1

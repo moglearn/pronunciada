@@ -3,8 +3,5 @@
   The quick brown cat jumps over the lazy dog
   ~~~             ___
 
-  The  56%  [ð 71%]  [ə 76%]
+  The  56%  ð 71%  ə 76%
   cat   4%  not heard
-
-  → The word “cat” seemed to be missing; try saying every word.
-  → Slow down a little so that every sound is clear.

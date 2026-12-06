@@ -5,7 +5,8 @@ import numpy as np
 import pytest
 
 from pronunciada import articulatory as A
-from pronunciada import coach, quality, tips
+from bench.coach import tips
+from pronunciada import coach, quality
 from pronunciada.text.ipa import SPECIAL, load_tokens
 
 SAMPLES = {
@@ -176,7 +177,7 @@ def test_coaching_on_scorer_result(tts):
     wav = tts("The quick brown fox jumps over the lazy dog")
     res = sc.score((wav, 16000), "The quick brown cat jumps over the lazy dog")
     assert res.audio is not None and "issues" in res.audio
-    items = res.coaching()
+    items = coach.coaching(res)
     json.dumps(items)
     omitted = {wi for wi, w in enumerate(res.words) if w.present_prob is not None and w.present_prob < 0.5}
     X = coach.sound_inputs(res)
@@ -192,15 +193,15 @@ def test_coaching_on_scorer_result(tts):
     assert ranks == sorted(ranks, reverse=True)
     # sensitivities are nested: careful <= balanced <= eager
     key = lambda L: {(i["word_index"], i["phone_index"]) for i in L if i["kind"] == "substitution"}  # noqa: E731
-    assert key(res.coaching(sensitivity="careful")) <= key(items) <= key(res.coaching(sensitivity="eager"))
+    assert key(coach.coaching(res, sensitivity="careful")) <= key(items) <= key(coach.coaching(res, sensitivity="eager"))
     assert len(tips.tips(items)) <= 3
     # rescore keeps the audio report and coaching still works
     r2 = sc.rescore(res, 0.9)
-    assert r2.audio == res.audio and isinstance(r2.coaching(), list)
-    for it in res.coaching(delivery="all"):
+    assert r2.audio == res.audio and isinstance(coach.coaching(r2), list)
+    for it in coach.coaching(res, delivery="all"):
         assert it["kind"] in coach.KINDS and it["schema_minor"] == coach.SCHEMA_MINOR
         json.dumps(it)
-    assert all(t["tip_key"] in tips.TEMPLATES for t in tips.tips(res.coaching(delivery="all"), 10, res))
+    assert all(t["tip_key"] in tips.TEMPLATES for t in tips.tips(coach.coaching(res, delivery="all"), 10, res))
 
 
 # ----------------------------------------------------------------------------- round 3
@@ -281,7 +282,7 @@ def test_feature_claims_agree_with_named_sound():
 
 
 def test_feature_tips():
-    from pronunciada.tips import FEATURE_TEMPLATES, feature_tip, tip_for
+    from bench.coach.tips import FEATURE_TEMPLATES, feature_tip, tip_for
 
     t = feature_tip({"feature": "voicing", "expected": "voiced", "heard": "voiceless"}, "z", "zoo")
     assert t["tip_key"] == "feature.voicing.add" and "/z/" in t["text"] and "voiceless" in t["text"]
@@ -381,7 +382,7 @@ def test_tips_gate_follows_strictness(tts):
     wav = tts("The quick brown fox jumps over the lazy dog")
     res = sc.score((wav, 16000), "The quick brown cat jumps over the lazy dog")
     for r in (sc.rescore(res, 0.0), sc.rescore(res, 1.0)):
-        items = r.coaching(miscues=False, delivery=False)
+        items = coach.coaching(r, miscues=False, delivery=False)
         cand = [it for it in items if it["kind"] == "substitution"]
         out = tips.tips(cand, 50, r)
         for t in out:
@@ -390,8 +391,8 @@ def test_tips_gate_follows_strictness(tts):
             assert w.prob < 0.5 or it["prob"] < 0.5
         want = {it["word_index"] for it in cand if r.words[it["word_index"]].prob < 0.5 or it["prob"] < 0.5}
         assert {t["item"]["word_index"] for t in out} == want
-    strict = tips.tips(sc.rescore(res, 1.0).coaching(), 50, sc.rescore(res, 1.0))
-    lenient = tips.tips(sc.rescore(res, 0.0).coaching(), 50, sc.rescore(res, 0.0))
+    strict = tips.tips(coach.coaching(sc.rescore(res, 1.0)), 50, sc.rescore(res, 1.0))
+    lenient = tips.tips(coach.coaching(sc.rescore(res, 0.0)), 50, sc.rescore(res, 0.0))
     pk = lambda T: sum(t["item"]["kind"] in tips.PRONUNCIATION_KINDS for t in T)  # noqa: E731
     assert pk(strict) >= pk(lenient)
 
@@ -420,7 +421,6 @@ def test_sound_mask_preserves_legacy_thresholds(lang, sensitivity, override):
 @pytest.mark.model
 def test_english_balanced_sound_mask_and_heard(monkeypatch):
     from pronunciada import Scorer
-    from pronunciada.report import coaching_block
 
     sc = Scorer("en", threads=2)
     res = sc.score("site/samples/en-learner-1.mp3", "It was a beautiful day for a float")
@@ -433,7 +433,7 @@ def test_english_balanced_sound_mask_and_heard(monkeypatch):
         add_heard(inputs, result, indices)
 
     monkeypatch.setattr(coach, "_add_heard", capture)
-    items = coaching_block(res)["items"]
+    items = coach.coaching(res)
     assert set(selected) == {(i["word_index"], i["phone_index"]) for i in items
                              if i["kind"] in {"missing", "substitution"}}
     assert res.to_dict() == original

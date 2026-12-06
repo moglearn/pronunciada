@@ -78,15 +78,12 @@ class Scorer:
                  calib_dir: str | None = None, sound_model: str | None = None,
                  prosody: bool = True, cache_size: int = 4, explain_away: bool | None = None,
                  delivery: bool | None = None,
-                 audio_check: bool = True, length: bool = True, frontend: bool = True,
-                 device: str = "cpu"):
+                 audio_check: bool = True, length: bool = True, frontend: bool = True):
         from .acoustic import AcousticModel
         from .adapter import Adapter
         from .text.base import normalize_lang
         from .variants import NativeStats
 
-        if device not in ("cpu", "cuda"):
-            raise ValueError("device must be cpu or cuda")
         self.lang = normalize_lang(lang)
         self.strictness = float(strictness)
         # frontend=False (pronunciada.core.score_phones): no text front-end is loaded; score() then
@@ -137,7 +134,7 @@ class Scorer:
 
         nv = cfg.get("nativeness", {})
         self.nativeness_adjust = nv.get("langs", {}).get(self.lang)      # None: the total is not adjusted
-        self.nativeness = _NV.load(nv.get("model"), calib_dir)           # SentenceResult.nativeness, every language
+        self.nativeness = _NV.load(nv.get("model"), calib_dir)
         # Mandarin: one score per character, SyllableResult.prob (pronunciada/char_score.py)
         from . import char_score as _CS
 
@@ -173,8 +170,7 @@ class Scorer:
             want_emb = sorted(extra_layers)      # round 19: stacks beyond the round-5 outputs
         if want_emb and delivery is True and os.environ.get("PRONUNCIADA_ALL_LAYERS") == "1":
             want_emb = "all"                     # training extraction: every encoder stack
-        providers = ["CUDAExecutionProvider", "CPUExecutionProvider"] if device == "cuda" else None
-        self.am = AcousticModel(model, precision, threads, providers=providers, embeddings=want_emb)
+        self.am = AcousticModel(model, precision, threads, embeddings=want_emb)
         self._word_layers = tuple(sorted(set(
             (["enc1"] if delivery is True else []) + list((self.word_score_proj or {}).get("layers", [])))))
         self.universal_name = cfg["universal_sound_model"]
@@ -594,6 +590,7 @@ class Scorer:
 
             nu = self.nativeness.u(pooled, self.lang)
             cache["nativeness_u"] = nu
+            cache["nativeness_p"] = self.nativeness.prob(nu)
             if nu is not None and self.nativeness_adjust:
                 a = self.nativeness_adjust
                 pen = _nat_penalty(nu, a["start"], a["width"], a["max"])
@@ -919,11 +916,9 @@ class Scorer:
         for i, p in enumerate(ref.phones):
             sl = ev.slots[i]
             st, en = float(f2t(sl.start_frame)), float(f2t(sl.end_frame))
-            # what was heard instead: greedy tokens over the sound's span, "" = nothing (missing)
-            heard = (sl.heard if sl.n_frames > 0 else "") if ps[i] < 0.5 else None
             feats = {k: _num(tab[k][i]) for k in ("llr_sub", "llr_del", "z_llr_sub", "n_frames", "peak_post")}
             feats.update(p_lenient=float(C.sigmoid(c["s_zl"][i])), p_strict=float(C.sigmoid(c["s_zs"][i])))
-            phones.append(PhoneResult(p.ipa, float(ps[i]), round(st, 3), round(en, 3), heard, feats))
+            phones.append(PhoneResult(p.ipa, float(ps[i]), round(st, 3), round(en, 3), feats))
             if lres is not None and lres["prob"][i] is not None:
                 phones[-1].length_expected = lres["expected"][i]
                 phones[-1].length_prob = float(lres["prob"][i])
@@ -1114,8 +1109,6 @@ class Scorer:
                         sy.tone_prob = float(C.P_CLIP)
         res = SentenceResult(self.lang, ref.text, sp, s, words, fluency=flu, completeness=comp,
                              warnings=list(c["warnings"]), scores=scores)
-        if self.nativeness is not None:
-            res.nativeness = self.nativeness.prob(c.get("nativeness_u"))
         res.audio = c.get("audio")
         res._pronunciada = c  # noqa: SLF001  (cached evidence for rescore / details)
         return res

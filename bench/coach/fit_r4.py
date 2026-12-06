@@ -635,7 +635,7 @@ def step_eval():
 
 def examples(R, rows, M, n=2):
     from bench.data import load as dload
-    from pronunciada.tips import feature_tip
+    from bench.coach.tips import feature_tip
 
     recs = {r["id"]: r for r in dload("speechocean762", split="test")}
     cfg = policy(M, "en", "balanced")

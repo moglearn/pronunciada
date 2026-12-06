@@ -1,10 +1,9 @@
 """Command line.
 
-    pronunciada check AUDIO "TEXT" [--lang en] [--coach] [--strictness 0.5] [--json] [--no-color]
-    pronunciada score AUDIO "TEXT" --lang en [--strictness 0.5] [--json] [--coach]   (detailed table)
+    pronunciada check AUDIO "TEXT" [--lang en] [--strictness 0.5] [--json] [--no-color]
+    pronunciada score AUDIO "TEXT" --lang en [--strictness 0.5] [--json]   (detailed table)
     pronunciada langs [--json]
     pronunciada serve [--host 127.0.0.1] [--port 8765] [--azure-compat]
-    pronunciada mcp
     pronunciada --version
 (`python -m pronunciada ...` is the same.)
 """
@@ -23,10 +22,9 @@ def _fmt_p(p) -> str:
 def table(res) -> str:
     L = [f"{res.lang}  strictness {res.strictness:g}   sentence {res.prob:.2f}   "
          f"fluency {_fmt_p(res.fluency).strip()}   completeness {_fmt_p(res.completeness).strip()}", ""]
-    L.append(f"{'word':<18} {'prob':>5} {'sounds':>6} {'stress':>6} {'tone':>5}  {'time':>11}  sounds (prob, heard)")
+    L.append(f"{'word':<18} {'prob':>5} {'sounds':>6} {'stress':>6} {'tone':>5}  {'time':>11}  sounds (prob)")
     for w in res.words:
-        snd = "  ".join(f"{p.ipa}:{p.prob:.2f}" + (f"→{p.heard or '∅'}" if p.heard is not None else "")
-                        for p in w.phones)
+        snd = "  ".join(f"{p.ipa}:{p.prob:.2f}" for p in w.phones)
         flag = " (omitted)" if w.omitted else ""
         L.append(f"{(w.text + flag)[:18]:<18} {w.prob:5.2f} {_fmt_p(w.sounds_prob):>6} "
                  f"{_fmt_p(w.stress_prob):>6} {_fmt_p(w.tone_prob):>5}  {w.start:5.2f}-{w.end:5.2f}  {snd}")
@@ -40,15 +38,12 @@ def _common(s) -> None:
     s.add_argument("--strictness", type=float, default=0.5)
     _execution_options(s)
     s.add_argument("--json", action="store_true", help="print the SentenceResult as JSON")
-    s.add_argument("--max-tips", type=int, default=3)
-    s.add_argument("--sensitivity", default="balanced", choices=("careful", "balanced", "eager"))
 
 
 def _execution_options(s) -> None:
     s.add_argument("--precision", default=None, choices=("q4", "fp32", "fp16"),
-                   help="model file: q4 = 52 MB (default), fp32 = the full 260 MB model, fp16 = half precision (GPU)")
+                   help="model file: q4 = 52 MB (default), fp32 = the full 260 MB model, fp16 = half precision")
     s.add_argument("--threads", type=int, default=None, help="ONNX Runtime threads per model")
-    s.add_argument("--device", default="cpu", choices=("cpu", "cuda"), help="acoustic model device")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -63,8 +58,6 @@ def _parser() -> argparse.ArgumentParser:
     c.add_argument("text")
     c.add_argument("--lang", default="en", help="language code (default en); see `pronunciada langs`")
     _common(c)
-    c.add_argument("--coach", action="store_true",
-                   help="also list every coaching item (report) / include coaching in --json")
     c.add_argument("--no-color", action="store_true", help="no ANSI color (also: NO_COLOR, non-TTY)")
     c.add_argument("--width", type=int, default=None, help="wrap width (default: terminal, max 100)")
 
@@ -73,8 +66,6 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("text")
     s.add_argument("--lang", required=True)
     _common(s)
-    s.add_argument("--coach", action="store_true",
-                   help="add coaching items and default tips (pronunciada.coach, pronunciada.tips)")
 
     lg = sub.add_parser("langs", help="list supported languages and the extras each needs")
     lg.add_argument("--json", action="store_true")
@@ -86,8 +77,6 @@ def _parser() -> argparse.ArgumentParser:
                     help="also answer the Azure short-audio REST path with Azure-shaped JSON")
     sv.add_argument("--max-mb", type=float, default=20.0, help="request body limit in MB (default 20)")
     _execution_options(sv)
-
-    sub.add_parser("mcp", help="Model Context Protocol server on stdio (needs the `mcp` package)")
 
     dg = sub.add_parser("diagnose", help="everything a bug report needs about one recording, ready to paste")
     dg.add_argument("audio")
@@ -102,7 +91,7 @@ def _score(a):
     from .scorer import Scorer
     from .text import normalize_lang
 
-    sc = Scorer(normalize_lang(a.lang), precision=a.precision, threads=a.threads, device=a.device)
+    sc = Scorer(normalize_lang(a.lang), precision=a.precision, threads=a.threads)
     return sc.score(a.audio, a.text, strictness=a.strictness)
 
 
@@ -112,34 +101,14 @@ def cmd_score(a) -> int:
     except (ValueError, TypeError, FileNotFoundError, ImportError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    items = tp = None
-    if a.coach:
-        from .tips import tips
-
-        items = res.coaching(sensitivity=a.sensitivity)
-        tp = [{k: v for k, v in t.items() if k != "item"} for t in tips(items, a.max_tips, res)]
     if a.json:
         d = dataclasses.asdict(res)
-        if a.coach:
-            from .coach import SCHEMA_VERSION
-
-            d["coaching"] = {"schema_version": SCHEMA_VERSION, "items": items, "tips": tp}
         print(json.dumps(d, ensure_ascii=not sys.stdout.isatty(), indent=1))
     else:
         print(table(res))
         if res.audio is not None:
             iss = ", ".join(res.audio["issues"]) or "none"
             print(f"audio: issues {iss}" + ("  (retry recommended)" if res.audio["retry_recommended"] else ""))
-        if a.coach:
-            print("\ncoaching:")
-            for it in items:
-                h = "?" if it["heard"] is None else (it["heard"] or "∅")
-                print(f"  {it['kind']:<12} {(it['word'] or '')[:16]:<16} {it['expected']!s:>4} -> {h!s:<4} "
-                      f"err {it['error_prob'] if it['error_prob'] is not None else '-'}  conf {it['confidence'] if it['confidence'] is not None else '-'}  "
-                      f"{','.join(it['diff_keys'])}")
-            print("tips:")
-            for t in tp:
-                print(f"  [{t['tip_key']}] {t['text']}")
     return 0
 
 
@@ -159,12 +128,11 @@ def cmd_check(a) -> int:
     except RuntimeError as e:              # soundfile: unreadable / unsupported audio file
         print(f"error: cannot score {a.audio!r}: {e}", file=sys.stderr)
         return 2
-    cb = report.coaching_block(res, a.sensitivity, a.max_tips)
     if a.json:
-        print(json.dumps(report.payload(res, coach=a.coach, coaching=cb), ensure_ascii=not sys.stdout.isatty(), indent=1))
+        print(json.dumps(report.payload(res), ensure_ascii=not sys.stdout.isatty(), indent=1))
         return 0
     color = report.want_color(sys.stdout, a.no_color)
-    sys.stdout.write(report.render(res, cb, color=color, width=a.width, show_items=a.coach))
+    sys.stdout.write(report.render(res, color=color, width=a.width))
     return 0
 
 
@@ -238,7 +206,7 @@ def diagnose(audio, text, lang: str = "en", strictness: float = 0.5, **scorer_kw
 
 def cmd_diagnose(a) -> int:
     print("```text")
-    print(diagnose(a.audio, a.text, a.lang, a.strictness, precision=a.precision, threads=a.threads, device=a.device))
+    print(diagnose(a.audio, a.text, a.lang, a.strictness, precision=a.precision, threads=a.threads))
     print("```")
     return 0
 
@@ -263,22 +231,16 @@ def cmd_serve(a) -> int:
 
     try:
         return serve(a.host, a.port, azure_compat=a.azure_compat, max_bytes=int(a.max_mb * 1e6),
-                     threads=a.threads, precision=a.precision, device=a.device)
+                     threads=a.threads, precision=a.precision)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
 
-def cmd_mcp(a) -> int:
-    from .mcp_server import main as mcp_main
-
-    return mcp_main()
-
-
 def main(argv=None) -> int:
     a = _parser().parse_args(argv)
     return {"score": cmd_score, "check": cmd_check, "langs": cmd_langs, "serve": cmd_serve,
-            "mcp": cmd_mcp, "diagnose": cmd_diagnose}[a.cmd](a)
+            "diagnose": cmd_diagnose}[a.cmd](a)
 
 
 if __name__ == "__main__":

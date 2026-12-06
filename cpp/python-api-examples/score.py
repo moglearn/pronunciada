@@ -20,7 +20,7 @@ class Config(ctypes.Structure):
 
 class Sound(ctypes.Structure):
     _fields_ = [("ipa", c_char_p), ("prob", c_float), ("prob_lenient", c_float), ("prob_strict", c_float),
-                ("start", c_float), ("end", c_float), ("heard", c_char_p), ("contrast", c_float)]
+                ("start", c_float), ("end", c_float), ("contrast", c_float)]
 
 
 class Syllable(ctypes.Structure):

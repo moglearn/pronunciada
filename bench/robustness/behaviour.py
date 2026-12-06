@@ -28,6 +28,7 @@ warnings.simplefilter("ignore")
 import pronunciada                                    # noqa: E402
 from bench.issue13.collect import load                # noqa: E402
 from bench.pipeline.common import records             # noqa: E402
+from pronunciada.coach import coaching as _coaching
 
 SR = 16000
 OTHER = {"en": "es", "es": "en", "ja": "zh", "zh": "ja", "de": "fr", "fr": "de", "it": "ru", "ru": "it", "pt": "ko", "ko": "pt"}
@@ -70,7 +71,7 @@ def main():
                          "fluency": r.fluency, "words_ok": float(np.mean([w.prob >= 0.5 for w in r.words])),
                          "omitted": float(np.mean([bool(w.omitted) for w in r.words])),
                          "issues": (r.audio or {}).get("issues") or [], "warnings": len(r.warnings),
-                         "kinds": sorted({it["kind"] for it in r.coaching()})}
+                         "kinds": sorted({it["kind"] for it in _coaching(r)})}
                 except Exception as e:                # noqa: BLE001
                     d = {"error": f"{type(e).__name__}: {e}"[:160]}
                 rows.setdefault(name, []).append(d)

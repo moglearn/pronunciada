@@ -1,8 +1,12 @@
-"""Coaching feedback: structured, versioned diagnoses of what went wrong in one utterance.
+"""Internal: word- and sound-level findings on one scored utterance.
 
-    items = result.coaching()                         # sensitivity "balanced"
-    items = result.coaching(sensitivity="careful")    # fewer, surer items ("eager": more)
-    tips = pronunciada.tips.tips(items)               # optional default English tip sentences
+    from pronunciada.coach import coaching
+    items = coaching(result)                          # sensitivity "balanced"
+
+Not part of the public API. The Azure layout (pronunciada.compat.azure) reads the word-level kinds
+(a skipped word, speech outside the text, a mispronounced word) and pronunciada.contrast reads the
+sound inventory. Up to 1.1.7 the items were public as result.coaching(); the benchmark scripts under
+bench/coach still use them.
 
 Every item is a plain JSON-serialisable dict with the same keys (SCHEMA_VERSION 2):
 

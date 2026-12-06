@@ -1,11 +1,10 @@
 """Presentation of a SentenceResult: the machine-readable payload and the terminal report.
 
     from pronunciada.report import payload, render
-    d = payload(result, coach=True)          # dict: the result fields (+ "coaching" when coach=True)
+    d = payload(result)                      # dict: the result fields
     print(render(result, color=False))       # compact human report (pronunciada check)
 
-Nothing here changes a score: it only reads the result (and, for coaching, the evidence cached
-on a live result). Every optional field may be missing or None; the renderer never raises on a
+Nothing here changes a score: it only reads the result. Every optional field may be missing or None; the renderer never raises on a
 result rebuilt with SentenceResult.from_dict.
 """
 from __future__ import annotations
@@ -33,35 +32,14 @@ _SGR = {"bold": "1", "dim": "2", "under": "4", "green": "32", "amber": "33", "re
 
 # ----------------------------------------------------------------------------- payload
 
-def coaching_block(result, sensitivity: str = "balanced", max_tips: int = 3) -> dict | None:
-    """{"schema_version", "items", "tips"} for a live result (None when the result carries no
-    cached evidence, e.g. one rebuilt from JSON)."""
-    if getattr(result, "_pronunciada", None) is None:
-        return None
-    from .coach import SCHEMA_VERSION
-    from .tips import tips
-
-    items = result.coaching(sensitivity=sensitivity)
-    tp = [{k: v for k, v in t.items() if k != "item"} for t in tips(items, max_tips, result)]
-    return {"schema_version": SCHEMA_VERSION, "items": items, "tips": tp}
-
-
-def payload(result, coach: bool = False, sensitivity: str = "balanced", max_tips: int = 3,
-            debug: bool = True, coaching: dict | None = None) -> dict:
+def payload(result, debug: bool = True) -> dict:
     """The JSON document of `pronunciada score --json` / `check --json`: every SentenceResult
-    field, plus "coaching" when coach=True. debug=False drops the raw evidence (PhoneResult
-    "features", coaching "gate") for compact output."""
+    field. debug=False drops the raw evidence (PhoneResult "features") for compact output."""
     d = result.to_dict()
-    if coach:
-        cb = coaching if coaching is not None else coaching_block(result, sensitivity, max_tips)
-        if cb is not None:
-            d["coaching"] = cb
     if not debug:
         for w in d.get("words") or []:
             for p in w.get("phones") or []:
                 p.pop("features", None)
-        for it in (d.get("coaching") or {}).get("items") or []:
-            it.pop("gate", None)
     return d
 
 
@@ -120,43 +98,11 @@ def _verdict(p: float) -> tuple[str, str]:
     return "✗ Try again", "red"
 
 
-def _items_by_word(items) -> dict:
-    out: dict = {}
-    for it in items or []:
-        if it.get("word_index") is not None:
-            out.setdefault(it["word_index"], []).append(it)
-    return out
-
-
-def _flagged_sounds(witems) -> dict:
-    """phone_index -> heard (None = flagged without a named replacement)."""
-    out = {}
-    for it in witems:
-        if it.get("kind") in ("substitution", "missing", "length") and it.get("phone_index") is not None:
-            out[it["phone_index"]] = it.get("heard")
-    return out
-
-
-def _extra_after(items) -> dict:
-    """word index -> heard IPA of extra speech after it (-1 = before the first word)."""
-    out = {}
-    for it in items or []:
-        if it.get("kind") == "extra_speech":
-            k = it.get("after_word")
-            if k is None:
-                continue
-            out[int(k)] = (it.get("heard") or it.get("heard_ipa") or "").strip()
-    return out
-
-
-def _sentence_rows(words, items, st: _Style, width: int) -> list[str]:
-    """The prompt with every word colored by its probability; skipped words underlined,
-    extra speech shown as '+'. Without color a marker line underneath carries the same
-    information (^ low, ~ middling, _ skipped, + extra speech)."""
-    extra = _extra_after(items)
+def _sentence_rows(words, st: _Style, width: int) -> list[str]:
+    """The prompt with every word colored by its probability; skipped words underlined.
+    Without color a marker line underneath carries the same information (^ low, ~ middling,
+    _ skipped)."""
     toks = []                                  # (text, style names, marker char)
-    if -1 in extra:
-        toks.append(("+", ("magenta", "bold"), "+"))
     for wi, w in enumerate(words):
         p = getattr(w, "prob", None)
         if getattr(w, "omitted", False):
@@ -165,8 +111,6 @@ def _sentence_rows(words, items, st: _Style, width: int) -> list[str]:
             band = st.band(p)
             toks.append((w.text, (band,) if band != "green" else ("green",),
                          {"red": "^", "amber": "~"}.get(band, " ")))
-        if wi in extra:
-            toks.append(("+", ("magenta", "bold"), "+"))
     rows, line, marks, used = [], [], [], 0
     indent = "  "
     for text, names, mk in toks:
@@ -191,14 +135,10 @@ def _sentence_rows(words, items, st: _Style, width: int) -> list[str]:
     return out
 
 
-def _sound_cell(p, i: int, flagged: dict, st: _Style) -> str:
+def _sound_cell(p, st: _Style) -> str:
     prob = getattr(p, "prob", None)
-    weak = i in flagged or (prob is not None and prob < OK)
-    heard = flagged.get(i, getattr(p, "heard", None))
-    s = p.ipa
-    if weak and heard is not None:
-        s += "→" + (heard or "∅")
-    s += " " + _pct(prob)
+    weak = prob is not None and prob < OK
+    s = p.ipa + " " + _pct(prob)
     lp = getattr(p, "length_prob", None)
     if lp is not None and lp < OK:
         s += f" ({getattr(p, 'length_expected', None) or 'length'} {_pct(lp)})"
@@ -238,16 +178,13 @@ def _prosody_notes(w) -> list[str]:
     return notes
 
 
-def render(result, coaching: dict | None = None, color: bool = False, width: int | None = None,
-           show_items: bool = False) -> str:
-    """Compact terminal report. `coaching`: a coaching_block() dict (tips and markers come from
-    it; None = no tips). color: ANSI escapes. width: wrap width (default: terminal, max 100)."""
+def render(result, color: bool = False, width: int | None = None) -> str:
+    """Compact terminal report. color: ANSI escapes. width: wrap width (default: terminal,
+    max 100)."""
     st = _Style(color)
     if width is None:
         width = min(100, shutil.get_terminal_size((80, 24)).columns)
     width = max(40, int(width))
-    items = (coaching or {}).get("items") or []
-    tips = (coaching or {}).get("tips") or []
     words = list(getattr(result, "words", None) or [])
     L = []
 
@@ -270,25 +207,19 @@ def render(result, coaching: dict | None = None, color: bool = False, width: int
     L.append("")
 
     # 2. the sentence
-    L += _sentence_rows(words, items, st, width)
+    L += _sentence_rows(words, st, width)
 
     # 3. flagged words with their sounds
-    by_word = _items_by_word(items)
     rows = []
     for wi, w in enumerate(words):
         p = getattr(w, "prob", None)
-        witems = by_word.get(wi, [])
-        # A word that scored well gets a row only when an item says something concrete about it
-        # (a named replacement, a tone, a length); an unnamed "check this sound" is not enough.
-        concrete = any(it.get("kind") != "mispronounced_word" and
-                       not (it.get("kind") == "substitution" and it.get("heard") is None) for it in witems)
-        if not (getattr(w, "omitted", False) or (p is not None and p < GOOD) or concrete):
+        if not (getattr(w, "omitted", False) or (p is not None and p < GOOD)):
             continue
-        rows.append((wi, w, witems))
+        rows.append((wi, w))
     if rows:
         L.append("")
-        wcol = min(16, max(cell_width(w.text) for _, w, _ in rows[:MAX_WORD_ROWS]))
-        for wi, w, witems in rows[:MAX_WORD_ROWS]:
+        wcol = min(16, max(cell_width(w.text) for _, w in rows[:MAX_WORD_ROWS]))
+        for wi, w in rows[:MAX_WORD_ROWS]:
             p = getattr(w, "prob", None)
             name = _truncate(w.text, wcol)
             head = st(_pad(name, wcol), st.band(p), "bold") + " " + st(f"{_pct(p):>4}", st.band(p))
@@ -296,8 +227,7 @@ def render(result, coaching: dict | None = None, color: bool = False, width: int
                 head += "  " + st("not heard", "red")
                 L.append("  " + head)
                 continue
-            flagged = _flagged_sounds(witems)
-            cells = [_sound_cell(ph, i, flagged, st) for i, ph in enumerate(getattr(w, "phones", None) or [])]
+            cells = [_sound_cell(ph, st) for ph in getattr(w, "phones", None) or []]
             line = "  " + head + "  "
             cur = cell_width(_strip(line))
             for c in cells:
@@ -315,23 +245,7 @@ def render(result, coaching: dict | None = None, color: bool = False, width: int
         if len(rows) > MAX_WORD_ROWS:
             L.append(st(f"  … and {len(rows) - MAX_WORD_ROWS} more", "dim"))
 
-    # 4. tips
-    if tips:
-        L.append("")
-        for t in tips[:3]:
-            L.append("  " + st("→", "cyan", "bold") + " " + t.get("text", ""))
-    if show_items and items:
-        L.append("")
-        L.append(st("  coaching items", "dim"))
-        for it in items:
-            h = it.get("heard")
-            hs = "?" if h is None else (h or "∅")
-            ep = it.get("error_prob")
-            L.append(st(f"    {it.get('kind', ''):<18} {str(it.get('word') or ''):<12} "
-                        f"{'' if it.get('expected') is None else it.get('expected')!s:>4} → {hs!s:<4}  "
-                        f"err {'-' if ep is None else f'{ep:.2f}'}", "dim"))
-
-    # 5. audio quality and warnings
+    # 4. audio quality and warnings
     au = getattr(result, "audio", None) or {}
     issues = au.get("issues") or []
     warn = list(getattr(result, "warnings", None) or [])

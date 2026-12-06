@@ -33,9 +33,6 @@ or form fields:
 | `text` | required | the expected text |
 | `lang` | `en` | code or alias; a locale such as `en-US` or `es-ES` falls back to its language |
 | `strictness` | 0.5 | 0 … 1 |
-| `coach` | 0 | 1 adds the `coaching` block (items + tips) |
-| `sensitivity` | balanced | careful / balanced / eager |
-| `max_tips` | 3 | |
 
 Audio: anything libsndfile reads (WAV, FLAC, OGG), any sample rate, mono or stereo.
 
@@ -50,9 +47,8 @@ $ curl -s -X POST "http://127.0.0.1:8765/v1/score?text=The%20quick%20brown%20fox
 {"lang": "en", "text": "The quick brown fox jumps over the lazy dog", "prob": 0.987..., "words": [...], ...}
 
 $ curl -s -F audio=@clip.wav --form-string "text=The quick brown cat jumps over the lazy dog" \
-       --form-string lang=en --form-string coach=1 http://127.0.0.1:8765/v1/score
-{..., "prob": 0.911..., "coaching": {"schema_version": 2, "items": [...],
- "tips": [{"tip_key": ..., "text": "The word “cat” seemed to be missing; try saying every word.", ...}, ...]}}
+       --form-string lang=en http://127.0.0.1:8765/v1/score
+{..., "prob": 0.911..., "words": [..., {"text": "cat", "prob": 0.04..., "omitted": true, ...}, ...], ...}
 
 $ curl -s -X POST "http://127.0.0.1:8765/v1/score?lang=en" -H "Content-Type: audio/wav" --data-binary @clip.wav
 {"error": "text is required"}                                   (HTTP 400)

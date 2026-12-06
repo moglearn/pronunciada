@@ -85,8 +85,8 @@ run("strictness nan", lambda: sc.score(wav,text,strictness=float("nan")))
 run("strictness str", lambda: sc.score(wav,text,strictness="0.5"))
 r=sc.score(wav,text)
 run("to_json roundtrip", lambda: len(json.loads(r.to_json())["words"]))
-run("coaching", lambda: len(r.coaching()))
-run("sound_feedback", lambda: str(r.sound_feedback())[:60])
+run("coaching", lambda: len(_coaching(r)))
+run("sound_feedback", lambda: str(_sound_feedback(r))[:60])
 run("rescore", lambda: sc.rescore(r,0.9))
 run("bad lang", lambda: pronunciada.Scorer("xx"))
 run("lang en-US", lambda: pronunciada.Scorer("en-US"))
@@ -94,6 +94,8 @@ run("lang EN", lambda: pronunciada.Scorer("EN"))
 run("lang zh-CN", lambda: pronunciada.Scorer("zh-CN"))
 run("score() fn", lambda: pronunciada.score(wav,text,"en"))
 import threading
+from pronunciada.coach import coaching as _coaching
+from bench.sound_feedback.feedback import sound_feedback as _sound_feedback
 errs=[]
 def worker():
     try:

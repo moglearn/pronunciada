@@ -8,7 +8,6 @@
 | `pronunciada score AUDIO "TEXT" --lang en` | the detailed per-sound table (unchanged from earlier versions) |
 | `pronunciada langs` | supported languages and the extra each needs |
 | `pronunciada serve` | local HTTP server ([SERVER.md](SERVER.md)) |
-| `pronunciada mcp` | Model Context Protocol server on stdio ([MCP.md](MCP.md)) |
 | `pronunciada diagnose AUDIO "TEXT" --lang en` | everything a bug report needs about one recording, ready to paste |
 | `pronunciada --version` | version |
 
@@ -24,12 +23,8 @@ pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --lang 
   The quick brown cat jumps over the lazy dog
   ~~~             ___
 
-  The  56%  [ð 71%]  [ə 76%]
+  The  56%  ð 71%  ə 76%
   cat   4%  not heard
-
-  → The word “cat” seemed to be missing; try saying every word.
-  → Listen to /ə/ in “The” and try it again; it did not sound quite right.
-  → Slow down a little so that every sound is clear.
 ```
 
 (The recording says "fox", the text says "cat".) How to read it:
@@ -38,16 +33,15 @@ pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --lang 
   below), the sentence probability, the accuracy and fluency scores (0–10), completeness when
   a word was missed, then the language and strictness.
 - **The sentence**: each word colored by its probability: green ≥ 0.8, amber 0.5–0.8, red
-  < 0.5; skipped words are underlined; a magenta `+` marks extra speech between words.
+  < 0.5; skipped words are underlined.
   Without color, a marker line underneath carries the same information: `~` amber, `^` red,
-  `_` skipped, `+` extra speech. Wide (CJK) characters take two columns and the markers line
+  `_` skipped. Wide (CJK) characters take two columns and the markers line
   up with them.
-- **Flagged words** (probability < 0.8, skipped, or with a coaching item): every sound in IPA
-  with its probability; weak sounds (probability < 0.5 or flagged by coaching) are highlighted
-  (in brackets without color), with `→x` for the sound heard instead when one is named. Tone,
-  stress, length and contrast notes appear on the next line when they are low.
-- **Tips** (`→`): up to three coaching tips (`--max-tips`), from `pronunciada.tips`.
-- **Audio warnings** (`⚠ audio:`): issues from the audio-quality gate, and scorer warnings.
+- **Flagged words** (probability < 0.8 or skipped): every sound in IPA with its probability;
+  weak sounds (probability < 0.5) are highlighted (in brackets without color). Tone, stress,
+  length and contrast notes appear on the next line when they are low.
+- **Audio warnings** (`⚠ audio:`): issues from the audio check
+  ([AUDIO_CHECK.md](AUDIO_CHECK.md)), and scorer warnings.
 
 `--strictness 1.0` on the matching text:
 
@@ -68,13 +62,10 @@ Options:
 |---|---|---|
 | `--lang` | `en` | any code or alias from `pronunciada langs` (`en-US`, `zh-CN`, …) |
 | `--strictness` | 0.5 | 0 lenient … 1 strict |
-| `--coach` | off | also list every coaching item; with `--json`, add the `coaching` block |
-| `--sensitivity` | balanced | coaching operating point: careful / balanced / eager |
-| `--max-tips` | 3 | |
 | `--json` | off | the full result as JSON (below) |
 | `--no-color` | off | plain text |
 | `--width` | terminal (max 100) | wrap width |
-| `--precision`, `--threads` | q4, auto | model file: `q4` (52 MB, the default), `fp32` (the full 260 MB model), `fp16` (half precision, for a GPU); CPU threads |
+| `--precision`, `--threads` | q4, auto | model file: `q4` (52 MB, the default), `fp32` (the full 260 MB model), `fp16` (half precision); CPU threads |
 
 Color is used only when stdout is a terminal, `--no-color` is not given and `NO_COLOR` is
 unset or empty (see no-color.org); `FORCE_COLOR=1` forces it on. Piped output never contains
@@ -86,11 +77,10 @@ language).
 ## `--json`
 
 `check --json` and `score --json` print the same document: every `SentenceResult` field
-(`pronunciada/types.py`), plus, with `--coach`, `"coaching": {"schema_version", "items",
-"tips"}` (docs/COACHING.md).
+(`pronunciada/types.py`).
 
 ```
-pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --json --coach
+pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --json
 {
  "lang": "en",
  "text": "The quick brown cat jumps over the lazy dog",
@@ -131,13 +121,13 @@ a list of objects (also `pronunciada.languages.languages()`).
 
 ```python
 import pronunciada
-from pronunciada.report import render, coaching_block
+from pronunciada.report import render
 
 res = pronunciada.score("clip.wav", "The quick brown fox jumps over the lazy dog")   # lang="en"
-print(render(res, coaching_block(res)))          # the check report (color=False by default)
-res.to_json()                                    # same fields as --json without coaching
+print(render(res))                               # the check report (color=False by default)
+res.to_json()                                    # same fields as --json
 ```
 
 `pronunciada.score` keeps one `Scorer` per (language, options); `SentenceResult.to_dict()`,
 `to_json()` and `from_dict()` convert results (a rebuilt result has no cached evidence, so it
-cannot be rescored or coached).
+cannot be rescored).

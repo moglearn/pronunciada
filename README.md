@@ -132,7 +132,6 @@ result = pronunciada.score("clip.wav", "It was a beautiful day for a float", lan
 result.prob                # 0.75, the sentence
 result.words[7].prob       # 0.09, the word "float"
 result.words[7].phones     # f 0.84, l 0.26, oʊ 0.35, t 0.57
-result.coaching()          # what to fix, most important first
 ```
 
 You give it a recording and the text the speaker was reading. It returns the probability, from 0 to 1, that a human rater would accept each sound, each word and the sentence. The model is downloaded on first use.
@@ -177,14 +176,12 @@ A result also has:
 
 - the timing of every sound and word
 - fluency and completeness scores
-- how native the speaker sounds (`result.nativeness`)
 - for Mandarin, the tone heard on each syllable and a score for each character
 - warnings when a recording is clipped, noisy or mostly silence
 
-More calls build on the same result:
+Two more things build on the same result:
 
-- `result.coaching()` lists the detected errors, and `pronunciada.tips.tips()` turns them into short advice for the learner ([docs/COACHING.md](docs/COACHING.md)).
-- `result.contrast(word, sound, against="i")` checks whether the speaker said the expected sound or the named one. A minimal-pair drill such as "ship" and "sheep" needs that check ([results](results/sound_feedback_2026-12.md)).
+- `result.contrast(word, sound, against="i")` checks whether the speaker said the expected sound or the named one. A minimal-pair drill such as "ship" and "sheep" needs that check ([docs/CONTRAST.md](docs/CONTRAST.md)).
 - [docs/PRACTICE_LOOP.md](docs/PRACTICE_LOOP.md) shows how to build practice on top of the scores. It finds the weakest sound, plays the learner's word next to a model recording and scores the retry.
 
 The `strictness` setting, from 0 to 1, makes every score more lenient or more strict.
@@ -198,9 +195,7 @@ The `strictness` setting, from 0 to 1, makes every score more lenient or more st
 | Command line | `pronunciada check clip.wav "Buenos días" --lang es` | [docs/CLI.md](docs/CLI.md) |
 | Local HTTP server | `pronunciada serve --port 8765` | [docs/SERVER.md](docs/SERVER.md) |
 | In place of Azure | `pronunciada serve --azure-compat` answers in Azure's JSON layout | [docs/AZURE_COMPAT.md](docs/AZURE_COMPAT.md) |
-| MCP server | `pip install "pronunciada[mcp]"`, then `pronunciada mcp` | [docs/MCP.md](docs/MCP.md) |
 | Browser, C and C++ | the scoring core in C++, with a WebAssembly build; it gives the Python package's numbers in all 10 languages | [cpp/](cpp/), [results](results/cpp_parity_summary.md) |
-| NVIDIA GPU | `Scorer(..., device="cuda")` or `--device cuda` | [docs/GPU.md](docs/GPU.md) |
 
 <br>
 
@@ -237,10 +232,9 @@ The design is described in [docs/DESIGN.md](docs/DESIGN.md).
 - The tests on recordings of real learners cover 6 of the 10 languages: English, Mandarin, Spanish, German, French and Italian. For Japanese, Korean, Portuguese and Russian the evidence is native speech with altered text and Common Voice recordings judged by volunteers.
 - The benchmarks compare complete pronunciation-assessment systems: libraries, apps and cloud services. Research models built for a single task were not run, and neither were other commercial services such as SpeechSuper, Speechace and ELSA.
 - A native English speaker's words are marked down a little more often than by Azure. 2.7% of them score below 0.6 and Azure's figure is 2.2%. The difference is not statistically significant.
-- Coaching tips still appear on 9% to 38% of native speakers' sentences. The share depends on the language.
 - Italian double consonants and Portuguese nasal vowels are detected poorly, and Japanese pitch accent is not scored ([results/contrast_audit.md](results/contrast_audit.md)).
 - There are no packaged iOS or Android libraries yet. The C++ core has been run on macOS and in desktop and phone browsers.
-- The default model needs ONNX Runtime 1.23 or newer and has been tested on the CPU only. On a GPU, Pronunciada loads the full 260 MB model.
+- The default model needs ONNX Runtime 1.23 or newer. Pronunciada runs on the CPU; there is no GPU option.
 
 <br>
 

@@ -1,5 +1,7 @@
 # Coaching feedback and audio-quality gate
 
+> Note, 5 December 2026: coaching items, tips, delivery flags and the three-tier sound feedback were taken out of the library after 1.1.7. `result.contrast()` stays. This page is kept as the record of what was measured; the code it describes is in the 1.1.7 tag and under `bench/`.
+
 Design, schema and app guidance: [docs/COACHING.md](../docs/COACHING.md).
 
 ## Round 19: tips only where the scorer itself did not accept the sound or word

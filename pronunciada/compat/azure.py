@@ -19,13 +19,12 @@ Mapping (HundredMark; FivePoint divides by 20):
   NBest[0] ProsodyScore       100 x result.scores["prosodic"] (omitted when absent)
   NBest[0] PronScore          100 x result.scores["total"]; fallback 100 x result.prob
   Word AccuracyScore          100 x WordResult.prob (a probability, not a rating)
-  Word ErrorType              Omission (omitted / missing_word), Mispronunciation (a
-                              mispronounced_word coaching item, else prob < 0.5), Insertion
-                              (extra_speech items, as extra entries), else None
+  Word ErrorType              Omission (a skipped word), Mispronunciation (the word-level
+                              check, else prob < 0.5), Insertion (speech that is not in the
+                              text, as extra entries), else None
   Syllable AccuracyScore      100 x mean prob of the syllable's sounds
   Phoneme AccuracyScore       100 x PhoneResult.prob; Phoneme = our IPA symbol
-  NBestPhonemes               expected sound (Score 100 x prob) then the heard sound, when one
-                              was named (Score 100 x (1 - prob))
+  NBestPhonemes               the expected sound only (Score 100 x prob)
   Offset / Duration           seconds x 10^7 (100-ns ticks), from our alignment
 """
 from __future__ import annotations
@@ -47,13 +46,17 @@ def _scale(p, factor: float) -> float | None:
     return round(min(1.0, max(0.0, float(p))) * factor, 1)
 
 
-def _miscue_items(result, coaching_items):
-    if coaching_items is not None:
-        return coaching_items
+def _miscue_items(result, items=None):
+    """Word-level findings (skipped word, speech outside the text, mispronounced word) of a live
+    result; None for a result rebuilt from JSON."""
+    if items is not None:
+        return items
     if getattr(result, "_pronunciada", None) is None:
         return None
+    from ..coach import coaching
+
     try:
-        return result.coaching(sensitivity="balanced")
+        return coaching(result, sensitivity="balanced")
     except (ValueError, RuntimeError):
         return None
 
@@ -94,12 +97,11 @@ def _pa(layout: str, target: dict, scores: dict) -> dict:
 
 def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, phoneme_alphabet: str = "IPA",
              *, layout: str = "sdk", grading_system: str = "HundredMark", nbest_phoneme_count: int = 5,
-             coaching_items: list | None = None) -> dict:
+             _miscues: list | None = None) -> dict:
     """A dict shaped like Azure Pronunciation Assessment's detailed result (see module docstring;
     the numbers are pronunciada's). layout "sdk": scores nested in "PronunciationAssessment"
     (the Speech SDK JSON); "rest": scores flat on NBest[0] / words / phonemes (the REST
-    short-audio API). coaching_items: reuse result.coaching() output (computed if omitted and
-    the result carries its evidence)."""
+    short-audio API)."""
     if granularity not in GRANULARITIES:
         raise ValueError(f"granularity must be one of {GRANULARITIES}")
     if layout not in ("sdk", "rest"):
@@ -111,7 +113,7 @@ def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, p
     f = 100.0 if grading_system == "HundredMark" else 5.0
     words = list(result.words or [])
     sc = result.scores or {}
-    items = _miscue_items(result, coaching_items) if enable_miscue else None
+    items = _miscue_items(result, _miscues) if enable_miscue else None
     mispron = {it["word_index"] for it in items or [] if it.get("kind") == "mispronounced_word"}
     missing = {it["word_index"] for it in items or [] if it.get("kind") == "missing_word"}
     extra = [it for it in items or [] if it.get("kind") == "extra_speech"] if enable_miscue else []
@@ -168,9 +170,6 @@ def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, p
                 for p in w.phones:
                     q = {"Phoneme": p.ipa, "Offset": _ticks(p.start), "Duration": _ticks(max(0.0, p.end - p.start))}
                     cand = [{"Phoneme": p.ipa, "Score": _scale(p.prob, f)}]
-                    if p.heard:
-                        cand.append({"Phoneme": p.heard, "Score": _scale(1.0 - p.prob, f)})
-                        cand.sort(key=lambda x: -x["Score"])
                     scores = {"AccuracyScore": _scale(p.prob, f)}
                     if nbest_phoneme_count and nbest_phoneme_count > 0:
                         scores["NBestPhonemes"] = cand[:nbest_phoneme_count]

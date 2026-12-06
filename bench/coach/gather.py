@@ -60,7 +60,7 @@ def phone_rows(sc, res, wav, idx, truth, kind, uid):
         r = {"utt": uid, "kind": kind, "i": i, "expected": ref.phones[i].ipa,
              "alts": [a for a, _ in ref.phones[i].alts], "truth": t, "prob": flat[i].prob,
              "p_len": flat[i].features["p_lenient"], "p_str": flat[i].features["p_strict"],
-             "heard_api": flat[i].heard, "m": m, "mx": mx, "word": ref.phones[i].word,
+             "heard_api": ((sl.heard if sl.n_frames > 0 else "") if flat[i].prob < 0.5 else None), "m": m, "mx": mx, "word": ref.phones[i].word,
              "nucleus": bool(ref.phones[i].is_nucleus), "slot_heard": sl.heard,
              "start": sl.start_frame, "end": sl.end_frame}
         for k in TAB_COLS:

@@ -157,11 +157,10 @@ useful about a sound that was dropped. The main score covers that case.
 
 ## Why the loop never says "you said X"
 
-Telling a learner which wrong sound they made is the obvious feature, and Pronunciada can
-attempt it (`result.coaching()` and `result.sound_feedback()`, described in
-[docs/COACHING.md](COACHING.md)). Measured against phoneticians' transcriptions of real
-learners, the best guess is right about half the time (52 % of 6,498 substitutions), and only
-one substitution in twenty-five gets a guess sure enough to show as fact. That is too little to
+Telling a learner which wrong sound they made is the obvious feature. Pronunciada had it up to
+1.1.7 and it was taken out. Measured against phoneticians' transcriptions of real learners, the
+best guess was right about half the time (52 % of 6,498 substitutions), and only one
+substitution in twenty-five got a guess sure enough to show as fact. That is too little to
 build a lesson on, because a wrong diagnosis makes the learner change something that was fine.
 
 The loop reaches the same goal another way. The score locates the problem, the two clips let

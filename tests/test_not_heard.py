@@ -63,7 +63,9 @@ def test_noise_scores_zero(text):
     assert "not_heard" in res.audio["issues"] and res.audio["retry_recommended"]
     assert any("none of the text's sounds" in w for w in res.warnings)
     res.to_json()
-    res.coaching()
+    from pronunciada.coach import coaching
+
+    coaching(res)
 
 
 @pytest.mark.model

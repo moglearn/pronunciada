@@ -13,6 +13,7 @@ import json
 import math
 from collections import defaultdict
 from pathlib import Path
+from pronunciada.coach import coaching as _coaching
 
 ROOT = Path(__file__).resolve().parents[1]
 T = ROOT / "results" / "tables"
@@ -329,7 +330,7 @@ def coach_tips(L):
     n = next(iter(N.values()))["before"]["clips"]
     L += ["### Coaching tips on native speakers (FLEURS test; no Azure column)", "",
           f"Share of {n} native test clips per language that get at least one pronunciation tip from "
-          "`tips(res.coaching(), 3, res)` (\"balanced\", strictness 0.5); every such tip is a false alarm. Before = "
+          "`tips(_coaching(res), 3, res)` (\"balanced\", strictness 0.5); every such tip is a false alarm. Before = "
           "every candidate may become a tip; after = round 19, a tip only where the scorer did not accept the "
           "sound or the word. Source: `bench/coach/tips_r19.py` → `coaching_tips_r19.json`.", "",
           "| lang | clips with a pronunciation tip, before → after | tips per clip, before → after |", "|---|---|---|"]

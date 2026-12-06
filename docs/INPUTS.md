@@ -89,7 +89,7 @@ German 10 %). Numbers: [results/shortword_real.md](../results/shortword_real.md)
 Measured in [results/robustness_2026-12.md](../results/robustness_2026-12.md).
 
 - **Restarts, repeats and extra words** lower the sentence probability but not the word
-  probabilities; `coaching()` usually reports `extra_speech`. To forgive a false start, read the words.
+  probabilities. To forgive a false start, read the words.
 - **Reading only part of the text, other text or another language** scores low, with the unsaid words
   marked `omitted`. The 0 to 1 `scores["total"]` does not fall as far: check `completeness` first.
 - **Pauses and speaking speed** do not matter to the probabilities.

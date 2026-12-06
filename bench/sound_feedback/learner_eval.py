@@ -227,7 +227,7 @@ def fold_eval(name, G, lang="en"):
 def evaluate(name):
     rows = attach(learner_rows(name), name)
     S = [r for r in rows if is_sub(r) and r["x_heard"]]
-    from pronunciada.sound_feedback import params
+    from bench.sound_feedback.feedback import params
 
     P = params()
     res = [apply(P, r) for r in S]

@@ -4,9 +4,9 @@ NEW IN 1.1.6 AND SUBJECT TO CHANGE: the keys and the default bars of this result
 in a later release. The stable part of the sound-level additions is result.contrast()
 (pronunciada.contrast).
 
-    fb = result.sound_feedback()                       # sounds an expert would mark ("balanced")
-    fb = result.sound_feedback(strict=True)            # also sounds another sound fits better than
-    fb = result.sound_feedback(sounds=[(0, 1)])        # also report word 0, sound 1 whatever it scored
+    fb = sound_feedback(result)                       # sounds an expert would mark ("balanced")
+    fb = sound_feedback(result, strict=True)            # also sounds another sound fits better than
+    fb = sound_feedback(result, sounds=[(0, 1)])        # also report word 0, sound 1 whatever it scored
 
     {"schema_version": 1, "lang": "en", "sensitivity": "balanced", "bars": {"hint": 0.9, "heard": 0.8},
      "sounds": [...]}
@@ -41,7 +41,7 @@ every tier with its confidence for the caller to judge.
 
 hint and heard are None for a missing sound. Both confidences are conditional on the sound having
 been replaced: whether it was off at all is tier 1. They were fitted on English learner speech
-(speechocean762 train, pronunciada/data/coach/sound_feedback.json); for the other languages the
+(speechocean762 train, bench/sound_feedback/sound_feedback.json); for the other languages the
 same formula is applied and has not been checked against annotated learner speech.
 
 Nothing here changes a score: it reads the evidence cached on the result.
@@ -55,9 +55,11 @@ from importlib import resources
 
 import numpy as np
 
-from . import coach as Co
-from . import contrast as C
-from . import sound_evidence as SE
+from pathlib import Path
+
+from pronunciada import coach as Co
+from pronunciada import contrast as C
+from pronunciada import sound_evidence as SE
 
 SCHEMA_VERSION = 1
 DEFAULT_BARS = {"hint": 0.9, "heard": 0.8}
@@ -66,7 +68,7 @@ STRICT_PROB = 0.5            # strict=True: report a sound when its open contras
 
 @lru_cache(maxsize=1)
 def params() -> dict:
-    p = resources.files("pronunciada").joinpath("data/coach/sound_feedback.json")
+    p = Path(__file__).with_name("sound_feedback.json")
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, OSError):
@@ -102,7 +104,7 @@ def tiers_for(names, L, n_alt, alt_w, lang: str, expected: str, span_cand, greed
 
 
 def _entry_text(e: dict) -> tuple[str, str]:
-    from . import tips as T
+    from bench.coach import tips as T
 
     P = {"expected": e["expected"], "word": e["word"]}
     if e["kind"] == "missing":
@@ -120,7 +122,7 @@ def sound_feedback(result, sensitivity: str = "balanced", strict: bool = False, 
     """See the module docstring (new in 1.1.6, subject to change). sounds: iterable of
     (word_index, phone_index) to report as well. bars: {"hint": .., "heard": ..}, the confidence
     a tier needs to be given at all (default 0.9 / 0.8; 0.0 returns every tier)."""
-    from . import tips as T
+    from bench.coach import tips as T
 
     if sensitivity not in Co.SENSITIVITIES:
         raise ValueError(f"sensitivity must be one of {Co.SENSITIVITIES}")

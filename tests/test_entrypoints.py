@@ -52,14 +52,14 @@ def _snap(name: str, text: str):
 @pytest.mark.parametrize("color", [False, True])
 def test_report_snapshot(name, color):
     res, cb, _ = _fixture(name)
-    out = report.render(res, cb, color=color, width=80)
+    out = report.render(res, color=color, width=80)
     _snap(f"{name}.{'color' if color else 'plain'}.txt", out)
     assert ("\x1b[" in out) == color
 
 
 def test_report_content():
     res, cb, _ = _fixture("fox_wrong")
-    out = report.render(res, cb, color=False, width=80)
+    out = report.render(res, color=False, width=80)
     lines = out.splitlines()
     assert lines[0].startswith("✓ Good") and "accuracy 8.2/10" in lines[0] and "completeness 89%" in lines[0]
     sent = next(i for i, x in enumerate(lines) if x.strip().startswith("The quick"))
@@ -68,27 +68,25 @@ def test_report_content():
     assert marks[col:col + 3] == "___"                      # skipped word underlined
     assert marks[lines[sent].index("The"):][:3] == "~~~"    # middling word
     assert any("not heard" in x for x in lines)
-    assert sum(x.strip().startswith("→") for x in lines) == 2   # round 19: no tip on the accepted /ə/ of "The"
 
 
-def test_report_cjk_alignment_and_extra_speech():
+def test_report_cjk_alignment():
     d = {"lang": "zh", "text": "我们去北京", "prob": 0.3, "strictness": 0.5, "words": [
         {"text": "我们", "prob": 0.95, "start": 0.0, "end": 0.4, "phones": []},
         {"text": "去", "prob": 0.3, "start": 0.4, "end": 0.6,
-         "phones": [{"ipa": "tɕʰ", "prob": 0.2, "start": 0.4, "end": 0.5, "heard": "tɕ"},
+         "phones": [{"ipa": "tɕʰ", "prob": 0.2, "start": 0.4, "end": 0.5},
                     {"ipa": "y", "prob": 0.9, "start": 0.5, "end": 0.6}],
          "syllables": [{"text": "去", "start": 0.4, "end": 0.6, "tone_expected": 4, "tone_heard": 2,
                         "tone_prob": 0.1}]},
         {"text": "北京", "prob": 0.6, "start": 0.6, "end": 1.0, "phones": []}]}
     res = SentenceResult.from_dict(d)
-    cb = {"items": [{"kind": "extra_speech", "word_index": None, "after_word": 0, "heard": "a"}], "tips": []}
-    out = report.render(res, cb, color=False, width=60)
+    out = report.render(res, color=False, width=60)
     lines = out.splitlines()
     assert lines[0].startswith("✗ Try again")
     sent = next(i for i, x in enumerate(lines) if "我们" in x)
-    assert lines[sent] == "  我们 + 去 北京"
-    assert lines[sent + 1] == "       + ^^ ~~~~"                # wide characters: 2 columns each
-    assert any("[tɕʰ→tɕ 20%]" in x for x in lines)
+    assert lines[sent] == "  我们 去 北京"
+    assert lines[sent + 1] == "       ^^ ~~~~"                  # wide characters: 2 columns each
+    assert any("[tɕʰ 20%]" in x for x in lines)
     assert any("tone 去: 4→2 10%" in x for x in lines)
 
 
@@ -99,7 +97,7 @@ def test_report_never_crashes_on_sparse_results():
                "warnings": ["audio is very short (0.10 s)"],
                "words": [{"text": "hi", "prob": 0.1, "start": 0, "end": 0, "omitted": True,
                           "phones": [{"ipa": "h", "prob": 0.1, "start": 0, "end": 0}]}]}):
-        out = report.render(SentenceResult.from_dict(d), None, color=True, width=10)
+        out = report.render(SentenceResult.from_dict(d), color=True, width=10)
         assert out.endswith("\n")
     assert "too_noisy" not in out and "background noise" in out and "very short" in out
 
@@ -129,8 +127,8 @@ def test_result_dict_roundtrip():
     again = SentenceResult.from_dict(res.to_dict())
     assert again.to_dict() == res.to_dict()
     assert json.loads(res.to_json())["words"][3]["text"] == "fox"
-    p = report.payload(res, coach=True, coaching={"items": [{"gate": 1}], "tips": []}, debug=False)
-    assert "features" not in p["words"][0]["phones"][0] and "gate" not in p["coaching"]["items"][0]
+    p = report.payload(res, debug=False)
+    assert "features" not in p["words"][0]["phones"][0] and "coaching" not in p
 
 
 # ----------------------------------------------------------------------------- CLI (no model)
@@ -153,27 +151,18 @@ def test_cli_langs_version_and_errors(capsys, tmp_path):
 
 def test_core_import_needs_no_optional_packages():
     code = ("import sys, pronunciada, pronunciada.report, pronunciada.server, pronunciada.compat.azure, "
-            "pronunciada.mcp_server, pronunciada.languages, pronunciada.__main__\n"
-            "bad = [m for m in ('mcp', 'torch', 'pandas', 'sklearn', 'onnxruntime') if m in sys.modules]\n"
+            "pronunciada.languages, pronunciada.__main__\n"
+            "bad = [m for m in ('torch', 'pandas', 'sklearn', 'onnxruntime') if m in sys.modules]\n"
             "assert not bad, bad\n")
     subprocess.run([sys.executable, "-c", code], check=True)
 
-
-def test_mcp_missing_prints_hint(monkeypatch, capsys):
-    from pronunciada import mcp_server
-
-    monkeypatch.setitem(sys.modules, "mcp", None)
-    monkeypatch.setitem(sys.modules, "mcp.server.mcpserver", None)
-    monkeypatch.setitem(sys.modules, "mcp.server.fastmcp", None)
-    assert mcp_server.main() == 1
-    assert "pip install" in capsys.readouterr().err
 
 
 # ----------------------------------------------------------------------------- Azure format
 
 def test_to_azure_shape_sdk_and_rest():
     res, cb, _ = _fixture("fox_wrong")
-    doc = AZ.to_azure(res, coaching_items=cb["items"])
+    doc = AZ.to_azure(res, _miscues=cb["items"])
     assert doc["RecognitionStatus"] == "Success" and doc["DisplayText"] == WRONG
     nb = doc["NBest"][0]
     pa = nb["PronunciationAssessment"]
@@ -193,7 +182,7 @@ def test_to_azure_shape_sdk_and_rest():
     assert "Lexical" in nb and "cat" not in nb["Lexical"].split()
     json.dumps(doc)
 
-    rest = AZ.to_azure(res, layout="rest", coaching_items=cb["items"])
+    rest = AZ.to_azure(res, layout="rest", _miscues=cb["items"])
     nb = rest["NBest"][0]
     assert "PronunciationAssessment" not in nb and nb["PronScore"] == round(100 * res.scores["total"], 1)
     assert nb["Words"][3]["ErrorType"] == "Omission" and "AccuracyScore" in nb["Words"][0]["Phonemes"][0]
@@ -213,7 +202,7 @@ def test_to_azure_options():
     assert fb[3]["PronunciationAssessment"]["ErrorType"] == "Omission"
     items = cb["items"] + [{"kind": "extra_speech", "word_index": None, "after_word": 1, "heard": "ʌm",
                             "start": 0.5, "end": 0.7}]
-    W = AZ.to_azure(res, coaching_items=items)["NBest"][0]["Words"]
+    W = AZ.to_azure(res, _miscues=items)["NBest"][0]["Words"]
     assert W[2]["Word"] == "ʌm" and W[2]["PronunciationAssessment"]["ErrorType"] == "Insertion"
     for bad in ({"granularity": "Sentence"}, {"phoneme_alphabet": "SAPI"}, {"layout": "xml"}):
         with pytest.raises(ValueError):
@@ -344,41 +333,6 @@ def test_server_without_azure_flag():
         srv.server_close()
 
 
-# ----------------------------------------------------------------------------- MCP
-
-def test_mcp_tools_listed_in_memory():
-    pytest.importorskip("mcp")
-    from mcp import Client
-
-    from pronunciada.mcp_server import build_server
-
-    async def run():
-        async with Client(build_server()) as c:
-            names = {t.name for t in (await c.list_tools()).tools}
-            r = await c.call_tool("list_languages", {})
-            bad = await c.call_tool("assess_pronunciation", {"audio_path": "/nonexistent/a.wav",
-                                                             "reference_text": "hi"})
-            return names, r, bad
-    names, r, bad = asyncio.run(run())
-    assert names == {"assess_pronunciation", "list_languages"}
-    assert len(r.structured_content["languages"]) == 10 and "Mandarin" in r.content[0].text
-    assert bad.is_error and "not found" in bad.content[0].text
-
-
-def test_mcp_stdio_subprocess():
-    pytest.importorskip("mcp")
-    try:
-        from mcp import Client, StdioServerParameters
-    except ImportError:
-        pytest.skip("mcp client API differs")
-
-    async def run():
-        p = StdioServerParameters(command=sys.executable, args=["-m", "pronunciada", "mcp"])
-        async with Client(p) as c:
-            return await c.call_tool("list_languages", {})
-    r = asyncio.run(run())
-    assert not r.is_error and "Korean" in r.content[0].text
-
 
 # ----------------------------------------------------------------------------- with the model
 
@@ -398,48 +352,10 @@ def test_check_cli_live(fox_wav, capsys):
     assert main(["check", str(fox_wav), WRONG]) == 0
     out = capsys.readouterr().out
     assert "\x1b[" not in out and "cat" in out and "sentence" in out.splitlines()[0]
-    assert main(["check", str(fox_wav), TEXT, "--json", "--coach"]) == 0
+    assert main(["check", str(fox_wav), TEXT, "--json"]) == 0
     d = json.loads(capsys.readouterr().out)
-    assert d["lang"] == "en" and {"items", "tips", "schema_version"} <= set(d["coaching"])
+    assert d["lang"] == "en" and "coaching" not in d and "nativeness" not in d
     assert main(["check", str(fox_wav), " "]) == 2
-
-
-@pytest.mark.model
-def test_score_convenience_default_lang(fox_wav):
-    import pronunciada
-
-    r = pronunciada.score(str(fox_wav), TEXT)
-    assert r.lang == "en" and pronunciada.score(str(fox_wav), TEXT, lang="en-US").prob == r.prob
-    doc = AZ.to_azure(r)                     # live result: miscue tags come from coaching
-    assert len(doc["NBest"][0]["Words"]) >= 9
-
-
-@pytest.mark.model
-def test_mcp_assess_live(fox_wav):
-    pytest.importorskip("mcp")
-    from mcp import Client
-
-    from pronunciada.mcp_server import build_server
-
-    async def run():
-        async with Client(build_server()) as c:
-            return await c.call_tool("assess_pronunciation", {"audio_path": str(fox_wav), "reference_text": WRONG})
-    r = asyncio.run(run())
-    assert not r.is_error and r.content[0].text.splitlines()[0].split()[1] in ("Good", "Close", "again")
-    d = r.structured_content
-    assert d["text"] == WRONG and "coaching" in d and "features" not in d["words"][0]["phones"][0]
-    assert json.loads(r.content[1].text)["prob"] == d["prob"]
-
-
-def test_serve_rejects_unavailable_cuda_before_listening(monkeypatch, capsys):
-    import onnxruntime as ort
-    from pronunciada import server
-    from pronunciada.__main__ import main
-
-    monkeypatch.setattr(ort, "get_available_providers", lambda: ["CPUExecutionProvider"])
-    monkeypatch.setattr(server, "ThreadingHTTPServer", lambda *args: pytest.fail("opened socket"))
-    assert main(["serve", "--device", "cuda"]) == 2
-    assert "onnxruntime-gpu" in capsys.readouterr().err
 
 
 def test_diagnose_never_raises_and_hides_the_folder(tmp_path, monkeypatch):

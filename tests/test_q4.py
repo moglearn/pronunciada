@@ -69,7 +69,6 @@ def test_default_is_q4_and_int8_is_gone(monkeypatch):
     monkeypatch.delenv("PRONUNCIADA_LEGACY_INT8", raising=False)
     monkeypatch.delenv("PRONUNCIADA_PRECISION", raising=False)
     assert A.DEFAULT_PRECISION == "q4" and A.resolve_precision(None) == "q4"
-    assert A.resolve_precision(None, cuda=True) == "fp32"          # q4 is not tested on a GPU
     assert A.resolve_precision("fp32") == "fp32"
     with pytest.raises(ValueError, match="removed in Pronunciada 1.1.5"):
         A.resolve_precision("int8")
