@@ -66,6 +66,22 @@ Give the tool `models/model.q4.scoring.onnx` and `models/pronunciada-zh.bin`. Th
 a tone probability and a character score per syllable and a tone factor per word. `--tones 0`
 switches them off.
 
+## In a browser, without building
+
+The WebAssembly build with the model, the ten language files and a minimal page is one download
+(93 MB): <https://huggingface.co/kimitonatsu/pronunciada/resolve/main/browser/pronunciada-browser.zip>.
+Unpack it, serve the folder (`python3 -m http.server 8000`) and open `example.html`: it loads the
+scorer, records from the microphone and shows the sentence, word and sound scores, in about 100
+lines ([wasm/example.html](wasm/example.html)). Keep the files on the same server as your page.
+
+The expected sounds of a sentence are worked out from its text in Python, ahead of time, and shipped
+with the page as a file:
+
+```bash
+pip install "pronunciada[ja]"
+python scripts/make_targets.py ja sentences.txt > targets.json
+```
+
 ## On an iPhone
 
 `ios-bench/` is a one-screen app that times the core on a phone; the steps and the numbers of an

@@ -10,6 +10,8 @@ Each release has full notes, with the measurements behind every change, on the
 - C++ core: it now builds on Linux, macOS and Windows on every change (`.github/workflows/cpp.yml`),
   and `cpp/ios-bench/` is a small app that times it on an iPhone. On an iPhone 17 Pro Max a sentence
   takes 84 ms, 39 times faster than real time (`docs/CPP_PHONE_MEASUREMENT.md`).
+- Browser build as one download, with a minimal example page (`cpp/wasm/example.html`) and
+  `scripts/make_targets.py`, which writes the expected sounds of your own sentences (`cpp/README.md`).
 
 ## 1.2.0 (2026-12-05)
 

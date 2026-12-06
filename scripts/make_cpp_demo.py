@@ -51,18 +51,7 @@ SENTENCES = {
 }
 
 
-def target_for(text: str, lang: str) -> dict:
-    """The expected sounds, with the two word marks the C++ core reads from the target (uncertain, oov)."""
-    from pronunciada import uncertain_word as UW
-    from pronunciada import word_lang as WL
-    from pronunciada.core import phones_for, reference_from_target
-
-    t = phones_for(text, lang)
-    ref = reference_from_target(t, lang)
-    for w, u, o in zip(t["words"], UW.flags(ref), WL.oov_words(ref)):
-        w["uncertain"] = bool(u)
-        w["oov"] = bool(o)
-    return t
+from make_targets import target_for  # noqa: E402  (same folder)
 
 
 def write_pcm16(src: Path, dest: Path) -> None:

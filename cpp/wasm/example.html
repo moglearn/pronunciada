@@ -1,0 +1,123 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronunciada: minimal browser example</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  button, select { font: inherit; padding: .4rem .8rem; }
+  table { border-collapse: collapse; margin-top: 1rem; }
+  td, th { padding: .2rem .8rem .2rem 0; text-align: left; }
+  .low { color: #b00020; }
+</style>
+
+<h1>Pronunciada in the browser</h1>
+<p>Everything on this page runs on this device. Files it reads, all from its own folder:
+<code>pronunciada-wasm-main.js</code>, <code>pronunciada-wasm-main.wasm</code>, <code>pronunciada.js</code>,
+<code>models/model.onnx</code>, <code>models/pronunciada-ja.bin</code>, <code>example-targets.json</code>.</p>
+
+<p><select id="sentence"></select></p>
+<p>
+  <button id="record" disabled>Record</button>
+  <button id="sample" disabled>Score the sample recording</button>
+</p>
+<p id="status">Loading…</p>
+<div id="out"></div>
+
+<script src="pronunciada.js"></script>
+<script>
+// Change these two lines for another language. The targets file is a list of
+// {text, target}; make your own with scripts/make_targets.py (see README.txt).
+const LANG = 'ja';
+const TARGETS = 'example-targets.json';
+
+const el = (id) => document.getElementById(id);
+let scorer = null, targets = [];
+
+async function bytes(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('cannot fetch ' + url);
+  return new Uint8Array(await r.arrayBuffer());
+}
+
+// Any audio the browser can decode -> mono 16 kHz Float32Array
+async function decode(arrayBuffer) {
+  const ctx = new AudioContext();
+  const audio = await ctx.decodeAudioData(arrayBuffer).finally(() => ctx.close());
+  const off = new OfflineAudioContext(1, Math.ceil(audio.duration * 16000), 16000);
+  const src = off.createBufferSource();
+  src.buffer = audio;
+  src.connect(off.destination);
+  src.start();
+  return (await off.startRendering()).getChannelData(0).slice();
+}
+
+function pct(p) {
+  return p === undefined || p === null ? '' : Math.round(100 * p) + ' %';
+}
+
+// result.words[i]: text, prob, omitted, phones[j] = {ipa, prob, length_prob, start, end}
+function show(result) {
+  if (result.error) { el('out').textContent = result.error; return; }
+  let html = '<p>Whole sentence: <b>' + pct(result.prob) + '</b></p><table><tr><th>word</th><th>score</th><th>sounds (score)</th></tr>';
+  for (const w of result.words) {
+    const sounds = w.phones.map((p) => '<span class="' + (p.prob < 0.5 ? 'low' : '') + '">' + p.ipa + ' ' + pct(p.prob) + '</span>').join(' · ');
+    html += '<tr><td>' + w.text + '</td><td class="' + (w.prob < 0.5 ? 'low' : '') + '">' + (w.omitted ? 'skipped' : pct(w.prob)) + '</td><td>' + sounds + '</td></tr>';
+  }
+  el('out').innerHTML = html + '</table>';
+}
+
+function score(samples, target) {
+  el('status').textContent = 'Scoring…';
+  setTimeout(() => {   // let the page repaint first
+    const t = performance.now();
+    const result = scorer.score(samples, 16000, JSON.stringify(target), 0.5);
+    el('status').textContent = (samples.length / 16000).toFixed(1) + ' s of audio scored in ' + Math.round(performance.now() - t) + ' ms';
+    show(result);
+  }, 30);
+}
+
+async function start() {
+  const [model, bundle, list] = await Promise.all([
+    bytes('models/model.onnx'), bytes('models/pronunciada-' + LANG + '.bin'), fetch(TARGETS).then((r) => r.json())]);
+  scorer = createPronunciationScorer(Module, model, bundle);
+  targets = list;
+  for (const [i, t] of targets.entries()) el('sentence').add(new Option(t.text, i));
+  el('record').disabled = el('sample').disabled = false;
+  el('status').textContent = 'Ready. Pick a sentence, press Record and read it aloud.';
+}
+
+// Record with the microphone: press once to start, again to stop.
+let recorder = null;
+el('record').onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  const stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false}});
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = (e) => chunks.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach((t) => t.stop());
+    recorder = null;
+    el('record').textContent = 'Record';
+    const samples = await decode(await new Blob(chunks).arrayBuffer());
+    score(samples, targets[el('sentence').value].target);
+  };
+  recorder.start();
+  el('record').textContent = 'Stop';
+  el('status').textContent = 'Recording…';
+};
+
+// A recording that ships with the download, so the page can be tried without a microphone.
+el('sample').onclick = async () => {
+  const samples = await decode((await bytes('samples/' + LANG + '.wav')).buffer);
+  const target = await fetch('samples/' + LANG + '.target.json').then((r) => r.json());
+  el('out').innerHTML = '';
+  el('status').textContent = target.text;
+  score(samples, target);
+};
+
+var Module = {
+  locateFile: (path) => path,
+  onRuntimeInitialized: () => start().catch((e) => { el('status').textContent = String(e); }),
+};
+</script>
+<script src="pronunciada-wasm-main.js"></script>
