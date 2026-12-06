@@ -44,6 +44,17 @@ sentence probability, and per word and per sound a probability with start and en
 `pronunciada/c-api/c-api.h` is the C API (create a scorer, score samples against a target, free the
 result). `python-api-examples/score.py` calls it through ctypes.
 
+## Errors and limits
+
+- No exception leaves the C interface. `PronunciadaCreateScorer` returns NULL and prints the reason;
+  `PronunciadaScore` returns a result whose `error` says what was wrong (NULL only when out of memory).
+- Refused with an error: a recording over 120 seconds (`PRONUNCIADA_MAX_AUDIO_S` changes it), a target
+  of more than 4,000 sounds, a malformed target, a negative sample count, and a model and a language
+  file that do not belong together.
+- Samples that are not numbers count as silence. Audio must be 16 kHz mono.
+- Use one scorer from one thread at a time. Several scorers can run in parallel.
+- Output does not depend on the system locale.
+
 ## Mandarin tones
 
 ```bash
