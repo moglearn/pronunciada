@@ -477,7 +477,10 @@ The page shows the sound probabilities and times only; the exact sound heard and
 are not shown; of the sound-level feedback, only the two-sound check is meant for the page.
 
 **Phone.** The phone numbers come first from the page itself: open it on the phone and press
-"Measure this device". A native measurement follows `docs/CPP_PHONE_MEASUREMENT.md`.
+"Measure this device". The native measurement is done too: in a test app (`cpp/ios-bench/`) an
+iPhone 17 Pro Max scored 200 English test sentences at 84 ms each, 39 times faster than real time
+(four threads, 5 December 2026). The table and the steps are in `docs/CPP_PHONE_MEASUREMENT.md`.
+An Android phone has not been measured.
 
 ## 9. Building
 

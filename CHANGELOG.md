@@ -7,6 +7,9 @@ Each release has full notes, with the measurements behind every change, on the
 
 - The pitch tracker is faster (one double-precision FFT for its correlation). Scores are unchanged on
   every recording checked; a sentence takes about 3 ms less.
+- C++ core: it now builds on Linux, macOS and Windows on every change (`.github/workflows/cpp.yml`),
+  and `cpp/ios-bench/` is a small app that times it on an iPhone. On an iPhone 17 Pro Max a sentence
+  takes 84 ms, 39 times faster than real time (`docs/CPP_PHONE_MEASUREMENT.md`).
 
 ## 1.2.0 (2026-12-05)
 
