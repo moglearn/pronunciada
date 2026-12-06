@@ -185,7 +185,7 @@ def run_suite(spec: dict, run: Path, parallel: int = 3, need: int = 25, serial: 
             fh.close()
             with open(times_p, "a") as f:
                 f.write(f"{name}\t{rc}\t{dt:.0f}\t{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t0))}\t"
-                        f"{os.getloadavg()[0]:.1f}\n")
+                        f"{(os.getloadavg()[0] if hasattr(os, 'getloadavg') else float('nan')):.1f}\n")
             del running[name]
             if rc == 0:
                 missing = [o for o in st.outputs if not (run / "src" / "results" / "tables" / o).exists()]

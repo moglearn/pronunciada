@@ -166,7 +166,16 @@ def diagnose(audio, text, lang: str = "en", strictness: float = 0.5, **scorer_kw
 
     def where(e) -> str:                           # the message without the audio's folder
         m = str(e)
-        return m.replace(os.fspath(audio), name) if isinstance(audio, (str, os.PathLike)) else m
+        if not isinstance(audio, (str, os.PathLike)):
+            return m
+        # the path as given, and as a message may spell it on Windows (doubled or forward slashes)
+        for full in dict.fromkeys((os.fspath(audio), os.path.abspath(os.fspath(audio)))):
+            for v in dict.fromkeys((full, full.replace("\\", "\\\\"), full.replace("\\", "/"))):
+                m = m.replace(v, name)
+                d = v[:len(v) - len(name)]
+                if len(d) > 1:
+                    m = m.replace(d, "")
+        return m
 
     try:
         import soundfile as sf

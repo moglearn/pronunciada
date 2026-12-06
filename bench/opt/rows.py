@@ -25,7 +25,7 @@ LANGS = SB.LANGS
 
 def _load(T: Path, name: str):
     p = Path(T) / name
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def _row(out, area, lang, measure, value, *, kind, hib=True, azure=None, delta=None, p=None, ci=None, n=None,

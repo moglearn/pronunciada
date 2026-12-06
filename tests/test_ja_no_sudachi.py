@@ -42,8 +42,9 @@ print(json.dumps({"targets": out, "dictionary_built": len(built),
 
 def _run(block):
     pytest.importorskip("pyopenjtalk")
-    r = subprocess.run([sys.executable, "-c", _RUN, block, json.dumps(TEXTS, ensure_ascii=False)], cwd=ROOT,
-                       capture_output=True, text=True, timeout=300)
+    # -X utf8: the child prints Japanese; on Windows its output would otherwise use the system code page
+    r = subprocess.run([sys.executable, "-X", "utf8", "-c", _RUN, block, json.dumps(TEXTS, ensure_ascii=False)], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", timeout=300)
     assert r.returncode == 0, r.stderr[-2000:]
     return json.loads(r.stdout.strip().splitlines()[-1])
 
