@@ -11,7 +11,14 @@
 // The target is the "pronunciada-target" JSON object that the Python
 // package's phones_for(text, lang) returns (docs/PHONES.md).
 
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>  // NOLINT
+
+#include <psapi.h>  // NOLINT
+#else
 #include <sys/resource.h>
+#endif
 
 #include <algorithm>
 #include <chrono>  // NOLINT
@@ -160,12 +167,18 @@ double NowMs() {
 
 // Peak resident memory of this process, MB
 double PeakMemoryMb() {
+#ifdef _WIN32
+  PROCESS_MEMORY_COUNTERS c;
+  if (!GetProcessMemoryInfo(GetCurrentProcess(), &c, sizeof(c))) return 0;
+  return c.PeakWorkingSetSize / (1024.0 * 1024.0);
+#else
   struct rusage u;
   getrusage(RUSAGE_SELF, &u);
 #ifdef __APPLE__
   return u.ru_maxrss / (1024.0 * 1024.0);  // bytes
 #else
   return u.ru_maxrss / 1024.0;  // kilobytes
+#endif
 #endif
 }
 

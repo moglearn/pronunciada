@@ -1,0 +1,50 @@
+name: C++
+
+# Builds the C++ core (cpp/) on Linux, macOS and Windows and runs the command-line tool once.
+on:
+  push:
+    branches: [main]
+    paths: ["cpp/**", ".github/workflows/cpp.yml"]
+  pull_request:
+    paths: ["cpp/**", ".github/workflows/cpp.yml"]
+  workflow_dispatch:
+
+env:
+  ORT_VERSION: "1.28.2"   # the build sherpa-onnx pins (cpp/cmake/onnxruntime.cmake)
+
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: ONNX Runtime (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -sSL -o ort.zip https://github.com/csukuangfj/onnxruntime-libs/releases/download/v$ORT_VERSION/onnxruntime-linux-x64-glibc2_28-Release-$ORT_VERSION.zip
+          unzip -q ort.zip -d ort
+          echo "ORT_DIR=$(dirname "$(find "$PWD/ort" -type d -name include | head -1)")" >> "$GITHUB_ENV"
+      - name: ONNX Runtime (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          curl -sSL -o ort.tar.bz2 https://github.com/csukuangfj/onnxruntime-libs/releases/download/v$ORT_VERSION/onnxruntime-win-x64-MD-Release-$ORT_VERSION.tar.bz2
+          mkdir ort && tar -xjf ort.tar.bz2 -C ort
+          echo "ORT_DIR=$(cygpath -m "$(dirname "$(find "$PWD/ort" -type d -name include | head -1)")")" >> "$GITHUB_ENV"
+      - name: Configure
+        shell: bash
+        run: |
+          if [ -n "$ORT_DIR" ]; then ls "$ORT_DIR" "$ORT_DIR/lib"; cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release -DONNXRUNTIME_DIR="$ORT_DIR"
+          else cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release; fi
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Run the tool
+        shell: bash
+        run: |
+          exe=$(find build -name "pronunciada-score*" -type f \( -perm -u+x -o -name "*.exe" \) | head -1)
+          if [ "$RUNNER_OS" = "Windows" ]; then cp "$ORT_DIR"/lib/*.dll "$(dirname "$exe")/"; fi
+          "$exe" --help

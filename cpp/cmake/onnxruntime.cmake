@@ -50,10 +50,19 @@ if(PRONUNCIADA_ENABLE_WASM)
 else()
   find_library(_ort_lib onnxruntime PATHS ${ONNXRUNTIME_DIR}/lib NO_DEFAULT_PATH REQUIRED)
   add_library(onnxruntime SHARED IMPORTED GLOBAL)
-  set_target_properties(onnxruntime PROPERTIES
-    IMPORTED_LOCATION ${_ort_lib}
-    INTERFACE_INCLUDE_DIRECTORIES ${ONNXRUNTIME_DIR}/include
-  )
+  if(WIN32)
+    # the import library to link against, and the DLL to put next to the program
+    set_target_properties(onnxruntime PROPERTIES
+      IMPORTED_IMPLIB ${_ort_lib}
+      IMPORTED_LOCATION ${ONNXRUNTIME_DIR}/lib/onnxruntime.dll
+      INTERFACE_INCLUDE_DIRECTORIES ${ONNXRUNTIME_DIR}/include
+    )
+  else()
+    set_target_properties(onnxruntime PROPERTIES
+      IMPORTED_LOCATION ${_ort_lib}
+      INTERFACE_INCLUDE_DIRECTORIES ${ONNXRUNTIME_DIR}/include
+    )
+  endif()
   get_filename_component(_ort_lib_dir ${_ort_lib} DIRECTORY)
   set(CMAKE_BUILD_RPATH ${_ort_lib_dir})
   set(CMAKE_INSTALL_RPATH ${_ort_lib_dir})

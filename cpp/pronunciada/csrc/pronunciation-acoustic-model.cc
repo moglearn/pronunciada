@@ -133,7 +133,13 @@ class AcousticModel::Impl {
       so.SetInterOpNumThreads(1);
     }
     if (path) {
+#ifdef _WIN32
+      // ONNX Runtime takes a wide-character path on Windows
+      std::wstring wide(path->begin(), path->end());
+      sess_ = std::make_unique<Ort::Session>(env_, wide.c_str(), so);
+#else
       sess_ = std::make_unique<Ort::Session>(env_, path->c_str(), so);
+#endif
     } else {
       sess_ = std::make_unique<Ort::Session>(env_, data, n, so);
     }
