@@ -65,6 +65,11 @@ class ProsodyScorer::Impl {
       head_.cls = b.Ints("prosody/isolated/cls");
       head_.baseline = b.Doubles("prosody/isolated/baseline");
       head_.logit_shift = b.Scalar("prosody/isolated/logit_shift");
+      // version 2 of the model (issue 16)
+      head_.voiced_end = b.Has("prosody/isolated/voiced_end") &&
+                         b.Scalar("prosody/isolated/voiced_end") > 0.5;
+      head_.level = b.Has("prosody/isolated/level") &&
+                    b.Scalar("prosody/isolated/level") > 0.5;
     }
   }
 
@@ -174,6 +179,17 @@ class ProsodyScorer::Impl {
     // assumed register, and a small tree model reads those outputs with the
     // shape of the pitch contour (pronunciada/prosody/isolated.py).
     if (tone_ && ns == 1 && !offsets_.empty()) {
+      if (head_.voiced_end && HeadApplies(target.syllables[0])) {
+        // issue 16: a long citation vowel is aligned to one or two frames,
+        // so the window ended well before the voice did. It now ends with
+        // the voiced stretch.
+        int32_t a = -1, b = -1;
+        VoicedStretch(tr, 0, T, wins[0].start, wins[0].end, &a, &b);
+        if (a >= 0 && std::min(T, b) > wins[0].end) {
+          wins[0].end = std::min(T, b);
+          if (zemb_) zf = LayerFrames(target, ev, wins, ac, T);
+        }
+      }
       std::vector<std::array<float, 5>> ps;
       for (double c : offsets_) {
         std::vector<float> shifted = base;
@@ -315,7 +331,52 @@ class ProsodyScorer::Impl {
     std::vector<double> threshold, baseline;
     std::vector<float> value;
     double logit_shift = 0.0;
+    bool voiced_end = false;  // the window ends with the voiced stretch
+    bool level = false;       // five more inputs: the contour's pitch level
   };
+
+  // the head can score this syllable: its model is in the bundle and every
+  // accepted tone is one of 1-4
+  bool HeadApplies(const TargetSyllable &s) const {
+    if (head_.roots.empty()) return false;
+    bool any = false;
+    if (s.tone > 0) {
+      if (s.tone > 4) return false;
+      any = true;
+    }
+    for (int32_t t : s.tone_alts) {
+      if (t <= 0) continue;
+      if (t > 4) return false;
+      any = true;
+    }
+    return any;
+  }
+
+  // [*a, *b): the voiced runs (joined over gaps of up to 3 frames) of frames
+  // [lo, hi) that overlap the window [ws, we) (+-5 frames), as offsets from
+  // lo; *a stays -1 when there is none
+  static void VoicedStretch(const PitchTrack &tr, int32_t lo, int32_t hi,
+                            int32_t ws, int32_t we, int32_t *a, int32_t *b) {
+    int32_t rs = -1, prev = -1;
+    auto close = [&](int32_t r0, int32_t r1) {
+      if (r1 > ws - 5 && r0 < we + 5) {
+        if (*a < 0) *a = r0;
+        *b = r1;
+      }
+    };
+    for (int32_t i = lo; i < hi; ++i) {
+      if (!(tr.voiced[i] && tr.f0[i] > 0)) continue;
+      int32_t j = i - lo;
+      if (rs < 0) {
+        rs = j;
+      } else if (j - prev > 4) {
+        close(rs, prev + 1);
+        rs = j;
+      }
+      prev = j;
+    }
+    if (rs >= 0) close(rs, prev + 1);
+  }
 
   static std::vector<double> MedianFilter(const std::vector<double> &x, int32_t k) {
     int32_t n = static_cast<int32_t>(x.size()), h = k / 2;
@@ -386,15 +447,11 @@ class ProsodyScorer::Impl {
   bool IsolatedHead(const std::vector<std::array<float, 5>> &ps,
                     const PitchTrack &tr, const SyllableWindow &w,
                     const TargetSyllable &s, SyllableProsody *o) const {
-    if (head_.roots.empty() || ps.size() != 5) return false;
+    if (!HeadApplies(s) || ps.size() != 5) return false;
     std::set<int32_t> acc;
     if (s.tone > 0) acc.insert(s.tone);
     for (int32_t t : s.tone_alts) {
       if (t > 0) acc.insert(t);
-    }
-    if (acc.empty()) return false;
-    for (int32_t t : acc) {
-      if (t < 1 || t > 4) return false;
     }
     std::vector<double> x;
     // the sequence model's probabilities at each register, and their maxima
@@ -414,34 +471,13 @@ class ProsodyScorer::Impl {
     int32_t hi = std::min(tr.NumFrames(), w.end + kAfter);
     int32_t ws = w.start - lo, we = w.end - lo;
     int32_t a = -1, b = -1;
-    {
-      // runs of voiced frames, joined over gaps of up to 3 frames
-      int32_t rs = -1, prev = -1;
-      auto close = [&](int32_t r0, int32_t r1) {
-        if (r1 > ws - 5 && r0 < we + 5) {
-          if (a < 0) a = r0;
-          b = r1;
-        }
-      };
-      for (int32_t i = lo; i < hi; ++i) {
-        if (!(tr.voiced[i] && tr.f0[i] > 0)) continue;
-        int32_t j = i - lo;
-        if (rs < 0) {
-          rs = j;
-        } else if (j - prev > 4) {
-          close(rs, prev + 1);
-          rs = j;
-        }
-        prev = j;
-      }
-      if (rs >= 0) close(rs, prev + 1);
-    }
+    VoicedStretch(tr, lo, hi, ws, we, &a, &b);
     int32_t nv = 0;
     if (a >= 0) {
       for (int32_t i = a; i != b; ++i) nv += tr.voiced[lo + i] && tr.f0[lo + i] > 0;
     }
     if (a < 0 || nv < 5) {
-      x.insert(x.end(), 31, 0.0);
+      x.insert(x.end(), 31 + (head_.level ? 5 : 0), 0.0);
       x.push_back(1.0);
     } else {
       int32_t n = b - a;
@@ -503,7 +539,23 @@ class ProsodyScorer::Impl {
       x.push_back(pts[11] - pts[0]);
       x.push_back(im < n - 1 ? *std::max_element(c.begin() + im, c.end()) - mn : 0.0);
       x.push_back(*std::max_element(c.begin(), c.begin() + im + 1) - mn);
+      if (head_.level) {
+        // the pitch level in semitones above 100 Hz: first fifth, last
+        // fifth, highest, lowest, median
+        int32_t k = std::max(1, n / 5);
+        x.push_back(Mean(st.data(), k));
+        x.push_back(Mean(st.data() + n - k, k));
+        x.push_back(*std::max_element(st.begin(), st.end()));
+        x.push_back(*std::min_element(st.begin(), st.end()));
+        std::vector<double> sorted = st;
+        std::sort(sorted.begin(), sorted.end());
+        x.push_back(n % 2 ? sorted[n / 2] : 0.5 * (sorted[n / 2 - 1] + sorted[n / 2]));
+      }
       x.push_back(0.0);
+    }
+    if (head_.level) {
+      // version 2 reads its inputs at six decimals (isolated.py features)
+      for (double &v : x) v = std::nearbyint(v * 1e6) / 1e6;
     }
     // the trees: one per tone and round
     std::vector<double> raw = head_.baseline;

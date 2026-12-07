@@ -17,6 +17,12 @@ Each release has full notes, with the measurements behind every change, on the
   closer to Azure's values and to expert ratings than the probability did. `accuracy_from="prob"`
   gives the earlier numbers.
 - When nothing was heard, `sounds_prob` is at the floor like the other values.
+- One-syllable Mandarin prompts (#16): the tone model's window now ends where the voice ends (a long
+  citation vowel was cut off up to 0.4 s early, and a rising tone 2 was heard as tone 3), it also
+  reads the pitch level, and it was fitted again on the same recordings. On the reporter's native
+  recordings tone 2 passes 95 % of the time (83 % before) and tone 3 90 % (88 %); held-out Common
+  Voice clips are flagged 18.3 % of the time (19.5 %). A tone 4 that ends in creaky voice is still
+  often heard as tone 3 (`results/issue16_tone2_window.md`).
 - The pitch tracker is faster (one double-precision FFT for its correlation). Scores are unchanged on
   every recording checked; a sentence takes about 3 ms less.
 - C++ core: it now builds on Linux, macOS and Windows on every change (`.github/workflows/cpp.yml`),

@@ -14,20 +14,20 @@ Every comparison with an Azure column above, 84 in total, each classified by its
 | OMPAL | 6 | 6 | 0 | 0 | 0 | 0 |
 | tone swaps | 3 | 0 | 0 | 0 | 3 | 0 |
 | swap benchmark | 50 | 34 | 13 | 0 | 3 | 0 |
-| cv-real test A | 11 | 3 | 4 | 0 | 4 | 0 |
+| cv-real test A | 11 | 0 | 6 | 0 | 5 | 0 |
 | cv-real test B | 2 | 2 | 0 | 0 | 0 | 0 |
-| **all** | 84 | 55 | 18 | 0 | 11 | 0 |
+| **all** | 84 | 52 | 20 | 0 | 12 | 0 |
 
 By language:
 
 | lang | n | ahead (significant) | ahead (not significant) | level | behind (not significant) | behind (significant) |
 |---|---|---|---|---|---|---|
-| en | 19 | 14 | 3 | 0 | 2 | 0 |
-| zh | 16 | 7 | 5 | 0 | 4 | 0 |
+| en | 19 | 13 | 4 | 0 | 2 | 0 |
+| zh | 16 | 7 | 4 | 0 | 5 | 0 |
 | ja | 6 | 4 | 0 | 0 | 2 | 0 |
 | es | 6 | 4 | 2 | 0 | 0 | 0 |
-| fr | 6 | 5 | 1 | 0 | 0 | 0 |
-| de | 7 | 6 | 1 | 0 | 0 | 0 |
+| fr | 6 | 4 | 2 | 0 | 0 | 0 |
+| de | 7 | 5 | 2 | 0 | 0 | 0 |
 | it | 6 | 4 | 2 | 0 | 0 | 0 |
 | pt | 6 | 4 | 1 | 0 | 1 | 0 |
 | ru | 6 | 4 | 1 | 0 | 1 | 0 |
@@ -232,19 +232,19 @@ Test A: clips the Common Voice reviewers rejected vs clips they accepted; Test B
 
 | locale / test | n (bad / good) | Pronunciada [CI] | Azure [CI] | Δ [CI] | p | verdict |
 |---|---|---|---|---|---|---|
-| en/A | 200 / 200 | 0.751 [0.702, 0.800] | 0.707 [0.656, 0.759] | +0.043 [+0.003, +0.082] | 0.04 | **ahead** |
+| en/A | 200 / 200 | 0.745 [0.694, 0.796] | 0.707 [0.656, 0.759] | +0.037 [-0.006, +0.079] | 0.10 | ahead, n.s. |
 | en/B | 130 / 130 | 0.783 [0.722, 0.834] | 0.599 [0.524, 0.668] | +0.184 [+0.116, +0.253] | < 0.001 | **ahead** |
-| zh-CN/A | 193 / 193 | 0.766 [0.715, 0.815] | 0.764 [0.715, 0.811] | +0.002 [-0.039, +0.042] | 0.91 | ahead, n.s. |
-| zh-TW/A | 200 / 200 | 0.890 [0.855, 0.922] | 0.861 [0.820, 0.898] | +0.029 [-0.003, +0.061] | 0.09 | ahead, n.s. |
-| ja/A | 195 / 195 | 0.805 [0.754, 0.851] | 0.835 [0.791, 0.876] | -0.031 [-0.069, +0.006] | 0.10 | behind, n.s. |
-| es/A | 198 / 198 | 0.767 [0.720, 0.812] | 0.726 [0.674, 0.773] | +0.042 [-0.014, +0.098] | 0.13 | ahead, n.s. |
-| fr/A | 198 / 198 | 0.790 [0.744, 0.834] | 0.732 [0.680, 0.784] | +0.058 [+0.007, +0.108] | 0.02 | **ahead** |
-| de/A | 198 / 198 | 0.840 [0.800, 0.878] | 0.782 [0.735, 0.829] | +0.058 [+0.006, +0.106] | 0.02 | **ahead** |
+| zh-CN/A | 193 / 193 | 0.742 [0.690, 0.794] | 0.764 [0.715, 0.811] | -0.023 [-0.061, +0.017] | 0.26 | behind, n.s. |
+| zh-TW/A | 200 / 200 | 0.879 [0.843, 0.912] | 0.861 [0.820, 0.898] | +0.019 [-0.019, +0.054] | 0.30 | ahead, n.s. |
+| ja/A | 195 / 195 | 0.812 [0.762, 0.858] | 0.835 [0.791, 0.876] | -0.023 [-0.060, +0.013] | 0.23 | behind, n.s. |
+| es/A | 198 / 198 | 0.743 [0.693, 0.789] | 0.726 [0.674, 0.773] | +0.017 [-0.038, +0.074] | 0.54 | ahead, n.s. |
+| fr/A | 198 / 198 | 0.768 [0.723, 0.816] | 0.732 [0.680, 0.784] | +0.036 [-0.014, +0.085] | 0.17 | ahead, n.s. |
+| de/A | 198 / 198 | 0.819 [0.777, 0.858] | 0.782 [0.735, 0.829] | +0.037 [-0.013, +0.084] | 0.14 | ahead, n.s. |
 | de/B | 51 / 51 | 0.836 [0.733, 0.922] | 0.631 [0.506, 0.742] | +0.205 [+0.057, +0.341] | 0.010 | **ahead** |
-| it/A | 199 / 199 | 0.771 [0.723, 0.818] | 0.755 [0.705, 0.803] | +0.016 [-0.033, +0.067] | 0.53 | ahead, n.s. |
-| pt/A | 200 / 200 | 0.730 [0.676, 0.779] | 0.760 [0.709, 0.806] | -0.031 [-0.091, +0.027] | 0.29 | behind, n.s. |
-| ru/A | 200 / 200 | 0.792 [0.747, 0.833] | 0.809 [0.766, 0.851] | -0.018 [-0.061, +0.026] | 0.43 | behind, n.s. |
-| ko/A | 11 / 11 | 0.818 [0.598, 1.000] | 0.926 [0.765, 1.000] | -0.107 [-0.358, +0.148] | 0.43 | behind, n.s. |
+| it/A | 199 / 199 | 0.766 [0.717, 0.812] | 0.755 [0.705, 0.803] | +0.011 [-0.038, +0.061] | 0.68 | ahead, n.s. |
+| pt/A | 200 / 200 | 0.708 [0.657, 0.759] | 0.760 [0.709, 0.806] | -0.052 [-0.107, +0.005] | 0.08 | behind, n.s. |
+| ru/A | 200 / 200 | 0.788 [0.742, 0.831] | 0.809 [0.766, 0.851] | -0.022 [-0.065, +0.021] | 0.33 | behind, n.s. |
+| ko/A | 11 / 11 | 0.851 [0.653, 1.000] | 0.926 [0.765, 1.000] | -0.074 [-0.296, +0.161] | 0.57 | behind, n.s. |
 
 ### Native speakers are not punished (FLEURS test, default strictness 0.5; no Azure column)
 
@@ -406,7 +406,7 @@ Native word acceptance at strictness 0.5 on these clips: 97.1 %.
 
 ### Coaching tips on native speakers (FLEURS test; no Azure column)
 
-Share of 250 native test clips per language that get at least one pronunciation tip from `tips(res.coaching(), 3, res)` ("balanced", strictness 0.5); every such tip is a false alarm. Before = every candidate may become a tip; after = round 19, a tip only where the scorer did not accept the sound or the word. Source: `bench/coach/tips_r19.py` → `coaching_tips_r19.json`.
+Share of 250 native test clips per language that get at least one pronunciation tip from `tips(_coaching(res), 3, res)` ("balanced", strictness 0.5); every such tip is a false alarm. Before = every candidate may become a tip; after = round 19, a tip only where the scorer did not accept the sound or the word. Source: `bench/coach/tips_r19.py` → `coaching_tips_r19.json`.
 
 | lang | clips with a pronunciation tip, before → after | tips per clip, before → after |
 |---|---|---|

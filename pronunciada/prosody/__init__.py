@@ -17,6 +17,7 @@ Models: ONNX files + JSON metadata in pronunciada/data/prosody/ (run with onnxru
 from __future__ import annotations
 
 import json
+import dataclasses
 import os
 from pathlib import Path
 
@@ -200,6 +201,17 @@ class ProsodyScorer:
             return feats if zf is None else np.concatenate([feats, zf], 1)
 
         if self.kind == "tone" and len(ref.syllables) == 1 and isolated_enabled():
+            if isolated_head_enabled() and self._head_applies(ref):
+                from . import isolated as ISO
+
+                if ISO.options(self.data_dir)["window"] == "voiced_end":
+                    # issue 16: a long citation vowel is aligned to one or two frames, so the window
+                    # ended well before the voice did. It now ends with the voiced stretch.
+                    ve = ISO.voiced_stretch(tr.f0, tr.voiced, wins[0].start, wins[0].end)
+                    if ve is not None and min(len(base), ve[1]) > wins[0].end:
+                        wins = [dataclasses.replace(wins[0], end=int(min(len(base), ve[1])))]
+                        if zf is not None:
+                            zf = self.zemb_frames(ref, _phone_spans(evidence), wins, embeddings, len(base))
             return self._tone(None, wins, ref, out, feats_list=[full(f) for f in isolated_variants(base)], track=tr)
         return self.score_features(full(base), wins, ref, out)
 
@@ -244,19 +256,28 @@ class ProsodyScorer:
     def _ctx(self, feats, wins, idx):
         return np.stack([context_input(feats, wins, i) for i in idx]).astype(np.float32)
 
+    def _head_applies(self, ref) -> bool:
+        """The isolated-syllable head can score this one-syllable prompt: its model file is there and
+        every accepted tone is one of 1-4. It was trained on the default tone model's outputs."""
+        from . import isolated as ISO
+
+        s = ref.syllables[0]
+        acc = {t for t in (s.tone, *s.tone_alts) if t is not None}
+        return self.stem == TONE_MODEL and ISO.available(self.data_dir) and bool(acc) and acc <= {1, 2, 3, 4}
+
     def _isolated_head(self, Ps, wins, ref, tr, out) -> bool:
         """Fill out[0] from the isolated-syllable head; False when it does not apply (no model
         file, or an expected tone outside 1-4)."""
         from . import isolated as ISO
 
+        if not self._head_applies(ref):
+            return False
         s = ref.syllables[0]
         acc = {t for t in (s.tone, *s.tone_alts) if t is not None}
-        # the head was trained on the default model's outputs
-        if self.stem != TONE_MODEL or not ISO.available(self.data_dir) or not acc or not acc <= {1, 2, 3, 4}:
-            return False
         w = wins[0]
         lo, hi = max(0, w.start - ISO.CTX_BEFORE), min(len(tr.f0), w.end + ISO.CTX_AFTER)
-        x = ISO.features(Ps[:, 0, :], tr.f0[lo:hi], tr.voiced[lo:hi], tr.voicing[lo:hi], w.start - lo, w.end - lo)
+        x = ISO.features(Ps[:, 0, :], tr.f0[lo:hi], tr.voiced[lo:hi], tr.voicing[lo:hi], w.start - lo, w.end - lo,
+                         level=ISO.options(self.data_dir)["level"])
         p, shift = ISO.predict(x, self.data_dir)
         out[0].update(tone_probs=[float(v) for v in p] + [0.0], tone_heard=int(p.argmax()) + 1,
                       tone_prob=ISO.calibrated(min(1.0, float(sum(p[t - 1] for t in acc))), shift))

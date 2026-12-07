@@ -604,6 +604,9 @@ def add_prosody(b: Bundle, lang: str, cfg: dict, data: Path) -> None:
             b.array("prosody/isolated/value", m["value"].astype(np.float32))
             b.array("prosody/isolated/baseline", m["baseline"].astype(np.float64))
             b.scalar("prosody/isolated/logit_shift", float(im["logit_shift"]))
+            opt = ISO.options(data / "prosody")          # version 2 of the model (issue 16)
+            b.scalar("prosody/isolated/voiced_end", 1.0 if opt["window"] == "voiced_end" else 0.0)
+            b.scalar("prosody/isolated/level", 1.0 if opt["level"] else 0.0)
     else:
         langs = meta["langs"]
         b.array("prosody/platt", np.asarray(meta["platt"].get(lang, meta["platt"].get("all")), np.float64))

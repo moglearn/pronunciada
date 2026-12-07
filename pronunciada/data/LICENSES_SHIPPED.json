@@ -1878,7 +1878,7 @@
    "path": "prosody/tone_zh_isolated.json",
    "licence": "Apache-2.0",
    "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
-   "basis": "bench/prosody/issue12/head.py, export_head.py; results/issue12_single_syllable_tone.md",
+   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -1886,7 +1886,7 @@
    "path": "prosody/tone_zh_isolated.npz",
    "licence": "Apache-2.0",
    "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
-   "basis": "bench/prosody/issue12/head.py, export_head.py; results/issue12_single_syllable_tone.md",
+   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -2552,7 +2552,7 @@
    "path": "prosody/tone_zh_isolated.json",
    "licence": "Apache-2.0",
    "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
-   "basis": "bench/prosody/issue12/head.py, export_head.py; results/issue12_single_syllable_tone.md",
+   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -2560,7 +2560,7 @@
    "path": "prosody/tone_zh_isolated.npz",
    "licence": "Apache-2.0",
    "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
-   "basis": "bench/prosody/issue12/head.py, export_head.py; results/issue12_single_syllable_tone.md",
+   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
    "notes": "",
    "share_alike_question": false
   },

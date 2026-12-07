@@ -1,5 +1,8 @@
 # Issue 12: tone on one-syllable Mandarin prompts (2026-11-30)
 
+> 2026-12-07: the model of part 2 was fitted again with a longer window and pitch-level inputs
+> (issue 16). The figures below are those of the first version; see `results/issue16_tone2_window.md`.
+
 [moglearn/pronunciada#12](https://github.com/moglearn/pronunciada/issues/12) reports a low
 `SyllableResult.tone_prob` on clean isolated syllables and names three causes: (1) the window of
 the last syllable is cut short because ZIPA's CTC alignment puts the final vowel on one frame;

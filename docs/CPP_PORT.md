@@ -119,7 +119,9 @@ The C++ core has what the package gained for short prompts:
 - **One-syllable Mandarin prompts** (issue 12). The tone model runs once per assumed pitch
   register and a small tree model reads those outputs with the shape of the pitch contour
   (`pronunciada/prosody/isolated.py`; bundle entries `prosody/isolated/*`). The trees split on the
-  last digits of some averages, so the C++ code adds in NumPy's order.
+  last digits of some averages, so the C++ code adds in NumPy's order. Version 2 of that model
+  (issue 16; entries `voiced_end` and `level`): the syllable window ends with the voiced stretch,
+  five pitch-level inputs are added, and all inputs are rounded to six decimals on both sides.
 - **Lead-in recordings as an option.** French uses them by default, as before. English, German,
   Spanish, Italian, Russian, Japanese and Mandarin bundles now carry theirs (`carrier/opt_in` = 1)
   and use them when the scorer is created with `lead_in = 1` (`--lead-in 1` in the tool,

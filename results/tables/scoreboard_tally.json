@@ -429,7 +429,7 @@
   "area": "cv-real test A",
   "lang": "en",
   "measure": "en/A",
-  "cat": "ahead (significant)"
+  "cat": "ahead (not significant)"
  },
  {
   "area": "cv-real test B",
@@ -441,7 +441,7 @@
   "area": "cv-real test A",
   "lang": "zh",
   "measure": "zh-CN/A",
-  "cat": "ahead (not significant)"
+  "cat": "behind (not significant)"
  },
  {
   "area": "cv-real test A",
@@ -465,13 +465,13 @@
   "area": "cv-real test A",
   "lang": "fr",
   "measure": "fr/A",
-  "cat": "ahead (significant)"
+  "cat": "ahead (not significant)"
  },
  {
   "area": "cv-real test A",
   "lang": "de",
   "measure": "de/A",
-  "cat": "ahead (significant)"
+  "cat": "ahead (not significant)"
  },
  {
   "area": "cv-real test B",

@@ -100,12 +100,39 @@ def test_head_model_file_matches_features():
 
     assert ISO.available(DATA) and (DATA / "tone_zh_isolated.npz").stat().st_size < 2_000_000
     _, meta = ISO._model(str(DATA))
-    assert meta["n_features"] == ISO.N_FEATURES
-    x = np.zeros(ISO.N_FEATURES)
+    opt = ISO.options(DATA)
+    n = ISO.N_FEATURES + (5 if opt["level"] else 0)
+    assert meta["n_features"] == n and opt["window"] in ("aligned", "voiced_end")
+    x = np.zeros(n)
     p, shift = ISO.predict(x, DATA)
     assert p.shape == (4,) and abs(p.sum() - 1) < 1e-9 and np.isfinite(shift)
-    f = ISO.features(np.full((5, 5), 0.2), np.zeros(40), np.zeros(40, bool), np.zeros(40), 10, 20)
-    assert f.shape == (ISO.N_FEATURES,) and f[-1] == 1.0          # no voicing: flagged, contour zero
+    f = ISO.features(np.full((5, 5), 0.2), np.zeros(40), np.zeros(40, bool), np.zeros(40), 10, 20,
+                     level=opt["level"])
+    assert f.shape == (n,) and f[-1] == 1.0          # no voicing: flagged, contour zero
+
+
+def test_window_ends_with_the_voice(scorer, monkeypatch):
+    """Issue 16: the alignment puts a long vowel on one or two frames, so the window ended long
+    before the voice did; a tone 2 with a dip at its start was then heard as tone 3."""
+    from pronunciada.prosody import isolated as ISO
+
+    seen = {}
+    orig = scorer._tone
+
+    def spy(feats, wins, ref, out, feats_list=None, track=None):
+        seen["win"] = wins[0]
+        return orig(feats, wins, ref, out, feats_list=feats_list, track=track)
+
+    monkeypatch.setattr(scorer, "_tone", spy)
+    wav = _wav([(215, 200, 0.08), (200, 290, 0.42)], gap=0.0)       # a small dip, then a long rise
+    tr = track(wav)
+    o = scorer.score(wav, _ref([2]), _spans(1), track=tr)[0]
+    a, b = ISO.voiced_stretch(tr.f0, tr.voiced, 30, 45)
+    assert seen["win"].end == b and b - a >= 40                     # the whole voiced stretch
+    assert o["tone_heard"] == 2 and o["tone_prob"] > 0.5
+    monkeypatch.setenv("PRONUNCIADA_TONE_ISOLATED", "register")     # without the head: the aligned window
+    scorer.score(wav, _ref([2]), _spans(1), track=tr)
+    assert seen["win"].end < b - 10
 
 
 def test_neutral_tone_falls_back_to_register_path(scorer, monkeypatch):
