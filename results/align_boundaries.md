@@ -151,6 +151,61 @@ phones for every word (2,430 lined up with a hand label). In Mandarin 20 of the 
 out because the syllable cut did not give one syllable per character, and espeak-ng reads some characters
 with the wrong reading; a pinyin lexicon, which the MFA Mandarin models already use, avoids both.
 
+## Languages the refiner was not trained on
+
+The first refiner is told which two phones meet at an edge by their ZIPA token, so a phone that was not in its
+training data means nothing to it. A second one (`models/zipa_refiner_feat.*`, 23,489 weights, 109 KB) gets the
+same two phones as articulatory features that exist in every language: vowel or consonant, height, backness and
+rounding, manner, voicing, place group, sibilance. Same network, same training data, same recipe.
+
+**English and Mandarin** (espeak-ng phones, the boundaries every system produced, within 20 ms start / end, mean error):
+
+| | English (2,095 phones) | Mandarin (14,903 units) |
+|---|---|---|
+| best MFA model | 81.2 % / 83.9 %, 13.7 / 13.5 ms | 86.2 % / 85.4 %, 11.8 / 12.1 ms |
+| ZIPA, no refiner | 61.6 % / 64.0 %, 20.7 / 20.0 ms | 61.2 % / 60.0 %, 20.0 / 20.8 ms |
+| ZIPA + refiner, tokens | 80.7 % / 83.2 %, 13.8 / 13.1 ms | 87.5 % / 86.0 %, 12.4 / 12.4 ms |
+| ZIPA + refiner, features | 81.5 % / 83.2 %, 13.1 / 12.9 ms | 88.5 % / 85.9 %, 12.0 / 12.5 ms |
+
+Against the best MFA model the feature refiner is at -0.2 points [-1.6, +1.3] in English and +1.4 points
+[+0.8, +2.0] in Mandarin. Nothing is lost by the change.
+
+**One language held out** (same test sets; the refiner saw only the other language in training):
+
+| | Mandarin test | English test |
+|---|---|---|
+| ZIPA, no refiner | 61.2 % / 60.0 % | 61.5 % / 64.0 % |
+| trained on the other language, tokens | 78.4 % / 76.5 % | 58.1 % / 57.1 % |
+| trained on the other language, features | 79.1 % / 77.0 % | 65.7 % / 63.9 % |
+| trained on both, features | 88.5 % / 85.9 % | 81.0 % / 82.9 % |
+
+Trained on English alone it recovers about two thirds of the gain on Mandarin. Trained on Mandarin alone it
+does almost nothing for English: Mandarin syllables have no consonant clusters and few codas, so most English
+edges are of a kind it never saw. Training data in one language is not enough; the mix matters.
+
+**VoxAngeles** (Chodroff et al. 2024, CC BY-NC 4.0, used for measuring only): single words from the UCLA
+Phonetics Lab Archive with audited IPA transcriptions and manually corrected phone boundaries. The expected
+phones are the audited transcription. 4,218 words, 17,117 phones, 89 languages, none of them English or
+Mandarin, none seen by the refiner (ZIPA itself was trained on some of them).
+
+| | start within 20 ms | end within 20 ms | between two phones of a word, within 20 ms | mean error there |
+|---|---|---|---|---|
+| ZIPA, no refiner | 61.9 % | 57.1 % | 61.3 % | 31.1 ms |
+| ZIPA + refiner, tokens | 70.9 % | 59.9 % | 71.5 % | 29.0 ms |
+| ZIPA + refiner, features | 78.0 % | 66.3 % | 79.1 % | 23.8 ms |
+| ZIPA + refiner, features, trained on English only | 76.3 % | 66.4 % | 77.2 % | 25.0 ms |
+| MFA output the hand correction started from | 71.1 % | 72.6 % | 80.1 % | 16.6 ms |
+
+The feature refiner has the larger share within 20 ms than ZIPA alone in 81 of the 89 languages, and than the
+token refiner in 82. What to read with care:
+
+- The last row is favoured. The annotators corrected that MFA output, so every
+  boundary they left alone counts as exact for it.
+- The first start and the last end of a word are where the recording was cut, and that is where the errors are
+  large (the end column). The middle column leaves them out.
+- The choice between tokens and features was made after seeing these tables. On English and Mandarin the two
+  are within noise of each other; the difference that decided it is the one on VoxAngeles.
+
 ## What to keep in mind
 
 - The English test is small: 79 sentences, 2,101 phones. The open-data refiner and english-mfa v3.0.0 are
@@ -159,6 +214,6 @@ with the wrong reading; a pinyin lexicon, which the MFA Mandarin models already 
   voice buy for that voice, nothing more. On 240 AISHELL-3 recordings of other speakers its boundaries agree
   with the MFA model less often than the open-data refiner's do (77.5 % against 92.1 % within 20 ms); there
   are no hand labels there to say which is right.
-- The refiner has only seen English and Mandarin. Other languages are untested.
+- The refiner has only been trained on English and Mandarin. On other languages it has been measured on single words only (VoxAngeles, above), not on sentences.
 - Hand labels are what moves the numbers. Full TIMIT or Buckeye, under a licence that allows it, is the
   obvious next step for English.

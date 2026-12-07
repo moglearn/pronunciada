@@ -15,5 +15,7 @@ Order of a run (paths are relative to a working folder that holds `dl/`, `fa/`, 
    `export_and_checks.py`: ONNX export, timing.
 
 `zalign.py` is the segmentation, `feats.py` the refiner's inputs, `labels.py` the label mapping used for scoring.
-`models/zipa_refiner_open.*` was trained on open data only. The variant that was also tuned on the
+`mk_voxangeles.py`, `vox_eval.py`: the test on 89 other languages (VoxAngeles, CC BY-NC 4.0, not included).
+`models/zipa_refiner_feat.*` is the current refiner (phones as articulatory features, `COND=feat`);
+`models/zipa_refiner_open.*` is the first one (phones as tokens). Both were trained on open data only. The variant that was also tuned on the
 hand-labelled development halves is not included, because that data is non-commercial; `train.py` rebuilds it.

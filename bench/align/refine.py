@@ -5,7 +5,7 @@ from refiner import *
 _M = {}
 def load(path):
     if path not in _M:
-        sd = torch.load(path, map_location="cpu"); m = Refiner(ch=sd["inp.weight"].shape[0]); m.load_state_dict(sd); m.eval(); _M[path] = m
+        _M[path] = from_state(torch.load(path, map_location="cpu"))
     return _M[path]
 
 def refine(model_path, z, ph, wav, passes=2, shifts=(0, 1, 2, 3)):

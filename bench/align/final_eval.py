@@ -37,7 +37,9 @@ for f in mfa_files:
         wsys[name] = {k: v for r in rows for k, v in keyed_en_words(r, d[r["id"]].get("words", [])).items()}
     else:
         g = ez.mfa_reader(f, f"fa/{name}/lexicon.txt"); systems[name] = {k: v for r in rows for k, v in keyed_zh(r, g(r)).items()}
-for name, model in (("ZIPA, no refiner", None), ("ZIPA + refiner (open data)", "models/zipa_refiner_open.pt"), ("ZIPA + refiner (hand-tuned)", "models/zipa_refiner_hand.pt")):
+import os
+MODELS = [("ZIPA, no refiner", None)] + ([tuple(x.split("=")) for x in os.environ["MODELS"].split(";")] if os.environ.get("MODELS") else [("ZIPA + refiner (open data)", "models/zipa_refiner_open.pt"), ("ZIPA + refiner (hand-tuned)", "models/zipa_refiner_hand.pt")])
+for name, model in MODELS:
     S = {}; WS = {}; t_ref = 0.0
     for r in rows:
         z = dict(np.load(f"{cache}/{r['id']}.npz")); wav = load_audio(r["wav"])
@@ -70,9 +72,9 @@ ids = sorted({k[0] for k in common}); rng = np.random.default_rng(0)
 per = {n: {u: [] for u in ids} for n in res}
 for n in res:
     for k, e in res[n].items(): per[n][k[0]].append(e)
-for a in ("ZIPA + refiner (open data)", "ZIPA + refiner (hand-tuned)"):
+for a in [n for n, mdl in MODELS if mdl]:
     for b in res:
-        if b.startswith("ZIPA + refiner"): continue
+        if b in [n for n, mdl in MODELS if mdl]: continue
         d20 = []; dm = []
         for _ in range(2000):
             pick = rng.choice(len(ids), len(ids))
