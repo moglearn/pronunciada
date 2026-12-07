@@ -14,7 +14,10 @@ got worse: [round19_integration.md](round19_integration.md); the Mandarin re-run
 everything worse than 1.0.2: [round20_release_check.md](round20_release_check.md).
 
 The scoreboard and the README describe version 1.1.7 (2026-11-29, every benchmark re-scored:
-[f0_silence_2026-11.md](f0_silence_2026-11.md)); 1.2.0 changes no benchmark figure. The numbers for 1.0.2 are
+[f0_silence_2026-11.md](f0_silence_2026-11.md)); 1.2.0 changes no benchmark figure. For 1.3.0 the learner
+benchmark and the Common Voice table were scored again: no learner comparison changed side, and three
+Common Voice rows (English, French, German) are no longer significantly ahead of Azure, so the tally
+against Azure is 52 of 84 (55 before). The numbers for 1.0.2 are
 the scoreboard at tag `v1.0.2` (frozen run of 2026-11-17, after the license-clean refit:
 [licence_refit.md](licence_refit.md)).
 

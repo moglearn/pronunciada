@@ -3,7 +3,7 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
-## Unreleased
+## 1.3.0 (2026-12-07)
 
 - Single-word prompts have their own word model in English, German, Spanish, French, Portuguese,
   Russian and Japanese (#15). The sentence-trained one failed good words about twice as often when
@@ -23,6 +23,10 @@ Each release has full notes, with the measurements behind every change, on the
   recordings tone 2 passes 95 % of the time (83 % before) and tone 3 90 % (88 %); held-out Common
   Voice clips are flagged 18.3 % of the time (19.5 %). A tone 4 that ends in creaky voice is still
   often heard as tone 3 (`results/issue16_tone2_window.md`).
+- Tables scored again on this version. No comparison on learner recordings changed side. On the
+  Common Voice native-speaker table English, French and German are still ahead of Azure but no longer
+  significantly, mostly from the stricter short-prompt and not-heard rules of 1.2.0, so the count
+  against Azure is 52 significantly better of 84 (55 before) and still none significantly worse.
 - The pitch tracker is faster (one double-precision FFT for its correlation). Scores are unchanged on
   every recording checked; a sentence takes about 3 ms less.
 - C++ core: it now builds on Linux, macOS and Windows on every change (`.github/workflows/cpp.yml`),
