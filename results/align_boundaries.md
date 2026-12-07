@@ -14,6 +14,10 @@ today (MFA GMM models). Code: `bench/align/`.
 - Tuned further on 80 hand-labelled English sentences it is 5 points ahead of the best English MFA model on
   speakers it has not heard (87.5 % against 81.3 % of phone starts within 20 ms; mean error 10 ms against 14 ms).
   Those sentences are non-commercial data, so this version cannot be shipped as it is.
+- A later version of the refiner takes the phones as articulatory features and is trained on eight languages.
+  It is level with the best English MFA model, 1.7 points ahead of the best Chinese one, and on 41 languages
+  it never saw, kept aside until the end, it lifts boundaries within 20 ms from 61 % to 80 % (starts) and from
+  57 % to 72 % (ends). Sections further down.
 - Cost: one pass of ZIPA plus the refiner runs 66 times faster than real time on a laptop. The MFA models run
   300 to 700 times faster than real time.
 
@@ -206,6 +210,72 @@ token refiner in 82. What to read with care:
 - The choice between tokens and features was made after seeing these tables. On English and Mandarin the two
   are within noise of each other; the difference that decided it is the one on VoxAngeles.
 
+## More training languages, and a split of the other-language test
+
+Two changes to the feature refiner, and a cleaner way to measure them.
+
+1. **Pauses.** In training, every edge had a phone on both sides. In a real recording the first and the last
+   phone of an utterance, and any phone next to a pause, have silence on one side. The refiner is now told so:
+   when the neighbouring phone is more than 30 ms away, the neighbour is given as silence, in training and in use.
+2. **Six more training languages.** German, French, Spanish, Russian, Korean and Czech, from the FLEURS
+   development sets (CC BY 4.0). The target boundaries come from the sherpa-onnx `ForcedAligner` with the MFA
+   acoustic model and dictionary of each language (MontrealCorpusTools/mfa-models, CC BY 4.0), repackaged the
+   way `scripts/mfa/*/run.sh` does it (`mk_mfa_lang.py`). The expected phones are the teacher's own IPA phones,
+   so none of this needs a text front end of ours (`prep_teacher.py`). At most 30,000 examples per file, 20
+   epochs, same network: 23,489 weights, 109 KB (`models/zipa_refiner_multi.*`).
+
+VoxAngeles was cut in two by language before any of this (a hash of the language code): 48 languages to
+develop on and 41 kept aside. Every choice below was made on the first half. The second half was scored once,
+with the version that was chosen.
+
+**Development half** (2,218 words, 9,174 phones, 48 languages; within 20 ms):
+
+| | start | end | between two phones of a word |
+|---|---|---|---|
+| ZIPA, no refiner | 62.3 % | 57.5 % | 61.5 % |
+| refiner, 2 languages (the one above) | 77.8 % | 66.2 % | 79.0 % |
+| refiner, 2 languages, pauses | 77.8 % | 68.0 % | 79.2 % |
+| refiner, 8 languages, pauses | 79.2 % | 71.8 % | 81.0 % |
+| refiner, 9 languages (with Turkish), pauses | 76.0 % | 71.2 % | 80.0 % |
+| MFA output the hand correction started from | 71.2 % | 72.6 % | 80.1 % |
+
+**Held-out half** (2,000 words, 7,943 phones, 41 languages, scored once):
+
+| | start within 20 ms | end within 20 ms | between two phones of a word, within 20 ms | mean error there |
+|---|---|---|---|---|
+| ZIPA, no refiner | 61.4 % | 56.7 % | 61.1 % | 32.9 ms |
+| refiner, 2 languages (the one above) | 78.2 % | 66.3 % | 79.2 % | 25.7 ms |
+| refiner, 8 languages, pauses | 79.8 % | 72.3 % | 82.2 % | 22.8 ms |
+| MFA output the hand correction started from | 70.9 % | 72.6 % | 80.1 % | 16.9 ms |
+
+The 8-language refiner has the larger share within 20 ms than ZIPA alone in 40 of the 41 languages, and than
+the favoured MFA row in 31 of 41.
+
+**English and Mandarin with the same model** (espeak-ng phones, the boundaries every system produced, within
+20 ms start / end, mean error):
+
+| | English (2,095 phones) | Mandarin (14,903 units) |
+|---|---|---|
+| best MFA model | 81.2 % / 83.9 %, 13.7 / 13.5 ms | 86.2 % / 85.4 %, 11.8 / 12.1 ms |
+| ZIPA + refiner, 2 languages | 81.5 % / 83.2 %, 13.1 / 12.9 ms | 88.5 % / 85.9 %, 12.0 / 12.5 ms |
+| ZIPA + refiner, 8 languages, pauses | 81.7 % / 83.4 %, 12.8 / 12.3 ms | 88.5 % / 86.3 %, 11.5 / 12.0 ms |
+
+Against the best MFA model: +0.0 points [-1.4, +1.5] in English, +1.7 points [+1.1, +2.2] in Mandarin. Adding
+six languages cost nothing in the two it started with.
+
+What did not help, and what is still weak:
+
+- Turkish. Only three of the FLEURS recordings had no word outside the MFA dictionary, so the training
+  material was cut into stretches the teacher knew (`split_teacher.py`). Its labels agree least with ZIPA and
+  the run that included them scored lower on the development half, so it was left out. Hausa, Vietnamese,
+  Swedish, Swahili and Portuguese could not be used: the aligner cannot load those MFA models.
+- A network twice as wide, and training without the cap of 30,000 examples per file, changed nothing beyond
+  the run-to-run difference of about one point.
+- The very last edge of a word spoken on its own. On the held-out half it is within 20 ms 43 % of the time,
+  with or without the refiner. The older refiner made that edge worse; this one no longer does, and that is
+  the whole of the fix so far. The first edge of a word is at 73 %, from 62 %.
+- The test is still single words. There are no hand-labelled sentences in these languages here.
+
 ## What to keep in mind
 
 - The English test is small: 79 sentences, 2,101 phones. The open-data refiner and english-mfa v3.0.0 are
@@ -214,6 +284,7 @@ token refiner in 82. What to read with care:
   voice buy for that voice, nothing more. On 240 AISHELL-3 recordings of other speakers its boundaries agree
   with the MFA model less often than the open-data refiner's do (77.5 % against 92.1 % within 20 ms); there
   are no hand labels there to say which is right.
-- The refiner has only been trained on English and Mandarin. On other languages it has been measured on single words only (VoxAngeles, above), not on sentences.
+- The refiner is trained on eight languages, with another aligner's output as the target, not hand labels. On
+  languages outside those eight it has been measured on single words only (VoxAngeles, above), not on sentences.
 - Hand labels are what moves the numbers. Full TIMIT or Buckeye, under a licence that allows it, is the
   obvious next step for English.

@@ -27,7 +27,7 @@ def token_features():
 class Refiner(nn.Module):
     """cond "ids": the two phones at the edge by their token (what was trained first); "feat": by their articulatory
     features, so a token that was never in the training data is still described; "none": the side only."""
-    def __init__(self, ch=None, emb=16, vocab=127, cond=None, nfeat=None):
+    def __init__(self, ch=None, emb=16, vocab=127, cond=None, nfeat=None, gap=None):
         import os; ch = ch or int(os.environ.get('CH', '64')); cond = cond or os.environ.get("COND", "ids")
         super().__init__(); self.mode = cond
         self.side = nn.Embedding(2, emb)
@@ -35,6 +35,7 @@ class Refiner(nn.Module):
         if cond == "feat":
             F = token_features() if nfeat is None else np.zeros((vocab, nfeat), np.float32)
             self.register_buffer("feat", torch.from_numpy(F)); self.pl = nn.Linear(F.shape[1], emb); self.pr = nn.Linear(F.shape[1], emb)
+        if gap or os.environ.get('GAP'): self.register_buffer('gap', torch.tensor(float(gap or os.environ['GAP'])))
         self.inp = nn.Conv1d(NCH, ch, 5, padding=2); self.cond = nn.Linear(3 * emb if cond != "none" else emb, ch)
         self.c1 = nn.Conv1d(ch, ch, 5, padding=4, dilation=2); self.c2 = nn.Conv1d(ch, ch, 5, padding=2)
         self.c3 = nn.Conv1d(ch, ch, 5, padding=4, dilation=2); self.out = nn.Conv1d(ch, 1, 1)
@@ -50,7 +51,7 @@ class Refiner(nn.Module):
 
 def from_state(sd):
     mode = "ids" if "emb_l.weight" in sd else ("feat" if "feat" in sd else "none")
-    m = Refiner(ch=sd["inp.weight"].shape[0], cond=mode, nfeat=sd["feat"].shape[1] if mode == "feat" else None)
+    m = Refiner(ch=sd["inp.weight"].shape[0], cond=mode, nfeat=sd["feat"].shape[1] if mode == "feat" else None, gap=float(sd["gap"]) if "gap" in sd else None)
     m.load_state_dict(sd); return m.eval()
 
 def position(logits):

@@ -12,7 +12,7 @@ def refine(model_path, z, ph, wav, passes=2, shifts=(0, 1, 2, 3)):
     m = load(model_path); mel = feats.melspec(wav); L, nb, t0, step = feats.tracks(z, shifts)
     ph = list(ph)
     for _ in range(passes):
-        q = feats.queries(ph)
+        q = feats.queries(ph, float(m.gap) if hasattr(m, 'gap') else None)
         if not q: break
         F = [feats.window(mel, L, nb, t0, step, b0, lt, rt) for (_, _, b0, lt, rt) in q]
         x = torch.from_numpy(np.stack([f for f, _ in F])); ids = torch.tensor([(lt, rt, s) for (_, s, _, lt, rt) in q])

@@ -30,14 +30,18 @@ def tracks(z, shifts=(0, 1, 2, 3), centre=0.035):
     nb = L - np.log1p(-np.minimum(np.exp(L[:, :1]), 1 - 1e-6))
     return L, np.maximum(nb, -12.0), t0, step
 
-def queries(ph):
-    """ph: [(start, end, ipa, word) or None] -> [(phone index, side, b0, left token, right token)]; side 0 = start, 1 = end."""
+def queries(ph, gap=None):
+    """ph: [(start, end, ipa, word) or None] -> [(phone index, side, b0, left token, right token)]; side 0 = start, 1 = end.
+    With `gap` (seconds): a neighbour that the segmentation put further away than that is not a neighbour, the
+    edge is against silence (token 0)."""
     idx = [i for i, p in enumerate(ph) if p]
     tk = lambda s: [zalign.TID[c] for c in s if c in zalign.TID]
     out = []
     for n, i in enumerate(idx):
         me = tk(ph[i][2]); prev = tk(ph[idx[n - 1]][2]) if n else [0]; nxt = tk(ph[idx[n + 1]][2]) if n + 1 < len(idx) else [0]
         if not me: continue
+        if gap is not None and n and ph[i][0] - ph[idx[n - 1]][1] > gap: prev = [0]
+        if gap is not None and n + 1 < len(idx) and ph[idx[n + 1]][0] - ph[i][1] > gap: nxt = [0]
         out.append((i, 0, ph[i][0], (prev or [0])[-1], me[0]))
         out.append((i, 1, ph[i][1], me[-1], (nxt or [0])[0]))
     return out

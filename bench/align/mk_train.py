@@ -43,7 +43,7 @@ for ui, r in enumerate(rows):
     else:
         ref = timit_segments(r["phones"]); idx = [i for i, q in enumerate(ph) if q]
         tt = {idx[b]: (ref[a][0], ref[a][1]) for a, b in match([x[2] for x in ref], [ipa39(ph[i][2]) for i in idx])}
-    for (i, side, b0, lt, rt) in feats.queries(ph):
+    for (i, side, b0, lt, rt) in feats.queries(ph, float(os.environ['GAP']) if os.environ.get('GAP') else None):
         if i not in tt or tt[i][side] is None or rng.random() > KEEP: continue
         y = (tt[i][side] - b0) / feats.STEP
         if abs(y) > W - 8: continue

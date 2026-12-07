@@ -16,6 +16,9 @@ Order of a run (paths are relative to a working folder that holds `dl/`, `fa/`, 
 
 `zalign.py` is the segmentation, `feats.py` the refiner's inputs, `labels.py` the label mapping used for scoring.
 `mk_voxangeles.py`, `vox_eval.py`: the test on 89 other languages (VoxAngeles, CC BY-NC 4.0, not included).
-`models/zipa_refiner_feat.*` is the current refiner (phones as articulatory features, `COND=feat`);
-`models/zipa_refiner_open.*` is the first one (phones as tokens). Both were trained on open data only. The variant that was also tuned on the
+`mk_mfa_lang.py`, `mk_fleurs.py`, `prep_teacher.py`, `split_teacher.py`: training data in further languages, with
+the sherpa-onnx aligner and an MFA model of the language as the teacher. `vox_diag.py`: errors by position in the word.
+`models/zipa_refiner_multi.*` is the current refiner (articulatory features, pauses marked, eight languages:
+`COND=feat GAP=0.03 CAP=30000`); `models/zipa_refiner_feat.*` is the same network trained on English and Mandarin only;
+`models/zipa_refiner_open.*` is the first one (phones as tokens). All three were trained on open data only. The variant that was also tuned on the
 hand-labelled development halves is not included, because that data is non-commercial; `train.py` rebuilds it.
