@@ -195,7 +195,7 @@ async function chooseLanguage(lang) {
 async function loadScorer(lang) {
   if (state.scorerLang === lang) return;
   const L = language();
-  const bundleUrl = `models/pronunciada-${lang}.bin`;
+  const bundleUrl = `models/pronunciada-${lang}.bin?v=1.3.0`;   // the query keeps a browser from reusing a language file of an earlier build
   const model = await fetchCached(MODEL_URL, 'the model', state.data.model_bytes);
   const bundle = await fetchCached(bundleUrl, L.name, L.bundle_bytes);
   status('Loading the model…');
