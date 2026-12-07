@@ -196,7 +196,10 @@ call actually does today:
   (zh, ja) contrast factor:
   - `sounds_prob`: the word model of §4 (`data/calib/word.npz`, speechocean762 train + FLEURS
     validation planted errors since the license-clean refit of 2026-11-17); it reads the uncapped
-    sound outputs.
+    sound outputs. A prompt of one word uses `word_lone.py` instead (`data/calib/word_lone.json`:
+    two logistic regressions on that model's inputs and outputs, fitted on speechocean762 train words
+    cut out of their sentences and Common Voice single-word clips; en de es fr pt ru ja;
+    `results/shortword_lone.md`).
   - `P_prosody`: tone (zh) or stress (en de es it pt ru) through a word-level calibrator whose
     leniency costs at most one point of native word acceptance on FLEURS validation.
   - `present_prob`: the word was said at all (`data/calib/omission.json`).

@@ -71,6 +71,14 @@
    "share_alike_question": false
   },
   {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
@@ -149,6 +157,14 @@
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
    "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -395,6 +411,14 @@
    "share_alike_question": false
   },
   {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
@@ -573,6 +597,14 @@
    "share_alike_question": false
   },
   {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
@@ -743,6 +775,14 @@
    "share_alike_question": false
   },
   {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
@@ -853,6 +893,14 @@
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
    "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -999,6 +1047,14 @@
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
    "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -1153,6 +1209,14 @@
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
    "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -1327,6 +1391,14 @@
    "share_alike_question": false
   },
   {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
@@ -1489,6 +1561,14 @@
    "share_alike_question": false
   },
   {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
@@ -1631,6 +1711,14 @@
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
    "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences + Common Voice 22.0 (CC0) single-word clips, development half, seven languages",
+   "basis": "bench/shortword/lone_fit.py; results/shortword_lone.md",
    "notes": "",
    "share_alike_question": false
   },

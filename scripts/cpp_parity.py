@@ -142,10 +142,13 @@ def as_dict(res, scorer=None) -> dict:
                         "length_prob": getattr(p, "length_prob", None)} for p in w.phones]})
         words[-1]["length_prob"] = w.length_prob
         if det is not None:
-            words[-1]["score"] = float(det["word_accuracy"][k])
+            # the reported word score: WordResult.score (0-1; capped for a failed lone word, 0 when
+            # nothing was heard) on the C++ core's 0-10 scale
+            words[-1]["score"] = float(det["word_accuracy"][k]) if w.score is None else 10.0 * w.score
             a = sum(len(x.phones) for x in res.words[:k])
             for j, ph in enumerate(words[-1]["phones"]):
-                ph["score"] = float(det["phone_score"][a + j])
+                sc = w.phones[j].score
+                ph["score"] = float(det["phone_score"][a + j]) if sc is None else 2.0 * sc
     out = {"prob": res.prob, "completeness": res.completeness, "words": words}
     if det is not None:
         out.update({k: float(v) for k, v in res.scores.items()})

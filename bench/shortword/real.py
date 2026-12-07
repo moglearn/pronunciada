@@ -26,6 +26,21 @@ CONDS = (("off", "0"), ("on", "1"))
 SET = "manifest"            # or "phrases": 2-4 word prompts (cv/phrases.py)
 
 
+FEATURES = False            # --features: also store the word model's inputs (bench/shortword/lone_fit.py)
+
+
+def lone_features(res) -> dict:
+    """The word model's inputs and outputs for a one-word result (the same record as learner_cut.py)."""
+    c = res._pronunciada                                                    # noqa: SLF001
+    o = res.words[0]
+    return {"stress": o.stress_prob, "present": o.present_prob,
+            "reg": float(np.asarray(c["w_reg"])[0]), "reg_r2": float(np.asarray(c["w_reg_r2"])[0]),
+            "zl": float(np.asarray(c["w_zl"])[0]), "zs": float(np.asarray(c["w_zs"])[0]),
+            "s_zl": [float(v) for v in np.asarray(c["s_zl"])], "s_zs": [float(v) for v in np.asarray(c["s_zs"])],
+            "W": {k: float(np.asarray(v, np.float64)[0]) for k, v in c["W"].items()
+                  if np.asarray(v).dtype.kind in "fiub" and np.asarray(v).shape == (1,)}}
+
+
 def TAG() -> str:
     return "" if SET == "manifest" else "_" + SET
 
@@ -46,6 +61,7 @@ def run(lang: str, split: str, n: int) -> list[dict]:
         rows = [rows[i] for i in sorted(rng.choice(len(rows), n, replace=False))]
     words = sorted({r["text"].lower() for r in rows})
     sc = pronunciada.Scorer(lang, threads=3)
+    lone = getattr(sc, "word_lone", None)
     out = []
     for r in rows:
         try:
@@ -60,14 +76,19 @@ def run(lang: str, split: str, n: int) -> list[dict]:
                 continue
             for cond, env in CONDS:
                 os.environ["PRONUNCIADA_CARRIER"] = env
+                if env in ("lone0", "lone1"):                                # the lone-word model off / on, default lead-in
+                    os.environ["PRONUNCIADA_CARRIER"] = ""
+                    sc.word_lone = lone if env == "lone1" else None
                 sc._lp_cache.clear()                                         # noqa: SLF001
                 try:
                     res = sc.score(wav, text)
                     w = res.words[0] if res.words else None
                     d[f"{kind}_{cond}"] = {"prob": res.prob, "sounds": getattr(w, "sounds_prob", None),
                                            "phones": [p.prob for x in res.words for p in x.phones], "words": [x.prob for x in res.words],
-                                           "accuracy": (res.scores or {}).get("accuracy"), "total": (res.scores or {}).get("total"),
+                                           "score": getattr(w, "score", None), "accuracy": (res.scores or {}).get("accuracy"), "total": (res.scores or {}).get("total"),
                                            "issues": (res.audio or {}).get("issues"), "n_words": len(res.words)}
+                    if FEATURES and len(res.words) == 1:
+                        d[f"{kind}_{cond}"].update(lone_features(res))
                 except Exception as e:                                      # noqa: BLE001
                     d[f"{kind}_{cond}"] = {"error": f"{type(e).__name__}: {e}"}
         out.append(d)
@@ -105,18 +126,27 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=400)
     ap.add_argument("--off-only", action="store_true")
     ap.add_argument("--set", default="manifest", choices=("manifest", "phrases"))
+    ap.add_argument("--features", action="store_true")
+    ap.add_argument("--default", action="store_true", help="one condition, the library's default (French: lead-in on); stored as 'off'")
+    ap.add_argument("--out-tag", default="")
+    ap.add_argument("--ab", action="store_true", help="'off' = sentence-trained word model, 'on' = the lone-word model (word_lone.py)")
     a = ap.parse_args(argv)
-    global SET, CONDS
+    global SET, CONDS, FEATURES
     SET = a.set
+    FEATURES = a.features
     if a.off_only:
         CONDS = (("off", "0"),)
+    if a.default:
+        CONDS = (("off", ""),)
+    if a.ab:
+        CONDS = (("off", "lone0"), ("on", "lone1"))
     if a.step == "report":
         return report(a.split)
     for lang in a.langs.split(","):
         if not manifest(lang, a.split):
             continue
         rows = run(lang, a.split, a.n)
-        (WORK / f"real{TAG()}_{lang}_{a.split}.json").write_text(json.dumps(rows, default=float, ensure_ascii=False))
+        (WORK / f"real{TAG()}_{lang}_{a.split}{a.out_tag}.json").write_text(json.dumps(rows, default=float, ensure_ascii=False))
         print(lang, len(rows), flush=True)
 
 

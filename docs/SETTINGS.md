@@ -10,6 +10,7 @@ when a `Scorer` is created or a recording is scored.
 | `PRONUNCIADA_MAX_AUDIO_S` | `120` | Longest recording accepted, in seconds. Memory grows quickly with length: about 1 GB at 10 s and 7 GB at 3 minutes. `0` removes the limit. |
 | `PRONUNCIADA_CARRIER` | unset | `1` extends the lone-word fix from French to English, German, Spanish, Italian, Russian, Japanese and Mandarin ([results/shortword_carriers.md](../results/shortword_carriers.md)); `0` turns it off everywhere. |
 | `PRONUNCIADA_NOT_HEARD` | on | `0` turns off the rule that scores a recording with no speech as 0 ([AUDIO_CHECK.md](AUDIO_CHECK.md)). |
+| `PRONUNCIADA_WORD_LONE` | on | `0` scores a single-word prompt with the sentence-trained word model, as before 1.3 ([results/shortword_lone.md](../results/shortword_lone.md)). |
 | `PRONUNCIADA_TONE_ISOLATED` | on | `0` turns off the tone model for one-syllable Mandarin prompts. |
 | `PRONUNCIADA_PERMISSIVE` | unset | `1` uses the Korean and Mandarin aspiration model trained without share-alike data ([LICENSING.md](LICENSING.md)). |
 | `PRONUNCIADA_KEEP_DOWNLOAD` | unset | `1` keeps the downloaded model file next to the prepared copy (twice the disk space). |

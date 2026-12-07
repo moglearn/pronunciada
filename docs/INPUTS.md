@@ -67,11 +67,18 @@ Words the front-end cannot read are skipped and named in `result.warnings` (`no_
 
 ## Single words and short phrases
 
-A word or a phrase of two to four words recorded on its own is scored like any other prompt. On real
-single-word recordings by native speakers, 1 to 10 % of correct words score below 0.5 depending on
-the language (Portuguese 1 %, French 3 %, Russian 4 %, English and Spanish 6 %, Japanese 9 %,
-German 10 %). Numbers: [results/shortword_real.md](../results/shortword_real.md).
+A word or a phrase of two to four words recorded on its own is scored like any other prompt. A
+single word has its own word model in English, German, Spanish, French, Portuguese, Russian and
+Japanese, because the one trained on sentences is harsh on a word said alone. On real single-word
+recordings by native speakers, held out from the fit, 1 to 9 % of correct words score below 0.5
+(Portuguese 1 %, Russian 4 %, Spanish 5 %, English, French and German 7 %, Japanese 9 %) and 0 to 7 %
+of wrong words pass. Numbers: [results/shortword_lone.md](../results/shortword_lone.md),
+[results/shortword_real.md](../results/shortword_real.md).
 
+- **Show `score`, decide with `prob`.** `word.prob` is the probability that a strict listener accepts
+  the word; one weak sound pulls it down fast, so a slightly accented word can sit near 0.5. `word.score`
+  (0 to 1) is a grade on the expert raters' scale and is the number to show a learner. A word said with
+  an accent typically has a score of 0.8 to 0.9; a different word scores about 0.35.
 - **Japanese: pass kana for a single word.** A lone word in kanji can have more than one reading and
   there is no sentence to choose by. Correct words in kana fail 3 % of the time, words with kanji
   10 %. Give the reading as the text, or use `phones_from_kana`.

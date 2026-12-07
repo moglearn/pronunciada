@@ -174,6 +174,7 @@ result = scorer.score("clip.wav", "我家有四口人")
 A result also has:
 
 - the timing of every sound and word
+- a 0 to 1 `score` for every word and sound: a grade to show a learner, next to the pass or fail probability
 - fluency and completeness scores
 - how native the speaker sounds (`result.nativeness`)
 - for Mandarin, the tone heard on each syllable and a score for each character

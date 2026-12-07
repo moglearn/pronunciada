@@ -288,6 +288,9 @@ class Scorer:
         from . import word_lang as _WL                     # round 19: per-language word recalibration
 
         self.word_lang = _WL.params(self.lang)
+        from . import word_lone as _WO                    # a one-word prompt has its own word model
+
+        self.word_lone = _WO.params(self.lang)
         from . import stress_rel as _SR                   # round 19: reliability-weighted stress factor
 
         self.stress_rel = _SR.params(self.lang)
@@ -925,16 +928,30 @@ class Scorer:
             pw = C.sigmoid(C.blend_logit(wzl, np.minimum(wzs, wzl), s))
         else:
             pw = C.sigmoid(C.blend_logit(c["w_zl"], np.minimum(c["w_zs"], c["w_zl"]), s))
+        floored = len(c["w_zl"]) == 1 and float(c["w_zl"][0]) <= float(C.logit(C.P_CLIP)) + 1e-9
+        if len(ref.words) == 1 and len(pw) == 1 and getattr(self, "word_lone", None) is not None and not floored:
+            # a word recorded on its own: the sentence-trained word model is harsh on it (word_lone.py).
+            # Not when the word is already at the floor (nothing heard, or the text cannot fit the audio).
+            from . import word_lone as _WO
+
+            lzl, lzs = _WO.logits(self.word_lone, _WO.features(
+                self.word_lone, c["W"], float(c["w_zl"][0]), float(c["w_zs"][0]),
+                float(np.asarray(c["w_reg"], np.float64)[0])))
+            pw = np.array([float(C.sigmoid(C.blend_logit(lzl, lzs, s)))])
+        w_score = None if c.get("w_reg") is None else np.clip(np.asarray(c["w_reg"], np.float64) / 10.0, 0.0, 1.0)
         pr = c.get("prosody") or [dict() for _ in ref.syllables]
         lres = c.get("length")
         f2t = self.am.frame_to_time
         phones = []
+        s_score = None if c.get("s_reg") is None else np.clip(np.asarray(c["s_reg"], np.float64) / 2.0, 0.0, 1.0)
         for i, p in enumerate(ref.phones):
             sl = ev.slots[i]
             st, en = float(f2t(sl.start_frame)), float(f2t(sl.end_frame))
             feats = {k: _num(tab[k][i]) for k in ("llr_sub", "llr_del", "z_llr_sub", "n_frames", "peak_post")}
             feats.update(p_lenient=float(C.sigmoid(c["s_zl"][i])), p_strict=float(C.sigmoid(c["s_zs"][i])))
             phones.append(PhoneResult(p.ipa, float(ps[i]), round(st, 3), round(en, 3), feats))
+            if s_score is not None and np.isfinite(s_score[i]):
+                phones[-1].score = float(s_score[i])
             if lres is not None and lres["prob"][i] is not None:
                 phones[-1].length_expected = lres["expected"][i]
                 phones[-1].length_prob = float(lres["prob"][i])
@@ -1077,7 +1094,8 @@ class Scorer:
                 prob = _UW.apply(prob, self.uncertain_shift)
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,
                                     stress_prob=stress, tone_prob=tone,
-                                    present_prob=present, omitted=om, length_prob=p_len, contrast_prob=p_con))
+                                    present_prob=present, omitted=om, length_prob=p_len, contrast_prob=p_con,
+                                    score=None if w_score is None or not np.isfinite(w_score[wi]) else float(w_score[wi])))
         if self.lang == "zh" and "char_X" not in c:
             # per-character inputs, read at strictness 0.5 whatever `strictness` is (char_score.features)
             from . import char_score as _CS
@@ -1107,7 +1125,13 @@ class Scorer:
         if self.sent_recal:
             scores = _sentence_recal(self.sent_recal, scores, [sy.tone_prob for w in words for sy in w.syllables])
         if len(words) == 1:
-            sp, scores = _one_word(words[0], c["w_reg"], scores)
+            w0 = words[0]
+            if w0.score is not None and w0.prob < 0.5:
+                # the 0-10 word score is lenient on a different word (5.3 on average for a native clip
+                # scored against another word). When the word fails, its score may not exceed
+                # LONE_SCORE_FLOOR + (10 - LONE_SCORE_FLOOR) * prob / 0.5 (results/shortword_lone.md)
+                w0.score = min(w0.score, (LONE_SCORE_FLOOR + (10.0 - LONE_SCORE_FLOOR) * w0.prob / 0.5) / 10.0)
+            sp, scores = _one_word(w0, None if w0.score is None else [10.0 * w0.score], scores)
         elif len(words) <= SHORT_PROMPT_WORDS or len(ref.syllables) <= SHORT_PROMPT_SYLLABLES:
             # a short phrase: the sentence heads were trained on sentences and give a different phrase a
             # passing probability (German 29 %, Portuguese 15 % of real 2-4 word prompts scored against
@@ -1118,6 +1142,13 @@ class Scorer:
             sp, flu, comp, scores = float(C.P_CLIP), 0.0, 0.0, {k: 0.0 for k in scores}
             for w in words:
                 w.prob, w.omitted, w.present_prob = float(C.P_CLIP), True, 0.0
+                if w.sounds_prob is not None:
+                    w.sounds_prob = float(C.P_CLIP)
+                if w.score is not None:
+                    w.score = 0.0
+                for x in w.phones:
+                    if x.score is not None:
+                        x.score = 0.0
                 for sy in w.syllables or []:     # Mandarin: the character score and the tone go with it
                     if sy.prob is not None:
                         sy.prob = float(C.P_CLIP)
@@ -1193,6 +1224,7 @@ def _short_phrase(sp: float, word_probs) -> float:
     return min(float(sp), float(np.mean(word_probs))) if len(word_probs) else float(sp)
 
 
+LONE_SCORE_FLOOR = 3.0          # the 0-10 score a failed lone word is capped towards (the raters' "wrong word" level)
 SHORT_PROMPT_WORDS = 4          # a prompt of at most this many words, or
 SHORT_PROMPT_SYLLABLES = 8      # this many syllables, is a short phrase
 

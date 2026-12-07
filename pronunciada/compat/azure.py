@@ -18,13 +18,14 @@ Mapping (HundredMark; FivePoint divides by 20):
   NBest[0] CompletenessScore  100 x result.completeness
   NBest[0] ProsodyScore       100 x result.scores["prosodic"] (omitted when absent)
   NBest[0] PronScore          100 x result.scores["total"]; fallback 100 x result.prob
-  Word AccuracyScore          100 x WordResult.prob (a probability, not a rating)
+  Word AccuracyScore          100 x WordResult.score, the 0-1 word rating (accuracy_from="prob": 100 x
+                              WordResult.prob, the pass / fail probability, as before 1.3)
   Word ErrorType              Omission (a skipped word), Mispronunciation (the word-level
                               check, else prob < 0.5), Insertion (speech that is not in the
                               text, as extra entries), else None
-  Syllable AccuracyScore      100 x mean prob of the syllable's sounds
-  Phoneme AccuracyScore       100 x PhoneResult.prob; Phoneme = our IPA symbol
-  NBestPhonemes               the expected sound only (Score 100 x prob)
+  Syllable AccuracyScore      100 x mean score of the syllable's sounds
+  Phoneme AccuracyScore       100 x PhoneResult.score (the 0-1 sound rating); Phoneme = our IPA symbol
+  NBestPhonemes               the expected sound only (Score = its AccuracyScore)
   Offset / Duration           seconds x 10^7 (100-ns ticks), from our alignment
 """
 from __future__ import annotations
@@ -101,11 +102,16 @@ def _pa(layout: str, target: dict, scores: dict) -> dict:
 
 def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, phoneme_alphabet: str = "IPA",
              *, layout: str = "sdk", grading_system: str = "HundredMark", nbest_phoneme_count: int = 5,
-             _miscues: list | None = None) -> dict:
+             accuracy_from: str = "score", _miscues: list | None = None) -> dict:
     """A dict shaped like Azure Pronunciation Assessment's detailed result (see module docstring;
     the numbers are pronunciada's). layout "sdk": scores nested in "PronunciationAssessment"
     (the Speech SDK JSON); "rest": scores flat on NBest[0] / words / phonemes (the REST
-    short-audio API)."""
+    short-audio API). accuracy_from "score" (default): word, syllable and sound AccuracyScore are the
+    0-1 ratings x 100, which sit closer to Azure's and to expert ratings than the probabilities do
+    (docs/AZURE_COMPAT.md); "prob": the pass / fail probabilities x 100. ErrorType always follows the
+    probabilities."""
+    if accuracy_from not in ("score", "prob"):
+        raise ValueError('accuracy_from must be "score" or "prob"')
     if granularity not in GRANULARITIES:
         raise ValueError(f"granularity must be one of {GRANULARITIES}")
     if layout not in ("sdk", "rest"):
@@ -115,6 +121,10 @@ def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, p
     if grading_system not in ("HundredMark", "FivePoint"):
         raise ValueError('grading_system must be "HundredMark" or "FivePoint"')
     f = 100.0 if grading_system == "HundredMark" else 5.0
+
+    def rate(x):        # the rating of a word or sound; the probability when asked for or when there is none
+        v = getattr(x, "score", None) if accuracy_from == "score" else None
+        return x.prob if v is None else v
     words = list(result.words or [])
     sc = result.scores or {}
     items = _miscue_items(result, _miscues) if enable_miscue else None
@@ -157,7 +167,7 @@ def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, p
             else:
                 et = "None"
             d = {"Word": w.text, "Offset": _ticks(w.start), "Duration": _ticks(max(0.0, w.end - w.start))}
-            _pa(layout, d, {"AccuracyScore": _scale(w.prob, f), "ErrorType": et})
+            _pa(layout, d, {"AccuracyScore": _scale(rate(w), f), "ErrorType": et})
             if granularity == "Phoneme" and not (omitted and enable_miscue):
                 if w.syllables:
                     syls = []
@@ -167,14 +177,14 @@ def to_azure(result, granularity: str = "Phoneme", enable_miscue: bool = True, p
                              "Duration": _ticks(max(0.0, sy.end - sy.start))}
                         if sy.text:
                             s["Grapheme"] = sy.text
-                        acc = sum(p.prob for p in ps) / len(ps) if ps else None
+                        acc = sum(rate(p) for p in ps) / len(ps) if ps else None
                         syls.append(_pa(layout, s, {"AccuracyScore": _scale(acc, f)}))
                     d["Syllables"] = syls
                 phs = []
                 for p in w.phones:
                     q = {"Phoneme": p.ipa, "Offset": _ticks(p.start), "Duration": _ticks(max(0.0, p.end - p.start))}
-                    cand = [{"Phoneme": p.ipa, "Score": _scale(p.prob, f)}]
-                    scores = {"AccuracyScore": _scale(p.prob, f)}
+                    cand = [{"Phoneme": p.ipa, "Score": _scale(rate(p), f)}]
+                    scores = {"AccuracyScore": _scale(rate(p), f)}
                     if nbest_phoneme_count and nbest_phoneme_count > 0:
                         scores["NBestPhonemes"] = cand[:nbest_phoneme_count]
                     phs.append(_pa(layout, q, scores))

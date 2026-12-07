@@ -1,0 +1,86 @@
+{
+ "shipped": {
+  "learner_pcc": 0.4796266208943114,
+  "learner_auc": 0.8555011113609385,
+  "h10_below_half": 0.12686567164179105,
+  "bad_accepted": 0.35893416927899685,
+  "grade_pcc": 0.47962662089431135,
+  "en": {
+   "said_below_half": 0.05460750853242321,
+   "wrong_accepted": 0.04436860068259386,
+   "auc": 0.9856201004088574
+  },
+  "de": {
+   "said_below_half": 0.0967741935483871,
+   "wrong_accepted": 0.03225806451612903,
+   "auc": 0.972684703433923
+  },
+  "es": {
+   "said_below_half": 0.064,
+   "wrong_accepted": 0.06,
+   "auc": 0.960832
+  },
+  "fr": {
+   "said_below_half": 0.0,
+   "wrong_accepted": 0.06542056074766354,
+   "auc": 0.9976849867101089
+  },
+  "pt": {
+   "said_below_half": 0.01,
+   "wrong_accepted": 0.04,
+   "auc": 0.9967875
+  },
+  "ru": {
+   "said_below_half": 0.04152249134948097,
+   "wrong_accepted": 0.010380622837370242,
+   "auc": 0.9970666060032806
+  },
+  "ja": {
+   "said_below_half": 0.08666666666666667,
+   "wrong_accepted": 0.02348993288590604,
+   "auc": 0.986728187919463
+  }
+ },
+ "lone_cv": {
+  "learner_pcc": 0.5430750110153899,
+  "learner_auc": 0.8689081868529659,
+  "h10_below_half": 0.06311300639658848,
+  "bad_accepted": 0.46394984326018807,
+  "grade_pcc": 0.6150853383932886,
+  "en": {
+   "said_below_half": 0.051194539249146756,
+   "wrong_accepted": 0.006825938566552901,
+   "auc": 0.9924751598737318
+  },
+  "de": {
+   "said_below_half": 0.06451612903225806,
+   "wrong_accepted": 0.016129032258064516,
+   "auc": 0.9903746097814776
+  },
+  "es": {
+   "said_below_half": 0.048,
+   "wrong_accepted": 0.068,
+   "auc": 0.971152
+  },
+  "fr": {
+   "said_below_half": 0.0,
+   "wrong_accepted": 0.056074766355140186,
+   "auc": 0.9986281402726571
+  },
+  "pt": {
+   "said_below_half": 0.0025,
+   "wrong_accepted": 0.01,
+   "auc": 0.99995625
+  },
+  "ru": {
+   "said_below_half": 0.02422145328719723,
+   "wrong_accepted": 0.006920415224913495,
+   "auc": 0.996372169873445
+  },
+  "ja": {
+   "said_below_half": 0.03333333333333333,
+   "wrong_accepted": 0.03691275167785235,
+   "auc": 0.9889149888143177
+  }
+ }
+}

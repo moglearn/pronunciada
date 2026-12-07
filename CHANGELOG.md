@@ -5,6 +5,18 @@ Each release has full notes, with the measurements behind every change, on the
 
 ## Unreleased
 
+- Single-word prompts have their own word model in English, German, Spanish, French, Portuguese,
+  Russian and Japanese (#15). The sentence-trained one failed good words about twice as often when
+  they were said alone. On held-out native recordings fewer wrong words pass in six languages and fewer
+  correct words fail in six; learner words rated 10 / 10 fail a third less often
+  (`results/shortword_lone.md`). Switch: `PRONUNCIADA_WORD_LONE=0`.
+- Every word and every sound has a `score` (0 to 1): a grade on the expert raters' scale, next to
+  `prob`, the pass or fail probability. For a failed single word the score is capped so that a
+  different word does not get a passing grade.
+- Azure-format output: `AccuracyScore` of words, syllables and sounds is now the score, which sits
+  closer to Azure's values and to expert ratings than the probability did. `accuracy_from="prob"`
+  gives the earlier numbers.
+- When nothing was heard, `sounds_prob` is at the floor like the other values.
 - The pitch tracker is faster (one double-precision FFT for its correlation). Scores are unchanged on
   every recording checked; a sentence takes about 3 ms less.
 - C++ core: it now builds on Linux, macOS and Windows on every change (`.github/workflows/cpp.yml`),

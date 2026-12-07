@@ -147,6 +147,10 @@ class PronunciationScorer::Impl {
   std::unordered_map<std::string, double> step_offsets_;
   double step_offset_global_ = 0.0;
   // German word recalibration
+  // the word model of a one-word prompt (pronunciada/word_lone.py)
+  std::vector<std::string> lone_features_;
+  std::vector<double> lone_mu_, lone_sd_, lone_len_, lone_str_;
+  double lone_len_b_ = 0.0, lone_str_b_ = 0.0, lone_clip_ = 6.0;
   std::vector<std::string> wl_features_;
   std::vector<double> wl_coef_;
   double wl_b0_ = 0.0, wl_clip_ = 12.0, wl_oov_shift_ = 0.0;

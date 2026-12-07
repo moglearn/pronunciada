@@ -270,6 +270,16 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
     for (size_t q = 0; q != ok.size(); ++q) step_offsets_[ok[q]] = ov[q];
     step_offset_global_ = b.Scalar("word_step/offset_global");
   }
+  if (b.Has("word_lone/features")) {
+    lone_features_ = b.Lines("word_lone/features");
+    lone_mu_ = b.Doubles("word_lone/mu");
+    lone_sd_ = b.Doubles("word_lone/sd");
+    lone_len_ = b.Doubles("word_lone/len");
+    lone_str_ = b.Doubles("word_lone/str");
+    lone_len_b_ = b.Scalar("word_lone/len_b");
+    lone_str_b_ = b.Scalar("word_lone/str_b");
+    lone_clip_ = b.Scalar("word_lone/clip");
+  }
   if (b.Has("word_lang/features")) {
     wl_features_ = b.Lines("word_lang/features");
     wl_coef_ = b.Doubles("word_lang/coef");
@@ -825,6 +835,7 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
 // (pronunciada.scorer._not_heard; PRONUNCIADA_NOT_HEARD=0 turns it off).
 // A prompt of at most this many words, or this many syllables, is a short
 // phrase (pronunciada/scorer.py SHORT_PROMPT_WORDS, SHORT_PROMPT_SYLLABLES).
+static const double kLoneScoreFloor = 3.0;  // scorer.py LONE_SCORE_FLOOR
 static const int32_t kShortPromptWords = 4;
 static const int32_t kShortPromptSyllables = 8;
 
@@ -1458,6 +1469,45 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
       wzs_shown[k] = wl_coef_[0] * zsc + rest;
     }
   }
+  // A prompt of one word: its word log-odds come from the model fitted on
+  // words recorded alone (pronunciada/word_lone.py). Not when the word is at
+  // the floor already.
+  if (nw == 1 && fits && !lone_features_.empty()) {
+    auto col = [&](const std::string &name) {
+      auto it = W.num.find(name);
+      return it == W.num.end() ? std::nan("") : it->second[0];
+    };
+    double np1 = std::max(col("n_phones"), 1.0);
+    double zl_lone = lone_len_b_, zs_lone = lone_str_b_;
+    for (size_t f = 0; f != lone_features_.size(); ++f) {
+      const std::string &name = lone_features_[f];
+      double x;
+      if (name == "zl") {
+        x = wzl[0];
+      } else if (name == "zs") {
+        x = Minimum(wzs[0], wzl[0]);
+      } else if (name == "reg") {
+        x = wscore[0];
+      } else if (name == "log_n_phones") {
+        x = std::log(np1);
+      } else if (name == "frames_per_phone") {
+        x = col("word_frames") / np1;
+      } else {
+        x = col(name);
+        // a one-sound word has no second-lowest sound
+        if (!IsFinite(x) && name.size() > 5 &&
+            name.compare(name.size() - 5, 5, "_min2") == 0) {
+          x = col(name.substr(0, name.size() - 1));
+        }
+      }
+      double z = (x - lone_mu_[f]) / lone_sd_[f];
+      z = IsFinite(z) ? Clip(z, -lone_clip_, lone_clip_) : 0.0;
+      zl_lone += lone_len_[f] * z;
+      zs_lone += lone_str_[f] * z;
+    }
+    wzl_shown[0] = zl_lone;
+    wzs_shown[0] = Minimum(zs_lone, zl_lone);
+  }
   // Japanese: the length channel, and what the word step reads
   LengthChannel::Result lres;
   bool have_len = has_length_ && fits && acoustic;
@@ -1684,8 +1734,12 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     CharScores(target, ev, tab, s_zl, s_zs, wzl, wzs, cap, tones, &r);
   }
   if (scores) {
-    for (int32_t i = 0; i != n; ++i) r.sounds[i].score = sreg[i];
-    for (int32_t k = 0; k != nw; ++k) r.words[k].score = wscore[k];
+    for (int32_t i = 0; i != n; ++i) {
+      r.sounds[i].score = IsFinite(sreg[i]) ? Clip(sreg[i], 0.0, 2.0) : sreg[i];
+    }
+    for (int32_t k = 0; k != nw; ++k) {
+      r.words[k].score = IsFinite(wscore[k]) ? Clip(wscore[k], 0.0, 10.0) : wscore[k];
+    }
     double sc[4];
     for (int j = 0; j != 4; ++j) sc[j] = Clip(sent_reg[j] / 10.0, 0.0, 1.0);
     if (!recal_.empty()) {
@@ -1722,7 +1776,13 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     // to the word's 0-10 accuracy; total moves with it (scorer.py _one_word).
     r.prob = r.words[0].prob;
     if (scores) {
-      double acc = Clip(wscore[0] / 10.0, 0.0, 1.0);
+      // A failed lone word: its 0-10 score is capped towards the raters'
+      // wrong-word level (scorer.py LONE_SCORE_FLOOR).
+      if (IsFinite(wscore[0]) && r.prob < 0.5) {
+        double cap = kLoneScoreFloor + (10.0 - kLoneScoreFloor) * r.prob / 0.5;
+        r.words[0].score = std::min(Clip(wscore[0], 0.0, 10.0), cap);
+      }
+      double acc = Clip(r.words[0].score / 10.0, 0.0, 1.0);
       if (IsFinite(acc) && r.accuracy >= 0.0 && acc < r.accuracy) {
         if (r.total >= 0.0) r.total = Clip(r.total + acc - r.accuracy, 0.0, 1.0);
         r.accuracy = acc;
@@ -1771,9 +1831,11 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
       w.sounds_prob = lo;
       w.present_prob = 0.0;
       w.omitted = true;
+      if (w.score >= 0.0) w.score = 0.0;
     }
     for (auto &sd : r.sounds) {
       sd.prob = sd.prob_lenient = sd.prob_strict = lo;
+      if (sd.score >= 0.0) sd.score = 0.0;
     }
     for (auto &sy : r.syllables) {
       if (sy.prob >= 0.0) sy.prob = lo;

@@ -61,17 +61,17 @@ times 100, rounded to 0.1.
 | `PronScore` | approximated | `scores["total"]` x100 (our total, not Azure's weighted combination); without it `prob` x100 |
 | `Words[].Word` | present | the prompt word as written |
 | `Words[].Offset`, `Duration` | present | our alignment, ticks |
-| `Words[].AccuracyScore` | approximated | `WordResult.prob` x100: a probability that the word is acceptable, not a rating; it falls steeply on errors |
+| `Words[].AccuracyScore` | approximated | `WordResult.score` x100, the word rating. On the speechocean762 test words it sits 7.5 points from Azure's on average and agrees with the expert ratings at 0.68 (Azure's own: 0.61). `to_azure(..., accuracy_from="prob")` gives `WordResult.prob` x100 instead, the pass / fail probability, which was the value before 1.3 and falls steeply on errors |
 | `Words[].ErrorType` | present | `Omission`: a skipped word; `Mispronunciation`: the word-level check says the word was mispronounced (for a result rebuilt from JSON: prob < 0.5); `Insertion`: speech that is not in the text; else `None`. A word can have a low `AccuracyScore` and `ErrorType` `None`. |
 | Insertion entries | approximated | one extra word per stretch of speech outside the text, `Word` = its sounds in IPA, `AccuracyScore` 0 |
 | `Words[].Confidence` | not available | |
 | `Words[].Feedback.Prosody` (Break, Intonation) | not available | |
 | `Syllables[]` | present where we have them | from `WordResult.syllables`; `Syllable` = the concatenated IPA of its sounds, `Grapheme` = the syllable text when known (CJK) |
-| `Syllables[].AccuracyScore` | approximated | mean `prob` of its sounds x100 |
+| `Syllables[].AccuracyScore` | approximated | mean `score` of its sounds x100 |
 | `Phonemes[].Phoneme` | present | our IPA symbol (ZIPA conventions, e.g. `ɹ`, `tʰ`, `aʊ`) |
 | `Phonemes[].Offset`, `Duration` | present | our alignment, ticks |
-| `Phonemes[].AccuracyScore` | present | `PhoneResult.prob` x100 |
-| `Phonemes[].NBestPhonemes[]` | approximated | one entry: the expected sound with `Score` = prob x100. Other candidates are not listed. |
+| `Phonemes[].AccuracyScore` | present | `PhoneResult.score` x100, the sound rating (`accuracy_from="prob"`: `PhoneResult.prob` x100) |
+| `Phonemes[].NBestPhonemes[]` | approximated | one entry: the expected sound with `Score` = its `AccuracyScore`. Other candidates are not listed. |
 | tone (Mandarin), stress, length | not in the Azure shape | see the native JSON (`SyllableResult.tone_*`, `stress_*`, `PhoneResult.length_*`) |
 
 ## REST short-audio compatibility (`serve --azure-compat`)

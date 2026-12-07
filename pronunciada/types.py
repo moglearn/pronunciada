@@ -114,6 +114,8 @@ class PhoneResult:
     # the sound was held for the right time; None where the channel does not judge the sound
     length_expected: str | None = None
     length_prob: float | None = None
+    # 0-1 rating of the sound (the expert 0-2 sound scale / 2): a grade, where `prob` is pass / fail
+    score: float | None = None
 
 
 @dataclass
@@ -146,6 +148,9 @@ class WordResult:
     omitted: bool = False                  # present_prob < 0.5
     length_prob: float | None = None       # round 15: long / short sounds held right (None if not judged)
     contrast_prob: float | None = None     # round 18: word factor of the contrast evidence (None if not judged)
+    # 0-1 rating of how well the word was pronounced (the expert 0-10 word accuracy scale / 10). A grade,
+    # where `prob` is a pass / fail probability: show `score`, decide with `prob`.
+    score: float | None = None
 
 
 @dataclass

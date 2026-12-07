@@ -275,7 +275,7 @@ def _alternatives(sc, res, wav, s):
             # reading's sound list, which every per-sound consumer, e.g. compat.azure, indexes by the reference)
             w = res.words[wi]
             for f in ("prob", "sounds_prob", "stress_prob", "tone_prob", "present_prob", "omitted", "length_prob",
-                      "contrast_prob"):
+                      "contrast_prob", "score"):
                 setattr(w, f, getattr(best, f))
         done.append(wi)
     return res, done

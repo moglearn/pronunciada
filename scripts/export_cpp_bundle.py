@@ -329,6 +329,18 @@ def add_lang_identity(b: Bundle, lang: str) -> None:
     log-odds change that also reads the extra-sound evidence), Japanese (the word step), and the
     German word recalibration."""
     calib = data_file("calib")
+    from pronunciada import word_lone as WO
+
+    lone = WO.params(lang)            # the word model of a one-word prompt (pronunciada/word_lone.py)
+    if lone is not None:
+        b.lines("word_lone/features", list(lone["features"]))
+        b.array("word_lone/mu", np.asarray(lone["mu"], np.float64))
+        b.array("word_lone/sd", np.asarray(lone["sd"], np.float64))
+        b.array("word_lone/len", np.asarray(lone["len"]["w"], np.float64))
+        b.array("word_lone/str", np.asarray(lone["str"]["w"], np.float64))
+        b.scalar("word_lone/len_b", float(lone["len"]["b"]))
+        b.scalar("word_lone/str_b", float(lone["str"]["b"]))
+        b.scalar("word_lone/clip", float(lone["clip"]))
     if lang == "de":
         _mlp_head(b, "lang_id/", data_file("coach/de_identity.npz"))
         c = json.loads((calib / "de_identity_word.json").read_text(encoding="utf-8"))
