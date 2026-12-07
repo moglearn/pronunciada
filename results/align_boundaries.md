@@ -1,0 +1,143 @@
+# Phone boundaries from ZIPA, against hand labels and against the sherpa-onnx forced aligner
+
+7 December 2026. Asked for in k2-fsa/sherpa-onnx#4406: how accurate are phone boundaries from ZIPA, start and
+end separately, in English and Mandarin, against hand-made boundaries and against the aligner sherpa-onnx has
+today (MFA GMM models). Code: `bench/align/`.
+
+## Short version
+
+- ZIPA's CTC output on its own is clearly worse than the MFA models: 62 to 67 % of boundaries within 20 ms of
+  the hand label, against 81 to 86 %.
+- A small refiner on top (26,785 weights, 110 KB as ONNX) closes the gap. Trained only on open data, with the
+  MFA models' own output as the target, it is level with the best English MFA model and 1.2 points ahead of
+  the best Chinese one.
+- Tuned further on 80 hand-labelled English sentences it is 5 points ahead of the best English MFA model on
+  speakers it has not heard (87.5 % against 81.3 % of phone starts within 20 ms; mean error 10 ms against 14 ms).
+  Those sentences are non-commercial data, so this version cannot be shipped as it is.
+- Cost: one pass of ZIPA plus the refiner runs 66 times faster than real time on a laptop. The MFA models run
+  300 to 700 times faster than real time.
+
+## Method
+
+1. **Segmentation.** Blank is not treated as silence or as a phone. At every frame the blank probability is
+   removed and the rest renormalised: ZIPA was trained with CR-CTC and keeps a usable distribution over phones
+   in most frames (only 37 % of speech frames have blank above 0.5, and in those the best non-blank token still
+   matches the hand label 45 % of the time). A plain left-to-right Viterbi over the expected phones, without a
+   blank state, then gives every frame to a phone. Silence is an optional state at the ends and between words,
+   scored from the frame energy. This alone gives 20 ms steps and the 62 to 67 % above.
+2. **Refiner.** For each phone edge, a small 1-D convolutional network reads 325 ms (65 steps of 5 ms) around the first estimate:
+   a 32-band log-mel spectrogram at 5 ms steps, the renormalised probabilities of the phone on each side, the
+   blank probability, and the identities of the two phones. It outputs where in the window the edge is.
+   Neighbouring edges that cross or nearly touch are joined.
+3. **Training targets.** No hand labels: the sherpa-onnx aligner itself (english-mfa v3.0.0 on LibriSpeech
+   dev-clean and dev-other, zh-aishell3-pinyin on 1,262 AISHELL-3 recordings; about 145,000 edges). The window
+   is placed at random around the target during training, so "the middle" carries no information.
+   The hand-tuned version continues from there on the development halves of the two test sets.
+
+Things that did not help: four passes of ZIPA on audio delayed by 0 / 5 / 10 / 15 ms (same accuracy as one
+pass), a wider network (worse), the median of three MFA models as target (same), averaging the refiner with
+its teacher (same: it makes the same mistakes as its teacher 85 % of the time).
+
+## Test data
+
+- **English:** the TIMIT sample distributed with NLTK (160 sentences, 16 speakers, hand-verified phone
+  boundaries; CC BY-NC-SA). Split by speaker: 8 speakers for development, 8 for the test. Closure and release
+  of a stop are joined, labels are folded to 39 classes, and a system's phones are lined up with the hand
+  labels by edit distance; only phones that line up are scored.
+- **Mandarin:** Databaker BZNSYP (one professional speaker, hand-corrected initial and final boundaries;
+  non-commercial). Every tenth sentence: 500 for development, 500 for the test. Scored at the start and end of
+  every initial and final. Two of the three sherpa-onnx Chinese models were trained on this corpus.
+- Every table uses only the boundaries that all systems produced. Text is the only input besides the audio:
+  each system uses its own lexicon.
+- All settings were chosen on the development halves; the test halves were scored once.
+
+## Results (test halves)
+
+
+### en phone boundaries, test half: 2101 units on 79 recordings (boundaries every system produced)
+
+| system | side | mean abs error | median | within 10 ms | within 20 ms | within 50 ms |
+|---|---|---|---|---|---|---|
+| english-mfa-v3.1.0 | start | 16.2 ms | 7.5 ms | 58.2 % | 76.9 % | 94.3 % |
+| english-mfa-v3.1.0 | end | 15.8 ms | 7.5 ms | 61.5 % | 81.7 % | 94.3 % |
+| english-mfa-v3.0.0 | start | 13.7 ms | 7.5 ms | 61.5 % | 81.3 % | 96.1 % |
+| english-mfa-v3.0.0 | end | 13.4 ms | 7.5 ms | 62.6 % | 84.0 % | 95.7 % |
+| english-mfa-v2.2.1 | start | 13.7 ms | 7.5 ms | 60.3 % | 79.1 % | 95.8 % |
+| english-mfa-v2.2.1 | end | 13.2 ms | 7.5 ms | 61.3 % | 82.0 % | 95.7 % |
+| ZIPA, no refiner | start | 20.7 ms | 15.1 ms | 33.3 % | 61.6 % | 92.7 % |
+| ZIPA, no refiner | end | 19.6 ms | 14.4 ms | 35.5 % | 64.8 % | 93.6 % |
+| ZIPA + refiner (open data) | start | 13.1 ms | 6.7 ms | 63.6 % | 81.3 % | 96.0 % |
+| ZIPA + refiner (open data) | end | 12.0 ms | 6.5 ms | 65.6 % | 84.8 % | 96.1 % |
+| ZIPA + refiner (hand-tuned) | start | 10.2 ms | 4.4 ms | 75.0 % | 87.5 % | 96.6 % |
+| ZIPA + refiner (hand-tuned) | end | 9.6 ms | 4.5 ms | 74.8 % | 88.0 % | 97.0 % |
+
+### en word boundaries: 652 units on 76 recordings (boundaries every system produced)
+
+| system | side | mean abs error | median | within 10 ms | within 20 ms | within 50 ms |
+|---|---|---|---|---|---|---|
+| english-mfa-v3.1.0 | start | 24.0 ms | 14.9 ms | 39.0 % | 58.6 % | 88.0 % |
+| english-mfa-v3.1.0 | end | 24.8 ms | 12.5 ms | 41.7 % | 64.3 % | 86.0 % |
+| english-mfa-v3.0.0 | start | 20.0 ms | 12.5 ms | 43.7 % | 65.6 % | 91.6 % |
+| english-mfa-v3.0.0 | end | 22.6 ms | 12.5 ms | 44.5 % | 67.0 % | 87.3 % |
+| english-mfa-v2.2.1 | start | 22.5 ms | 13.1 ms | 41.7 % | 59.7 % | 90.0 % |
+| english-mfa-v2.2.1 | end | 23.2 ms | 12.5 ms | 43.3 % | 63.7 % | 86.5 % |
+| ZIPA, no refiner | start | 27.2 ms | 19.6 ms | 29.0 % | 50.8 % | 84.8 % |
+| ZIPA, no refiner | end | 26.5 ms | 17.5 ms | 34.0 % | 55.4 % | 85.9 % |
+| ZIPA + refiner (open data) | start | 20.5 ms | 11.5 ms | 47.2 % | 66.7 % | 91.4 % |
+| ZIPA + refiner (open data) | end | 20.6 ms | 10.7 ms | 49.1 % | 68.1 % | 89.6 % |
+| ZIPA + refiner (hand-tuned) | start | 16.2 ms | 6.0 ms | 67.0 % | 79.9 % | 91.9 % |
+| ZIPA + refiner (hand-tuned) | end | 15.8 ms | 7.1 ms | 61.5 % | 77.8 % | 92.9 % |
+ZIPA + refiner (open data) minus english-mfa-v3.1.0: within 20 ms +3.8 points [+2.4, +5.3]; mean error -3.5 ms [-5.2, -2.1]
+ZIPA + refiner (open data) minus english-mfa-v3.0.0: within 20 ms +0.4 points [-1.1, +2.1]; mean error -1.1 ms [-3.9, +0.5]
+ZIPA + refiner (open data) minus english-mfa-v2.2.1: within 20 ms +2.6 points [+1.2, +3.8]; mean error -0.9 ms [-1.5, -0.3]
+ZIPA + refiner (open data) minus ZIPA, no refiner: within 20 ms +19.9 points [+17.8, +22.1]; mean error -7.6 ms [-8.3, -6.9]
+ZIPA + refiner (hand-tuned) minus english-mfa-v3.1.0: within 20 ms +8.4 points [+6.8, +10.1]; mean error -6.1 ms [-7.9, -4.5]
+ZIPA + refiner (hand-tuned) minus english-mfa-v3.0.0: within 20 ms +5.1 points [+3.5, +6.8]; mean error -3.6 ms [-6.1, -2.1]
+ZIPA + refiner (hand-tuned) minus english-mfa-v2.2.1: within 20 ms +7.2 points [+5.8, +8.7]; mean error -3.6 ms [-4.3, -2.8]
+ZIPA + refiner (hand-tuned) minus ZIPA, no refiner: within 20 ms +24.5 points [+22.5, +26.5]; mean error -10.2 ms [-11.0, -9.4]
+
+Phones each system lined up with a hand label on its own: english-mfa v3.1.0 2,163, v3.0.0 2,293, v2.2.1 2,301, ZIPA (all three rows) 2,437. The MFA models turn a word they do not know into one unknown-word unit, which has no phones to compare.
+Time after the ZIPA pass, for 250 s of audio: 0.1 s for the segmentation alone, 1.3 s with the refiner.
+
+
+### zh phone boundaries, test half: 15140 units on 478 recordings (boundaries every system produced)
+
+| system | side | mean abs error | median | within 10 ms | within 20 ms | within 50 ms |
+|---|---|---|---|---|---|---|
+| zh-aishell3-pinyin | start | 11.8 ms | 9.8 ms | 51.6 % | 86.1 % | 99.1 % |
+| zh-aishell3-pinyin | end | 12.1 ms | 9.7 ms | 52.0 % | 85.3 % | 98.8 % |
+| zh-large-pinyin | start | 11.8 ms | 10.0 ms | 49.8 % | 85.1 % | 99.2 % |
+| zh-large-pinyin | end | 11.6 ms | 9.9 ms | 50.8 % | 85.9 % | 99.2 % |
+| zh-biaobei-pinyin | start | 13.6 ms | 10.8 ms | 45.4 % | 76.1 % | 98.8 % |
+| zh-biaobei-pinyin | end | 13.3 ms | 10.2 ms | 47.3 % | 77.2 % | 99.0 % |
+| ZIPA, no refiner | start | 17.2 ms | 14.2 ms | 36.4 % | 66.2 % | 97.2 % |
+| ZIPA, no refiner | end | 17.1 ms | 13.9 ms | 37.1 % | 67.0 % | 97.2 % |
+| ZIPA + refiner (open data) | start | 11.8 ms | 9.0 ms | 54.6 % | 87.7 % | 98.5 % |
+| ZIPA + refiner (open data) | end | 11.9 ms | 9.1 ms | 54.2 % | 86.2 % | 98.5 % |
+| ZIPA + refiner (hand-tuned) | start | 4.3 ms | 2.3 ms | 91.7 % | 97.1 % | 99.6 % |
+| ZIPA + refiner (hand-tuned) | end | 4.5 ms | 2.3 ms | 90.8 % | 96.7 % | 99.5 % |
+ZIPA + refiner (open data) minus zh-aishell3-pinyin: within 20 ms +1.2 points [+0.6, +1.8]; mean error -0.1 ms [-0.5, +0.2]
+ZIPA + refiner (open data) minus zh-large-pinyin: within 20 ms +1.4 points [+0.9, +1.9]; mean error +0.2 ms [-0.0, +0.4]
+ZIPA + refiner (open data) minus zh-biaobei-pinyin: within 20 ms +10.3 points [+9.6, +10.9]; mean error -1.6 ms [-1.8, -1.4]
+ZIPA + refiner (open data) minus ZIPA, no refiner: within 20 ms +20.3 points [+19.5, +21.1]; mean error -5.3 ms [-5.5, -5.1]
+ZIPA + refiner (hand-tuned) minus zh-aishell3-pinyin: within 20 ms +11.2 points [+10.6, +11.7]; mean error -7.6 ms [-7.9, -7.2]
+ZIPA + refiner (hand-tuned) minus zh-large-pinyin: within 20 ms +11.4 points [+10.8, +11.9]; mean error -7.3 ms [-7.5, -7.1]
+ZIPA + refiner (hand-tuned) minus zh-biaobei-pinyin: within 20 ms +20.2 points [+19.6, +20.9]; mean error -9.1 ms [-9.3, -8.9]
+ZIPA + refiner (hand-tuned) minus ZIPA, no refiner: within 20 ms +30.3 points [+29.5, +31.0]; mean error -12.8 ms [-13.0, -12.5]
+
+Units each system lined up with a hand label on its own: zh-aishell3-pinyin 15,295, zh-large-pinyin 15,300, zh-biaobei-pinyin 15,299, ZIPA (all three rows) 15,663.
+Time after the ZIPA pass, for 2,202 s of audio: 0.9 s for the segmentation alone, 9.9 s with the refiner.
+
+"minus" lines: difference with a 95 % interval from resampling recordings 2,000 times.
+
+## What to keep in mind
+
+- The English test is small: 79 sentences, 2,101 phones. The open-data refiner and english-mfa v3.0.0 are
+  not distinguishable on it.
+- The Mandarin hand-tuned row is the same speaker in training and test. It shows what hand labels of one
+  voice buy for that voice, nothing more. On 240 AISHELL-3 recordings of other speakers its boundaries agree
+  with the MFA model less often than the open-data refiner's do (77.5 % against 92.1 % within 20 ms); there
+  are no hand labels there to say which is right.
+- The refiner has only seen English and Mandarin. Other languages are untested.
+- Hand labels are what moves the numbers. Full TIMIT or Buckeye, under a licence that allows it, is the
+  obvious next step for English.

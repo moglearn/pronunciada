@@ -1,0 +1,18 @@
+# Phone boundaries from ZIPA
+
+Research code behind `results/align_boundaries.md`: how well ZIPA's output places phone boundaries, compared
+with the forced aligner in sherpa-onnx (MFA GMM models), on hand-labelled English and Mandarin.
+
+Order of a run (paths are relative to a working folder that holds `dl/`, `fa/`, `cache/`, `out/`, `train/`, `models/`):
+
+1. `mk_timit.py`, `mk_bznsyp.py`, `mk_libri.py`: manifests. Test data: the TIMIT sample that ships with NLTK
+   (CC BY-NC-SA) and every tenth sentence of Databaker BZNSYP (non-commercial). Training data: LibriSpeech
+   dev-clean and dev-other (CC BY 4.0), AISHELL-3 (Apache 2.0).
+2. `run_mfa.py`: sherpa-onnx `ForcedAligner` with a model of its `fa-models` release.
+3. `prep.py`: ZIPA log-posteriors and the expected phones of each recording.
+4. `mk_train.py`, `train.py`: examples and training of the boundary refiner (`refiner.py`, 26,785 weights).
+5. `final_eval.py`: the tables. `export_and_checks.py`: ONNX export, timing.
+
+`zalign.py` is the segmentation, `feats.py` the refiner's inputs, `labels.py` the label mapping used for scoring.
+`models/zipa_refiner_open.*` was trained on open data only. The variant that was also tuned on the
+hand-labelled development halves is not included, because that data is non-commercial; `train.py` rebuilds it.

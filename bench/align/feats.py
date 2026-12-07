@@ -1,0 +1,59 @@
+"""Features and queries of the boundary refiner."""
+import numpy as np
+import zalign
+from labels import ipa39, match, SIL
+
+STEP = 0.005; HALF = 32; NMEL = 32
+
+def _melfb(n_fft=512, sr=16000, n=NMEL, lo=60.0, hi=7600.0):
+    mel = lambda f: 1127.0 * np.log1p(f / 700.0); inv = lambda m: 700.0 * (np.exp(m / 1127.0) - 1)
+    pts = inv(np.linspace(mel(lo), mel(hi), n + 2)); f = np.arange(n_fft // 2 + 1) * sr / n_fft
+    fb = np.zeros((n, len(f)), np.float32)
+    for i in range(n):
+        a, b, c = pts[i:i + 3]
+        fb[i] = np.clip(np.minimum((f - a) / (b - a), (c - f) / (c - b)), 0, None)
+    return fb
+FB = _melfb(); WIN = np.hanning(400).astype(np.float32)
+
+def melspec(wav):
+    """log-mel on a 5 ms grid; step g is centred at g * 5 ms. Mean-normalised per recording."""
+    n = len(wav) // 80 + 1
+    x = np.concatenate([np.zeros(200, np.float32), wav.astype(np.float32), np.zeros(600, np.float32)])
+    idx = np.arange(n)[:, None] * 80 + np.arange(400)[None]
+    fr = x[idx]; fr = fr - fr.mean(1, keepdims=True)
+    p = np.abs(np.fft.rfft(fr * WIN, 512)) ** 2
+    m = np.log(p @ FB.T + 1e-6)
+    return (m - m.mean(0, keepdims=True)).astype(np.float32)
+
+def tracks(z, shifts=(0, 1, 2, 3), centre=0.035):
+    L, t0, step = zalign.grid(z, shifts, centre)
+    nb = L - np.log1p(-np.minimum(np.exp(L[:, :1]), 1 - 1e-6))
+    return L, np.maximum(nb, -12.0), t0, step
+
+def queries(ph):
+    """ph: [(start, end, ipa, word) or None] -> [(phone index, side, b0, left token, right token)]; side 0 = start, 1 = end."""
+    idx = [i for i, p in enumerate(ph) if p]
+    tk = lambda s: [zalign.TID[c] for c in s if c in zalign.TID]
+    out = []
+    for n, i in enumerate(idx):
+        me = tk(ph[i][2]); prev = tk(ph[idx[n - 1]][2]) if n else [0]; nxt = tk(ph[idx[n + 1]][2]) if n + 1 < len(idx) else [0]
+        if not me: continue
+        out.append((i, 0, ph[i][0], (prev or [0])[-1], me[0]))
+        out.append((i, 1, ph[i][1], me[-1], (nxt or [0])[0]))
+    return out
+
+def window(mel, L, nb, t0, step, b0, left, right, half=HALF):
+    """-> [2 * half + 1, NMEL + 3] features centred at b0, and the grid step of the centre."""
+    c = int(round(b0 / STEP)); g = np.arange(c - half, c + half + 1)
+    m = mel[np.clip(g, 0, len(mel) - 1)]
+    k = np.clip(np.round((g * STEP - t0) / step).astype(int), 0, len(L) - 1)
+    tr = np.stack([nb[k, left] if left else L[k, 0], nb[k, right] if right else L[k, 0], L[k, 0]], 1) / 6.0 + 1.0
+    return np.concatenate([m, tr], 1).astype(np.float32), c
+
+def teacher_times(ph, mfa_phones, cls=ipa39):
+    """Start and end of each ZIPA phone according to the other aligner (None where the two phone strings do not line up)."""
+    idx = [i for i, p in enumerate(ph) if p]; mp = [p for p in mfa_phones if p[2] not in SIL]
+    pairs = match([cls(ph[i][2]) for i in idx], [cls(p[2]) for p in mp])
+    out = {}
+    for a, b in pairs: out[idx[a]] = (mp[b][0], mp[b][1])
+    return out
