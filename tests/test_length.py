@@ -162,3 +162,20 @@ def test_no_aligned_sound_and_empty_energy_do_not_crash():
     inp = {"onset": np.zeros(4, np.int64), "ok": np.zeros(4, bool), "colon": np.zeros(0),
            "energy": np.zeros(0), "frame_shift": 0.02}
     assert L.features(ref, L.labels(ref), inp)[0] == []
+
+
+@pytest.mark.model
+def test_a_word_that_was_not_said_has_no_length_estimate():
+    import pathlib
+
+    import pronunciada
+    from pronunciada.audio import load_audio
+
+    clip = pathlib.Path(__file__).parent.parent / "site" / "samples" / "ja-native.mp3"
+    if not clip.exists():
+        pytest.skip("sample clip not in this checkout")
+    y = load_audio(str(clip))
+    res = pronunciada.score((y[: int(1.2 * 16000)], 16000), "そのため、単にラベルとして表記が追加されがちです。", lang="ja")
+    gone = [w for w in res.words if w.omitted]
+    assert gone
+    assert all(w.length_prob is None and all(p.length_prob is None for p in w.phones) for w in gone)

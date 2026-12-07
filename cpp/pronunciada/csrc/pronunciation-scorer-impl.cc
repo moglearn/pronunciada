@@ -1844,6 +1844,14 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     r.warnings.push_back("none of the text's sounds was heard (noise or "
                          "silence); all scores are 0");
   }
+  // a word that was not said has no length to judge
+  for (auto &w : r.words) {
+    if (!w.omitted) continue;
+    w.length_prob = -1.0;
+    const int32_t end = std::min<int32_t>(w.first_sound + w.num_sounds,
+                                          static_cast<int32_t>(r.sounds.size()));
+    for (int32_t i = w.first_sound; i < end; ++i) r.sounds[i].length_prob = -1.0;
+  }
   double t2 = NowMs();
   r.ms_align = t1 - t0;
   r.ms_score = t2 - t1;

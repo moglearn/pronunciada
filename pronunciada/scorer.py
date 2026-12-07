@@ -1154,6 +1154,11 @@ class Scorer:
                         sy.prob = float(C.P_CLIP)
                     if sy.tone_prob is not None:
                         sy.tone_prob = float(C.P_CLIP)
+        for w in words:                          # a word that was not said has no length to judge
+            if w.omitted:
+                w.length_prob = None
+                for x in w.phones:
+                    x.length_prob = None
         res = SentenceResult(self.lang, ref.text, sp, s, words, fluency=flu, completeness=comp,
                              warnings=list(c["warnings"]), scores=scores)
         if self.nativeness is not None:
