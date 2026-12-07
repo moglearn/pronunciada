@@ -130,6 +130,27 @@ Time after the ZIPA pass, for 2,202 s of audio: 0.9 s for the segmentation alone
 
 "minus" lines: difference with a 95 % interval from resampling recordings 2,000 times.
 
+## Expected phones from espeak-ng
+
+The tables above take the expected phones from this library's own text front-end, which is Python. sherpa-onnx
+already carries espeak-ng for its speech synthesis models, so the same test was run with the phones from
+`espeak-ng --ipa` and a short symbol table (`bench/align/espeak_targets.py`): stress and length marks dropped,
+the few symbols ZIPA does not have rewritten (ɚ, ᵻ, ɡ in English; the ASCII spellings of aspirated and
+retroflex sounds in Mandarin), and Mandarin cut into syllables at the tone marks. The refiner is the same
+file, trained on the other front-end's phones. Within 20 ms, start / end, on the boundaries every system produced:
+
+| | English (2,095 phones, 79 recordings) | Mandarin (14,903 units, 473 recordings) |
+|---|---|---|
+| best MFA model (english-mfa v3.0.0, zh-aishell3-pinyin) | 81.2 % / 83.9 %, 13.7 / 13.5 ms | 86.2 % / 85.4 %, 11.8 / 12.1 ms |
+| ZIPA, no refiner | 61.6 % / 64.0 %, 20.7 / 20.0 ms | 61.2 % / 60.0 %, 20.0 / 20.8 ms |
+| ZIPA + refiner (open data) | 80.7 % / 83.2 %, 13.8 / 13.1 ms | 87.5 % / 86.0 %, 12.4 / 12.4 ms |
+
+Against the best MFA model the refiner is at -0.6 points [-2.3, +1.3] in English (level) and +1.0 points
+[+0.4, +1.6] in Mandarin, so the result does not depend on the text front-end. In English espeak-ng gave
+phones for every word (2,430 lined up with a hand label). In Mandarin 20 of the 500 test sentences were left
+out because the syllable cut did not give one syllable per character, and espeak-ng reads some characters
+with the wrong reading; a pinyin lexicon, which the MFA Mandarin models already use, avoids both.
+
 ## What to keep in mind
 
 - The English test is small: 79 sentences, 2,101 phones. The open-data refiner and english-mfa v3.0.0 are

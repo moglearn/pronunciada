@@ -11,7 +11,8 @@ Order of a run (paths are relative to a working folder that holds `dl/`, `fa/`, 
 2. `run_mfa.py`: sherpa-onnx `ForcedAligner` with a model of its `fa-models` release.
 3. `prep.py`: ZIPA log-posteriors and the expected phones of each recording.
 4. `mk_train.py`, `train.py`: examples and training of the boundary refiner (`refiner.py`, 26,785 weights).
-5. `final_eval.py`: the tables. `export_and_checks.py`: ONNX export, timing.
+5. `final_eval.py`: the tables. `espeak_targets.py`: the same test with the expected phones from espeak-ng.
+   `export_and_checks.py`: ONNX export, timing.
 
 `zalign.py` is the segmentation, `feats.py` the refiner's inputs, `labels.py` the label mapping used for scoring.
 `models/zipa_refiner_open.*` was trained on open data only. The variant that was also tuned on the
