@@ -276,6 +276,71 @@ What did not help, and what is still weak:
   the whole of the fix so far. The first edge of a word is at 73 %, from 62 %.
 - The test is still single words. There are no hand-labelled sentences in these languages here.
 
+## Sentences in German, and example files (2026-12-09)
+
+The maintainer of sherpa-onnx asked for sentence-level results in Chinese, English and German, and for TextGrid
+examples. The English and Mandarin tests above are already whole sentences. German is new here.
+
+**Pauses.** The segmentation takes a pause from two signs: energy (35 dB under the loud level of the
+recording), and the model, a stretch where no frame within 80 ms gives the phones more than 1 % of the
+probability (`act` in `zalign.segment`; `ALIGN_ACT=off` leaves energy alone). In a noisy room a pause is not
+quiet enough for energy to find it, which matters on long recordings such as FLEURS. The setting was chosen on
+FLEURS training recordings in German and Spanish, on the development halves of TIMIT and Databaker and on the
+development half of VoxAngeles. A looser one (5 % of the probability) cut the fading end of Mandarin syllables
+on the development half and was not used.
+
+**A check that needs no reference** (`quiet_in_words.py`): seconds of quiet audio inside word intervals, per
+hour of audio. Quiet is a run of 200 ms or more under the recording's own threshold between its noise and its
+speech (Otsu's method on frame energy). German, 96 FLEURS test sentences:
+
+| system | quiet audio inside words, seconds per hour | recordings with more than 0.5 s |
+|---|---|---|
+| MFA model (german_mfa v3.0.0) | 173 | 22 of 96 |
+| ZIPA + refiner | 96 | 16 of 96 |
+
+**English and Mandarin, same settings** (test halves, hand labels, same recordings as above):
+
+| | English (TIMIT sample) | Mandarin (Databaker) |
+|---|---|---|
+| Best MFA model, phones | 80.6 % / 83.8 %, 15.4 / 14.9 ms | 86.2 % / 85.4 %, 11.8 / 12.1 ms |
+| ZIPA + refiner, phones | 80.9 % / 83.2 %, 12.9 / 12.1 ms | 88.8 % / 86.4 %, 11.1 / 11.9 ms |
+| Best MFA model, word starts / ends | 64.6 % / 66.4 %, 20.3 / 23.0 ms | |
+| ZIPA + refiner, word starts / ends | 66.8 % / 65.1 %, 19.7 / 21.3 ms | |
+
+Share within 20 ms and mean error, start / end. English phones: 2,280 on 80 sentences (more than
+above, because only one MFA model is in the comparison here and the count is of the boundaries every system
+produced; that is also why its own numbers differ a little); English words: 605 on 71 sentences with
+TIMIT's hand-made word times. Against the MFA model: -0.1 points [-1.8, +1.7] in English, +1.8 points
+[+1.2, +2.4] in Mandarin. These are within a point of the table further up, which was made without the model's pause sign and
+without the short-phone rule below.
+
+**German sentences** (`eval_agree.py`). No openly licensed German corpus with hand-made phone boundaries was
+found (the Kiel Corpus and PhonDat are licensed through their archives). What can be measured is the distance
+from the MFA model, packaged for sherpa-onnx the way its `scripts/mfa` does. That model is also the refiner's
+teacher for German, on other sentences (FLEURS train); these are 400 FLEURS test sentences. The MFA dictionary
+lacks a word in 304 of them, which leaves 96 (20 minutes); ZIPA aligned all 400. The expected phones are the
+library's German front-end.
+
+| | boundaries | ZIPA, CTC only | ZIPA + refiner |
+|---|---|---|---|
+| phone boundaries inside a word | 14,430 | 63.8 %, median 15.0 ms | 84.5 %, median 5.6 ms |
+| word starts | 2,025 | 46.9 %, median 25.0 ms | 74.3 %, median 7.7 ms |
+| word ends | 2,025 | 46.2 %, median 25.0 ms | 70.9 %, median 8.7 ms |
+
+Share within 20 ms of the MFA model's boundary, and the median distance. This is agreement, not accuracy: where
+the two differ by a lot, the table above says the MFA model is the one with a pause inside a word more often.
+
+**Example files** (`results/align_examples/`, made by `align_textgrid.py`): a TextGrid from ZIPA with the
+refiner and one from the MFA model for the English and Chinese examples of the sherpa-onnx documentation
+(`en.wav`, `zh.wav` of its model packages) and for the shortest German test sentence the MFA dictionary covers
+(`de.wav`, FLEURS, CC BY 4.0). German word times are within 0.02 s of the MFA model's, English within 0.08 s.
+
+**Short phones.** The refiner places every edge on its own, and two edges that cross would leave a phone with
+no length. A phone the refiner leaves shorter than 10 ms keeps the edges of the first pass (`KEEP` in
+`refine.py`). On the development sets that is level or slightly better everywhere; 15 ms and more cost
+accuracy, because some real phones are that short. A cap on how far the refiner may move an edge was also
+tried and made the development sets worse.
+
 ## What to keep in mind
 
 - The English test is small: 79 sentences, 2,101 phones. The open-data refiner and english-mfa v3.0.0 are

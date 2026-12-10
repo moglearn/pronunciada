@@ -22,3 +22,5 @@ the sherpa-onnx aligner and an MFA model of the language as the teacher. `vox_di
 `COND=feat GAP=0.03 CAP=30000`); `models/zipa_refiner_feat.*` is the same network trained on English and Mandarin only;
 `models/zipa_refiner_open.*` is the first one (phones as tokens). All three were trained on open data only. The variant that was also tuned on the
 hand-labelled development halves is not included, because that data is non-commercial; `train.py` rebuilds it.
+`mk_fleurs_split.py`, `eval_agree.py`, `quiet_in_words.py`: sentences without hand labels (German): distance from the
+MFA model and quiet audio inside words. `align_textgrid.py`: one recording and its text to a TextGrid.

@@ -5,12 +5,14 @@ frames, also where blank wins. So: drop blank, renormalise, and run a plain left
 expected tokens (no blank state), with an optional silence state between words and at the ends. Four
 passes of the model on audio delayed by 0 / 5 / 10 / 15 ms are interleaved to a 5 ms grid.
 """
-import json, numpy as np
+import json, os, numpy as np
 from pronunciada.acoustic import load_tokens
 from pronunciada.audio import load_audio
 
 TOK = load_tokens(); TID = {t: i for i, t in enumerate(TOK)}
 STEP = 0.005
+_A = os.environ.get("ALIGN_ACT", "0.08,-2.0,0.3")          # the pause rule of segment(); ALIGN_ACT=off gives the first version
+ACT = None if _A in ("", "off") else tuple(float(x) for x in _A.split(","))
 
 def flat_target(tgt):
     """-> tokens [(token id, phone index)], phones [(ipa, word index)], words [text]"""
@@ -50,8 +52,12 @@ def energy_db(wav, t0, step, G, win=0.025):
     return 10 * np.log10(e + 1e-10)
 
 def segment(z, tgt, wav=None, shifts=(0, 1, 2, 3), temp=1.0, sil_thr=-35.0, sil_w=4.0, sil_pen=0.0, min_steps=1,
-            smooth=0, blank_w=0.0, centre=0.04):
-    toks, phones, words = flat_target(tgt)
+            smooth=0, blank_w=0.0, centre=0.04, act=None):
+    """act = (seconds, threshold, width, dB): a second sign of silence, from the model itself. Where no frame
+    within that many seconds gives the phones more than 10 ** threshold of the probability, and the audio is more than
+    -dB below the recording's loud level, it is a pause. Energy alone (sil_thr) misses pauses in recordings with
+    background noise; the model alone would call the middle of a long vowel a pause."""
+    toks, phones, words = flat_target(tgt); act = act or ACT
     L, t0, step = grid(z, shifts, centre)
     Gn = len(L)
     nb = L - np.log1p(-np.minimum(np.exp(L[:, :1]), 1 - 1e-6))        # renormalised without blank
@@ -61,6 +67,12 @@ def segment(z, tgt, wav=None, shifts=(0, 1, 2, 3), temp=1.0, sil_thr=-35.0, sil_
     if wav is not None:
         e = energy_db(wav, t0, step, Gn); e = e - np.percentile(e, 95)
         x = (e - sil_thr) / sil_w
+        if act:
+            k = max(1, int(round(act[0] / step))); m = 1 - np.minimum(np.exp(L[:, 0]), 1 - 1e-6)
+            pad = np.pad(m, k, mode="edge"); v = np.max(np.lib.stride_tricks.sliding_window_view(pad, 2 * k + 1), 1)
+            xm = (np.log10(v + 1e-9) - act[1]) / act[2]
+            if len(act) > 3: xm = np.maximum(xm, (e - act[3]) / sil_w)      # a held vowel is quiet for the model too, but loud
+            x = np.minimum(x, xm)
         sp = -np.log1p(np.exp(-x)); si = -np.log1p(np.exp(x)) - sil_pen
     else:
         sp = np.zeros(Gn); si = np.full(Gn, -1e9)

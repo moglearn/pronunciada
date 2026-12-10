@@ -1,8 +1,9 @@
 """Apply the refiner to a ZIPA segmentation."""
-import numpy as np, torch
+import os, numpy as np, torch
 import feats, zalign
 from refiner import *
 _M = {}
+KEEP = float(os.environ.get("REFINE_KEEP", "0.01"))   # a phone the refiner leaves shorter than this (s) keeps its first-pass edges; 0 = off
 def load(path):
     if path not in _M:
         _M[path] = from_state(torch.load(path, map_location="cpu"))
@@ -23,6 +24,15 @@ def refine(model_path, z, ph, wav, passes=2, shifts=(0, 1, 2, 3)):
         st = {i: new.get((i, 0), ph[i][0]) for i in idx}; en = {i: new.get((i, 1), ph[i][1]) for i in idx}
         for a, b in zip(idx, idx[1:]):                       # neighbours may not overlap; tiny gaps are closed
             if en[a] > st[b] or st[b] - en[a] < 0.02: en[a] = st[b] = 0.5 * (en[a] + st[b])
+        if KEEP:                                             # the refiner places each edge on its own; two that cross crush a phone
+            for k, i in enumerate(idx):
+                if en[i] - st[i] >= KEEP or ph[i][1] - ph[i][0] < KEEP: continue
+                st[i], en[i] = ph[i][0], ph[i][1]
+                if k and st[i] - en[idx[k - 1]] < 0.02: en[idx[k - 1]] = max(st[idx[k - 1]], st[i]) if en[idx[k - 1]] > st[i] or ph[i][0] - ph[idx[k - 1]][1] < 0.02 else en[idx[k - 1]]
+                if k + 1 < len(idx) and (st[idx[k + 1]] < en[i] or ph[idx[k + 1]][0] - ph[i][1] < 0.02): st[idx[k + 1]] = en[i]
+            for a, b in zip(idx, idx[1:]):
+                if en[b] < st[b]: en[b] = st[b]
+                if en[a] > st[b]: en[a] = st[b]
         for i in idx:
             if en[i] < st[i] + 0.005: en[i] = st[i] + 0.005
         ph = [(st[i], en[i]) + tuple(p[2:]) if p else None for i, p in enumerate(ph)]
