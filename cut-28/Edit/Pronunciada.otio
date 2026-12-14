@@ -1,0 +1,4087 @@
+{
+    "OTIO_SCHEMA": "Timeline.1",
+    "metadata": {
+        "fcp_xml": {
+            "@id": "sequence-1",
+            "media": {
+                "audio": {
+                    "format": {
+                        "samplecharacteristics": {
+                            "depth": "24",
+                            "samplerate": "48000"
+                        }
+                    },
+                    "numOutputChannels": "2"
+                },
+                "video": {
+                    "format": {
+                        "samplecharacteristics": {
+                            "anamorphic": "FALSE",
+                            "colordepth": "24",
+                            "fielddominance": "none",
+                            "height": "1080",
+                            "pixelaspectratio": "square",
+                            "rate": {
+                                "ntsc": "FALSE",
+                                "timebase": "60"
+                            },
+                            "width": "1920"
+                        }
+                    }
+                }
+            },
+            "rate": {
+                "ntsc": "FALSE",
+                "timebase": "60"
+            },
+            "timecode": {
+                "displayformat": "NDF",
+                "rate": {
+                    "ntsc": "FALSE",
+                    "timebase": "60"
+                }
+            }
+        }
+    },
+    "name": "Pronunciada • One Missing L • Cut 28",
+    "global_start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 60.0,
+        "value": 0.0
+    },
+    "tracks": {
+        "OTIO_SCHEMA": "Stack.1",
+        "metadata": {},
+        "name": "Pronunciada • One Missing L • Cut 28",
+        "source_range": null,
+        "effects": [],
+        "markers": [
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/listener.py"
+                    }
+                },
+                "name": "Can you hear what’s missing?",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/listener.py"
+                    }
+                },
+                "name": "The recording",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 71.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/listener.py"
+                    }
+                },
+                "name": "Word scores",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 172.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/listener.py"
+                    }
+                },
+                "name": "The missing L",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 308.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/listener.py"
+                    }
+                },
+                "name": "The gap becomes the mark",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 518.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "Pronunciada",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 599.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "Spanish",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 815.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "Japanese",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 921.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "Korean",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 1011.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "52 MB in ten languages",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 1095.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "Airplane mode",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 1231.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/product.py"
+                    }
+                },
+                "name": "Phone and laptop speed",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 1417.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/competition.py"
+                    }
+                },
+                "name": "The matchup",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 1739.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/competition.py"
+                    }
+                },
+                "name": "163 comparisons",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 2049.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/competition.py"
+                    }
+                },
+                "name": "119–0",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 2449.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/release.py"
+                    }
+                },
+                "name": "Install",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 2742.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/release.py"
+                    }
+                },
+                "name": "PyPI downloads",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 2958.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/release.py"
+                    }
+                },
+                "name": "Three apps",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 3199.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/release.py"
+                    }
+                },
+                "name": "The L returns",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 3427.0
+                    }
+                },
+                "comment": ""
+            },
+            {
+                "OTIO_SCHEMA": "Marker.2",
+                "metadata": {
+                    "fcp_xml": {
+                        "comment": "Film/src/release.py"
+                    }
+                },
+                "name": "Moglearn and source link",
+                "color": "RED",
+                "marked_range": {
+                    "OTIO_SCHEMA": "TimeRange.1",
+                    "duration": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 0.0
+                    },
+                    "start_time": {
+                        "OTIO_SCHEMA": "RationalTime.1",
+                        "rate": 60.0,
+                        "value": 3597.0
+                    }
+                },
+                "comment": ""
+            }
+        ],
+        "enabled": true,
+        "color": null,
+        "children": [
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "fcp_xml": {
+                        "@MZ.TrackName": "Picture",
+                        "enabled": "TRUE",
+                        "locked": "FALSE",
+                        "name": "Picture"
+                    }
+                },
+                "name": "Picture",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "color": null,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-1",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Can you hear what’s missing?",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 71.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-2",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "The recording",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 101.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 71.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-3",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Word scores",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 136.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 172.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-4",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "The missing L",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 210.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 308.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-5",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "The gap becomes the mark",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 81.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 518.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-6",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Pronunciada",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 216.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 599.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-7",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Spanish",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 106.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 815.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-8",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Japanese",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 90.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 921.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-9",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Korean",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 84.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1011.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-10",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "52 MB in ten languages",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 136.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1095.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-11",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Airplane mode",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 186.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1231.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-12",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Phone and laptop speed",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 322.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1417.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-13",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "The matchup",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 310.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1739.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-14",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "163 comparisons",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 400.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2049.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-15",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "119–0",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 293.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2449.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-16",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Install",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 216.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2742.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-17",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "PyPI downloads",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 241.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2958.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-18",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Three apps",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 228.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3199.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-19",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "The L returns",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 170.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3427.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-20",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "video",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Moglearn and source link",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 363.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3597.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-1",
+                                        "media": {
+                                            "video": {
+                                                "samplecharacteristics": {
+                                                    "anamorphic": "FALSE",
+                                                    "colordepth": "24",
+                                                    "fielddominance": "none",
+                                                    "height": "1080",
+                                                    "pixelaspectratio": "square",
+                                                    "rate": {
+                                                        "ntsc": "FALSE",
+                                                        "timebase": "60"
+                                                    },
+                                                    "width": "1920"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Pronunciada.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Pronunciada.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    }
+                ],
+                "kind": "Video"
+            },
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "fcp_xml": {
+                        "@MZ.TrackName": "Narration",
+                        "@premiereTrackType": "Stereo",
+                        "enabled": "TRUE",
+                        "locked": "FALSE",
+                        "name": "Narration"
+                    }
+                },
+                "name": "Narration",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "color": null,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-21",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 01",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 252.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-22",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 02",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 324.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 252.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-23",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 03",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 383.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 576.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-24",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 04",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 455.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 959.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-25",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 05",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 315.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1414.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-26",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 06",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 172.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1729.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-27",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 07",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 261.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1901.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-28",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 08",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 291.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2162.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-29",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 09",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 165.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2453.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-30",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 10",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 121.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2618.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-31",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 11",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 209.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2739.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-32",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 12",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 447.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2948.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-33",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 13",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 195.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3395.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-34",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Narration 14",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 370.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3590.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-2",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Narration.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Narration.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    }
+                ],
+                "kind": "Audio"
+            },
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "fcp_xml": {
+                        "@MZ.TrackName": "Recordings",
+                        "@premiereTrackType": "Stereo",
+                        "enabled": "TRUE",
+                        "locked": "FALSE",
+                        "name": "Recordings"
+                    }
+                },
+                "name": "Recordings",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "color": null,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-35",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Recordings 01",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 333.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-3",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Recordings.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Recordings.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-36",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Recordings 02",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 267.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 333.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-3",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Recordings.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Recordings.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-37",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Recordings 03",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 316.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 600.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-3",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Recordings.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Recordings.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-38",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Recordings 04",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 85.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 916.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-3",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Recordings.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Recordings.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-39",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Recordings 05",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1159.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1001.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-3",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Recordings.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Recordings.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-40",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Recordings 06",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 1800.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 2160.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-3",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Recordings.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Recordings.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    }
+                ],
+                "kind": "Audio"
+            },
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "fcp_xml": {
+                        "@MZ.TrackName": "Music",
+                        "@premiereTrackType": "Stereo",
+                        "enabled": "TRUE",
+                        "locked": "FALSE",
+                        "name": "Music"
+                    }
+                },
+                "name": "Music",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "color": null,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-41",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Music",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3960.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-4",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Music.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Music.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    }
+                ],
+                "kind": "Audio"
+            },
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "fcp_xml": {
+                        "@MZ.TrackName": "Sound design",
+                        "@premiereTrackType": "Stereo",
+                        "enabled": "TRUE",
+                        "locked": "FALSE",
+                        "name": "Sound design"
+                    }
+                },
+                "name": "Sound design",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "color": null,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "fcp_xml": {
+                                "@id": "clipitem-42",
+                                "@premiereChannelType": "stereo",
+                                "enabled": "TRUE",
+                                "sourcetrack": {
+                                    "mediatype": "audio",
+                                    "trackindex": "1"
+                                }
+                            }
+                        },
+                        "name": "Sound design",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 3960.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 60.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "color": null,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {
+                                    "fcp_xml": {
+                                        "@id": "file-5",
+                                        "media": {
+                                            "audio": {
+                                                "channelcount": "2",
+                                                "samplecharacteristics": {
+                                                    "depth": "24",
+                                                    "samplerate": "48000"
+                                                }
+                                            }
+                                        },
+                                        "rate": {
+                                            "ntsc": "FALSE",
+                                            "timebase": "60"
+                                        },
+                                        "timecode": {
+                                            "displayformat": "NDF",
+                                            "rate": {
+                                                "ntsc": "FALSE",
+                                                "timebase": "60"
+                                            }
+                                        }
+                                    }
+                                },
+                                "name": "Sound-design.wav",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 3960.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 60.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "Sound-design.wav"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    }
+                ],
+                "kind": "Audio"
+            }
+        ]
+    }
+}

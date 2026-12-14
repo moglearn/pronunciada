@@ -1,0 +1,1086 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+  <sequence id="sequence-1">
+    <name>Pronunciada • One Missing L • Cut 28</name>
+    <duration>3960</duration>
+    <rate>
+      <timebase>60</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <timecode>
+      <rate>
+        <timebase>60</timebase>
+        <ntsc>FALSE</ntsc>
+      </rate>
+      <string>00:00:00:00</string>
+      <frame>0</frame>
+      <displayformat>NDF</displayformat>
+    </timecode>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <width>1920</width>
+            <height>1080</height>
+            <anamorphic>FALSE</anamorphic>
+            <pixelaspectratio>square</pixelaspectratio>
+            <fielddominance>none</fielddominance>
+            <colordepth>24</colordepth>
+          </samplecharacteristics>
+        </format>
+        <track MZ.TrackName="Picture">
+          <name>Picture</name>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <clipitem id="clipitem-1">
+            <name>Can you hear what’s missing?</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>71</end>
+            <in>0</in>
+            <out>71</out>
+            <file id="file-1">
+              <name>Pronunciada.mp4</name>
+              <pathurl>Pronunciada.mp4</pathurl>
+              <rate>
+                <timebase>60</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>3960</duration>
+              <timecode>
+                <rate>
+                  <timebase>60</timebase>
+                  <ntsc>FALSE</ntsc>
+                </rate>
+                <string>00:00:00:00</string>
+                <frame>0</frame>
+                <displayformat>NDF</displayformat>
+              </timecode>
+              <media>
+                <video>
+                  <samplecharacteristics>
+                    <rate>
+                      <timebase>60</timebase>
+                      <ntsc>FALSE</ntsc>
+                    </rate>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <anamorphic>FALSE</anamorphic>
+                    <pixelaspectratio>square</pixelaspectratio>
+                    <fielddominance>none</fielddominance>
+                    <colordepth>24</colordepth>
+                  </samplecharacteristics>
+                </video>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-2">
+            <name>The recording</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>71</start>
+            <end>172</end>
+            <in>71</in>
+            <out>172</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-3">
+            <name>Word scores</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>172</start>
+            <end>308</end>
+            <in>172</in>
+            <out>308</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-4">
+            <name>The missing L</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>308</start>
+            <end>518</end>
+            <in>308</in>
+            <out>518</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-5">
+            <name>The gap becomes the mark</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>518</start>
+            <end>599</end>
+            <in>518</in>
+            <out>599</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-6">
+            <name>Pronunciada</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>599</start>
+            <end>815</end>
+            <in>599</in>
+            <out>815</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-7">
+            <name>Spanish</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>815</start>
+            <end>921</end>
+            <in>815</in>
+            <out>921</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-8">
+            <name>Japanese</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>921</start>
+            <end>1011</end>
+            <in>921</in>
+            <out>1011</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-9">
+            <name>Korean</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1011</start>
+            <end>1095</end>
+            <in>1011</in>
+            <out>1095</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-10">
+            <name>52 MB in ten languages</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1095</start>
+            <end>1231</end>
+            <in>1095</in>
+            <out>1231</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-11">
+            <name>Airplane mode</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1231</start>
+            <end>1417</end>
+            <in>1231</in>
+            <out>1417</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-12">
+            <name>Phone and laptop speed</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1417</start>
+            <end>1739</end>
+            <in>1417</in>
+            <out>1739</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-13">
+            <name>The matchup</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1739</start>
+            <end>2049</end>
+            <in>1739</in>
+            <out>2049</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-14">
+            <name>163 comparisons</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2049</start>
+            <end>2449</end>
+            <in>2049</in>
+            <out>2449</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-15">
+            <name>119–0</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2449</start>
+            <end>2742</end>
+            <in>2449</in>
+            <out>2742</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-16">
+            <name>Install</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2742</start>
+            <end>2958</end>
+            <in>2742</in>
+            <out>2958</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-17">
+            <name>PyPI downloads</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2958</start>
+            <end>3199</end>
+            <in>2958</in>
+            <out>3199</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-18">
+            <name>Three apps</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3199</start>
+            <end>3427</end>
+            <in>3199</in>
+            <out>3427</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-19">
+            <name>The L returns</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3427</start>
+            <end>3597</end>
+            <in>3427</in>
+            <out>3597</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-20">
+            <name>Moglearn and source link</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3597</start>
+            <end>3960</end>
+            <in>3597</in>
+            <out>3960</out>
+            <file id="file-1" />
+            <sourcetrack>
+              <mediatype>video</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+        </track>
+      </video>
+      <audio>
+        <numOutputChannels>2</numOutputChannels>
+        <format>
+          <samplecharacteristics>
+            <depth>24</depth>
+            <samplerate>48000</samplerate>
+          </samplecharacteristics>
+        </format>
+        <track MZ.TrackName="Narration" premiereTrackType="Stereo">
+          <name>Narration</name>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <clipitem id="clipitem-21" premiereChannelType="stereo">
+            <name>Narration 01</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>252</end>
+            <in>0</in>
+            <out>252</out>
+            <file id="file-2">
+              <name>Narration.wav</name>
+              <pathurl>Narration.wav</pathurl>
+              <rate>
+                <timebase>60</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>3960</duration>
+              <timecode>
+                <rate>
+                  <timebase>60</timebase>
+                  <ntsc>FALSE</ntsc>
+                </rate>
+                <string>00:00:00:00</string>
+                <frame>0</frame>
+                <displayformat>NDF</displayformat>
+              </timecode>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>24</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-22" premiereChannelType="stereo">
+            <name>Narration 02</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>252</start>
+            <end>576</end>
+            <in>252</in>
+            <out>576</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-23" premiereChannelType="stereo">
+            <name>Narration 03</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>576</start>
+            <end>959</end>
+            <in>576</in>
+            <out>959</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-24" premiereChannelType="stereo">
+            <name>Narration 04</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>959</start>
+            <end>1414</end>
+            <in>959</in>
+            <out>1414</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-25" premiereChannelType="stereo">
+            <name>Narration 05</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1414</start>
+            <end>1729</end>
+            <in>1414</in>
+            <out>1729</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-26" premiereChannelType="stereo">
+            <name>Narration 06</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1729</start>
+            <end>1901</end>
+            <in>1729</in>
+            <out>1901</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-27" premiereChannelType="stereo">
+            <name>Narration 07</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1901</start>
+            <end>2162</end>
+            <in>1901</in>
+            <out>2162</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-28" premiereChannelType="stereo">
+            <name>Narration 08</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2162</start>
+            <end>2453</end>
+            <in>2162</in>
+            <out>2453</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-29" premiereChannelType="stereo">
+            <name>Narration 09</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2453</start>
+            <end>2618</end>
+            <in>2453</in>
+            <out>2618</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-30" premiereChannelType="stereo">
+            <name>Narration 10</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2618</start>
+            <end>2739</end>
+            <in>2618</in>
+            <out>2739</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-31" premiereChannelType="stereo">
+            <name>Narration 11</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2739</start>
+            <end>2948</end>
+            <in>2739</in>
+            <out>2948</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-32" premiereChannelType="stereo">
+            <name>Narration 12</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2948</start>
+            <end>3395</end>
+            <in>2948</in>
+            <out>3395</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-33" premiereChannelType="stereo">
+            <name>Narration 13</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3395</start>
+            <end>3590</end>
+            <in>3395</in>
+            <out>3590</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-34" premiereChannelType="stereo">
+            <name>Narration 14</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>3590</start>
+            <end>3960</end>
+            <in>3590</in>
+            <out>3960</out>
+            <file id="file-2" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+        </track>
+        <track MZ.TrackName="Recordings" premiereTrackType="Stereo">
+          <name>Recordings</name>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <clipitem id="clipitem-35" premiereChannelType="stereo">
+            <name>Recordings 01</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>333</end>
+            <in>0</in>
+            <out>333</out>
+            <file id="file-3">
+              <name>Recordings.wav</name>
+              <pathurl>Recordings.wav</pathurl>
+              <rate>
+                <timebase>60</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>3960</duration>
+              <timecode>
+                <rate>
+                  <timebase>60</timebase>
+                  <ntsc>FALSE</ntsc>
+                </rate>
+                <string>00:00:00:00</string>
+                <frame>0</frame>
+                <displayformat>NDF</displayformat>
+              </timecode>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>24</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-36" premiereChannelType="stereo">
+            <name>Recordings 02</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>333</start>
+            <end>600</end>
+            <in>333</in>
+            <out>600</out>
+            <file id="file-3" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-37" premiereChannelType="stereo">
+            <name>Recordings 03</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>600</start>
+            <end>916</end>
+            <in>600</in>
+            <out>916</out>
+            <file id="file-3" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-38" premiereChannelType="stereo">
+            <name>Recordings 04</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>916</start>
+            <end>1001</end>
+            <in>916</in>
+            <out>1001</out>
+            <file id="file-3" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-39" premiereChannelType="stereo">
+            <name>Recordings 05</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>1001</start>
+            <end>2160</end>
+            <in>1001</in>
+            <out>2160</out>
+            <file id="file-3" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+          <clipitem id="clipitem-40" premiereChannelType="stereo">
+            <name>Recordings 06</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>2160</start>
+            <end>3960</end>
+            <in>2160</in>
+            <out>3960</out>
+            <file id="file-3" />
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+        </track>
+        <track MZ.TrackName="Music" premiereTrackType="Stereo">
+          <name>Music</name>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <clipitem id="clipitem-41" premiereChannelType="stereo">
+            <name>Music</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>3960</end>
+            <in>0</in>
+            <out>3960</out>
+            <file id="file-4">
+              <name>Music.wav</name>
+              <pathurl>Music.wav</pathurl>
+              <rate>
+                <timebase>60</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>3960</duration>
+              <timecode>
+                <rate>
+                  <timebase>60</timebase>
+                  <ntsc>FALSE</ntsc>
+                </rate>
+                <string>00:00:00:00</string>
+                <frame>0</frame>
+                <displayformat>NDF</displayformat>
+              </timecode>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>24</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+        </track>
+        <track MZ.TrackName="Sound design" premiereTrackType="Stereo">
+          <name>Sound design</name>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+          <clipitem id="clipitem-42" premiereChannelType="stereo">
+            <name>Sound design</name>
+            <enabled>TRUE</enabled>
+            <duration>3960</duration>
+            <rate>
+              <timebase>60</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>3960</end>
+            <in>0</in>
+            <out>3960</out>
+            <file id="file-5">
+              <name>Sound-design.wav</name>
+              <pathurl>Sound-design.wav</pathurl>
+              <rate>
+                <timebase>60</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>3960</duration>
+              <timecode>
+                <rate>
+                  <timebase>60</timebase>
+                  <ntsc>FALSE</ntsc>
+                </rate>
+                <string>00:00:00:00</string>
+                <frame>0</frame>
+                <displayformat>NDF</displayformat>
+              </timecode>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>24</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+          </clipitem>
+        </track>
+      </audio>
+    </media>
+    <marker>
+      <name>Can you hear what’s missing?</name>
+      <comment>Film/src/listener.py</comment>
+      <in>0</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>The recording</name>
+      <comment>Film/src/listener.py</comment>
+      <in>71</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Word scores</name>
+      <comment>Film/src/listener.py</comment>
+      <in>172</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>The missing L</name>
+      <comment>Film/src/listener.py</comment>
+      <in>308</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>The gap becomes the mark</name>
+      <comment>Film/src/listener.py</comment>
+      <in>518</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Pronunciada</name>
+      <comment>Film/src/product.py</comment>
+      <in>599</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Spanish</name>
+      <comment>Film/src/product.py</comment>
+      <in>815</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Japanese</name>
+      <comment>Film/src/product.py</comment>
+      <in>921</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Korean</name>
+      <comment>Film/src/product.py</comment>
+      <in>1011</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>52 MB in ten languages</name>
+      <comment>Film/src/product.py</comment>
+      <in>1095</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Airplane mode</name>
+      <comment>Film/src/product.py</comment>
+      <in>1231</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Phone and laptop speed</name>
+      <comment>Film/src/product.py</comment>
+      <in>1417</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>The matchup</name>
+      <comment>Film/src/competition.py</comment>
+      <in>1739</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>163 comparisons</name>
+      <comment>Film/src/competition.py</comment>
+      <in>2049</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>119–0</name>
+      <comment>Film/src/competition.py</comment>
+      <in>2449</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Install</name>
+      <comment>Film/src/release.py</comment>
+      <in>2742</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>PyPI downloads</name>
+      <comment>Film/src/release.py</comment>
+      <in>2958</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Three apps</name>
+      <comment>Film/src/release.py</comment>
+      <in>3199</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>The L returns</name>
+      <comment>Film/src/release.py</comment>
+      <in>3427</in>
+      <out>-1</out>
+    </marker>
+    <marker>
+      <name>Moglearn and source link</name>
+      <comment>Film/src/release.py</comment>
+      <in>3597</in>
+      <out>-1</out>
+    </marker>
+  </sequence>
+</xmeml>

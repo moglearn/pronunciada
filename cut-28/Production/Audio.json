@@ -1,0 +1,154 @@
+{
+  "cueBalance": {
+    "listen": {
+      "voiceLUFS": -14.73,
+      "musicLUFS": -30.7,
+      "differenceLU": 15.97
+    },
+    "missing": {
+      "voiceLUFS": -14.65,
+      "musicLUFS": -29.39,
+      "differenceLU": 14.73
+    },
+    "detail": {
+      "voiceLUFS": -14.27,
+      "musicLUFS": -27.92,
+      "differenceLU": 13.66
+    },
+    "compact": {
+      "voiceLUFS": -14.56,
+      "musicLUFS": -27.43,
+      "differenceLU": 12.87
+    },
+    "speed": {
+      "voiceLUFS": -14.36,
+      "musicLUFS": -27.01,
+      "differenceLU": 12.65
+    },
+    "ask": {
+      "voiceLUFS": -14.84,
+      "musicLUFS": -28.44,
+      "differenceLU": 13.6
+    },
+    "azure": {
+      "voiceLUFS": -14.84,
+      "musicLUFS": -28.22,
+      "differenceLU": 13.37
+    },
+    "pairs": {
+      "voiceLUFS": -14.72,
+      "musicLUFS": -27.34,
+      "differenceLU": 12.63
+    },
+    "question": {
+      "voiceLUFS": -14.9,
+      "musicLUFS": -25.81,
+      "differenceLU": 10.91
+    },
+    "reveal": {
+      "voiceLUFS": -14.07,
+      "musicLUFS": -25.99,
+      "differenceLU": 11.92
+    },
+    "open": {
+      "voiceLUFS": -14.36,
+      "musicLUFS": -27.08,
+      "differenceLU": 12.71
+    },
+    "downloads": {
+      "voiceLUFS": -14.72,
+      "musicLUFS": -26.67,
+      "differenceLU": 11.96
+    },
+    "return": {
+      "voiceLUFS": -15.56,
+      "musicLUFS": -31.81,
+      "differenceLU": 16.25
+    },
+    "sign": {
+      "voiceLUFS": -15.01,
+      "musicLUFS": -26.74,
+      "differenceLU": 11.72
+    }
+  },
+  "monoFoldLUFS": -15.0,
+  "stemSumResidualPeakDBFS": -132.45,
+  "encodedSyncSamplesAt48kHz": {
+    "Pronunciada-4K.mp4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Pronunciada-GitHub.mp4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Pronunciada-LinkedIn.mp4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Pronunciada.mp4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "identicalPreMasterTracks": [
+    "Music",
+    "Recordings",
+    "Effects"
+  ],
+  "changedTake": "detail",
+  "changedCaption": 6,
+  "narratedMixVsCut27": {
+    "firstSampleAboveMinus120dBFS": 9.82173,
+    "lastSampleAboveMinus120dBFS": 13.7085,
+    "peakOutside9_80to13_76dBFS": -126.43
+  },
+  "integratedLUFS": -14.995,
+  "nominalBreakAfterWordMs": 409,
+  "newRead": {
+    "startSeconds": 9.902,
+    "stopSeconds": 13.524,
+    "dryDurationSeconds": 3.622,
+    "inTimeSeconds": [
+      9.985,
+      11.459
+    ],
+    "lastWordEndSeconds": 13.384
+  }
+}

@@ -2,22 +2,28 @@
 
 Moglearn’s production files live on the independent [media/films](https://github.com/moglearn/pronunciada/tree/media/films) branch. [Pronunciada’s software](https://github.com/moglearn/pronunciada/tree/main) lives on main.
 
-## Launch film · Cut 18
+## Final launch film · Cut 28
 
-[![Watch the launch film](cut-18/Premiere/Pronunciada-cover-brand.png)](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-18/Premiere/Pronunciada.mp4)
+[![Watch One Missing L](cut-28/Premiere/Pronunciada-cover.png)](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada.mp4)
+
+[Watch in HD](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada.mp4) · [4K master](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada-4K.mp4) · [LinkedIn 4:5](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada-LinkedIn.mp4) · [GitHub version](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada-GitHub.mp4) · [English captions](cut-28/Premiere/Pronunciada.srt)
+
+**One Missing L** opens with a listening test. Charon narrates the 66-second film, which runs at 60 fps.
+
+[Editing timeline](cut-28/Edit/) · [Source](cut-28/Film/) · [Premiere files](cut-28/Premiere/) · [Credits and benchmark sources](cut-28/Premiere/Notes.md)
+
+## Previous launch film · Cut 18
 
 [1080p master](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-18/Premiere/Pronunciada.mp4) · [LinkedIn 4:5](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-18/Premiere/Pronunciada-LinkedIn.mp4) · [GitHub version](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-18/Premiere/Pronunciada-GitHub.mp4) · [Captions](cut-18/Premiere/Pronunciada.srt)
 
 [Editable project](cut-18/Film/) · [Publication copy and covers](cut-18/Premiere/) · [Credits and benchmark sources](cut-18/Film/Notes.md)
-
-The approved launch film runs 60 seconds at 60 fps. The source includes all picture assets, the score, effects, voice stems and the original stereo mix. See the credits before reposting.
 
 ## Get a local copy
 
 ```sh
 git clone --branch media/films --single-branch --depth 1 https://github.com/moglearn/pronunciada.git pronunciada-films
 cd pronunciada-films
-(cd cut-18 && sha256sum -c SHA256SUMS)
+(cd cut-28 && sha256sum -c SHA256SUMS)
 ```
 
 ## Pipecat walkthrough · 40 seconds

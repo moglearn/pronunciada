@@ -1,0 +1,143 @@
+{
+  "engine": "Google Gemini 3.8 Flash TTS",
+  "text": "Float.",
+  "voice": "Achird",
+  "scorer": "pronunciada 1.3.1",
+  "output": {
+    "lang": "en",
+    "text": "float",
+    "prob": 0.9924268712916724,
+    "strictness": 0.5,
+    "words": [
+      {
+        "text": "float",
+        "prob": 0.9924268712916724,
+        "start": 0.27,
+        "end": 0.63,
+        "phones": [
+          {
+            "ipa": "f",
+            "prob": 0.9855186224215173,
+            "start": 0.27,
+            "end": 0.29,
+            "features": {
+              "llr_sub": -0.015961636047911676,
+              "llr_del": 5.972712901018768,
+              "z_llr_sub": 0.29990691064954844,
+              "n_frames": 1.0,
+              "peak_post": 0.9929432272911072,
+              "p_lenient": 0.9996736042582051,
+              "p_strict": 0.9986072182655333
+            },
+            "length_expected": null,
+            "length_prob": null,
+            "score": 0.9995559657165198
+          },
+          {
+            "ipa": "l",
+            "prob": 0.9724381470251848,
+            "start": 0.35,
+            "end": 0.39,
+            "features": {
+              "llr_sub": -0.6070878447260832,
+              "llr_del": 5.735786839368695,
+              "z_llr_sub": 0.6429486536723938,
+              "n_frames": 2.0,
+              "peak_post": 0.9761517643928528,
+              "p_lenient": 0.9997773017360185,
+              "p_strict": 0.992038905620575
+            },
+            "length_expected": null,
+            "length_prob": null,
+            "score": 0.9964280952799267
+          },
+          {
+            "ipa": "oʊ",
+            "prob": 0.975088119555633,
+            "start": 0.43,
+            "end": 0.51,
+            "features": {
+              "llr_sub": -0.11509544496867483,
+              "llr_del": 10.495382779706892,
+              "z_llr_sub": 0.563705284969526,
+              "n_frames": 4.0,
+              "peak_post": 0.9818645715713501,
+              "p_lenient": 0.9996699917445867,
+              "p_strict": 0.9958333373069763
+            },
+            "length_expected": null,
+            "length_prob": null,
+            "score": 0.9959847331172655
+          },
+          {
+            "ipa": "t",
+            "prob": 0.9754988808586853,
+            "start": 0.59,
+            "end": 0.63,
+            "features": {
+              "llr_sub": -0.021343941245443282,
+              "llr_del": 4.903711496803865,
+              "z_llr_sub": 0.5091629002007615,
+              "n_frames": 2.0,
+              "peak_post": 0.9709830284118652,
+              "p_lenient": 0.9994929318948963,
+              "p_strict": 0.9846491217613219
+            },
+            "length_expected": null,
+            "length_prob": null,
+            "score": 0.996975850645857
+          }
+        ],
+        "syllables": [
+          {
+            "text": "",
+            "start": 0.27,
+            "end": 0.63,
+            "tone_expected": null,
+            "tone_heard": null,
+            "tone_prob": null,
+            "stress_expected": 1,
+            "stress_prob": null,
+            "prob": null
+          }
+        ],
+        "sounds_prob": 0.9924644609198101,
+        "stress_prob": null,
+        "tone_prob": null,
+        "present_prob": 0.9999621249630412,
+        "omitted": false,
+        "length_prob": null,
+        "contrast_prob": null,
+        "score": 0.9985585285240788
+      }
+    ],
+    "fluency": 0.9943073569489844,
+    "completeness": 1.0,
+    "warnings": [],
+    "scores": {
+      "accuracy": 0.9762690853120066,
+      "fluency": 0.9943073569489844,
+      "prosodic": 0.9523345399520672,
+      "total": 0.912875200495533
+    },
+    "audio": {
+      "schema_version": 1,
+      "duration_s": 0.845,
+      "clipped_share": 0.0,
+      "peak_dbfs": -2.4253,
+      "noise_db": -68.7116,
+      "speech_db": -30.4003,
+      "snr_db": 55.8647,
+      "snr_all_frames_db": 55.8647,
+      "speech_s": 0.5,
+      "speech_share": 0.5952,
+      "lead_sil_s": 0.2,
+      "trail_sil_s": 0.145,
+      "expected_s": 0.192,
+      "speech_ratio": 2.6042,
+      "issues": [],
+      "retry_recommended": false
+    },
+    "nativeness": 0.49018424534868055
+  }
+}

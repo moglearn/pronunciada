@@ -1,0 +1,15 @@
+Cue,Start seconds,End seconds,Length seconds,Line,Source take
+1,0.101,1.639,1.538,Listen to the last word.,assets/voice/Charon/listen.flac
+2,6.774,9.309,2.535,"If you heard an L, your brain filled it in.",assets/voice/Charon/missing.flac
+3,9.902,13.524,3.622,"When you say a word, Pronunciada scores each sound.",assets/voice/Charon/detail.flac
+4,18.435,23.214,4.779,You can practice in ten languages without sending a single recording to the cloud.,assets/voice/Charon/compact.flac
+5,23.934,28.583,4.649,"On this iPhone, we scored a minute of speech in about a second and a half.",assets/voice/Charon/speed.flac
+6,29.052,31.560,2.508,So how accurate is Pronunciada?,assets/voice/Charon/ask.flac
+7,31.803,35.696,3.893,We tested it against Microsoft Azure and four other systems.,assets/voice/Charon/azure.flac
+8,36.360,40.498,4.138,"For each comparison, we gave both systems exactly the same recordings.",assets/voice/Charon/pairs.flac
+9,41.255,43.339,2.084,"And every time there was a clear winner,",assets/voice/Charon/question.flac
+10,43.937,45.309,1.372,it was Pronunciada.,assets/voice/Charon/reveal.flac
+11,45.982,48.926,2.944,"It’s open source, so you can try it yourself.",assets/voice/Charon/open.flac
+12,49.350,56.255,6.905,"In under a month, we’ve had over 11,000 downloads, and it’s already live in three language apps.",assets/voice/Charon/downloads.flac
+13,56.901,58.401,1.500,Now listen for that L.,assets/voice/Charon/return.flac
+14,61.250,63.696,2.446,Pronunciada. By Moglearn.,assets/voice/Charon/sign.flac

@@ -1,0 +1,34 @@
+# Pronunciada · One Missing L
+
+## Credits
+
+Moglearn · 66 seconds · Cut 28
+
+The adult English learner recording comes from [speechocean762](https://openslr.org/101/), Zhang et al. (2021). The replay is taken from the same recording. The Spanish, Japanese and Korean excerpts come from [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Conneau et al. (2022). All four excerpts came via [Pronunciada’s published samples](https://pronunciada.dev/samples/). They are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and were trimmed, resampled, equalized, noise-reduced, levelled and mixed for this film.
+
+Google Gemini 3.8 Flash TTS generated Charon’s narration and Achird’s separate reference word, “float.” The original learner speaks at the start. The corrected example at the end uses a different voice.
+
+The new score uses electric piano, picked strings, bass, brushed percussion and synthesized sound effects. The three closing notes are D, A and E. The mark belongs to Pronunciada. The mountain wallpaper was generated for the film. The typefaces are Geist, Geist Mono and a subset of Noto Sans CJK JP. The source package includes both font licenses.
+
+The comparison uses the [Microsoft Azure symbol](https://commons.wikimedia.org/wiki/File:Microsoft_Azure.svg) and the marks of [Chivox](https://www.chivox.com/en/brand-mark-transparent.png), [TonePerfect](https://toneperfect.app/press/toneperfect-icon-512.png), [Lingolix](https://lingolix.com/icons/logo.svg) and [OpenPronounce](https://github.com/OpenPronounce). Their names and marks belong to their respective owners. Their inclusion implies no endorsement.
+
+## What the film measures
+
+**The missing L.** The original annotations identify the missing sound. Pronunciada 1.3.1 scored “float” at 0.0947 in the learner sentence and 0.9924 in the separate reference recording. The numbers under words are estimated probabilities of acceptable pronunciation. The opening replay comes from the final word of the same sentence.
+
+**One model.** The [52 MB figure](https://github.com/moglearn/pronunciada#size-and-speed) covers the quantized speech model shared by ten scoring languages. The supporting files bring the installation to about 93 MB. Scoring can run offline once the model and supporting files are installed.
+
+**Speed.** The [iPhone 17 Pro Max test](https://github.com/moglearn/pronunciada/blob/main/docs/CPP_PHONE_MEASUREMENT.md) used four CPU threads and the first 200 speechocean762 test sentences. The film converts the 39× throughput of the first run into time per minute of audio. Dividing 60 by 39 gives approximately 1.54 seconds. The spoken figure describes that average rate across the test sentences. The second run measured 35×. The [Apple M3 Pro test](https://github.com/moglearn/pronunciada/blob/main/results/learner_benchmark.md) used six threads and measured 65×.
+
+**Accuracy.** The [benchmark](https://pronunciada.dev/benchmarks/) compares paired metrics on learner speech across six languages. A metric can cover a specific dataset, scoring unit and opponent. Multiple comparisons can use the same recordings. The chart groups the full and distilled versions of OpenPronounce under one name. See the [method](https://pronunciada.dev/benchmarks/method/) and [all 163 comparisons](Metrics.csv). A clear winner means a difference at p < 0.05 under the project’s reporting convention.
+
+| Comparison | Pronunciada wins | Inconclusive | Opponent wins |
+| --- | ---: | ---: | ---: |
+| Microsoft Azure | 22 | 7 | 0 |
+| OpenPronounce | 56 | 29 | 0 |
+| Chivox | 17 | 1 | 0 |
+| TonePerfect | 14 | 5 | 0 |
+| Lingolix | 10 | 2 | 0 |
+| **Total** | **119** | **44** | **0** |
+
+**Adoption.** The [PyPI Stats](https://pypistats.org/api/packages/pronunciada/overall) snapshot totals 11,377 downloads over the 26 days from November 17 through December 12, 2026. The count includes mirrors and automated retrievals. A person can account for multiple downloads. Moglearn supplied the list of apps using the software — Moglearn, Nihongo Go Academy and Phonimo.

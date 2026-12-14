@@ -1,0 +1,15 @@
+{
+  "comparedWith": "Cut 27",
+  "encodedVideoStreamsIdentical": true,
+  "sha256": {
+    "Pronunciada-4K.mp4": "23d45d6d6d4ddc1b9d663d2132604544596d1e81edb46cdb1bbc36e050c7b63a",
+    "Pronunciada-GitHub.mp4": "d1f15772ba37afa36ba151411326fd138b7aeff3828eea180551238196093d5d",
+    "Pronunciada-LinkedIn.mp4": "182d085fb44ea1ead2bbd04fc643fa21b9d69ce3ad136670c3b4f43318182b9d",
+    "Pronunciada-Music.mp4": "fe46f90f7f9c11f9bf3007aa1cdb231784f6e2ff17a3724cc3ba56c6ba0519a8",
+    "Pronunciada.mp4": "fe46f90f7f9c11f9bf3007aa1cdb231784f6e2ff17a3724cc3ba56c6ba0519a8"
+  },
+  "frameCount": 3960,
+  "chapters": 20,
+  "unchangedCoversAndLoop": true,
+  "unchangedMetricTable": true
+}
