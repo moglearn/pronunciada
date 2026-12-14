@@ -7,35 +7,35 @@
     {
       "event": "BotStartedSpeakingFrame",
       "inputs": 0,
-      "t": 0.000151
+      "t": 0.000205
     },
     {
       "event": "input",
-      "t": 2.740786
+      "t": 2.740727
     },
     {
       "event": "VADUserStartedSpeakingFrame",
       "inputs": 44,
-      "t": 3.603541
+      "t": 3.602967
     },
     {
       "event": "InterruptionFrame",
-      "t": 3.603942
+      "t": 3.603612
     },
     {
       "event": "BotStoppedSpeakingFrame",
       "inputs": 44,
-      "t": 3.604068
+      "t": 3.603742
     },
     {
       "event": "VADUserStoppedSpeakingFrame",
       "inputs": 149,
-      "t": 5.703501
+      "t": 5.703094
     },
     {
       "event": "on_pronunciation_result",
       "sentence": 0.755,
-      "t": 7.35659
+      "t": 5.890332
     },
     {
       "event": "PronunciationResultFrame",
@@ -43,21 +43,21 @@
       "word_score": 0.105,
       "phone": "l",
       "phone_score": 0.25,
-      "t": 7.356698
+      "t": 5.890442
     },
     {
       "event": "reply",
-      "t": 7.357943
+      "t": 7.492617
     },
     {
       "event": "BotStartedSpeakingFrame",
       "inputs": 172,
-      "t": 7.358065
+      "t": 7.492818
     },
     {
       "event": "BotStoppedSpeakingFrame",
       "inputs": 172,
-      "t": 10.038576
+      "t": 10.173439
     }
   ],
   "reference": "It was a beautiful day for a float",
@@ -757,20 +757,20 @@
     "fluency": 0.8559030464475711,
     "completeness": 1.0,
     "timing_ms": {
-      "g2p": 0.718,
-      "load": 0.167,
-      "audio_check": 0.706,
-      "fbank": 10.979,
-      "model": 166.768,
-      "adapter": 0.625,
-      "align": 10.544,
-      "features": 4.546,
-      "delivery": 23.743,
-      "calibrate": 46.448,
-      "sentence_head": 3.679,
-      "prosody": 4.103,
-      "assemble": 1.215,
-      "total": 275.823
+      "g2p": 0.779,
+      "load": 0.254,
+      "audio_check": 0.874,
+      "fbank": 6.5,
+      "model": 89.682,
+      "adapter": 0.374,
+      "align": 8.912,
+      "features": 35.027,
+      "delivery": 17.617,
+      "calibrate": 16.194,
+      "sentence_head": 3.703,
+      "prosody": 3.755,
+      "assemble": 0.839,
+      "total": 186.851
     },
     "warnings": [],
     "scores": {

@@ -1,4 +1,4 @@
-"""Render the 32-second picture. Use mix.py and finish.sh for audio and mux."""
+"""Render the 40-second picture. Use mix.py and finish.sh for audio and mux."""
 from film import *
 import subprocess
 from pathlib import Path

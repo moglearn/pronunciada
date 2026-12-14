@@ -1,17 +1,18 @@
 # Pronunciada for Pipecat
 
-[![Watch the 32-second terminal walkthrough](Pronunciada-Pipecat.png)](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/pipecat/Pronunciada-Pipecat.mp4)
+[![Watch the 40-second terminal walkthrough](Pronunciada-Pipecat.png)](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/pipecat/Pronunciada-Pipecat.mp4)
 
-**[Watch the 32-second walkthrough](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/pipecat/Pronunciada-Pipecat.mp4)** · [Captions](Pronunciada-Pipecat.srt) · [Terminal example](tutor.py) · [Pipecat pipeline](demo.py) · [Integration](https://github.com/moglearn/pronunciada/tree/main/integrations/pipecat-pronunciada)
+**[Watch the 40-second walkthrough](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/pipecat/Pronunciada-Pipecat.mp4)** · [Captions](Pronunciada-Pipecat.srt) · [Terminal example](tutor.py) · [Pipecat pipeline](tutor.py#L48-L57) · [Recorded result](capture/run.json) · [Integration](https://github.com/moglearn/pronunciada/tree/main/integrations/pipecat-pronunciada)
 
-A learner interrupts a voice tutor and leaves out the L in “float.” Pipecat stops the prompt, Pronunciada scores the turn locally, and the tutor suggests keeping the L as in “fly.” Listen to the two versions of “float” back to back.
+A voice tutor asks a learner to repeat a sentence. The learner cuts in and leaves out the L in “float.” Pipecat stops the prompt and Pronunciada scores the learner's speech locally. The tutor uses the weakest sound to choose a practice tip.
 
-| Time | In the terminal |
+| Time | What to look for |
 | --- | --- |
-| 0:04 | Run `python tutor.py` and enter the practice sentence. |
-| 0:14 | The learner cuts in. The tutor stops mid-sentence. |
-| 0:18 | The tutor gives a tip based on the weakest sound in the lowest-scoring word. |
-| 0:21 | Type `y` to replay “float” and see the score for each sound. |
+| 0:03 | Add `scorer` after voice activity detection (VAD) and before the tutor. |
+| 0:10 | Run `python tutor.py` and enter the sentence the learner should say. |
+| 0:20 | The learner interrupts. The tutor stops mid-sentence. |
+| 0:22 | The app flags the L in “float” and the tutor suggests keeping it as in “fly.” |
+| 0:27 | Type `y` to hear both attempts and compare the four sound scores. |
 
 ## Try it
 
@@ -32,13 +33,36 @@ At `Sentence`, press Enter to use the example or type `It was a beautiful day fo
 
 This demo uses one recorded learner and a matching sentence. Both tutor lines are prerecorded synthetic speech. No microphone or API key is required. The first run downloads model files. On a machine without speakers, run `python tutor.py --silent`.
 
-## What happens during the turn
+## Where Pronunciada fits
 
-Silero detects the learner's voice in the incoming audio. The example bot broadcasts an `InterruptionFrame` and Pipecat cancels the rest of the prompt. With `end_on_vad=True`, `PronunciadaProcessor` finishes scoring when the learner stops speaking. The bot reads the `PronunciationResultFrame` and plays the tip for the L in “float.”
+The editor shows [the setup in tutor.py](tutor.py#L48-L57). The processor compares one turn against the sentence you enter. In this example, the VAD marks when to stop listening. The one-second pre-roll keeps audio from just before speech detection.
 
-In the [recorded result](capture/run.json), “float” scored 0.11 and /l/ scored 0.25, the lowest of its four sounds. The gap in `f_oat` illustrates the omission marked by the human annotators of the recording. The numbers come from Pronunciada. Scoring the whole file in the standalone example can give slightly different numbers because this demo scores the turn detected by Silero at 16 kHz.
+```python
+from pipecat.pipeline.pipeline import Pipeline
+from pipecat_pronunciada import PronunciadaProcessor
 
-Run `python demo.py` for the event log and all word scores. Both programs save `build/run.json` and three WAV files. They verify that the tutor stopped early, the learner audio passed through unchanged and the callback and downstream processor received the same single result. The interactive program also saves `build/terminal.json`.
+def build_pipeline(vad, tutor, speaker, sentence):
+    scorer = PronunciadaProcessor(
+        end_on_vad=True, pre_roll_secs=1.0
+    )
+    scorer.set_reference(sentence)
+    pipeline = Pipeline([vad, scorer, tutor, speaker])
+    return pipeline, scorer
+```
+
+[The tutor](tutor.py#L134-L161) broadcasts an `InterruptionFrame` when Silero detects the learner's voice. Pipecat cancels the rest of the prompt. When the learner stops, `PronunciadaProcessor` emits one `PronunciationResultFrame`. The tutor reads `frame.result.words` and then the `phones` of the lowest-scoring word.
+
+### What the numbers mean
+
+The score estimates the probability that a human rater would accept a pronunciation, on a scale from 0 to 1. In this [recorded turn](capture/run.json), **“float” scored 0.11**. Its sounds scored 0.83 for /f/, **0.25 for /l/**, 0.35 for /oʊ/ and 0.56 for /t/. The word and sound scores are separate estimates.
+
+The app suggests a possible missing L when “float” is the lowest-scoring word and /l/ is its weakest sound with a score below 0.5. The learner recording's human annotations confirm the missing L, shown as `f_oat`. The wording, “Needs practice” label and spoken tip come from the example app. Pronunciada supplies the scores.
+
+### Reproduce the result
+
+While the lesson plays, `pronunciada.timings` finds the tutor's “float” for replay. The learner's clip uses the word timing from the score. The interactive app leaves 1.6 seconds for reading the result before the tutor speaks.
+
+Run `python demo.py` for a plain event log without the replay or reading pause. Both scripts save `build/run.json` and three WAV files. They check that the tutor stopped early, the audio passed through unchanged and the callback and downstream frame delivered the same result. The interactive app also saves `build/terminal.json`. The standalone file example can give slightly different scores because the pipeline uses audio bounded by VAD.
 
 To run the original integration tests from here, use the same environment.
 

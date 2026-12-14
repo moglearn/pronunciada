@@ -1,80 +1,98 @@
 [
   {
-    "t": 1e-05,
+    "t": 0.0,
     "key": "prompt",
     "label": "Tutor",
     "text": "Repeat after me."
   },
   {
-    "t": 1.18139,
+    "t": 1.18039,
     "key": "reference",
     "label": "",
     "text": "It was a beautiful day for a float."
   },
   {
-    "t": 3.32163,
+    "t": 3.32024,
     "key": "trailing",
     "label": "",
     "text": "Whenever you"
   },
   {
-    "t": 3.60394,
+    "t": 3.60361,
     "key": "cut",
     "label": "",
     "text": "—  [interrupted]"
   },
   {
-    "t": 3.60398,
+    "t": 3.60365,
     "key": "learner",
     "label": "Learner",
-    "text": "▂▁▄▆▆▇▆▃▅█▆▄▅▄███▆▃▂▄▇▇▂▃▄▄▂▂▂▆▂"
+    "text": "▁▃▆▇▇▄▆█▄▅▆██▅▂▅▇▃▄▄▂▂▅▄   learner.wav"
   },
   {
-    "t": 5.70357,
+    "t": 5.70318,
     "key": "waiting",
-    "label": "",
+    "label": "Pronunciada",
     "text": "Scoring…"
   },
   {
-    "t": 7.35798,
+    "t": 5.89051,
+    "key": "finding",
+    "label": "Pronunciada",
+    "text": "Possible missing L in “float”"
+  },
+  {
+    "t": 7.49262,
     "key": "feedback",
     "label": "Tutor",
     "text": "Try “float” again."
   },
   {
-    "t": 8.46318,
+    "t": 8.59858,
     "key": "tip",
     "label": "",
     "text": "Keep the L, like in “fly.”"
   },
   {
-    "t": 11.21636,
+    "t": 11.76114,
     "key": "focus",
-    "label": "Word",
-    "text": "float   0.11"
+    "label": "Word score",
+    "text": "0.11 / 1.00   Needs practice"
   },
   {
-    "t": 11.87049,
+    "t": 12.84382,
     "key": "compareTutor",
     "label": "Tutor",
-    "text": "float   ▃▄▄▃▄███▇▆▅▅▄▂▂▁▇▇▃▁▁▁"
+    "text": "float   ▃▃▄▃▄▂▆██▇▆▅▅▄▂▁▂▇▆▂▁▁",
+    "track": "prompt-out",
+    "start": 2.495,
+    "end": 2.9789
   },
   {
-    "t": 13.18398,
+    "t": 14.2674,
     "key": "compareLearner",
     "label": "Learner",
-    "text": "f_oat   ▃▃▄▅▆▅▆▅▃▃▃▃▃▂▂▂▄█▇▄▂▂"
+    "text": "f_oat   ▃▃▃▅▃▆▅▅▄▃▃▃▃▂▂▂▃██▄▂▂",
+    "track": "learner-in",
+    "start": 2.046,
+    "end": 2.571
   },
   {
-    "t": 13.84491,
+    "t": 15.0586,
     "key": "Sound",
     "label": "Sound",
     "text": "/f/     /l/     /oʊ/    /t/"
   },
   {
-    "t": 13.84503,
+    "t": 15.05864,
     "key": "Score",
     "label": "Score",
     "text": "0.83    0.25    0.35    0.56"
+  },
+  {
+    "t": 15.05866,
+    "key": "minimum",
+    "label": "",
+    "text": "        lowest"
   }
 ]

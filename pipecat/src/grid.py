@@ -8,5 +8,5 @@ def make(ts,name,n=3,w=508):
         img=Image.fromarray(frame(t)).convert('RGB')
         grid.paste(img.resize((w,h),Image.Resampling.LANCZOS),(i%n*(w+2),i//n*(h+2)))
     grid.save('build/'+name+'.jpg',quality=92)
-make([1.82,4.87,9.5,12.4,14.83,16.29,20.71,23.85,25.75,27.35,29.85,31.94], 'overview', n=3, w=468)
-make([9.5,20.8,25.2], 'terminal', n=1, w=960)
+make([1.92,4.73,7.72,9.99,11.83,14.45,18.63,20.60,22.57,24.41,26.84,27.69,29.47,30.98,35.25,39.55],'overview',n=4,w=426)
+make([7.80,27.69,35.2,39.6],'terminal',n=1,w=900)

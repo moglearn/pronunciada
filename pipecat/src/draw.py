@@ -72,7 +72,14 @@ def shaped(txt,sz,ft,ls):
     g=fo.textToGlyphs(txt)
     adv=fo.getWidths(g)
     pos=np.r_[0,np.cumsum(adv)]+np.arange(len(adv)+1)*ls*sz
-    blob=sk.TextBlob.MakeFromPosText(txt,[(x,0) for x in pos[:-1]],fo)
+    if ft==460 and 295 in g:
+        # The included Geist Mono has a curved l (ss03) that differs
+        # visibly from 1, even at phone size. The advance stays the same.
+        run=sk.TextBlobBuilder()
+        run.allocRunPosH(fo,[430 if glyph==295 else glyph for glyph in g],pos[:-1],0)
+        blob=run.make()
+    else:
+        blob=sk.TextBlob.MakeFromPosText(txt,[(x,0) for x in pos[:-1]],fo)
     return blob,pos[-1]-ls*sz,pos
 def typ(txt,size,ft=420,ls=None):
     if ls==None:ls=.045 if ft in [460,530] else (-.055 if size>=90 else -.027)

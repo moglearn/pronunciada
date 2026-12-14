@@ -20,16 +20,20 @@ def enter_key(t):
     flick((t+.049)/BEAT,-22,.06,.75)
     flick((t+.096)/BEAT,-27,.11,1.15)
 
-groove(6,3,-2.1)
-drums(6,12,-7.55)
+groove(6,6,-2.7)
+drums(6,23,-8.4)
 whoosh(6.00,.36,-31)
-click(3.92/BEAT,-4.6)
+click(select_at/BEAT,-5.5)
+keyline(add_scorer,insert)
+glass((add_scorer[-1]+.115)/BEAT,76,-26,-.06)
+glass((add_scorer[-1]+.229)/BEAT,81,-30,.10)
+click(terminal_click/BEAT,-4.95)
 keyline(typing,command)
 enter_key(launch)
 keyline(entry,take['reference'])
 enter_key(enter)
-comp(17.87,[53,57,60,64],.70,-23)
-pluck(17.9,38,.67,-18)
+comp(28.91,[53,57,60,64],.70,-23)
+pluck(28.95,38,.66,-17)
 keystroke(accept,1.7,.96)
 enter_key(when('focus')-.025)
 # The first note comes after the last audible speech in the recorded exchange.
@@ -43,6 +47,8 @@ comp(b+2.67,A,1.4,-23)
 pluck(b+2.73,33,1.12,-17)
 hit(b+3.43,42,-23,.24,1,.14,1000)
 flick(b+4.14,-25,.15,.83)
+comp(b+5,[53,57,60,64],1.75,-29,.14)
+pluck(b+5,38,1.55,-21)
 tape(close/BEAT-1,.48,2300,-29,.25,True)
 
 def lay_voice(clip,t,dbfs,pan=0):
@@ -59,11 +65,16 @@ lay_voice(word_spoken,when('compareTutor'),-16.8,-.10)
 lay_voice(word_attempt,when('compareLearner'),-16.4,.1)
 music=keys+bed*.87+beat*.83+reverb(keys,.79)*.19
 tm=clock(LENGTH)
-faders=np.interp(tm,[intro_end,intro_end+.025,start-.21,start-.05,review-.06,review+.02,when('focus')+.42,
+faders=np.interp(tm,[intro_end,intro_end+.025,start-.21,start-.05,review+.005,review+.042,when('focus')+.42,
                     when('compareTutor')-.045,when('Score'),when('Score')+.02,close-.15,close],
                     [0,1,1,0,0,1,1,0,0,1,1,0])
 back=(music+efx)*faders[:,None]
-out=hp(back+vo,27)
+# One quiet felt tap on the result, in the silence between the two voices.
+result_tap=track()
+t=clock(.25)
+tone=osc(t*587.33)*np.exp(-18*t)+.42*osc(t*881)*np.exp(-14*t)
+put(result_tap,when('finding'),tone*env(t,.005,.035),-27)
+out=hp(back+result_tap+vo,27)
 meter=pyln.Meter(S)
 begin=round(intro_end*S)
 finish=round(close*S)

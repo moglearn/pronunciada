@@ -28,7 +28,21 @@ for t,d in [(start+.02,3.45),(start+speech+.8,1.73),(start+respond+.01,2.55),(wh
     r=np.corrcoef(dec[j:j+n],s)[0,1]
     print('Voice',round(t,3),'lag',lag,'correlation',round(r,5))
     assert r>.992 and abs(lag)<2
-frames=[1.82,3.92,5.68,8.23,9.61,12.53,14.84,16.94,19.55,21.29,22.37,23.83,26.84,29.29,31.95]
+# Confirm every section of the on-screen narrative occurs in the right order.
+t=[when(k) for k in ('prompt','reference','trailing','cut','waiting','finding','feedback','tip',
+                     'focus','compareTutor','compareLearner','Score')]
+assert all(b>a for a,b in zip(t,t[1:]))
+assert 0<result-end<.5 and 1.55 < respond-result < 1.68
+assert when('tip')+1.5<review<accept<when('focus')
+assert take['played_seconds'] < take['prompt_seconds']
+assert abs(cut-take['played_seconds']) < .03
+assert last['text']=='float' and 'L in “float”' in line_text('finding')
+assert line_text('focus').endswith('Needs practice')
+assert all(' '.join(str(q).split()) in Path('tutor.py').read_text() for q in code)
+assert code[-1] == 'pipeline = Pipeline([vad, scorer, tutor, speaker])'
+assert code[4] == 'scorer.set_reference(sentence)'
+print('Verified source, timing, word and phoneme labels')
+frames=[1.82,4.28,6.62,8.23,11.84,14.84,18.31,20.71,22.75,24.35,27.63,29.43,30.88,34.42,39.94]
 select='+'.join(f'eq(n\\,{round(FPS*t)})' for t in frames)
 sp.run(['ffmpeg','-v','error','-xerror','-y','-threads','2','-i',p,'-filter_threads','1','-vf',f'select={select},scale=430:242,tile=3x5:padding=2:color=gray','-frames:v','1','-q:v','2','build/proof.jpg'],check=True)
 print('All checks passed.')

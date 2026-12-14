@@ -95,9 +95,9 @@ def traffic(c,x,y,d=1):
 # A single terminal, with the wallpaper and pointer from the approved launch edit.
 X,Y,WW,HH=148,92,1624,896
 LEFT=X+73
-F=50
+F=49
 STEP=F*.6000
-BODY=LEFT+11*STEP
+BODY=LEFT+14*STEP
 SURF=0xfbfaf7
 SILVER=0x6c7076
 @lru_cache(1)
@@ -106,24 +106,24 @@ def desktop():
     c=canvas(a)
     wall(c)
     return sk.Image.fromarray(a,colorType=sk.ColorType.kRGBA_8888_ColorType,alphaType=sk.AlphaType.kPremul_AlphaType,copy=True)
-@lru_cache(1)
-def pane():
+@lru_cache(2)
+def pane(editing):
     pic=sk.PictureRecorder()
     c=pic.beginRecording(sk.Rect.MakeWH(W,H))
     window(c,X,Y,WW,HH,27,SURF)
     rect(c,X,Y,WW,78,0xecebe8)
     line(c,X,Y+78,X+WW,Y+78,0xd3d2cf,1,1.5)
     traffic(c,X+43,Y+39,1.8)
-    text(c,'pipecat',960,Y+37,35,0x585856,1,500,-.025)
+    text(c,'tutor.py' if editing else 'pipecat',960,Y+37,35,0x585856,1,500,-.025)
     c.restore()
     return pic.finishRecordingAsPicture()
 
-@lru_cache(1)
-def static_window():
+@lru_cache(2)
+def static_window(editing):
     a=fill()
     c=canvas(a)
     drawim(c,desktop())
-    c.drawPicture(pane())
+    c.drawPicture(pane(editing))
     return a
 def tty(c,s,x,y,col=k,a=1,size=F):
     mono(c,s,x,y,size,col,a,0,0)
@@ -149,39 +149,116 @@ def textrow(c,t,key,y,col=k):
     if label(key):tty(c,label(key),LEFT,y,SILVER)
     tty(c,line_text(key),BODY,y,col)
 
+# The editor and shell use the same window. The last edited field is a real
+# insertion between the VAD and Tutor objects in the example's build_pipeline().
+CODE_SIZE=46
+CS=CODE_SIZE*.60
+CODE_X=307
+CODE_Y=[285+81*i for i in range(8)]
+DARK_TEAL=0x007765
+FADE=0x6b6e71
+WORD=0x7054aa
+GUTTER=0x989997
+def glyphs(c,s,x,y,runs,sz=F):
+    step=sz*.60
+    for i,j,col in runs:
+        tty(c,s[i:j],x+i*step,y,col,1,sz)
+
+def editor(c,t):
+    import re
+    n=int(np.searchsorted(add_scorer,t,'right'))
+    ct=prefix+insert+suffix
+    slide=ss(t,select_at,select_at+.22)
+    xi=CODE_X+len(prefix)*CS
+    # Match the identifier where it is defined, configured, and inserted.
+    hi=ss(t,add_scorer[-1]+.05,add_scorer[-1]+.37)*ss(t,9.72,9.27)
+    focus=ss(t,5.40,5.76)*ss(t,9.8,9.54)
+    rect(c,X+4,CODE_Y[-1]-39,WW-8,81,0xeceff4,.65*focus)
+    for row,(s,y) in enumerate(zip(code[:-1]+[ct],CODE_Y)):
+        mono(c,str(first_line+1+row),256,y,37,GUTTER if row!=7 else cross(GUTTER,bl,focus),.97,1,0)
+        if s.startswith('#'):
+            tty(c,s,CODE_X,y,FADE,1,CODE_SIZE)
+            continue
+        for g0 in re.finditer(r'\w+\.\d+|\w+|[^\w\s]',s):
+            word=g0[0];offset=g0.start()
+            xx=CODE_X+CS*offset
+            if row==7 and offset>=len(prefix)+len(insert):
+                xx-=CS*len(insert)*(1-slide)
+            if row==7 and len(prefix)<=offset<len(prefix)+len(insert):
+                # Keep the existing identifiers intact during insertion.
+                count=min(len(word),max(0,n-(offset-len(prefix))))
+                if count<len(word):
+                    tty(c,word[count:],xx+CS*count,y,0x9a9faa,ss(t,select_at+.14,select_at+.26)*.67,CODE_SIZE)
+                    if count:tty(c,word[:count],xx,y,bl,1,CODE_SIZE)
+                    continue
+            col=k
+            if word in ['PronunciadaProcessor','Pipeline','set_reference']:col=bl
+            elif word in ('True','1.0'):col=WORD
+            elif word in ['(',')','[',']',',','=']:col=0x606267
+            elif word=='scorer':
+                rect(c,xx-4,y-31,CS*6+9,64,0xd5e2ff,hi,6)
+                col=bl if row==7 else cross(k,bl,hi)
+            elif word in ('pre_roll_secs','end_on_vad'):col=DARK_TEAL
+            tty(c,word,xx,y,col,1,CODE_SIZE)
+    if select_at<=t<9.55:
+        caret(c,xi+n*CS-3,CODE_Y[7],t-select_at,t<add_scorer[-1]+.44)
+    # One clickable control to open the local terminal.
+    hover=ss(t,9.62,9.84)
+    button=cross(0x565859,bl,hover)
+    rect(c,1535,103,209,56,0xd7dce6,hover*.78,11)
+    mono(c,'>_',1575,129,31,button,1,.5,-.07)
+    text(c,'Terminal',1664,129,31,button,1,500,-.025)
+    if t<6.2:
+        xx,yy=glide(t,[(3.2,1466,912),(4.08,1517,647),(4.91,1519,645),(5.76,xi-2,853),(6.15,xi-2,853)])
+        ptr(c,xx,yy,2.17,tap(t,select_at),ss(t,3.46,3.76)*ss(t,5.99,5.88),True)
+    elif t>8.88:
+        xx,yy=glide(t,[(8.94,xi+335,879),(9.18,xi+436,812),(9.90,1646,138),(10.3,1646,138)])
+        ptr(c,xx,yy,1.63,tap(t,terminal_click),ss(t,8.99,9.20))
+
 def conversation(c,t):
-    tty(c,'$',LEFT,249,bl)
-    typed(c,t,typing,command,LEFT+STEP*2,249,open_prompt,launch)
+    tty(c,'$',LEFT,242,bl)
+    typed(c,t,typing,command,LEFT+STEP*2,242,open_prompt,launch)
     if t<ask:return
-    tty(c,'Sentence',LEFT,324,SILVER)
-    typed(c,t,entry,take['reference'],BODY,324,ask,enter)
+    tty(c,'Sentence',LEFT,310,SILVER)
+    typed(c,t,entry,take['reference'],BODY,310,ask,enter)
     if t<start:return
-    textrow(c,t,'prompt',433)
-    textrow(c,t,'reference',502)
-    textrow(c,t,'trailing',571)
+    textrow(c,t,'prompt',396)
+    textrow(c,t,'reference',459)
+    textrow(c,t,'trailing',522)
     if t<when('cut'):return
     x=BODY+STEP*len(line_text('trailing'))
-    tty(c,'—',x,571)
-    tty(c,line_text('cut')[1:],x+STEP,571,bl)
-    tty(c,label('learner'),LEFT,663,bl)
-    s=line_text('learner')
-    meter(c,s,BODY,663, min(1,(4+(t-when('learner'))/.059)/len(s)),bl,32)
-    if when('waiting')<=t<when('feedback'):
-        tty(c,line_text('waiting'),BODY,754,SILVER)
-    textrow(c,t,'feedback',754)
-    textrow(c,t,'tip',823)
+    tty(c,'—',x,522)
+    tty(c,line_text('cut')[1:],x+STEP,522,bl)
+    tty(c,label('learner'),LEFT,604,bl)
+    bars,recording=line_text('learner').split()
+    portion_played=(2+(t-when('learner'))/.074)/len(bars)
+    meter(c,bars,BODY,604,min(1,portion_played),bl,31)
+    tty(c,recording,BODY+26.2*STEP,604,SILVER,ss(portion_played,.98,1.10),42)
+    if t<when('waiting'):return
+    tty(c,label('waiting'),LEFT,685,bl)
+    if t<when('finding'):
+        elapsed=t-when('waiting')
+        # The model is already warm. A brief cursor works better than
+        # flashing a loading message for less than a quarter of a second.
+        for j in range(3):
+            spot(c,BODY+(j*.53+.18)*STEP,686,4.25,bl,.7*ss(elapsed,.01+j*.028,.085+j*.028))
+        return
+    finding=line_text('finding')
+    l=finding.index(' L ')+1
+    glyphs(c,finding,BODY,685,[(0,l,k),(l,l+1,red),(l+1,len(finding),k)])
+    textrow(c,t,'feedback',766)
+    textrow(c,t,'tip',829)
     if t<review:return
     tty(c,question,LEFT,917)
     if t<accept:caret(c,LEFT+STEP*len(question),917,t-review)
     else:tty(c,'y',LEFT+STEP*len(question),917,bl)
 
 def comparison(c,t):
-    # The terminal clears after 'y'. The display now contains just this word.
-    x=BODY
-    tty(c,label('focus'),LEFT,261,SILVER)
-    tty(c,'float',x,261)
-    tty(c,values[-1],x+8*STEP,261,bl)
-    for key,y,col,clip in [('compareTutor',405,k,word_spoken),('compareLearner',521,bl,word_attempt)]:
+    # The terminal clears after 'y' and plays the isolated word from each track.
+    tty(c,label('focus'),LEFT,263,SILVER)
+    info=line_text('focus')
+    glyphs(c,info,BODY,263,[(0,4,red),(4,11,SILVER),(11,len(info),k)])
+    for key,y,col,clip in [('compareTutor',403,k,word_spoken),('compareLearner',519,bl,word_attempt)]:
         elapsed=t-when(key)
         if elapsed<0:continue
         track=line_text(key)
@@ -193,23 +270,29 @@ def comparison(c,t):
     if t<when('Sound'):return
     items=line_text('Sound').split()
     readings=line_text('Score').split()
-    tty(c,'Sound',LEFT,688,SILVER)
-    tty(c,'Score',LEFT,776,SILVER)
+    low=int(np.argmin([float(v) for v in readings]))
+    tty(c,'Sound',LEFT,672,SILVER)
+    tty(c,'Score',LEFT,758,SILVER)
+    emphasis=ss(t,when('Score')+.24,when('Score')+.51)
     for j,(ph,prob) in enumerate(zip(items,readings)):
-        cx=BODY+(1.7+j*9.12)*STEP
-        ink0=red if j==1 else k
+        cx=BODY+(1.9+j*8.9)*STEP
+        ink0=cross(k,red,emphasis) if j==low else k
         font='ipa' if 'ʊ' in ph else 460
-        text(c,ph,cx,688,F,ink0,1,font,0,.5)
-        mono(c,prob,cx,776,F,ink0,1,.5,0)
-    if t>when('Score')+.32:
-        tty(c,'$',LEFT,915,bl)
-        caret(c,LEFT+STEP*2,915,t-when('Score')-.32)
+        text(c,ph,cx,672,F,ink0,1,font,0,.5)
+        mono(c,prob,cx,758,F,ink0,1,.5,0)
+        if j==low:
+            line(c,cx-STEP*1.8*emphasis,801,cx+STEP*1.8*emphasis,801,red,emphasis,3,True)
+            mono(c,line_text('minimum').strip(),cx,850,39,red,ss(t,when('minimum')+.36,when('minimum')+.54),.5,0)
+    if t>when('Score')+1.17:
+        tty(c,'$',LEFT,911,bl)
+        caret(c,LEFT+STEP*2,911,t-when('Score')-1.17)
+
 def closing(c,b):
     p=expo(b,70.,71.1)
     logo(c,960,382,777,paper,1,p)
     punch(c,'Pronunciation scoring for Pipecat',960,598,69,b,70.91,72.03,paper,1,420,-.044)
-    mono(c,'github.com/moglearn/pronunciada',960,828,41,0x9cb7ff,ss(b,71.7,72.58),.5,-.036)
-    mono(c,'integrations/pipecat-pronunciada',960,896,38,0xcdd0d9,ss(b,72.,72.8),.5,-.036)
+    text(c,'Run the example',960,799,41,0xcdd0d9,ss(b,71.7,72.58),420,-.022)
+    mono(c,'github.com/moglearn/pronunciada/tree/media/films/pipecat',960,868,42,0x9cb7ff,ss(b,72.,72.8),.5,-.036)
 
 def frame(t):
     if t<intro_end:
@@ -220,18 +303,20 @@ def frame(t):
         a=fill(dark)
         closing(canvas(a),70+(t-close)/BEAT)
         return a
+    editing=t<open_prompt
     enterwin=expo(t,intro_end,intro_end+.33)
     if enterwin==1:
-        a=static_window().copy();c=canvas(a)
+        a=static_window(editing).copy();c=canvas(a)
     else:
         a=fill()
         c=canvas(a);drawim(c,desktop())
         trans(c,960,540+152*(1-enterwin),.87+.13*enterwin,960,540)
-        c.drawPicture(pane())
-        c.restore()
-    if t<when('focus'):conversation(c,t)
+        c.drawPicture(pane(editing))
+    if editing:editor(c,t)
+    elif t<when('focus'):conversation(c,t)
     else:comparison(c,t)
-    if t<4.53:
-        xx,yy=glide(t,[(3.21,1021,786),(3.86,358,270),(3.95,358,270),(4.51,581,546)])
-        ptr(c,xx,yy,1.44,tap(t,3.92),ss(t,4.50,4.12))
+    if open_prompt <= t < open_prompt+.3:
+        v=ss(t,open_prompt,open_prompt+.28)
+        ptr(c,1646-20*v,138+97*v,1.63,tap(t,terminal_click),1-v)
+    if enterwin<1:c.restore()
     return a
