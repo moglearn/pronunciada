@@ -1,4 +1,4 @@
-"""Render the 42-second picture. Use mix.py and finish.sh for audio and mux."""
+"""Render the 32-second picture. Use mix.py and finish.sh for audio and mux."""
 from film import *
 import subprocess
 from pathlib import Path
@@ -12,8 +12,8 @@ def render():
         sec=j/FPS
         b=sec/BEAT
         a=frame(sec)
-        if 48.65<b<50.4 or 12.15<b<13.02:
-            # Symmetric motion blur on travelling type only.
+        if intro_end+.013 < sec < intro_end+.35:
+            # Symmetric motion blur on the terminal opening.
             for i,delta in enumerate([-.28,.28],2):
                 cv2.addWeighted(a,1-1/i,frame(sec+delta/FPS),1/i,0,a)
         enc.stdin.write(memoryview(a))

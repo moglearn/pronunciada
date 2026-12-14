@@ -2,40 +2,40 @@
   "events": [
     {
       "event": "prompt",
-      "t": 2e-06
+      "t": 3e-06
     },
     {
       "event": "BotStartedSpeakingFrame",
       "inputs": 0,
-      "t": 9.4e-05
+      "t": 0.000151
     },
     {
       "event": "input",
-      "t": 2.74075
+      "t": 2.740786
     },
     {
       "event": "VADUserStartedSpeakingFrame",
       "inputs": 44,
-      "t": 3.602612
+      "t": 3.603541
     },
     {
       "event": "InterruptionFrame",
-      "t": 3.603318
+      "t": 3.603942
     },
     {
       "event": "BotStoppedSpeakingFrame",
       "inputs": 44,
-      "t": 3.603511
+      "t": 3.604068
     },
     {
       "event": "VADUserStoppedSpeakingFrame",
       "inputs": 149,
-      "t": 5.704326
+      "t": 5.703501
     },
     {
       "event": "on_pronunciation_result",
       "sentence": 0.755,
-      "t": 7.440807
+      "t": 7.35659
     },
     {
       "event": "PronunciationResultFrame",
@@ -43,21 +43,21 @@
       "word_score": 0.105,
       "phone": "l",
       "phone_score": 0.25,
-      "t": 7.440937
+      "t": 7.356698
     },
     {
       "event": "reply",
-      "t": 7.442974
+      "t": 7.357943
     },
     {
       "event": "BotStartedSpeakingFrame",
       "inputs": 172,
-      "t": 7.443047
+      "t": 7.358065
     },
     {
       "event": "BotStoppedSpeakingFrame",
       "inputs": 172,
-      "t": 10.133084
+      "t": 10.038576
     }
   ],
   "reference": "It was a beautiful day for a float",
@@ -757,20 +757,20 @@
     "fluency": 0.8559030464475711,
     "completeness": 1.0,
     "timing_ms": {
-      "g2p": 1.456,
-      "load": 0.126,
-      "audio_check": 1.211,
-      "fbank": 11.357,
-      "model": 188.139,
-      "adapter": 0.87,
-      "align": 9.605,
-      "features": 4.344,
-      "delivery": 48.051,
-      "calibrate": 14.546,
-      "sentence_head": 3.744,
-      "prosody": 3.854,
-      "assemble": 0.814,
-      "total": 290.413
+      "g2p": 0.718,
+      "load": 0.167,
+      "audio_check": 0.706,
+      "fbank": 10.979,
+      "model": 166.768,
+      "adapter": 0.625,
+      "align": 10.544,
+      "features": 4.546,
+      "delivery": 23.743,
+      "calibrate": 46.448,
+      "sentence_head": 3.679,
+      "prosody": 4.103,
+      "assemble": 1.215,
+      "total": 275.823
     },
     "warnings": [],
     "scores": {

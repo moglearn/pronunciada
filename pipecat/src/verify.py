@@ -21,14 +21,14 @@ assert probs==['0.83','0.25','0.35','0.56']
 print('Scores and downstream audio hash verified')
 dec=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-xerror','-i',p,'-vn','-ac','1','-f','f32le','-']),np.float32)
 src,sr=sf.read('build/mix.wav',dtype='float32')
-for t,d in [(start+.02,3.45),(start+speech+.8,1.73),(start+respond+.01,2.55),(51.14*BEAT,.45),(53.16*BEAT,.46)]:
+for t,d in [(start+.02,3.45),(start+speech+.8,1.73),(start+respond+.01,2.55),(when('compareTutor'),.45),(when('compareLearner'),.46)]:
     j=round(t*sr); n=round(d*sr)
     s=src[j:j+n].mean(axis=1)
     lag=correlate(dec[j-1000:j+n+1000],s,mode='valid',method='fft').argmax()-1000
     r=np.corrcoef(dec[j:j+n],s)[0,1]
     print('Voice',round(t,3),'lag',lag,'correlation',round(r,5))
     assert r>.992 and abs(lag)<2
-frames=[1.82,5.81,9.37,13.17,14.65,15.70,17.3,19.82,23.67,25.2,27.86,30.38,35.66,38.72,41.97]
+frames=[1.82,3.92,5.68,8.23,9.61,12.53,14.84,16.94,19.55,21.29,22.37,23.83,26.84,29.29,31.95]
 select='+'.join(f'eq(n\\,{round(FPS*t)})' for t in frames)
 sp.run(['ffmpeg','-v','error','-xerror','-y','-threads','2','-i',p,'-filter_threads','1','-vf',f'select={select},scale=430:242,tile=3x5:padding=2:color=gray','-frames:v','1','-q:v','2','build/proof.jpg'],check=True)
 print('All checks passed.')

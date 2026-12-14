@@ -1,44 +1,44 @@
 1
-00:00:00,080 --> 00:00:03,030
+00:00:00,070 --> 00:00:03,120
 [Three notes lead into a bass line]
 
 2
-00:00:10,830 --> 00:00:11,925
-Tutor: Repeat after me.
+00:00:04,200 --> 00:00:05,900
+[Typing, then Enter]
 
 3
-00:00:12,010 --> 00:00:13,870
-Tutor: It was a beautiful day for a float.
+00:00:06,825 --> 00:00:09,840
+[Typing the practice sentence]
 
 4
-00:00:14,170 --> 00:00:14,500
-Tutor: Whenever you…
+00:00:10,180 --> 00:00:11,325
+Tutor: Repeat after me.
 
 5
-00:00:14,501 --> 00:00:16,380
-[Learner interrupts]
-It was a beautiful day for a float.
+00:00:11,360 --> 00:00:13,360
+Tutor: It was a beautiful day for a float.
 
 6
-00:00:18,275 --> 00:00:19,395
-Tutor: Try “float” again.
+00:00:13,420 --> 00:00:16,060
+Tutor: Whenever you— [interrupted]
+Learner: It was a beautiful day for a float.
 
 7
-00:00:19,400 --> 00:00:21,100
-Tutor: Keep the L, like in “fly.”
+00:00:17,536 --> 00:00:18,624
+Tutor: Try “float” again.
 
 8
-00:00:21,440 --> 00:00:22,840
-[Music resumes]
+00:00:18,655 --> 00:00:20,174
+Tutor: Keep the L, like in “fly.”
 
 9
-00:00:27,320 --> 00:00:28,165
+00:00:22,020 --> 00:00:23,005
 [Tutor replay] Float.
 
 10
-00:00:28,440 --> 00:00:29,325
+00:00:23,350 --> 00:00:24,800
 [Learner replay] “Float” without the L.
 
 11
-00:00:37,480 --> 00:00:41,520
+00:00:27,530 --> 00:00:31,685
 [Three notes return and fade]

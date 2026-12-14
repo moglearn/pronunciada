@@ -1,0 +1,80 @@
+[
+  {
+    "t": 1e-05,
+    "key": "prompt",
+    "label": "Tutor",
+    "text": "Repeat after me."
+  },
+  {
+    "t": 1.18139,
+    "key": "reference",
+    "label": "",
+    "text": "It was a beautiful day for a float."
+  },
+  {
+    "t": 3.32163,
+    "key": "trailing",
+    "label": "",
+    "text": "Whenever you"
+  },
+  {
+    "t": 3.60394,
+    "key": "cut",
+    "label": "",
+    "text": "—  [interrupted]"
+  },
+  {
+    "t": 3.60398,
+    "key": "learner",
+    "label": "Learner",
+    "text": "▂▁▄▆▆▇▆▃▅█▆▄▅▄███▆▃▂▄▇▇▂▃▄▄▂▂▂▆▂"
+  },
+  {
+    "t": 5.70357,
+    "key": "waiting",
+    "label": "",
+    "text": "Scoring…"
+  },
+  {
+    "t": 7.35798,
+    "key": "feedback",
+    "label": "Tutor",
+    "text": "Try “float” again."
+  },
+  {
+    "t": 8.46318,
+    "key": "tip",
+    "label": "",
+    "text": "Keep the L, like in “fly.”"
+  },
+  {
+    "t": 11.21636,
+    "key": "focus",
+    "label": "Word",
+    "text": "float   0.11"
+  },
+  {
+    "t": 11.87049,
+    "key": "compareTutor",
+    "label": "Tutor",
+    "text": "float   ▃▄▄▃▄███▇▆▅▅▄▂▂▁▇▇▃▁▁▁"
+  },
+  {
+    "t": 13.18398,
+    "key": "compareLearner",
+    "label": "Learner",
+    "text": "f_oat   ▃▃▄▅▆▅▆▅▃▃▃▃▃▂▂▂▄█▇▄▂▂"
+  },
+  {
+    "t": 13.84491,
+    "key": "Sound",
+    "label": "Sound",
+    "text": "/f/     /l/     /oʊ/    /t/"
+  },
+  {
+    "t": 13.84503,
+    "key": "Score",
+    "label": "Score",
+    "text": "0.83    0.25    0.35    0.56"
+  }
+]

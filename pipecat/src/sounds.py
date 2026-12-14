@@ -1,4 +1,5 @@
 """Shared Cut 18 instruments and effects. All events use final cut time in seconds."""
+from cues import LENGTH
 import numpy as np, soundfile as sf, scipy.signal as si
 from scipy.ndimage import maximum_filter1d
 import pyloudnorm as pyln
@@ -16,7 +17,7 @@ def ramp(n):return np.clip(n,0.,1.)
 def env(t,attack,fall):return ramp(t/attack)*ramp((t[-1]-t)/fall)
 def osc(a):return np.sin(2*pi*a)
 def noise(t):return rng.standard_normal(len(t))
-def track():return np.zeros((S*42,2),np.float32)
+def track():return np.zeros((S*LENGTH,2),np.float32)
 def put(dst,at,x,level=0,pan=0):
     i=round(at*S);j=max(0,-i);i=max(i,0);dest=dst[i:i+len(x)-j]
     z=x[j:j+len(dest)]*db(level)

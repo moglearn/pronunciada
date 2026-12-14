@@ -51,7 +51,8 @@ def tts(blob):
 
 class Speaker(BaseOutputTransport):
     """Capture only the audio the Pipecat output transport actually plays."""
-    def __init__(self):
+    def __init__(self, monitor=None):
+        self.monitor = monitor
         super().__init__(TransportParams(audio_out_enabled=True,
                          audio_out_sample_rate=OUT_RATE,
                          audio_out_10ms_chunks=2, audio_out_end_silence_secs=0))
@@ -76,6 +77,8 @@ class Speaker(BaseOutputTransport):
                 self.time_origin = self.clock
                 self.first.set()
             log('prompt' if not self.index else 'reply')
+        if self.monitor is not None:
+            self.monitor.play(frame.audio)
         self.audio[self.index].extend(frame.audio)
         target_time = self.clock + len(self.audio[self.index]) / (2 * OUT_RATE)
         await asyncio.sleep(max(0, target_time - time.perf_counter()))
@@ -83,14 +86,20 @@ class Speaker(BaseOutputTransport):
 
 
 events = []
+listener = None
 
 def log(name, **kw):
     t = time.perf_counter()
     events.append(dict(event=name, clock=t, **kw))
+    if listener is not None:
+        listener.signal(name, t)
 
 
 
-async def main():
+async def main(reference=TARGET, monitor=None):
+    global listener
+    events.clear()
+    listener = monitor
     logger.remove()
     import sys
     logger.add(sys.stderr, level='WARNING')
@@ -98,13 +107,13 @@ async def main():
     prompt, reply = load('tutor', OUT_RATE), load('tip', OUT_RATE)
     learner = load('learner', IN_RATE)
     learner = learner + b'\0' * (int(.36 * IN_RATE) * 2)
-    speaker = Speaker()
+    speaker = Speaker(monitor)
     ready, got_reply = asyncio.Event(), asyncio.Event()
     arrivals, scores, fired = [], [], []
     vad = VADProcessor(vad_analyzer=SileroVADAnalyzer(
         params=VADParams(start_secs=.096, stop_secs=.35, min_volume=.43)))
     scorer = PronunciadaProcessor(lang="en", end_on_vad=True, pre_roll_secs=1.0)
-    scorer.set_reference("It was a beautiful day for a float")
+    scorer.set_reference(reference)
 
     @scorer.event_handler("on_pronunciation_result")
     async def scored(processor, frame):
@@ -181,7 +190,7 @@ async def main():
     assert len(fired) == len(scores) == 1 and fired[0] is scores[0]
     assert scorer.reference is None
     assert any(e['event']=='InterruptionFrame' for e in events)
-    assert scores[0].text == TARGET
+    assert scores[0].text == reference
     assert len(scores[0].result.words) == len(TARGET.split())
     for e in events:
         e['t'] = round(e.pop('clock') - speaker.time_origin, 6)
@@ -195,6 +204,8 @@ async def main():
     for name, pcm, rate in [('prompt-out', played, OUT_RATE), ('reply-out', answer, OUT_RATE),
                             ('learner-in', learner, IN_RATE)]:
         sf.write(BUILD/(name+'.wav'), np.frombuffer(pcm, np.int16), rate)
+    if monitor is not None:
+        return details
     for marker in ['InterruptionFrame', 'BotStoppedSpeakingFrame',
                    'VADUserStoppedSpeakingFrame', 'PronunciationResultFrame']:
         t = next(e['t'] for e in events if e['event'] == marker)
