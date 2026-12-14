@@ -1,0 +1,18 @@
+Our 52 MB pronunciation model went 119–0 against four cloud services and two open-source models.
+
+One of those services was Microsoft Azure. Pronunciada runs offline on a phone CPU.
+
+At 0:22, listen for the L in “float.”
+
+The learner leaves it out. Pronunciada flagged the same missing sound as the people who graded the recording.
+
+We wanted to know how often that held up. We compared pronunciation scores on real recordings across six languages. Pronunciada led on 153 of 163 metric comparisons. Of the 119 with a statistically significant difference, it won every one.
+
+On the same 200 sentences, Pronunciada ran 39× faster than real time on an iPhone 17 Pro Max and 65× faster on an Apple M3 Pro. The audio stays on the device.
+
+We built Pronunciada at Moglearn. It’s open source, supports ten languages and passed 11,000 PyPI downloads in under a month. It’s already live in Moglearn, Nihongo Go Academy and Phonimo.
+
+Get the code → https://github.com/moglearn/pronunciada
+See the matchups → https://pronunciada.dev/benchmarks/
+
+Audio credits · speechocean762 by Zhang et al. and Google FLEURS by Conneau et al., excerpted and mixed under CC BY 4.0. https://pronunciada.dev/samples/ · https://creativecommons.org/licenses/by/4.0/
