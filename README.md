@@ -19,3 +19,9 @@ git clone --branch media/films --single-branch --depth 1 https://github.com/mogl
 cd pronunciada-films
 (cd cut-18 && sha256sum -c SHA256SUMS)
 ```
+
+## Pipecat walkthrough · 42 seconds
+
+[Watch or download the walkthrough](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/pipecat/Pronunciada-Pipecat.mp4) · [Run the demo](pipecat/) · [Captured events](pipecat/capture/run.json)
+
+The learner cuts in at 0:14. Pipecat stops the tutor’s prompt and Pronunciada returns scores for the learner’s turn. The folder contains the video, captions, example program, audio and renderer.

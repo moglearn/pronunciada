@@ -1,0 +1,6 @@
+-r requirements.txt
+skia-python==144.1
+opencv-python-headless==5.1.0.95
+pillow>=11.1,<14
+pyloudnorm==0.2.0
+pyfluidsynth==1.4.0
