@@ -32,4 +32,4 @@ cd pronunciada-films
 
 See where Pronunciada fits in a Pipecat pipeline. At 0:20 the learner interrupts the tutor. The tutor responds to the weakest sound in “float.” Run `python tutor.py` and press `y` when prompted to hear the two pronunciations back to back.
 
-[Previous terminal cut · 32 seconds](https://raw.githubusercontent.com/moglearn/pronunciada/818bd88476e83879a7ccf01016b32a25e64ed292/pipecat/Pronunciada-Pipecat.mp4) · [Original walkthrough · 42 seconds](https://raw.githubusercontent.com/moglearn/pronunciada/d1f2ea6822df96de81706e539aefab3740a060d1/pipecat/Pronunciada-Pipecat.mp4)
+[Previous walkthrough · 40 seconds](https://raw.githubusercontent.com/moglearn/pronunciada/ea1f12cb75ba5363eeff67b3b25aceca67784971/pipecat/Pronunciada-Pipecat.mp4) · [Previous terminal cut · 32 seconds](https://raw.githubusercontent.com/moglearn/pronunciada/818bd88476e83879a7ccf01016b32a25e64ed292/pipecat/Pronunciada-Pipecat.mp4) · [Original walkthrough · 42 seconds](https://raw.githubusercontent.com/moglearn/pronunciada/d1f2ea6822df96de81706e539aefab3740a060d1/pipecat/Pronunciada-Pipecat.mp4)

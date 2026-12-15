@@ -73,7 +73,7 @@ PRONUNCIADA_TEST_CLIP=assets/learner.wav python -m pytest -q processor/tests
 
 ## Rebuild the film
 
-The window, pointer and keystrokes are animated. The words, timing and scores follow a real run of `tutor.py`. The renderer reads the [terminal transcript](capture/terminal.json), [pipeline trace](capture/run.json) and audio from `capture/`. Running the example again leaves these inputs intact. The exchange plays at its recorded speed. The replays use short excerpts from the same audio.
+The window, pointer and keystrokes are animated. The words, timing and scores follow a real run of `tutor.py`. The renderer reads the [terminal transcript](capture/terminal.json), [pipeline trace](capture/run.json) and audio from `capture/`. Running the example again leaves these inputs intact. The exchange plays at its recorded speed. The film uses the corrected “beautiful” from `assets/tutor.wav` at the original timing. The captured prompt, learner audio, interruption and scores remain intact. The replays use short excerpts from the same audio.
 
 Use Linux with FFmpeg 7, libsndfile, DejaVu Sans, FluidSynth and the TimGM6mb soundfont at `/usr/share/sounds/sf2/TimGM6mb.sf2`. From this folder in the same virtual environment, run the following.
 
@@ -85,6 +85,8 @@ python src/mix.py
 sh finish.sh
 python src/verify.py
 ```
+
+[Previous 40-second walkthrough](https://raw.githubusercontent.com/moglearn/pronunciada/ea1f12cb75ba5363eeff67b3b25aceca67784971/pipecat/Pronunciada-Pipecat.mp4)
 
 ## Credits
 

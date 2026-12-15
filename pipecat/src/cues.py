@@ -27,6 +27,17 @@ values=[format(w['prob'],'.2f') for w in words]
 probs=[format(p['prob'],'.2f') for p in sounds]
 sentence=format(take['result']['prob'],'.2f')
 clips={name:sf.read('capture/'+name+'.wav') for name in ('prompt-out','learner-in','reply-out')}
+# Keep the original pipeline capture intact. Use the tutor's corrected
+# pronunciation of "beautiful" from the runnable demo for the film.
+def tutor_pickup():
+    prompt, rate = clips['prompt-out']
+    tutor, sr = sf.read('assets/tutor.wav')
+    assert rate == sr == 24000
+    interval = slice(round(1.540 * rate), round(2.050 * rate))
+    prompt[interval] = tutor[interval]
+
+tutor_pickup()
+
 def portion(name,i=0,j=None):
     a,r=clips[name]
     return a[round(r*i):None if j is None else round(r*j)],r
