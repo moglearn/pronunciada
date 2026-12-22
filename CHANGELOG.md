@@ -3,6 +3,13 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
+## Unreleased
+
+- Korean and Japanese text whose letters are stored in pieces (macOS file names and some editors do
+  this) is now read correctly. Korean gave no sounds at all, and Japanese lost its voicing marks.
+- Audio passed as 32- or 64-bit integers that hold 16- or 24-bit samples no longer loads as near
+  silence, and stereo whose two sides cancel out uses the louder side.
+
 ## 1.4.1 (2026-12-17)
 
 - `timings`: more exact word and sound edges. A second small network (1.6 MB) places the same edges from

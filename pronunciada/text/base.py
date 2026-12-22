@@ -99,6 +99,12 @@ def prepare_text(text, lang: str) -> str:
         text = "".join(c for c in text if not "\ud800" <= c <= "\udfff")       # lone surrogates
         if lang in _SPACED:
             text = text.translate(_FULLWIDTH)
+        if lang in ("ja", "ko"):
+            # macOS and some editors store が as か + a mark and 한 as three letters; the dictionaries
+            # hold the one-character forms (the other languages compose word by word)
+            import unicodedata
+
+            text = unicodedata.normalize("NFC", text)
     if not text.strip():
         raise ValueError("text is empty")
     if lang in _SPACED:

@@ -18,6 +18,18 @@ class AudioError(ValueError):
     """The audio could not be read, or is not something a score can be made from."""
 
 
+def _downmix(wav: np.ndarray) -> np.ndarray:
+    """[samples, channels] -> the mean of the channels, or the loudest one where the channels cancel
+    out (one side wired or processed upside down)."""
+    mean = wav.mean(axis=1)
+    if wav.shape[1] < 2 or not len(wav):
+        return mean
+    own = np.nan_to_num(wav).var(axis=0, dtype=np.float64)
+    if float(np.nan_to_num(mean).var(dtype=np.float64)) < 0.1 * own.max() / max(1, wav.shape[1] / 2) ** 2:
+        return wav[:, int(own.argmax())]
+    return mean
+
+
 def _to_mono_float(wav: np.ndarray) -> np.ndarray:
     try:
         wav = np.asarray(wav)
@@ -32,10 +44,14 @@ def _to_mono_float(wav: np.ndarray) -> np.ndarray:
         half = float(np.iinfo(wav.dtype).max // 2 + 1)
         wav = (wav.astype(np.float64) - half) / half
     elif np.issubdtype(wav.dtype, np.integer):
-        wav = wav.astype(np.float32) / float(np.iinfo(wav.dtype).max + 1)
+        full = float(np.iinfo(wav.dtype).max) + 1
+        if full > 32768 and wav.size:   # 16- and 24-bit samples kept in wider integers (a Python list becomes 64-bit)
+            peak = max(-float(wav.min()), float(wav.max()))
+            full = next((f for f in (2.0**15, 2.0**23, 2.0**31) if peak <= f), full)
+        wav = wav.astype(np.float32) / np.float32(full)
     if wav.ndim == 2:
         # soundfile gives [n, ch]; accept [ch, n] too when channels is the short side.
-        wav = wav.mean(axis=1) if wav.shape[0] >= wav.shape[1] else wav.mean(axis=0)
+        wav = _downmix(wav if wav.shape[0] >= wav.shape[1] else wav.T)
     elif wav.ndim != 1:
         raise AudioError(f"expected 1-D or 2-D audio, got shape {wav.shape}")
     wav = wav.astype(np.float32, copy=False)
