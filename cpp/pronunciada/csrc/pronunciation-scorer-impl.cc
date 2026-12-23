@@ -160,6 +160,7 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   pad_.trigger_s = b.Scalar("meta/edge_trigger_s");
   pad_.rel_db = b.Scalar("meta/edge_rel_db");
   pad_.noise_db = b.Scalar("meta/edge_noise_db");
+  if (b.Has("meta/edge_room_s")) edge_room_s_ = b.Scalar("meta/edge_room_s");
   bool lead_in = config.lead_in != 0 && b.Has("carrier/count");
   if (lead_in && b.Has("carrier/opt_in") && b.Int("carrier/opt_in")) {
     lead_in = config.lead_in > 0;
@@ -280,6 +281,17 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
     lone_str_b_ = b.Scalar("word_lone/str_b");
     lone_clip_ = b.Scalar("word_lone/clip");
   }
+  if (b.Has("sound_lone/features")) {
+    slone_features_ = b.Lines("sound_lone/features");
+    slone_mu_ = b.Doubles("sound_lone/mu");
+    slone_sd_ = b.Doubles("sound_lone/sd");
+    slone_len_ = b.Doubles("sound_lone/len");
+    slone_str_ = b.Doubles("sound_lone/str");
+    slone_len_b_ = b.Scalar("sound_lone/len_b");
+    slone_str_b_ = b.Scalar("sound_lone/str_b");
+    slone_clip_ = b.Scalar("sound_lone/clip");
+    slone_shift_ = b.Scalar("sound_lone/shift");
+  }
   if (b.Has("word_lang/features")) {
     wl_features_ = b.Lines("word_lang/features");
     wl_coef_ = b.Doubles("word_lang/coef");
@@ -385,6 +397,31 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
                 "scoring copy of the model (model.q4.scoring.onnx).\n",
                 name.c_str());
         delivery_ = false;
+        break;
+      }
+      if (std::find(layers_.begin(), layers_.end(), name) == layers_.end()) {
+        layers_.push_back(name);
+      }
+    }
+  }
+  // ---- the second network
+  const char *no_judge = std::getenv("PRONUNCIADA_JUDGE");
+  if (delivery_ && !(no_judge && std::string(no_judge) == "0")) {
+    judge_ = Judge::Create(b, config.num_threads, &error);
+    if (!judge_ && !error.empty()) {
+      fprintf(stderr, "pronunciada: %s\n", error.c_str());
+      return false;
+    }
+  }
+  if (judge_) {
+    for (const std::string &name : judge_->LayerOutputs()) {
+      if (model_ && !model_->HasOutput(name)) {
+        fprintf(stderr,
+                "pronunciada: the model file does not declare the internal "
+                "layer '%s'; the second network is skipped. Use the scoring "
+                "copy of the model (model.q4.scoring.onnx).\n",
+                name.c_str());
+        judge_.reset();
         break;
       }
       if (std::find(layers_.begin(), layers_.end(), name) == layers_.end()) {
@@ -713,6 +750,24 @@ PronunciationScorer::Prepared PronunciationScorer::Impl::Prepare(
     // a sample that is not a number counts as silence
     v = std::isfinite(v) ? std::min(std::max(v, -1.0f), 1.0f) : 0.0f;
   }
+  p.num_samples = n;
+  if (edge_room_s_ > 0) {
+    // A clip cut right at its first or last sound is scored with a little
+    // silence there, so that the sounds at the edge have room at every stage;
+    // Finish gives times on the clip's own clock (audio.py edge_room).
+    EdgePadOptions tight;  // one trigger for every language
+    tight.rel_db = pad_.rel_db;
+    tight.noise_db = pad_.noise_db;
+    int32_t before = 0, after = 0;
+    EdgePad(p.samples.data(), n, tight, &before, &after);
+    int32_t room = static_cast<int32_t>(std::nearbyint(edge_room_s_ / 0.02)) * 320;
+    if (before) {
+      p.lead = room;
+      p.samples.insert(p.samples.begin(), room, 0.0f);
+    }
+    if (after) p.samples.insert(p.samples.end(), room, 0.0f);
+    n = static_cast<int32_t>(p.samples.size());
+  }
   p.plan = AcousticModel::Plan(p.samples.data(), n, pad_,
                                carriers_.recordings.empty() ? nullptr : &carriers_);
   p.outputs = layers_;
@@ -766,6 +821,7 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
     return r;
   }
   double t1 = NowMs();
+  if (judge_) ac.log_probs_model = ac.log_probs;
   if (has_adapter_) {
     adapter_.Apply(&ac.log_probs, ac.num_frames, ac.vocab);
     if (!ac.log_probs_alone.empty()) {
@@ -775,7 +831,7 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
   double t2 = NowMs();
   double dur = static_cast<double>(n) / AcousticModel::kSampleRate;
   r = ScorePosteriors(ac.log_probs.data(), ac.num_frames, dur, target,
-                      strictness, &ac, wav, n);
+                      strictness, &ac, wav, n, false, p.lead, p.num_samples);
   r.ms_adapter = t2 - t1;
   if (!r.error.empty()) return r;
   if (word_alternatives_) {
@@ -795,7 +851,8 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
         if (tried++ >= kMaxReadings) break;
         Target t2 = ReplaceWord(target, wi, rd);
         PronunciationResult r2 = ScorePosteriors(ac.log_probs.data(), ac.num_frames, dur, t2,
-                                                 strictness, &ac, wav, n, true);
+                                                 strictness, &ac, wav, n, true, p.lead,
+                                                 p.num_samples);
         if (!r2.error.empty()) continue;
         if (r2.words[wi].prob > best.prob) {
           best = r2.words[wi];
@@ -815,16 +872,25 @@ PronunciationResult PronunciationScorer::Impl::Finish(const Prepared &p,
       ++done;
     }
   }
+  double clip_s = static_cast<double>(p.num_samples) / AcousticModel::kSampleRate;
+  if (n != p.num_samples) {
+    // silence was added at an edge: back to the clip's own times
+    double lead_s = static_cast<double>(p.lead) / AcousticModel::kSampleRate;
+    auto own = [&](double *t) { *t = Round3(std::min(std::max(*t - lead_s, 0.0), clip_s)); };
+    for (auto &w : r.words) own(&w.start), own(&w.end);
+    for (auto &s : r.syllables) own(&s.start), own(&s.end);
+    for (auto &s : r.sounds) own(&s.start), own(&s.end);
+  }
   std::vector<std::string> warn;
-  if (dur < kMinAudioS) {
+  if (clip_s < kMinAudioS) {
     char buf[64];
     snprintf(buf, sizeof(buf), "audio is very short (%s s)",
-             FormatDouble("%.2f", dur).c_str());
+             FormatDouble("%.2f", clip_s).c_str());
     warn.push_back(buf);
   }
   float peak = 0.0f;
   for (float v : p.samples) peak = std::max(peak, std::fabs(v));
-  if (n == 0 || peak < kSilencePeak) warn.push_back("audio is silent");
+  if (p.num_samples == 0 || peak < kSilencePeak) warn.push_back("audio is silent");
   r.warnings.insert(r.warnings.begin(), warn.begin(), warn.end());
   return r;
 }
@@ -959,7 +1025,7 @@ static bool ClearSpeech(const float *wav, int32_t n, int32_t n_syllables,
 PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     const float *lp, int32_t T, double dur, const Target &target,
     float strictness, const AcousticOutput *acoustic, const float *samples,
-    int32_t num_samples, bool second) const {
+    int32_t num_samples, bool second, int32_t lead, int32_t clip_n) const {
   PronunciationResult r;
   if (T < 0 || (T > 0 && !lp)) {
     r.error = "the number of frames is negative, or there are no frames";
@@ -1067,6 +1133,8 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
   PitchTrack track;
   std::vector<SyllableProsody> tones;
   bool have_track = false;
+  const float *clip = samples ? samples + lead : nullptr;  // without added silence
+  if (clip_n < 0) clip_n = num_samples;
   if ((prosody_ || delivery_) && samples) {
     track = TrackPitch(samples, num_samples, pitch_taps_, pitch_skip_);
     have_track = true;
@@ -1526,6 +1594,73 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
   std::vector<double> ko_delta;
   if (lang_ == "ko" && !lid_s.empty()) ko_delta = lang_id_.KoreanDeltas(target, ev, lid_s, lid_cls);
 
+  // The sounds of a word recorded on its own: the sentence-trained sound model
+  // ranks them less well (pronunciada/sound_lone.py). Only the probability
+  // shown changes; the lenient and strict values stay the shipped model's.
+  std::vector<double> szl_shown = s_zl, szs_shown = s_zs;
+  if (nw == 1 && n >= 2 && fits && !slone_features_.empty() && !sreg.empty()) {
+    double mean_zl = 0.0, reg_sum = 0.0;
+    for (double v : s_zl) mean_zl += v / n;
+    int32_t reg_n = 0;
+    for (double v : sreg) {
+      if (IsFinite(v)) reg_sum += v, ++reg_n;
+    }
+    auto col = [&](const std::string &name) {
+      auto it = W.num.find(name);
+      return it == W.num.end() ? std::nan("") : it->second[0];
+    };
+    for (int32_t i = 0; i != n; ++i) {
+      int32_t pi = i ? i - 1 : i, ni = i + 1 < n ? i + 1 : i;
+      const std::map<std::string, double> v = {
+          {"s_zl", s_zl[i]}, {"s_zs", s_zs[i]}, {"s_reg", sreg[i]},
+          {"first", i == 0 ? 1.0 : 0.0}, {"last", i == n - 1 ? 1.0 : 0.0},
+          {"log_n", std::log(static_cast<double>(n))},
+          {"pos", static_cast<double>(i) / (n - 1)},
+          {"prev_zl", s_zl[pi]}, {"next_zl", s_zl[ni]},
+          {"prev_reg", sreg[pi]}, {"next_reg", sreg[ni]},
+          {"w_zl", wzl[0]}, {"w_zs", Minimum(wzs[0], wzl[0])}, {"w_reg", wscore[0]},
+          {"frames_per_phone", col("word_frames") / n},
+          {"d_zl", s_zl[i] - mean_zl},
+          {"d_reg", reg_n ? sreg[i] - reg_sum / reg_n : sreg[i]}};
+      double zl1 = slone_len_b_ + slone_shift_, zs1 = slone_str_b_ + slone_shift_;
+      for (size_t f = 0; f != slone_features_.size(); ++f) {
+        auto it = v.find(slone_features_[f]);
+        double x = it != v.end() ? it->second : col(slone_features_[f]);
+        double z = (x - slone_mu_[f]) / slone_sd_[f];
+        z = IsFinite(z) ? Clip(z, -slone_clip_, slone_clip_) : 0.0;
+        zl1 += slone_len_[f] * z;
+        zs1 += slone_str_[f] * z;
+      }
+      szl_shown[i] = zl1;
+      szs_shown[i] = Minimum(zs1, zl1);
+    }
+  }
+  // ---- noise or silence instead of the text (decided before the second
+  // network, which is not run on it)
+  bool not_heard = NotHeard(lp, T, V, tab.num.at("peak_post"), n);
+  if (not_heard && acoustic && !acoustic->log_probs_alone.empty()) {
+    // A short clip heard after lead-in speech: the model's output is an
+    // average over the recordings and flatter than its hearing of the clip
+    // alone, which makes the rule fire on words that were said. The decision
+    // is taken on the clip alone.
+    const float *lp0 = acoustic->log_probs_alone.data();
+    Evidence ev0 = ScoreSlots(lp0, T, V, slots, tokens_, false, insertion_);
+    Table tab0 = PhoneTable(lp0, T, V, target, ev0, ctx, dur);
+    not_heard = NotHeard(lp0, T, V, tab0.num.at("peak_post"), n);
+  }
+  if (not_heard && samples && !pitch_taps_.empty()) {
+    if (!have_track) track = TrackPitch(samples, num_samples, pitch_taps_, pitch_skip_);
+    if (ClearSpeech(clip, clip_n,
+                    static_cast<int32_t>(target.syllables.size()), lang_, track)) {
+      not_heard = false;
+    }
+  }
+  Judge::Result jd;
+  bool judged = judge_ && acoustic && !acoustic->log_probs_model.empty() && have_track && fits &&
+                !not_heard &&
+                judge_->Run(acoustic->log_probs_model.data(), T, V, target, slots, ctx, track,
+                            *acoustic, dur, &jd);
+
   // ---- result (Scorer._assemble)
   double s = ClipStrictness(strictness);
   r.strictness = s;
@@ -1535,7 +1670,12 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     SoundScore &p = r.sounds[i];
     const SlotEvidence &e = ev.slots[i];
     p.ipa = target.sounds[i].ipa;
-    p.prob = Sigmoid(BlendLogit(s_zl[i], s_zs[i], s));
+    p.prob = Sigmoid(BlendLogit(szl_shown[i], szs_shown[i], s));
+    if (judged) {
+      // the network's log-odds move with the strictness as the calibrators' do
+      p.prob = judge_->Mix(p.prob, jd.sound[i] - judge_->SoundShift(),
+                           (s - 0.5) * (Minimum(s_zs[i], s_zl[i]) - s_zl[i]));
+    }
     p.prob_lenient = Sigmoid(s_zl[i]);
     p.prob_strict = Sigmoid(s_zs[i]);
     p.start = Round3(FrameToTime(e.start_frame));
@@ -1580,7 +1720,7 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
       }
     }
     if (any && hi - lo > 0) rate = target.syllables.size() / (hi - lo);
-    snr = SnrDb(samples, num_samples);
+    snr = SnrDb(clip, clip_n);
   }
   int32_t n_omitted = 0;
   for (int32_t k = 0; k != nw; ++k) {
@@ -1731,6 +1871,10 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     if (has_uncertain_shift_ && tw.uncertain) {
       prob = ApplyShift(prob, uncertain_shift_);
     }
+    if (judged) {
+      prob = judge_->Mix(prob, jd.word[k] - judge_->WordShift(nw, w.omitted),
+                         (s - 0.5) * (Minimum(wzs[k], wzl[k]) - wzl[k]));
+    }
     w.prob = prob;
     if (w.omitted) ++n_omitted;
   }
@@ -1768,10 +1912,35 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
         sc[j] = Clip((kv.second[0] + z - 1) / 4, 0.0, 1.0);
       }
     }
+    if (judged) {
+      static const char *kKinds[4] = {"accuracy", "fluency", "prosodic", "total"};
+      for (int j = 0; j != 4; ++j) sc[j] = judge_->Grade(kKinds[j], sc[j], jd);
+    }
     r.accuracy = sc[0];
     r.fluency = sc[1];
     r.prosodic = sc[2];
     r.total = sc[3];
+  }
+  if (judged && lang_ == "zh") {
+    // tones and characters (the word's probability above has its tone already)
+    for (WordScore &w : r.words) {
+      double lowest = kInf;
+      for (int32_t si = w.first_syllable; si != w.first_syllable + w.num_syllables; ++si) {
+        SyllableScore &sy = r.syllables[si];
+        int32_t v = sy.first_sound, e = sy.first_sound + sy.num_sounds;
+        while (v != e && !target.sounds[v].nucleus) ++v;
+        if (v == e) continue;
+        if (sy.tone_prob >= 0) {
+          lowest = std::min(lowest, jd.tone[v]);
+          sy.tone_prob = judge_->Mix(sy.tone_prob, jd.tone[v]);
+        }
+        if (sy.prob >= 0) {
+          sy.prob = judge_->Mix(sy.prob, Judge::Character(jd.tone[v], &jd.sound[sy.first_sound],
+                                                          sy.num_sounds));
+        }
+      }
+      if (IsFinite(lowest) && w.tone_prob >= 0) w.tone_prob = judge_->Mix(w.tone_prob, lowest);
+    }
   }
   r.prob = Sigmoid(BlendLogit(sent_zl, Minimum(sent_zs, sent_zl), s));
   if (nw == 1) {
@@ -1802,24 +1971,6 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     r.prob = std::min(r.prob, sum / nw);
   }
   r.completeness = nw ? 1.0 - static_cast<double>(n_omitted) / nw : 0.0;
-  bool not_heard = NotHeard(lp, T, V, tab.num.at("peak_post"), n);
-  if (not_heard && acoustic && !acoustic->log_probs_alone.empty()) {
-    // A short clip heard after lead-in speech: the model's output is an
-    // average over the recordings and flatter than its hearing of the clip
-    // alone, which makes the rule fire on words that were said. The decision
-    // is taken on the clip alone.
-    const float *lp0 = acoustic->log_probs_alone.data();
-    Evidence ev0 = ScoreSlots(lp0, T, V, slots, tokens_, false, insertion_);
-    Table tab0 = PhoneTable(lp0, T, V, target, ev0, ctx, dur);
-    not_heard = NotHeard(lp0, T, V, tab0.num.at("peak_post"), n);
-  }
-  if (not_heard && samples && !pitch_taps_.empty()) {
-    if (!have_track) track = TrackPitch(samples, num_samples, pitch_taps_, pitch_skip_);
-    if (ClearSpeech(samples, num_samples,
-                    static_cast<int32_t>(target.syllables.size()), lang_, track)) {
-      not_heard = false;
-    }
-  }
   if (not_heard) {
     // noise or silence instead of the text: the calibrators were fitted on
     // recordings in which somebody read the text and return mid-range values

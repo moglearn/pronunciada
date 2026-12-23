@@ -7,6 +7,7 @@ set(sources
   pronunciation-delivery.cc
   pronunciation-features.cc
   pronunciation-heads.cc
+  pronunciation-judge.cc
   pronunciation-lang-identity.cc
   pronunciation-lattice.cc
   pronunciation-length.cc

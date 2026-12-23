@@ -39,6 +39,8 @@ struct AcousticOutput {
   // With lead-in recordings: the model's output for the clip on its own
   // (the no-speech decision is taken on it). Empty otherwise.
   std::vector<float> log_probs_alone;
+  // log_probs before the language adapter, when the second network reads them
+  std::vector<float> log_probs_model;
   // extra graph outputs that were asked for: name -> [num_frames][dim]
   std::map<std::string, std::vector<float>> layers;
   std::map<std::string, int32_t> layer_dim;

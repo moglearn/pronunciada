@@ -183,7 +183,11 @@ class PronunciationScorer {
   /// the same order, to Finish. Score() is these two steps with the
   /// scorer's own model.
   struct Prepared {
-    std::vector<float> samples;  // the clip, clipped to [-1, 1]
+    // the clip, clipped to [-1, 1]; with a little silence on a side where it
+    // was cut right at the speech
+    std::vector<float> samples;
+    int32_t lead = 0;         // samples of silence added in front
+    int32_t num_samples = 0;  // the clip's own length
     ModelPlan plan;
     std::vector<std::string> outputs;
     std::string error;

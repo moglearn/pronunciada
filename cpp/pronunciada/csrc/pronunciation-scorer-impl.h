@@ -18,6 +18,7 @@
 #include "pronunciada/csrc/pronunciation-calibrator.h"
 #include "pronunciada/csrc/pronunciation-features.h"
 #include "pronunciada/csrc/pronunciation-heads.h"
+#include "pronunciada/csrc/pronunciation-judge.h"
 #include "pronunciada/csrc/pronunciation-lang-identity.h"
 #include "pronunciada/csrc/pronunciation-length.h"
 #include "pronunciada/csrc/pronunciation-scorer.h"
@@ -56,12 +57,15 @@ class PronunciationScorer::Impl {
 
   // samples / acoustic: the audio and the model's extra outputs when they are
   // available (the pitch-based evidence needs them); nullptr otherwise.
+  // lead, clip_n: the recording itself inside samples, when silence was added
+  // around it (clip_n < 0: all of it).
   PronunciationResult ScorePosteriors(const float *lp, int32_t num_frames,
                                       double duration_s, const Target &target,
                                       float strictness,
                                       const AcousticOutput *acoustic,
                                       const float *samples, int32_t n,
-                                      bool second = false) const;
+                                      bool second = false, int32_t lead = 0,
+                                      int32_t clip_n = -1) const;
 
  private:
   // A cap on the shown log-odds of one confusable class of sounds
@@ -106,6 +110,7 @@ class PronunciationScorer::Impl {
   std::vector<std::string> tokens_;
   std::unordered_map<std::string, int32_t> token_id_;
   EdgePadOptions pad_;
+  double edge_room_s_ = 0.0;  // silence a tightly cut clip gets for every stage
   CarrierOptions carriers_;
   Adapter adapter_;
   bool has_adapter_ = false;
@@ -123,6 +128,8 @@ class PronunciationScorer::Impl {
   double omission_clip_ = 20.0;
   double uncertain_shift_ = 0.0;
   bool has_uncertain_shift_ = false;
+
+  std::unique_ptr<Judge> judge_;  // the second network; may be absent
 
   // tones (Mandarin) and word stress
   std::unique_ptr<ProsodyScorer> prosody_;
@@ -151,6 +158,10 @@ class PronunciationScorer::Impl {
   std::vector<std::string> lone_features_;
   std::vector<double> lone_mu_, lone_sd_, lone_len_, lone_str_;
   double lone_len_b_ = 0.0, lone_str_b_ = 0.0, lone_clip_ = 6.0;
+  // the sound model of a one-word prompt (pronunciada/sound_lone.py)
+  std::vector<std::string> slone_features_;
+  std::vector<double> slone_mu_, slone_sd_, slone_len_, slone_str_;
+  double slone_len_b_ = 0.0, slone_str_b_ = 0.0, slone_clip_ = 4.0, slone_shift_ = 0.0;
   std::vector<std::string> wl_features_;
   std::vector<double> wl_coef_;
   double wl_b0_ = 0.0, wl_clip_ = 12.0, wl_oov_shift_ = 0.0;

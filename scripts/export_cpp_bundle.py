@@ -195,7 +195,11 @@ def build(lang: str) -> Bundle:
     from pronunciada import calibrate as C
     from pronunciada import variants as V
     from pronunciada.text import ipa as IPA
+    from pronunciada.scorer import GENERIC
+    from pronunciada.text.base import tier
 
+    # the languages read by spelling rules use the universal models, under the config key GENERIC
+    ck = lang if tier(lang) == "core" else GENERIC
     data = Path(pronunciada.__file__).resolve().parent / "data"
     calib = data / "calib"
     cfg = json.loads((calib / "config.json").read_text(encoding="utf-8"))
@@ -214,6 +218,7 @@ def build(lang: str) -> Bundle:
     b.scalar("meta/edge_trigger_s", AU.EDGE_TRIGGER_BY_LANG.get(lang, AU.EDGE_TRIGGER_S))
     b.scalar("meta/edge_rel_db", AU.EDGE_REL_DB)
     b.scalar("meta/edge_noise_db", AU.EDGE_NOISE_DB)
+    b.scalar("meta/edge_room_s", AU.EDGE_ROOM_S)
     af = data / "adapters" / f"{lang}.npz"
     if af.exists():
         with np.load(af, allow_pickle=False) as z:
@@ -230,8 +235,8 @@ def build(lang: str) -> Bundle:
         b.array("dist", z["dist"].astype(np.float32))
     # calibrators: the shown sound model, the universal one, word, word 0-10, sentence
     uni = cfg["universal_sound_model"]
-    name, bias = C.sound_model_for(lang)
-    b.scalar("meta/universal_bias", float(cfg.get("bias", {}).get(lang, 0.0)))
+    name, bias = C.sound_model_for(ck)
+    b.scalar("meta/universal_bias", float(cfg.get("bias", {}).get(ck, 0.0)))
     b.scalar("meta/sound_bias", float(bias))
     add_level_model(b, "universal", uni, calib)
     if name != uni:
@@ -240,7 +245,7 @@ def build(lang: str) -> Bundle:
     add_level_model(b, "word_reg", "word_reg", calib)
     # the posteriors-only sentence trees (config "sentence_model"); the newer English trees read
     # delivery features and internal layers and give the same sentence probability
-    add_level_model(b, "sentence", cfg.get("sentence_model", {}).get(lang, "sentence"), calib)
+    add_level_model(b, "sentence", cfg.get("sentence_model", {}).get(ck, "sentence"), calib)
     add_caps(b, lang, calib)
     om = json.loads((calib / "omission.json").read_text(encoding="utf-8"))
     b.array("omission/coef", np.asarray(om["coef"], np.float64))
@@ -252,9 +257,31 @@ def build(lang: str) -> Bundle:
     shift = cfg.get("uncertain_word", {}).get(lang)
     b.scalar("meta/uncertain_shift", float("nan") if shift is None else float(shift))
     add_prosody(b, lang, cfg, data)
-    add_scores(b, lang, cfg, calib)
+    add_scores(b, lang, ck, cfg, calib)
     add_heads(b, lang)
+    add_judge(b, lang, tier(lang), data)
     return b
+
+
+def add_judge(b: Bundle, lang: str, tier: str, data: Path) -> None:
+    """The second scoring network with the numbers that go with it (pronunciada/judge.py)."""
+    from pronunciada import acoustic as A
+    from pronunciada import judge as J
+
+    b.array("judge/onnx", np.frombuffer((data / "judge" / "judge.onnx").read_bytes(), np.uint8))
+    b.lines("judge/layers", [A.ALL_LAYER_OUTPUTS[k] for k, _ in J.LAYERS])
+    b.array("judge/scales", np.asarray([v for _, v in J.LAYERS], np.float64))
+    b.lines("judge/columns", list(J.COLUMNS))
+    b.scalar("judge/weight", J.WEIGHT)
+    b.scalar("judge/word_shift", J.stricter("word", lang, tier))
+    b.scalar("judge/one_word_shift", J.stricter("word", lang, tier, 1))
+    b.scalar("judge/skipped_shift", J.SKIPPED)
+    b.scalar("judge/sound_shift", J.stricter("sound", lang, tier))
+    grades = J.GRADES.get(lang)
+    if grades:
+        b.lines("judge/grades", list(grades))
+        for k, v in grades.items():
+            b.array(f"judge/grade/{k}", np.asarray(v, np.float64))
 
 
 def _attr_head(b: Bundle, prefix: str, name: str, heads=None) -> None:
@@ -352,6 +379,18 @@ def add_lang_identity(b: Bundle, lang: str) -> None:
         b.scalar("word_lone/len_b", float(lone["len"]["b"]))
         b.scalar("word_lone/str_b", float(lone["str"]["b"]))
         b.scalar("word_lone/clip", float(lone["clip"]))
+    from pronunciada import sound_lone as SO
+
+    lone = SO.params(lang)            # and its sound model (pronunciada/sound_lone.py)
+    if lone is not None:
+        b.lines("sound_lone/features", list(lone["features"]))
+        for k in ("mu", "sd"):
+            b.array(f"sound_lone/{k}", np.asarray(lone[k], np.float64))
+        for k in ("len", "str"):
+            b.array(f"sound_lone/{k}", np.asarray(lone[k]["w"], np.float64))
+            b.scalar(f"sound_lone/{k}_b", float(lone[k]["b"]))
+        b.scalar("sound_lone/clip", float(lone["clip"]))
+        b.scalar("sound_lone/shift", float(lone.get("shift", 0.0)))
     if lang == "de":
         _mlp_head(b, "lang_id/", data_file("coach/de_identity.npz"))
         c = json.loads((calib / "de_identity_word.json").read_text(encoding="utf-8"))
@@ -479,7 +518,7 @@ def _projection(b: Bundle, prefix: str, name: str, calib: Path) -> bool:
     return True
 
 
-def add_scores(b: Bundle, lang: str, cfg: dict, calib: Path) -> None:
+def add_scores(b: Bundle, lang: str, ck: str, cfg: dict, calib: Path) -> None:
     """What the human-scale scores read: the 0-10 word score model with its projection of the
     word's pooled layer, the nativeness model; for English the 0-2 sound score models with their
     per-sound layer inputs, the sentence trees with the delivery inputs and the sequence head.
@@ -489,7 +528,7 @@ def add_scores(b: Bundle, lang: str, cfg: dict, calib: Path) -> None:
     keys = list(A.ALL_LAYER_OUTPUTS)
     b.lines("layers/keys", keys)
     b.lines("layers/outputs", [A.ALL_LAYER_OUTPUTS[k] for k in keys])
-    ws = cfg.get("word_score_model", {}).get(lang)
+    ws = cfg.get("word_score_model", {}).get(ck)
     if ws and (calib / f"{ws}.npz").exists():
         add_level_model(b, "word_score", ws, calib)
         _projection(b, "word_score_proj/", ws, calib)
