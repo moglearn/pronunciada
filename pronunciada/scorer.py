@@ -1208,8 +1208,11 @@ class Scorer:
                 prob = _WS.apply(prob, st19)
             if unc is not None and unc[wi]:
                 prob = _UW.apply(prob, self.uncertain_shift)
-            if jd is not None and not om:        # the judge has not been taught what a skipped word looks like
-                prob = float(_J.mix(prob, jd["word"][wi], (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi])))
+            if jd is not None:
+                # the judge has not been taught what a skipped word looks like, so it is read more strictly there
+                less = (_J.SKIPPED if om else 0.0) + (_J.EXTENDED if self.tier == "extended" else 0.0)
+                prob = float(_J.mix(prob, jd["word"][wi] - less,
+                                    (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi])))
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,
                                     stress_prob=stress, tone_prob=tone,
                                     present_prob=present, omitted=om, length_prob=p_len, contrast_prob=p_con,

@@ -22,6 +22,10 @@ from importlib import resources
 import numpy as np
 
 WEIGHT = 0.5
+SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
+# taken off it for every word of the languages read by spelling rules, so that they flag as many right words
+# as the ten core languages do (about 1 in 90). One number for all of them, set on their dev recordings.
+EXTENDED = 1.0
 # inner layers, and the size each is divided by to bring them to a common range
 LAYERS = (("enc0", 1.05), ("enc1", 0.62), ("enc5", 0.094))
 COLUMNS = ("llr_sub", "llr_del", "n_frames", "peak_post", "llr_sub_per_frame", "can_mean", "can_max", "comp_mean",
@@ -123,10 +127,10 @@ def mix(prob, judged, shift=0.0, weight: float = WEIGHT):
 # Sentence grades (0-1): mean and spread of the released grade and of the judge's on the same training speakers,
 # who were kept out of the judge's own training. Only the two languages with human grades to learn from.
 GRADES = {
-    "en": {"accuracy": (0, 0.771, 0.175, 0.203, 1.404), "fluency": (1, 0.786, 0.157, 0.277, 1.386),
-           "prosodic": (2, 0.754, 0.150, 0.020, 1.325), "total": (3, 0.728, 0.173, -0.199, 1.436)},
-    "zh": {"accuracy": (4, 0.783, 0.104, 0.761, 0.820), "fluency": (1, 0.737, 0.093, 0.729, 0.735),
-           "prosodic": (2, 0.752, 0.071, 0.615, 0.666)}}
+    "en": {"accuracy": (0, 0.771, 0.175, 0.203, 1.422), "fluency": (1, 0.786, 0.157, 0.280, 1.390),
+           "prosodic": (2, 0.754, 0.150, 0.019, 1.313), "total": (3, 0.728, 0.173, -0.200, 1.455)},
+    "zh": {"accuracy": (4, 0.783, 0.104, 0.720, 0.922), "fluency": (1, 0.737, 0.093, 0.679, 0.730),
+           "prosodic": (2, 0.752, 0.071, 0.538, 0.699)}}
 
 
 def grade(released, judged, kind: str, lang: str):
