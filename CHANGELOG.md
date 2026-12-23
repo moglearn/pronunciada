@@ -3,7 +3,7 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
-## Unreleased
+## 1.5.0 (2026-12-23)
 
 - A second scoring network (3.9 MB) reads the speech model's own rows around every sound, and its answer is averaged
   with the one from before. It finds more wrong words in all ten languages and hears Mandarin tones better
@@ -12,12 +12,13 @@ Each release has full notes, with the measurements behind every change, on the
   Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish,
   Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark
   and are marked `experimental` (`docs/LANGUAGES.md`, `results/extended_languages.md`).
+- The C++ core, the npm package and the browser build have the second network, the 25 languages and the one-word
+  models too. Their language files are larger (7 to 15 MB) and belong to this version.
 - A recording cut tight at its start or end no longer costs the first or last word its score.
 - Korean and Japanese text whose letters are stored in pieces (macOS file names and some editors do
   this) is now read correctly. Korean gave no sounds at all, and Japanese lost its voicing marks.
 - Audio passed as 32- or 64-bit integers that hold 16- or 24-bit samples no longer loads as near
   silence, and stereo whose two sides cancel out uses the louder side.
-
 - Text reading, checked against native recordings in seven languages. A second dictionary pronunciation
   is now accepted when it is longer or shorter than the first (about 11,000 English, German, French and
   Italian words, such as "discounted" without its second t).

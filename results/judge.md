@@ -66,4 +66,5 @@ prompt of one word has its own amount.
 
 ## Cost
 
-About 40 ms for a 10 s recording on a laptop CPU. The C++ core, the npm package and the browser build do not have it yet.
+About 40 ms for a 10 s recording on a laptop CPU. The C++ core, the npm package and the browser build have it too, with the same scores as Python
+(`results/cpp_parity_summary.md`).

@@ -1,6 +1,6 @@
 # C++ core against Python: ko (with tones)
 
-Written by `scripts/cpp_parity.py`. Package 1.1.5; 60 FLEURS train clips (12.8 minutes, 887 words, 6386 sounds); model `model.q4.scoring.onnx`, bundle `pronunciada-ko.bin` (7.24 MB).
+Written by `scripts/cpp_parity.py`. Package 1.5.0; 60 FLEURS train clips (12.8 minutes, 887 words, 6386 sounds); model `model.q4.scoring.onnx`, bundle `pronunciada-ko.bin` (11.22 MB).
 
 Python side: `Scorer(lang, frontend=False): the default product, nothing switched off`.
 
@@ -15,17 +15,16 @@ The C++ tool starts from the WAV file: its own features, its own run of the spee
 | sentence: fluency (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: prosody (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: total (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
-| sentence: nativeness | 60 | 9.99e-16 | 2.22e-16 | 0 |
+| sentence: nativeness | 60 | 2.53e-07 | 6.81e-08 | 0 |
 | word score (0-10) | 887 | 0.00e+00 | 0.00e+00 | 0 |
 | sound score (0-2) | 6386 | 0.00e+00 | 0.00e+00 | 0 |
-| word probability | 887 | 8.19e-08 | 8.57e-10 | 0 |
+| word probability | 887 | 6.50e-07 | 8.50e-09 | 0 |
 | word: sounds | 887 | 0.00e+00 | 0.00e+00 | 0 |
-| word: was it said | 887 | 0.00e+00 | 0.00e+00 | 0 |
-| sound probability | 6386 | 2.59e-06 | 1.65e-08 | 0 |
-| sound: lenient | 6386 | 2.59e-06 | 1.69e-08 | 0 |
-| sound: strict | 6386 | 2.59e-06 | 1.50e-08 | 0 |
+| word: was it said | 887 | 4.45e-08 | 1.73e-09 | 0 |
+| sound probability | 6386 | 3.92e-07 | 6.80e-09 | 0 |
+| sound: lenient | 6386 | 2.59e-06 | 1.74e-08 | 0 |
+| sound: strict | 6386 | 2.59e-06 | 1.52e-08 | 0 |
 | timestamps | 20030 | | | 0 |
-| "heard instead" | 6386 | | | 0 |
 
 ## Where the differences come from
 
@@ -42,17 +41,16 @@ Two checks of that explanation:
 | sentence: fluency (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: prosody (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: total (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
-| sentence: nativeness | 60 | 9.99e-16 | 2.22e-16 | 0 |
+| sentence: nativeness | 60 | 2.53e-07 | 6.81e-08 | 0 |
 | word score (0-10) | 887 | 0.00e+00 | 0.00e+00 | 0 |
 | sound score (0-2) | 6386 | 0.00e+00 | 0.00e+00 | 0 |
-| word probability | 887 | 8.19e-08 | 8.57e-10 | 0 |
+| word probability | 887 | 6.50e-07 | 8.50e-09 | 0 |
 | word: sounds | 887 | 0.00e+00 | 0.00e+00 | 0 |
-| word: was it said | 887 | 0.00e+00 | 0.00e+00 | 0 |
-| sound probability | 6386 | 2.59e-06 | 1.65e-08 | 0 |
-| sound: lenient | 6386 | 2.59e-06 | 1.69e-08 | 0 |
-| sound: strict | 6386 | 2.59e-06 | 1.50e-08 | 0 |
+| word: was it said | 887 | 4.45e-08 | 1.73e-09 | 0 |
+| sound probability | 6386 | 3.92e-07 | 6.80e-09 | 0 |
+| sound: lenient | 6386 | 2.59e-06 | 1.74e-08 | 0 |
+| sound: strict | 6386 | 2.59e-06 | 1.52e-08 | 0 |
 | timestamps | 20030 | | | 0 |
-| "heard instead" | 6386 | | | 0 |
 
 2. **Python against itself.** Every recording is scored a second time by the unchanged Python scorer, one part in a million louder. On 0 of 60 clips its own probabilities move by more than 0.0001.
 
@@ -79,4 +77,3 @@ Python against Python: the configuration above compared with `Scorer(lang, front
 | sound: lenient | 6386 | 0.00e+00 | 0.00e+00 | 0 |
 | sound: strict | 6386 | 0.00e+00 | 0.00e+00 | 0 |
 | timestamps | 20030 | | | 0 |
-| "heard instead" | 6386 | | | 0 |

@@ -114,8 +114,8 @@ es    Spanish                       core       -                      ready
 ipa   any language, written in IPA  ipa        -                      ready
 ```
 
-`tier` is `core` for the ten languages with their own dictionary and calibration and `ipa` for
-`--lang ipa`, where the text is the pronunciation written in IPA ([LANGUAGES.md](LANGUAGES.md)).
+`tier` is `core` for the ten languages with their own dictionary and calibration, `extended` or `experimental`
+for the 25 read by spelling rules, and `ipa` for `--lang ipa`, where the text is the pronunciation written in IPA ([LANGUAGES.md](LANGUAGES.md)).
 
 `status` says `missing <module>` when the extra is not installed; `--json` gives the same as
 a list of objects (also `pronunciada.languages.languages()`).

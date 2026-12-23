@@ -25,6 +25,14 @@ def times_real_time(q: dict) -> int:
     return round(1 / q["rtf"])
 
 
+def language_count() -> int:
+    """The core and extended languages (docs/LANGUAGES.md); the experimental ones are not counted."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from pronunciada.languages import languages
+    return sum(l["tier"] in ("core", "extended") for l in languages())
+
+
 def stats() -> str:
     """The figures under the headline, read from the scoreboard and the timing run."""
     rows = tally()
@@ -36,7 +44,7 @@ def stats() -> str:
     wins, losses = sum(r[2] for r in st), sum(r[4] for r in st)
     cells = [
         (f"{wins}–{losses}", "significant wins and losses against five other systems"),
-        (f"{len(rows)}", "languages"),
+        (f"{language_count()}", "languages"),
         (f"{size}<small> MB</small>", "model"),
         (f"{times_real_time(q)}<small> ×</small>", "faster than real time on a laptop CPU"),
     ]
@@ -332,7 +340,7 @@ def figure_stats() -> str:
     ahead, behind = sum(r[2] for r in st), sum(r[4] for r in st)
     quiet = json.loads((ROOT / "results/tables/learner_benchmark_cost/2026-12-05/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
     size = round(next(w["mb"] for w in quiet["weight_files"] if w["file"].startswith("model")))
-    cells = [(f"{ahead}–{behind}", "significant wins and losses against five other systems"), (f"{len(rows)}", "languages"),
+    cells = [(f"{ahead}–{behind}", "significant wins and losses against five other systems"), (f"{language_count()}", "languages"),
              (f"{size}<small>MB</small>", "model"), (f"{times_real_time(quiet)}<small>×</small>", "faster than real time on a laptop CPU")]
     return '<div class="card stats">' + "".join(f"<div><b>{n}</b><span>{label}</span></div>" for n, label in cells) + "</div>"
 

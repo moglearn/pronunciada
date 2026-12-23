@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pronunciada: state-of-the-art pronunciation assessment in a 52 MB model</title>
-<meta name="description" content="Open-source pronunciation scoring for 10 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 119 and worse in none. The 52 MB model scores a sentence in about 60 ms on a laptop CPU.">
+<meta name="description" content="Open-source pronunciation scoring for 30 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 119 and worse in none. The 52 MB model scores a sentence in about 60 ms on a laptop CPU.">
 <meta property="og:title" content="Pronunciada: state-of-the-art pronunciation assessment in a 52 MB model">
-<meta property="og:description" content="Open-source pronunciation scoring for 10 languages. The 52 MB model scores a sentence in about 60 ms on a laptop CPU. It has 119 significant wins and no loss against Azure and four other systems.">
+<meta property="og:description" content="Open-source pronunciation scoring for 30 languages. The 52 MB model scores a sentence in about 60 ms on a laptop CPU. It has 119 significant wins and no loss against Azure and four other systems.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pronunciada.dev/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-52mb.jpg">
@@ -136,6 +136,7 @@ li{margin:0 0 12px;padding-left:4px}
 .langs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 36px;font-family:var(--display),"Noto Sans CJK SC","PingFang SC","Hiragino Sans","Apple SD Gothic Neo",sans-serif;font-weight:300;font-size:36px;line-height:50px;letter-spacing:-.02em}
 .langs li{margin:0;padding:0}
 .langs li:lang(zh),.langs li:lang(ja),.langs li:lang(ko){letter-spacing:0;font-size:33px;font-weight:400}
+.langs a{color:inherit}
 .langs p{margin:30px 0 0;font-size:14px;line-height:20px;color:rgba(255,255,255,.72)}
 
 
@@ -379,7 +380,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <section>
 <div class="intro">
 <h2>Ahead of Azure in all 10 languages</h2>
-<p>Most language-learning apps get their pronunciation scores from Microsoft Azure. Pronunciada and Azure were given the same recordings and text in 84 public tests across every language Pronunciada supports. Pronunciada is significantly better in 52 and Azure in none.</p>
+<p>Most language-learning apps get their pronunciation scores from Microsoft Azure. Pronunciada and Azure were given the same recordings and text in 84 public tests across the ten languages Pronunciada has its own models for. Pronunciada is significantly better in 52 and Azure in none.</p>
 </div>
 <div class="two">
 <div class="langs">
@@ -387,7 +388,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
     <li lang="en">English</li><li lang="zh">中文</li><li lang="ja">日本語</li><li lang="es">Español</li><li lang="fr">Français</li>
     <li lang="de">Deutsch</li><li lang="it">Italiano</li><li lang="pt">Português</li><li lang="ru">Русский</li><li lang="ko">한국어</li>
   </ul>
-  <p>All 10 languages share one speech model and each has a small adapter.</p>
+  <p>These ten share one speech model and each has a small adapter. <a href="https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md#extended">20 more languages</a>, from Dutch to Hindi, are read by spelling rules.</p>
 </div>
 <!-- gen:chart-tally -->
 <figure class="chart"><div class="ch-head stack"><figcaption>Comparisons with Azure, by language</figcaption><div class="ch-key"><span><i class="own"></i>Pronunciada significantly better</span><span><i class="same"></i>No significant difference</span><span><i class="behind"></i>Azure significantly better</span></div></div><div class="tl"><div class="tl-row"><span class="tl-name">English</span><span class="tl-bar"><i class="own" style="width:68.42%">13</i><i class="same" style="width:31.58%">6</i></span><span class="tl-n">of 19</span></div><div class="tl-row"><span class="tl-name">Mandarin</span><span class="tl-bar"><i class="own" style="width:36.84%">7</i><i class="same" style="width:47.37%">9</i></span><span class="tl-n">of 16</span></div><div class="tl-row"><span class="tl-name">Japanese</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Spanish</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">French</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">German</span><span class="tl-bar"><i class="own" style="width:26.32%">5</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 7</span></div><div class="tl-row"><span class="tl-name">Italian</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Portuguese</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Russian</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Korean</span><span class="tl-bar"><i class="own" style="width:15.79%">3</i><i class="same" style="width:15.79%">3</i></span><span class="tl-n">of 6</span></div></div><p class="ch-foot">84 comparisons on held-out public test sets. Significance is from paired tests at p &lt; 0.05.</p></figure>
@@ -436,7 +437,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 </div>
 <ul class="limits">
 <li>The text being read is required. For free speech, transcribe first.</li>
-<li>Tests on real learners cover 6 of the 10 languages. The other four rest on native speech with altered text.</li>
+<li>Tests on real learners cover six languages. Japanese, Korean, Portuguese and Russian rest on native speech with altered text, and so do the 20 languages read by spelling rules.</li>
 <li>Other commercial services, such as SpeechSuper, Speechace and ELSA, were not tested.</li>
 <li>Italian double consonants and Portuguese nasal vowels are detected poorly, and Japanese pitch accent is not scored.</li>
 <li>There are no packaged iOS or Android libraries yet.</li>

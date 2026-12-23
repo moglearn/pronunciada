@@ -1,12 +1,12 @@
 # C++ core against Python: fr (with tones)
 
-Written by `scripts/cpp_parity.py`. Package 1.1.5; 60 FLEURS train clips (11.7 minutes, 1494 words, 5734 sounds); model `model.q4.scoring.onnx`, bundle `pronunciada-fr.bin` (3.11 MB).
+Written by `scripts/cpp_parity.py`. Package 1.5.0; 60 FLEURS train clips (11.7 minutes, 1494 words, 5734 sounds); model `model.q4.scoring.onnx`, bundle `pronunciada-fr.bin` (7.09 MB).
 
 Python side: `Scorer(lang, frontend=False): the default product, nothing switched off`.
 
 ## End-to-end check: see the gate below
 
-The C++ tool starts from the WAV file: its own features, its own run of the speech model, its own adapter. Tolerance 0.0001; largest difference 1.89e-15.
+The C++ tool starts from the WAV file: its own features, its own run of the speech model, its own adapter. Tolerance 0.0001; largest difference 8.91e-07.
 
 | output | values | largest difference | mean difference | over the tolerance |
 |---|---|---|---|---|
@@ -15,17 +15,16 @@ The C++ tool starts from the WAV file: its own features, its own run of the spee
 | sentence: fluency (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: prosody (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: total (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
-| sentence: nativeness | 60 | 1.89e-15 | 3.00e-16 | 0 |
+| sentence: nativeness | 60 | 2.30e-07 | 4.69e-08 | 0 |
 | word score (0-10) | 1494 | 0.00e+00 | 0.00e+00 | 0 |
 | sound score (0-2) | 5734 | 0.00e+00 | 0.00e+00 | 0 |
-| word probability | 1494 | 0.00e+00 | 0.00e+00 | 0 |
+| word probability | 1494 | 7.44e-07 | 8.70e-09 | 0 |
 | word: sounds | 1494 | 0.00e+00 | 0.00e+00 | 0 |
-| word: was it said | 1494 | 0.00e+00 | 0.00e+00 | 0 |
-| sound probability | 5734 | 0.00e+00 | 0.00e+00 | 0 |
+| word: was it said | 1494 | 8.91e-07 | 3.37e-09 | 0 |
+| sound probability | 5734 | 5.95e-07 | 3.72e-09 | 0 |
 | sound: lenient | 5734 | 0.00e+00 | 0.00e+00 | 0 |
 | sound: strict | 5734 | 0.00e+00 | 0.00e+00 | 0 |
 | timestamps | 19372 | | | 0 |
-| "heard instead" | 5734 | | | 0 |
 
 ## Where the differences come from
 
@@ -33,7 +32,7 @@ The C++ tool starts from the WAV file: its own features, its own run of the spee
 
 Two checks of that explanation:
 
-1. **Python with the correlation summed directly.** The same Python scorer, with one change made inside this script only: the tracker's correlation is summed term by term instead of through the FFT (`DirectCorrelation` in `scripts/cpp_parity.py`). Against that reference the C++ core is **within the tolerance on all 60 clips** (largest difference 1.89e-15).
+1. **Python with the correlation summed directly.** The same Python scorer, with one change made inside this script only: the tracker's correlation is summed term by term instead of through the FFT (`DirectCorrelation` in `scripts/cpp_parity.py`). Against that reference the C++ core is **within the tolerance on all 60 clips** (largest difference 8.91e-07).
 
 | output | values | largest difference | mean difference | over the tolerance |
 |---|---|---|---|---|
@@ -42,17 +41,16 @@ Two checks of that explanation:
 | sentence: fluency (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: prosody (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
 | sentence: total (0-1) | 60 | 0.00e+00 | 0.00e+00 | 0 |
-| sentence: nativeness | 60 | 1.89e-15 | 3.00e-16 | 0 |
+| sentence: nativeness | 60 | 2.30e-07 | 4.69e-08 | 0 |
 | word score (0-10) | 1494 | 0.00e+00 | 0.00e+00 | 0 |
 | sound score (0-2) | 5734 | 0.00e+00 | 0.00e+00 | 0 |
-| word probability | 1494 | 0.00e+00 | 0.00e+00 | 0 |
+| word probability | 1494 | 7.44e-07 | 8.70e-09 | 0 |
 | word: sounds | 1494 | 0.00e+00 | 0.00e+00 | 0 |
-| word: was it said | 1494 | 0.00e+00 | 0.00e+00 | 0 |
-| sound probability | 5734 | 0.00e+00 | 0.00e+00 | 0 |
+| word: was it said | 1494 | 8.91e-07 | 3.37e-09 | 0 |
+| sound probability | 5734 | 5.95e-07 | 3.72e-09 | 0 |
 | sound: lenient | 5734 | 0.00e+00 | 0.00e+00 | 0 |
 | sound: strict | 5734 | 0.00e+00 | 0.00e+00 | 0 |
 | timestamps | 19372 | | | 0 |
-| "heard instead" | 5734 | | | 0 |
 
 2. **Python against itself.** Every recording is scored a second time by the unchanged Python scorer, one part in a million louder. On 0 of 60 clips its own probabilities move by more than 0.0001.
 
@@ -79,4 +77,3 @@ Python against Python: the configuration above compared with `Scorer(lang, front
 | sound: lenient | 5734 | 0.00e+00 | 0.00e+00 | 0 |
 | sound: strict | 5734 | 0.00e+00 | 0.00e+00 | 0 |
 | timestamps | 19372 | | | 0 |
-| "heard instead" | 5734 | | | 0 |
