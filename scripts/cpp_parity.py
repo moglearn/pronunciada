@@ -75,6 +75,15 @@ def edge_cases(wav: np.ndarray, other: np.ndarray, seed: int) -> list[tuple[str,
             ("other", other.copy())]
 
 
+def own_clock(d: dict, lead: float, clip_s: float) -> None:
+    """Times of a result scored from frames that include `lead` seconds of added silence."""
+    for w in d["words"]:
+        for x in [w, *w.get("phones", []), *w.get("syllables", [])]:
+            for k in ("start", "end"):
+                if x.get(k) is not None:
+                    x[k] = round(min(max(x[k] - lead, 0.0), clip_s), 3)
+
+
 def pick_clips(lang: str, n: int, digits: bool = False) -> list[dict]:
     from bench.data import load
 
@@ -344,7 +353,7 @@ def main() -> None:
     import pronunciada
     from pronunciada import uncertain_word as UW
     from pronunciada import word_lang as WL
-    from pronunciada.audio import load_audio
+    from pronunciada.audio import edge_room, load_audio
     from pronunciada.core import phones_for, reference_from_target, score_phones
     from pronunciada.scorer import Scorer
 
@@ -441,7 +450,8 @@ def main() -> None:
                 finally:
                     F0.np = np
             items.append({"id": c["id"] + ("" if s == 0.5 else f" (strictness {s:g})"), "stem": str(stem), "out": o,
-                          "strictness": s, "samples": int(len(wav)), "target": target, "wav": wav})
+                          "strictness": s, "samples": int(len(wav)), "target": target, "wav": wav,
+                          "room": edge_room(wav)})
     for k in env:
         del os.environ[k]
     full_scorer = Scorer(lang, frontend=False, **one)
@@ -460,7 +470,8 @@ def main() -> None:
                 o = f"{it['out']}.{mode}.json"
                 row = [f"{it['stem']}.wav", f"{it['stem']}.target.json", o]
                 if mode == "arith":
-                    row += [f"{it['stem']}.lp.f32", str(it["samples"])]
+                    # the frames cover the clip with the silence added to a tightly cut one
+                    row += [f"{it['stem']}.lp.f32", str(len(it["room"][0]))]
                 rows.append("\t".join(row))
             lst.write_text("\n".join(rows) + "\n", encoding="utf-8")
             cmd = [str(a.binary), "--bundle", str(bundle), "--list", str(lst)]
@@ -481,8 +492,11 @@ def main() -> None:
             dt += time.perf_counter() - t
             if p.returncode != 0:
                 raise SystemExit(f"{' '.join(cmd)}\nfailed:\n{p.stderr[-2000:]}")
-        return [normalise(json.loads(Path(f"{it['out']}.{mode}.json").read_text(encoding="utf-8")))
-                for it in items], dt
+        got = [normalise(json.loads(Path(f"{it['out']}.{mode}.json").read_text(encoding="utf-8"))) for it in items]
+        if mode == "arith":                      # back to the clip's own clock, as Scorer does
+            for g, it in zip(got, items):
+                own_clock(g, it["room"][1], it["samples"] / 16000)
+        return got, dt
 
     modes = ["e2e"] if a.tone else ["arith", "e2e"]
     res_cpp = {m: run(m) for m in modes}
