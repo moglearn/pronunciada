@@ -325,7 +325,10 @@ def main() -> None:
     os.environ.update(env)
     if a.lead_in:
         os.environ["PRONUNCIADA_CARRIER"] = "1"
-    ref_scorer = Scorer(lang, frontend=False, **kw)
+    # the same thread count on both sides: it changes the last bits of the speech model's output, and a
+    # value next to a split of a tree model then moves by up to 0.2 (Python against itself does the same)
+    one = {"threads": a.threads} if a.threads else {}
+    ref_scorer = Scorer(lang, frontend=False, **kw, **one)
     if a.manifest:
         rows = [json.loads(x) for x in a.manifest.read_text(encoding="utf-8").splitlines() if x.strip()]
         clips = [{"id": Path(r["path"]).stem, "audio": r["path"], "text": r["text"]} for r in rows[:a.clips]]
@@ -336,7 +339,7 @@ def main() -> None:
     if a.tone:
         from pronunciada.prosody import f0 as F0
 
-        direct_scorer = Scorer(lang, frontend=False, **kw)     # its own cache of posteriors
+        direct_scorer = Scorer(lang, frontend=False, **kw, **one)     # its own cache of posteriors
     for c in clips:
         wav = load_audio(c["audio"])
         target = phones_for(c["text"], lang)
@@ -378,7 +381,7 @@ def main() -> None:
         items.append({"id": c["id"], "stem": str(stem), "samples": int(len(wav)), "target": target, "wav": wav})
     for k in env:
         del os.environ[k]
-    full_scorer = Scorer(lang, frontend=False)
+    full_scorer = Scorer(lang, frontend=False, **one)
     product = [as_dict(score_phones(it["wav"], 16000, it["target"], lang, scorer=full_scorer),
                        full_scorer if a.full else None) for it in items]
 

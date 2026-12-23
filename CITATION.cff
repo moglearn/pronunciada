@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Pronunciada: on-device pronunciation assessment for ten languages"
+title: "Pronunciada: on-device pronunciation assessment for 30 languages"
 message: "If you use this software, please cite it using the metadata below."
 type: software
 authors:
@@ -8,7 +8,7 @@ authors:
     affiliation: Moglearn
 repository-code: "https://github.com/moglearn/pronunciada"
 license: Apache-2.0
-version: 1.4.1
+version: 1.5.0
 keywords:
   - pronunciation assessment
   - computer-assisted language learning

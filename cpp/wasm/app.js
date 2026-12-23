@@ -228,7 +228,7 @@ el('load').onclick = prepare;
 async function loadScorer(lang) {
   if (state.scorerLang === lang) return;
   const L = language();
-  const bundleUrl = `models/pronunciada-${lang}.bin?v=1.4.0`; // the query keeps a browser from reusing a language file of an earlier build
+  const bundleUrl = `models/pronunciada-${lang}.bin?v=1.5.0`; // the query keeps a browser from reusing a language file of an earlier build
   const [model] = await Promise.all([
     fetchCached(MODEL_URL, 'the model', state.data.model_bytes),
     loadRuntime(),

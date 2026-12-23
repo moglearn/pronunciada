@@ -2,7 +2,7 @@
   <a href="https://pronunciada.dev/">
     <picture>
       <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-compact.jpg">
-      <img src="docs/assets/readme-cover.jpg" width="100%" alt="Pronunciada — On-device pronunciation scoring in 10 languages with a 52 MB model">
+      <img src="docs/assets/readme-cover.jpg" width="100%" alt="Pronunciada — On-device pronunciation scoring in 30 languages with a 52 MB model">
     </picture>
   </a>
 </p>
@@ -148,11 +148,11 @@ Reuse the same `Scorer` across recordings. [`prob`](docs/SCORES.md) estimates th
 
 ## How it works
 
-**All ten languages share one [52 MB speech model](results/small_model_2026-11-29.md).** [ZIPA](https://github.com/lingjzhu/zipa) predicts sounds from the recording alone. A [66–722 KB adapter](pronunciada/data/adapters/) adjusts those predictions for each language without retraining ZIPA.
+**All languages share one [52 MB speech model](results/small_model_2026-11-29.md).** [ZIPA](https://github.com/lingjzhu/zipa) predicts sounds from the recording alone. In the ten core languages a [66–722 KB adapter](pronunciada/data/adapters/) adjusts those predictions without retraining ZIPA.
 
 ![How it works. Audio goes to the ZIPA speech model, which is frozen, then through Pronunciada's adapter, lattice scoring and calibration to the scores. The text goes through a lexicon into the lattice scoring, and prosody heads read from ZIPA into the calibration.](docs/assets/pipeline-line-3.jpg)
 
-Dictionaries and [language rules](pronunciada/text/) tell the [aligner](pronunciada/align.py) which variations to allow. In the example above, *was* can have a full or reduced vowel, but *float* needs the /l/. [Calibration](docs/SCORES.md) combines sound evidence with cues like stress and tone to estimate what a human rater would accept.
+Dictionaries and [language rules](pronunciada/text/) tell the [aligner](pronunciada/align.py) which variations to allow. In the example above, *was* can have a full or reduced vowel, but *float* needs the /l/. [Calibration](docs/SCORES.md) combines sound evidence with cues like stress and tone to estimate what a human rater would accept. A [second network](results/judge.md) (3.9 MB) looks at the recording around each sound again, and the two estimates are averaged.
 
 On our [six-language benchmark](results/learner_benchmark.md#overall-multilingual-score-as-published-six-languages-without-l3hk), Pronunciada ranked **83.1%** of recording pairs correctly on average, compared with **62.1%** for ZIPA alone.
 
@@ -163,7 +163,9 @@ On our [six-language benchmark](results/learner_benchmark.md#overall-multilingua
   <img src="docs/assets/languages.jpg" width="100%" alt="English, Mandarin, Japanese, Spanish, French, German, Italian, Brazilian Portuguese, Russian and Korean.">
 </picture>
 
-Add Mandarin and Japanese with `pip install "pronunciada[all]"`.
+These ten have their own dictionaries and models. Add Mandarin and Japanese with `pip install "pronunciada[all]"`.
+
+**20 more languages** are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. On native speech with planted mistakes they [caught 84 to 96% of the wrong words](results/extended_languages.md).
 
 <details>
 <summary>Language codes and extra features</summary>
@@ -181,13 +183,13 @@ Add Mandarin and Japanese with `pip install "pronunciada[all]"`.
 | Russian | `ru` | `pronunciada` | Word stress, palatalization |
 | Korean | `ko` | `pronunciada` | Aspirated and tense consonants |
 
-Mandarin accepts Simplified and Traditional Chinese. Japanese adds about 300 MB of dictionaries. In Python, `lang="ipa"` also lets you supply a pronunciation for other languages, names or dialects. [How IPA scoring differs](docs/LANGUAGES.md#ipa)
+Mandarin accepts Simplified and Traditional Chinese. Japanese adds about 300 MB of dictionaries. The [codes of the 20 other languages](docs/LANGUAGES.md#extended) work the same way, without tone, stress or length checks. Arabic, Danish, Hebrew, Romanian and Vietnamese are [experimental](docs/LANGUAGES.md#experimental). In Python, `lang="ipa"` also lets you supply a pronunciation for other languages, names or dialects. [How IPA scoring differs](docs/LANGUAGES.md#ipa)
 
 </details>
 
 ## Forced alignment in 40+ languages
 
-Align a recording to its transcript to get word and sound timestamps in seconds. Use ordinary text for the ten languages above. For other languages, supply an [IPA transcription](docs/LANGUAGES.md#ipa) with `lang="ipa"`.
+Align a recording to its transcript to get word and sound timestamps in seconds. Use ordinary text for the languages above. For other languages, supply an [IPA transcription](docs/LANGUAGES.md#ipa) with `lang="ipa"`.
 
 ```python
 from pronunciada import timings
@@ -212,7 +214,7 @@ For playback, use `word.clip_start` and `word.clip_end`. [Timing guide](docs/TIM
 ## Limits
 
 - Scoring needs a transcript. For unscripted speech, transcribe the recording first.
-- Learner benchmarks cover six languages. For Japanese, Korean, Portuguese and Russian, we use altered prompts and recordings rated by volunteers.
+- Learner benchmarks cover six languages. For Japanese, Korean, Portuguese and Russian, we use altered prompts and recordings rated by volunteers. The 20 languages read by spelling rules were tested on native speakers only.
 - Italian double consonants and Portuguese nasal vowels remain difficult. Japanese pitch accent is not scored. [Sound-by-sound tests](results/contrast_audit.md)
 
 ## About

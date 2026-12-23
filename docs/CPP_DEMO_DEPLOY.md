@@ -26,9 +26,9 @@ The last command adds the text reader (section 5). The page is then in `cpp/buil
 | file | size | notes |
 |---|---|---|
 | `index.html`, `app.js`, `pronunciada.js` | small | the page |
-| `pronunciada-wasm-main.js`, `pronunciada-wasm-main.wasm` | 0.1 MB, 13.1 MB | the scorer |
+| `pronunciada-wasm-main.js`, `pronunciada-wasm-main.wasm` | 0.1 MB, 13.2 MB | the scorer |
 | `ort/` (`ort.wasm.min.mjs`, `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm`, `README.txt`) | 14.9 MB | onnxruntime-web (MIT), used only when the page is cross-origin isolated |
-| `models/pronunciada-<lang>.bin` | 3.1 to 10.7 MB each | the ten language files |
+| `models/pronunciada-<lang>.bin` | 7.1 to 14.6 MB each | the ten language files |
 | `sentences.json`, `samples/` | 0.1 MB, 3.6 MB | the ready-made sentences and the "measure this device" recordings |
 | `text-worker.js`, `text-engine.mjs`, `text/` | 81 MB in all | the text reader for typed sentences; a visitor downloads 17 MB plus the language's part, and only after typing a sentence |
 | `_headers` | small | the two headers below, for hosts that read this file |

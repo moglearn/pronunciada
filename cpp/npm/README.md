@@ -2,7 +2,7 @@
 
 Pronunciation scoring that runs in the browser and in Node. Give it a recording and the sounds the
 speaker was meant to say; it returns a score for the sentence, each word and each sound, with times.
-Ten languages, one 52 MB model, no server. The audio never leaves the device.
+30 languages, one 52 MB model, no server. The audio never leaves the device.
 
 This is the WebAssembly build of [Pronunciada](https://github.com/moglearn/pronunciada). On the ten
 sample recordings of the project (one per language) it returns the same scores as the Python
@@ -34,9 +34,8 @@ pip install pronunciada
 python -c "import json; from pronunciada.core import phones_for; print(json.dumps(phones_for('Good morning', 'en')))" > good-morning.json
 ```
 
-Ship the JSON with your app and pass it to `score()`. Make it with `pronunciada` 1.3.2 or later:
-earlier versions left out two marks per word (`uncertain`, `oov`) that the scorer reads, and the
-scores of numbers and abbreviations differ without them. For sentences typed by the user, run
+Ship the JSON with your app and pass it to `score()`. Use the same version of the Python
+package as of this one: the text rules of the two go together. For sentences typed by the user, run
 [`scripts/text_targets_server.py`](https://github.com/moglearn/pronunciada/blob/main/scripts/text_targets_server.py)
 on your own server; only the text is sent to it.
 
@@ -46,7 +45,7 @@ on your own server; only the text is sent to it.
 |---|---|---|
 | `pronunciada-module.wasm` (in this package) | 13 MB | with the package |
 | `model.onnx` | 52 MB | once, for all languages |
-| `pronunciada-<lang>.bin` | 3 to 11 MB | once per language |
+| `pronunciada-<lang>.bin` | 6 to 15 MB | once per language |
 
 The model and the language files come from the project's Hugging Face Space and are kept in
 the browser's Cache Storage. To host them yourself, pass `model` and `bundle` as URLs or as bytes:
@@ -60,7 +59,9 @@ If your bundler moves the `.wasm` file, say where it is: `createScorer({ ..., lo
 ## API
 
 - `createScorer({ lang, model?, bundle?, threads?, onProgress?, locateFile? })` resolves to a scorer.
-  Languages: `de en es fr it ja ko pt ru zh`.
+  Languages: `bg ca cs de el en es fi fil fr hi hr hu id it ja ko ms nb nl pl pt ru sk sv sw th tr uk zh`,
+  and as experimental ones `ar da he ro vi`
+  ([measurements](https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md)).
 - `scorer.score(samples, target, strictness = 0.5)`: `samples` is a mono `Float32Array` at 16 kHz in
   [-1, 1]. Returns `{ prob, scores, completeness, warnings, words: [{ text, prob, start, end, omitted,
   phones: [{ ipa, prob, start, end }] }] }`. Throws an `Error` for a target it cannot read.
@@ -74,9 +75,8 @@ needs about 300 MB of memory while a recording is scored. Use one scorer from on
 
 ## Not in this build
 
-The Python package's word timings for playback (`timings`), its model for one-word prompts and its
-experimental live scoring are not in the WebAssembly build yet. A one-word prompt is scored with the
-sentence model.
+The Python package's word timings for playback (`timings`) and its experimental live scoring are not
+in the WebAssembly build yet.
 
 ## License
 

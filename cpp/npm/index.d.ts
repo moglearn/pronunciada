@@ -1,4 +1,6 @@
 export declare const LANGUAGES: readonly string[];
+/** The languages of LANGUAGES that are less reliable than the others. */
+export declare const EXPERIMENTAL: readonly string[];
 export declare const FILES: string;
 
 export interface ScorerOptions {
@@ -6,7 +8,7 @@ export interface ScorerOptions {
   lang?: string;
   /** URL or bytes of the speech model (52 MB). Default: FILES + "model.onnx". */
   model?: string | Uint8Array | ArrayBuffer;
-  /** URL or bytes of the language file (3 to 11 MB). Default: FILES + "pronunciada-<lang>.bin". */
+  /** URL or bytes of the language file (6 to 15 MB). Default: FILES + "pronunciada-<lang>.bin". */
   bundle?: string | Uint8Array | ArrayBuffer;
   /** Threads for the speech model. Default 1; more needs a cross-origin isolated page. */
   threads?: number;

@@ -20,8 +20,8 @@ pins. On other platforms unpack an ONNX Runtime release (1.23 or newer) and pass
 ## Files it needs
 
 ```bash
-python scripts/export_sherpa_onnx.py --out models          # model.q4.onnx (52 MB)
-python scripts/export_cpp_bundle.py --lang en --out models  # pronunciada-en.bin (3 MB)
+python scripts/export_sherpa_onnx.py --out models --scoring  # model.q4.scoring.onnx (52 MB)
+python scripts/export_cpp_bundle.py --lang en --out models  # pronunciada-en.bin (14 MB)
 ```
 
 The expected sounds of a prompt are made by the Python package and stored as JSON:
@@ -33,7 +33,7 @@ python -c "import json; from pronunciada.core import phones_for; print(json.dump
 ## Score a recording
 
 ```bash
-build/pronunciada/csrc/pronunciada-score --model models/model.q4.onnx --bundle models/pronunciada-en.bin --wav clip.wav --target target.json
+build/pronunciada/csrc/pronunciada-score --model models/model.q4.scoring.onnx --bundle models/pronunciada-en.bin --wav clip.wav --target target.json
 ```
 
 The WAV file must be 16 kHz mono (16-bit PCM or 32-bit float). The result is a JSON object: the
@@ -59,6 +59,7 @@ node test/node.mjs <folder>               # folder with model.onnx, models/pronu
 
 - No exception leaves the C interface. `PronunciadaCreateScorer` returns NULL and prints the reason;
   `PronunciadaScore` returns a result whose `error` says what was wrong (NULL only when out of memory).
+- `model.q4.onnx` also loads. It gives sound and word scores without the second scoring network, tones and stress.
 - Refused with an error: a recording over 120 seconds (`PRONUNCIADA_MAX_AUDIO_S` changes it), a target
   of more than 4,000 sounds, a malformed target, a negative sample count, and a model and a language
   file that do not belong together.
@@ -73,7 +74,7 @@ python scripts/export_sherpa_onnx.py --out models --scoring   # also writes mode
 python scripts/export_cpp_bundle.py --lang zh --out models
 ```
 
-Give the tool `models/model.q4.scoring.onnx` and `models/pronunciada-zh.bin`. The result then has
+With `models/pronunciada-zh.bin` the result also has
 a tone probability and a character score per syllable and a tone factor per word. `--tones 0`
 switches them off.
 
@@ -101,7 +102,7 @@ iPhone 17 Pro Max are in [docs/CPP_PHONE_MEASUREMENT.md](../docs/CPP_PHONE_MEASU
 ## Timing
 
 ```bash
-build/pronunciada/csrc/pronunciada-score --model models/model.q4.onnx --bundle models/pronunciada-en.bin --list clips.tsv --benchmark --num-threads 4
+build/pronunciada/csrc/pronunciada-score --model models/model.q4.scoring.onnx --bundle models/pronunciada-en.bin --list clips.tsv --benchmark --num-threads 4
 ```
 
 `clips.tsv` has one recording per line: `wav<TAB>target<TAB>out`. Numbers and how to run this on a

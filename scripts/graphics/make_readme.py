@@ -82,7 +82,7 @@ def cover(compact: bool = False) -> str:
       {tagline}
     </div>
     <div style="left:{x}px;top:{stats}px;font-size:29px;font-weight:300;letter-spacing:-.022em;color:#bfd8ff">
-      10 languages &nbsp;·&nbsp; 52 MB model
+      30 languages &nbsp;·&nbsp; 52 MB model
     </div>""",
         grain=True,
     )

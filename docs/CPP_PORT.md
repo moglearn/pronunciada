@@ -138,6 +138,29 @@ one-word and Japanese two-word clips with lead-in recordings 2.9e-6 at most; ful
 English, German and Mandarin unchanged (1.3e-6 at most). One-syllable Mandarin, 120 Common Voice
 one-character recordings: 119 within the tolerance, one tone probability off by 8e-4.
 
+### 23 December: the second scoring network and 25 more languages
+
+The C++ core has what version 1.5.0 of the package has:
+
+- **The second scoring network** (`results/judge.md`; `pronunciation-judge.{h,cc}`, bundle entries `judge/*`). It is a
+  3.9 MB ONNX file inside each language file and reads the speech model's rows, the pitch and the loudness. The rows
+  come from outputs the scoring copy of the model already declares, so the model file does not change.
+  `PRONUNCIADA_JUDGE=0` turns it off here too.
+- **Tightly cut recordings.** A clip that starts or ends in speech gets 0.2 s of silence before every stage, and the
+  times are given on the clip's own clock (`Prepared.lead`).
+- **One-word prompts** use the package's own sound model for them (`sound_lone/*`).
+- **25 more languages.** `scripts/export_cpp_bundle.py` writes a file for each. They read the models that are not
+  fitted to one language, so they have no tone, stress or length scores.
+
+Older files keep working: an older build ignores the new entries, and this build runs without the network when a
+language file has none. Use the module and the language files of the same version all the same, or the scores are
+those of the older one.
+
+Parity is in `results/cpp_parity_summary.md`. Two things in the check have to be equal on both sides: the
+pitch tracker's correlation, as before, and the number of threads. With another thread count ONNX Runtime's last bits
+differ, and a value next to a split of a tree model can then move (0.17 on one stress value in Portuguese, the
+largest seen). Python moves by the same amount against itself.
+
 ## 2. Why this cut
 
 "Posteriors only" came first because it is the largest piece that needs nothing new from
@@ -172,6 +195,7 @@ cpp/
     pronunciation-heads.{h,cc}             contrast and identity heads
     pronunciation-lang-identity.{h,cc}     German, Korean and Japanese identity rules
     pronunciation-length.{h,cc}            Japanese length channel, extra-sound counts
+    pronunciation-judge.{h,cc}             the second scoring network and how it is mixed in
     wave-reader.{h,cc}
     pronunciada-score.cc                   command-line tool: WAV + target JSON -> result JSON
   pronunciada/c-api/c-api.{h,cc}
@@ -388,10 +412,10 @@ into the module, so that:
 
 - the model (52.3 MB; it does not compress, about 49 MB with gzip) is downloaded once for all ten
   languages and kept in the browser's Cache Storage; the first visit asks before downloading it;
-- a language file (3 to 9 MB) is downloaded the first time its language is chosen, and kept;
-- the code (13.1 MB, 3.5 MB with gzip) is cached by the browser like any file.
+- a language file (7 to 15 MB) is downloaded the first time its language is chosen, and kept;
+- the code (13.2 MB, 3.5 MB with gzip) is cached by the browser like any file.
 
-A first visit therefore costs about 56 to 70 MB depending on whether the server compresses the
+A first visit therefore costs about 60 to 80 MB depending on whether the server compresses the
 `.wasm` file, and a later visit nothing. Two ways to make it smaller, neither done: store the
 language files' large network weights (the identity heads, 4.3 MB each) in 16 bits, which changes
 their outputs and would need the accuracy gate; and give the page a smaller model variant, which

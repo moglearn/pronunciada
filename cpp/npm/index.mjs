@@ -6,10 +6,16 @@
 //   scorer.free();
 import createPronunciadaModule from './pronunciada-module.mjs';
 
-export const LANGUAGES = ['de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt', 'ru', 'zh'];
+export const LANGUAGES = [
+  'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'it',
+  'ja', 'ko', 'ms', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sv', 'sw', 'th', 'tr', 'uk', 'vi', 'zh',
+];
+// Less reliable than the others: docs/LANGUAGES.md in the repository has the measurements.
+export const EXPERIMENTAL = ['ar', 'da', 'he', 'ro', 'vi'];
 export const FILES = 'https://huggingface.co/spaces/kimitonatsu/pronunciada/resolve/main/models/';
 
 const CACHE = 'pronunciada-1';
+const DATA = '1.5.0';        // in the language file's address, so that a kept file of an earlier version is not used
 
 // A file as bytes: from Cache Storage when the browser has it, else downloaded and kept.
 async function download(url, onProgress) {
@@ -61,7 +67,7 @@ let modulePromise = null;
 // options:
 //   lang        one of LANGUAGES (required unless `bundle` is given as bytes)
 //   model       URL or bytes of the speech model (default: FILES + 'model.onnx', 52 MB)
-//   bundle      URL or bytes of the language file (default: FILES + 'pronunciada-<lang>.bin', 3 to 11 MB)
+//   bundle      URL or bytes of the language file (default: FILES + 'pronunciada-<lang>.bin', 6 to 15 MB)
 //   threads     threads for the speech model (default 1; more needs a cross-origin isolated page)
 //   onProgress  called with {url, loaded, total} while a file downloads
 //   locateFile  where pronunciada-module.wasm is, if your bundler moves it: (name) => url
@@ -77,7 +83,7 @@ export async function createScorer(options = {}) {
   const [Module, model, bundle] = await Promise.all([
     modulePromise,
     bytes(options.model || FILES + 'model.onnx', onProgress),
-    bytes(options.bundle || `${FILES}pronunciada-${lang}.bin`, onProgress),
+    bytes(options.bundle || `${FILES}pronunciada-${lang}.bin?v=${DATA}`, onProgress),
   ]);
 
   const alloc = (n) => {
