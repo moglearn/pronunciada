@@ -32,7 +32,8 @@ FOREIGN = {"á": "a", "à": "a", "â": "a", "ã": "an", "ä": "e", "å": "o", "�
 # d + z, d + ż and r + z that belong to two parts of a word (prefix + root), written apart with "|"
 APART = [(re.compile(p), r) for p, r in (
     (r"^((?:nie|bez|po|za)?(?:od|nad|pod|przed|ponad))(?=z(?!i)|ziem|zim|ż)", r"\1|"),
-    (r"(mar)(?=z[nł])", r"\1|"), (r"(zamar)(?=za)", r"\1|"), (r"^((?:ob)?mier)(?=zi[łl]?$|zł)", r"\1|"), (r"^(tar)(?=zan)", r"\1|"))]
+    (r"(mar)(?=z[nł])", r"\1|"), (r"(zamar)(?=za)", r"\1|"), (r"^((?:ob)?mier)(?=zi[łl]?$|zł)", r"\1|"), (r"^(tar)(?=zan)", r"\1|"),
+    (r"^(z)(?=i(?:dent|nte|ndyw|nfor|zol|lustr|gnor|ron|mprow))", r"\1|"))]
 # where i or u after a prefix keeps a syllable of its own
 AU_APART = re.compile(r"^(?:nie)?(?:na|za|pra)u|muzeu|liceu|jubileu|mauzoleu|kolos?eu|petroleu|^nieu|^przeu|^poprzeu")
 
@@ -54,7 +55,7 @@ chips czips;chipsy czipsy;chopin szopen;chopina szopena;chrome chrom;city sity;c
 colorado kolorado;cook kuk;cool kul;cooper kuper;craigslist krejgslist;cream krim;cup kap;daily dejli;dallas dalas;
 danielle daniel;david dejwid;design dizajn;deutsche dojcze;diego djego;disney disnej;dreamer drimer;drive drajw;
 e-book ibuk;e-mail imejl;edwards edłards;einstein ajnsztajn;electoral elektoral;electric elektrik;email imejl;
-extreme ekstrim;facebook fejsbuk;falcone falkone;feedback fidbek;fitness fitnes;flyer flajer;francisco francisko;
+extreme ekstrim;facebook fejsbuk;falcone falkone;feedback fidbek;fitness fitnes;gate gejt;flyer flajer;francisco francisko;
 frequent frikłent;freud frojd;game gejm;garcia garsija;gates gejts;george dżordż;georgia dżordżia;glasgow glazgoł;
 gmail dżimejl;google gugyl;gordon gordon;gore gor;gosling gosling;green grin;greene grin;hale hejl;hampshire hempszyr;
 hancock henkok;happening hepenink;hardware hardłer;harry hary;harvard harward;hobby hobi;hollywood holiłud;house hałs;
@@ -65,16 +66,16 @@ journal dżurnal;jr dżunior;juan huan;ketchup keczup;king king;lady lejdi;lake 
 lewis luis;liberation liberejszyn;line lajn;lines lajns;linkedin linktin;live lajf;livingstone liwinkston;louis lui;
 lunch lancz;macbeth makbet;machu maczu;mail mejl;management menedżment;manager menedżer;manchester menczester;
 massachusetts masaczusets;mccord makkord;mcmurdo makmurdo;miami majami;michael majkel;michelle miszel;michigan miszigan;
-microsoft majkrosoft;mike majk;mission miszyn;missouri mizuri;moore mur;murray marej;mystic mistik;naked nejkid;
+microsoft majkrosoft;mike majk;mission miszyn;missouri mizuri;moore mur;murray marej;myspace majspejs;mystic mistik;naked nejkid;
 nations nejszyns;nature nejczer;netflix netfliks;new nju;news njus;nicholas nikolas;nicklasa niklasa;north nort;
 oakland okland;office ofis;oiapoque ojapok;oneworld łanłorld;onion onion;online onlajn;open ołpen;outsourcing ałtsorsink;
 ovechkin owieczkin;oyapock ojapok;peeling pilink;pennsylvania pensylwania;peter piter;peugeot peżo;phnom pnom;
-picchu pikczu;pierre pier;pittsburg picburg;pittsburgh picburg;potter poter;power pałer;price prajs;prix pri;pryce prajs;
+picchu pikczu;pierre pier;pittsburg picburg;podcast podkast;pittsburgh picburg;potter poter;power pałer;price prajs;prix pri;pryce prajs;
 puerto płerto;quebec kebek;queen kłin;raymond rejmond;reagan regan;reed rid;reid rid;renault reno;research riserdż;
 reuters rojters;rock rok;roe roł;romney romnej;roy roj;running ranink;ryan rajan;saarinen sarinen;saint sejnt;
 schumacher szumacher;science sajens;scooter skuter;scotland skotland;scott skot;sean szon;seattle sijatl;service serwis;
 sexy seksi;shakespeare szekspir;shannessy szanesy;shark szark;show szoł;simon sajmon;simpson simpson;site sajt;
-skype skajp;slam slem;smartfon smartfon;smartphone smartfon;smith smit;software softłer;soleil solej;sound saund;
+skype skajp;slam slem;smartfon smartfon;smartphone smartfon;smith smit;smoothie smufi;software softłer;soleil solej;sound saund;
 spotify spotifaj;stanley stenlej;stardust stardast;stephen stiwen;steve stiw;steven stiwen;stewart stjuart;stone ston;
 street strit;são sao;team tim;texas teksas;the de;thomas tomas;tiktok tiktok;times tajms;tokyo tokio;tracey trejsi;
 trump tramp;tweet tłit;twin tłin;twitter tłiter;tyler tajler;united junajtid;university juniwersity;valley walej;
@@ -103,6 +104,7 @@ NAME_OF = {"a": "a", "b": "be", "c": "ce", "d": "de", "e": "e", "f": "ef", "g": 
            "m": "em", "n": "en", "o": "o", "p": "pe", "q": "ku", "r": "er", "s": "es", "t": "te", "u": "u", "v": "fał", "w": "wu", "x": "iks",
            "y": "igrek", "z": "zet", "ś": "eś", "ż": "żet", "ź": "ziet", "ć": "cie", "ó": "u"}
 SPELLED = {"gps": "dżi pi es", "usa": "u es a", "dna": "de en a", "suv": "suf", "dvd": "di wi di", "pbs": "pi bi es", "fbi": "ef bi aj", "cia": "si aj ej",
+           "qvc": "kju wi si", "utc": "u te ce",
            "nba": "en bi ej", "bbc": "bi bi si", "cnn": "si en en", "aol": "a o el", "ufo": "ufo", "hiv": "hif", "ip": "aj pi", "vip": "wip", "tv": "te fał",
            "ms": "em es", "pc": "pe ce", "ue": "u e", "eu": "e u", "ai": "ej aj", "rem": "rem"}
 
@@ -111,6 +113,19 @@ ORD_UNIT = {1: "pierwsz", 2: "drug", 3: "trzec", 4: "czwart", 5: "piąt", 6: "sz
             18: "osiemnast", 19: "dziewiętnast", 20: "dwudziest", 30: "trzydziest", 40: "czterdziest", 50: "pięćdziesiąt",
             60: "sześćdziesiąt", 70: "siedemdziesiąt", 80: "osiemdziesiąt", 90: "dziewięćdziesiąt", 100: "setn", 200: "dwusetn", 300: "trzysetn",
             400: "czterysetn", 500: "pięćsetn", 600: "sześćsetn", 700: "siedemsetn", 800: "osiemsetn", 900: "dziewięćsetn", 1000: "tysięczn", 2000: "dwutysięczn"}
+# numbers after a preposition or a noun of measure (od 10 do 15, z wynikiem 76): one form for the genitive and the locative
+OBLIQUE = {1: "jednego", 2: "dwóch", 3: "trzech", 4: "czterech", 5: "pięciu", 6: "sześciu", 7: "siedmiu", 8: "ośmiu", 9: "dziewięciu", 10: "dziesięciu",
+           20: "dwudziestu", 30: "trzydziestu", 40: "czterdziestu", 50: "pięćdziesięciu", 60: "sześćdziesięciu", 70: "siedemdziesięciu",
+           80: "osiemdziesięciu", 90: "dziewięćdziesięciu", 100: "stu", 200: "dwustu", 300: "trzystu", 400: "czterystu", 500: "pięciuset",
+           600: "sześciuset", 700: "siedmiuset", 800: "ośmiuset", 900: "dziewięciuset"} | {n: ORD_UNIT[n] + "u" for n in range(11, 20)}
+TAKES_OBLIQUE = frozenset("""z ze od do dla przy bez około ok poniżej powyżej spośród wśród ostatnich pierwszych tych poziomie wynikiem wysokości
+                          szerokości długości głębokości odległości powierzchni prędkości wadze temperaturze liczbie""".split())
+# numbers inside a compound adjective: 64-letni, 360-kilometrowy, XVII-wieczny
+JOINED = {1: "jedno", 2: "dwu", 3: "trzy", 4: "cztero", 100: "stu", 200: "dwustu", 300: "trzystu", 400: "czterystu", 500: "pięćset", 600: "sześćset",
+          700: "siedemset", 800: "osiemset", 900: "dziewięćset", 1000: "tysiąc"} \
+    | {n: w[:-1] + "o" for n, w in OBLIQUE.items() if 4 < n < 100}
+FEMININE = frozenset("""osoby godziny minuty sekundy doby noce dekady mile stopy uncje tony kobiety dziewczyny strony grupy drużyny bramki asysty książki
+                     części rzeczy próby rundy sztuki kopie wersje stacje litery szkoły wyspy firmy partie sesje kategorie linie""".split())
 MONTHS = frozenset("stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split())
 OF_ORDINAL = MONTHS | frozenset("roku r wieku w stulecia".split())
 ROMAN = {"i": 1, "v": 5, "x": 10}
@@ -122,6 +137,23 @@ PROCLITIC = frozenset("w z od nad pod przed przez bez ob spod znad sprzed poprze
 def _roman(s: str) -> int:
     v = [ROMAN[c] for c in s]
     return sum(-a if a < b else a for a, b in zip(v, v[1:] + [0]))
+
+
+def _split(n: int) -> list[int]:
+    """468 -> 400, 60, 8"""
+    return [v for v in ([n // 100 * 100] + ([n % 100] if n % 100 < 20 else [n % 100 // 10 * 10, n % 10])) if v]
+
+
+def _oblique(n: int) -> list[str]:
+    if n >= 1000000:
+        return []
+    k, low = n // 1000, n % 1000
+    form = lambda m: [OBLIQUE[v] if v > 1 or m == 1 == n else "jeden" for v in _split(m)]
+    return (["tysiąca"] if k == 1 else form(k) + ["tysięcy"] if k else []) + form(low)
+
+
+def _joined(n: int) -> str:
+    return JOINED[n] if n in JOINED else "".join(JOINED[v] for v in _split(n))
 
 
 def spell(word: str) -> list[str]:
@@ -249,13 +281,19 @@ def respell(word: str) -> list[str]:
         if w.startswith(a):
             return [b + w[len(a):] for b in by]
     w = re.sub(r"(?<=[aeou])y|^y(?=[aeou])", "j", w)
-    if re.search(r"[qxv]|sh|th|ph|kh|dh|bh|(?<![kz])oo[dkmnltprs]|^sch[nmwu]|ee[^dl]|ck(?![iaoąu])|gh|^wh", w):
+    w = re.sub(r"gu(?=[ie])", "g", w)                           # Guinness
+    if w.endswith("ah"):                                        # Utah, Savannah: the h is often silent
+        return [w, w[:-1]]
+    doubled = re.search(r"([bdfglmprst])\1", w) and not re.match(r"(?:nie|po)?(?:od|nad|pod|przed)d|roz+", w)
+    if doubled and re.match(r"c[aourl]", w) \
+            or re.search(r"[qxv]|sh|th|ph|kh|dh|bh|(?<![kz])oo[dkmnltprs]|^sch[nmwu]|ee[^dl]|ck(?![iaoąu])|gh|^wh", w):
         w = foreign(w)
     return [w]
 
 
 def foreign(w: str) -> str:
     """The letter groups of English and other names."""
+    w = re.sub(r"cc(?=[eiy])", "kc", w)
     for a, b in (("sch", "sz"), ("tch", "cz"), ("sh", "sz"), ("ph", "f"), ("tion", "szyn"), ("ght", "jt"), ("gh", "g"), ("th", "t"), ("kh", "k"), ("dh", "d"), ("bh", "b"), ("zh", "ż"), ("ck", "k"), ("oo", "u"),
                  ("ee", "i"), ("quee", "kłi"), ("que", "k") if w.endswith("que") else ("qu", "kw"), ("qu", "kw"), ("q", "k"), ("v", "w")):
         w = w.replace(a, b)
@@ -323,8 +361,16 @@ class PolishG2P(RuleG2P):
                 parts = self.ordinal(int(nominal), "a" if after == "wojna" else "ej" if after in ("wojny", "wojnie") else "ą" if after == "wojną"
                                      else "ym" if after in ("roku", "wieku", "stulecia") and k and toks[k - 1][0].lower() in ("w", "we", "po")
                                      else "ego" if after in OF_ORDINAL else "y") or parts
-            elif t == "h" and k and text[toks[k - 1][1][1]:span[0]] == "/":
+            elif t in ("h", "godz") and k and text[toks[k - 1][1][1]:span[0]] == "/":
                 parts = ["na", "godzinę"]
+            elif t == "godz" and k and toks[k - 1][0].lower() in ("o", "po"):
+                parts = ["godzinie"]
+            elif parts and t[0].isdecimal() and re.fullmatch(r"\d+|\d{1,3}(?:[ .\u00a0\u202f]\d{3})+", t):
+                parts = self._figure(text, toks, k)
+                if not parts:
+                    continue
+            elif re.fullmatch(r"[XVI]+-wieczn\w+", t):
+                parts = [_joined(_roman(t.partition("-")[0].lower())) + t.partition("-")[2]]
             elif parts and t.lower() in SPELLED and t.isupper():
                 parts = SPELLED[t.lower()].split()
             elif parts and t.isupper() and not shout and 1 < len(t) < 6 and t.isalpha() and t.lower() not in self.SHORT and (len(t) < 4 or not re.search("[AEIOUY]", t)):
@@ -335,6 +381,40 @@ class PolishG2P(RuleG2P):
                 parts = ["przed"]
             out.append((t, span, parts))
         return out
+
+    def _figure(self, text, toks, k) -> list[str] | None:
+        """A number in figures, in the form its place in the sentence asks for (None: not said, the 00 of 10:00)."""
+        t, (a, b), parts = toks[k]
+        n = int(re.sub(r"\D", "", t))
+        before = toks[k - 1][0].lower() if k else ""
+        after = toks[k + 1][0].lower() if k + 1 < len(toks) else ""
+        clock = lambda i, j: re.fullmatch(r"([01]?\d|2[0-4]):[0-5]\d", text[i:j]) and text[j:j + 1] != ":"
+        if k + 1 < len(toks) and clock(a, toks[k + 1][1][1]) and before not in ("wynikiem", "stosunku") \
+                or after in ("rano", "wieczorem") and n < 13:
+            end = "ej" if before in ("o", "od", "do", "po", "przed", "około", "ok", "godz", "godzinie", "godziny") else "a"
+            return self.ordinal(n, end) if n else parts
+        if k and clock(toks[k - 1][1][0], b):
+            return None if n == 0 else ["zero"] + parts if t[0] == "0" else parts
+        if text[b:b + 1] == "-" and text[b + 1:b + 2].islower() and 0 < n < 1001 \
+                and len(after) > 3 and not re.match(r"s?t(?:ego|emu|ych|ymi)$|[cm]iu", after):
+            return [_joined(n)]
+        if before in ("lata", "latach") and text[b:b + 1] == "." and n in ORD_UNIT and 9 < n < 100:
+            return [ORD_UNIT[n] + ("e" if before == "lata" else "ych")]
+        if before == "roku" and 1000 < n < 2100:
+            return self.ordinal(n, "ym" if k > 1 and toks[k - 2][0].lower() in ("w", "we") else "ego") or parts
+        few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)
+        of = after.endswith("ów")
+        if before in ("z", "ze") and n in (2, 3, 4) and after.endswith("mi"):
+            return [{2: "dwoma", 3: "trzema", 4: "czterema"}[n]]
+        year = 1099 < n < 2100 and not of
+        if n and (before in TAKES_OBLIQUE and text[b:b + 1] != ":" and not year or few and of
+                  or before in ("w", "we", "po", "o") and after.endswith(("ach", "ech", "ych"))):
+            return _oblique(n) or parts
+        if n % 10 == 2 and few and after in FEMININE:
+            return parts[:-1] + ["dwie"]
+        if n == 1 and after[-1:] in ("ę", "a"):
+            return ["jedną" if after[-1] == "ę" else "jedna"]
+        return parts
 
     def ordinal(self, n: int, end: str) -> list[str] | None:
         """1976, "ego" -> tysiąc dziewięćset siedemdziesiątego szóstego: the last two figures take the ending."""
@@ -356,10 +436,24 @@ class PolishG2P(RuleG2P):
         w = super()._word(parts, shown, span, before, after, dropped)
         for p in w.phones if w else ():
             for a in self.ALSO.get(p.ipa, "").split():
-                p.add_alt(a, C.P_COMMON)
+                p.add_alt(a, 0.0)                               # the same sound: no less likely than the first symbol
+        said, ps = "".join(parts), w.phones if w else []
+        for p, nx in zip(ps, ps[1:]):
+            if p.ipa == "ɲ" and nx.ipa in ("tɕ", "dʑ"):         # część, pięć: n and ɲ are one sound here
+                p.add_alt("n", C.P_COMMON)
+            elif p.ipa == "ɲ" and nx.ipa in ("s", "ʂ", "z", "ʐ", "ɕ", "ʑ"):     # państwo: a nasal glide
+                p.add_alt("j", C.P_COMMON)
+            elif nx.ipa in ("f", "fʲ") and (p.ipa in SURD or p.ipa == "ʈʂ"):    # kwiat, twój: v in the west and south
+                nx.add_alt(VOICE[nx.ipa], C.P_COMMON)
+            elif p.ipa == "f" and nx.ipa == "ʂ" and "pierwsz" in said:          # the f is mostly dropped
+                p.add_alt("", C.P_COMMON)
+            elif p.ipa == "ʑ" and nx.ipa == "dʑ" and "sześćdz" in said:         # szejdziesiąt
+                p.add_alt("j", C.P_COMMON)
         return w
 
     def say(self, word, before="", after=""):
+        if len(word) == 1 and word not in "wz" and word not in VOWEL and word in NAME_OF:
+            word = NAME_OF[word]
         ways = []
         lead = _lead(after)
         clitic = word in PROCLITIC
@@ -369,7 +463,7 @@ class PolishG2P(RuleG2P):
                 continue
             ways.append(write(settle(ps, lead, clitic)))
             if ps[-1] in SURD | SONANT and lead in SONANT and not clitic:
-                ways.append(write(settle(ps, "", False)))       # a short stop before the next word
+                ways.insert(-1, write(settle(ps, "", False)))   # read aloud, words mostly keep their own ending
             elif clitic and lead in SURD:
                 ways.append(write(ps))                          # w and z on their own, in careful reading
                 if ps == ["z"] and lead in ("ɕ", "ʂ", "tɕ", "tʂ"):

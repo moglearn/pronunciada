@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from ._loan import adapted
+from ._loan import adapted, english
 from ._rules import RuleG2P
 
 TS, CH, DJ = "t͡s", "t͡ʃ", "d͡ʒ"
@@ -44,12 +44,17 @@ _ENGLISH = re.compile(r"[kwy]|sh|th|ph|ee|oo|ck|ght|tion$")
 _AS_SAID = {"æ": "e", "ʌ": "a", "ɜ˞": "ər", "ə˞": "ər"}
 _SPELL = {"tva", "ue", "cia", "fbi", "adn", "arn", "gps", "bbc", "tv", "cd", "dvd", "pc", "cna", "usa", "uk", "ioc", "aol", "ct", "rmn",
           "irm", "nhk", "nsa", "epa", "fia"}
+_NOT_NOUN = {"este", "care", "unde", "despre", "spre", "foarte", "peste", "aproape", "mare", "face"}
+_FEMININE_I = {"luni", "săptămâni", "ori", "țări", "părți", "cărți", "nopți", "seri", "dimineți", "femei", "familii", "muchii", "serii", "limbi",
+               "școli", "victorii", "versiuni", "secțiuni", "regiuni", "națiuni", "misiuni", "uncii"}
 _NAMES = {"a": "a", "b": "be", "c": "t͡ʃe", "d": "de", "e": "e", "f": "ef", "g": "d͡ʒe", "h": "haʃ", "i": "i", "j": "ʒe", "k": "ka", "l": "el",
           "m": "em", "n": "en", "o": "o", "p": "pe", "q": "kju", "r": "er", "s": "es", "t": "te", "u": "u", "v": "ve", "w": "dubluve",
           "x": "iks", "y": "igrek", "z": "zet", "ț": "t͡sə", "ș": "ʃə", "ă": "ə", "î": "ɨ"}
 
 EXCEPT = {
-    "sunt": ["sunt", "sɨnt"], "cincizeci": "t͡ʃint͡ʃzet͡ʃ(i)", "cincisprezece": "t͡ʃint͡ʃsprezet͡ʃe", "george": "d͡ʒord͡ʒe",
+    # the second t͡ʃ of 15 and 50 is dropped by nearly everybody
+    "sunt": ["sunt", "sɨnt"], "cincizeci": "t͡ʃin(t͡ʃ)zet͡ʃ(i)", "cincisprezece": "t͡ʃin(t͡ʃ)sprezet͡ʃe",
+    "două": "dow(ə)", "h": ["peorə", "laorə"], "george": "d͡ʒord͡ʒe",
     "câțiva": "kɨt͡s(i)va", "vreo": "vreo", "new": "nju", "york": "jork", "washington": "waʃiŋton", "john": "d͡ʒon", "the": "ðə",
     "euro": ["euro", "ewro"], "site": "sajt", "online": "onlajn", "weekend": "wikend", "show": "ʃow", "computer": "kompjuter",
 }
@@ -78,6 +83,10 @@ def sounds(w: str, full_i: bool = False) -> list:
         soft = d in ("e", "i") and d != ""
         if c in "cg":
             hard, sf = ("k", CH) if c == "c" else ("g", DJ)
+            if c == "c" and d == "h" and at(i + 2) == "k":      # Ovechkin
+                out.append(CH)
+                i += 2
+                continue
             if d == "h" and at(i + 2) in ("e", "i", ""):
                 out.append(hard)
                 i += 2
@@ -115,8 +124,8 @@ def sounds(w: str, full_i: bool = False) -> list:
                 continue
         elif c == "y":
             out.append("j" if vowel(i + 1) or (i and vowel(i - 1)) else "i")
-        elif c + d in ("sh", "th", "ph"):
-            out.append({"s": "ʃ", "t": "t", "p": "f"}[c])
+        elif c + d in ("sh", "th", "ph", "kh", "dh", "bh"):
+            out.append({"s": "ʃ", "p": "f"}.get(c, c))
             i += 2
             continue
         elif c in _FOREIGN:
@@ -209,9 +218,16 @@ class Romanian(RuleG2P):
         return ws[:-1] + [w]
 
     def _tokens(self, text):
-        """Roman numerals (secolul al XIX-lea, Carol al II-lea, secolul XX) and 19-lea, 2-a."""
+        """Roman numerals (secolul al XIX-lea, Carol al II-lea, secolul XX) and 19-lea, 2-a; the gender of 2; 11:00."""
         out, toks = [], super()._tokens(text)
         for k, (t, span, words) in enumerate(toks):
+            if t == "00" and k and re.search(r"(?<!\d)([01]?\d|2[0-4]):$", text[:span[0]]):
+                continue                                        # ora 11:00 is "unsprezece"
+            if words and t[0].isdigit() and words[-1] in ("doi", "doisprezece") and not re.fullmatch(r"1\d{3}|20\d\d", t):
+                near = [x[0].lower() for x in toks[k + 1:k + 3]]
+                noun = near[1] if near[:1] == ["de"] and len(near) > 1 else near[0] if near else ""
+                if k and toks[k - 1][0].lower() in ("ora", "orele", "orei") or feminine(noun):
+                    words = words[:-1] + ["două" if words[-1] == "doi" else "douăsprezece"]
             stem, _, end = t.partition("-")
             v = roman(stem.lower()) if stem.isupper() else 0
             if v and end in ("lea", "a"):
@@ -226,20 +242,35 @@ class Romanian(RuleG2P):
             out.append((t, span, words))
         return out
 
+    def _word(self, parts, shown, span, before, after, dropped):
+        w = super()._word(parts, shown, span, before, after, dropped)
+        for p in w.phones if w else ():
+            if p.ipa == "e":
+                p.add_alt("ɛ", 0.0)                             # one sound, two symbols
+        return w
+
     def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
         w = _letters(word)
-        if word in EXCEPT:
-            return EXCEPT[word]
-        if w == "h" and before == "kilometri":
-            return "peorə"
+        if word in EXCEPT and (word != "h" or before == "kilometri"):
+            r = EXCEPT[word]
+            if word == "sunt" and after and after[0] not in VOW + "î":
+                r = [x[:-1] + "(t)" for x in r]             # sunt făcute: the t is hardly there before a consonant
+            elif word == "cincizeci" and after == "și":
+                r = r.replace("t͡ʃ(i)", "(t͡ʃ)")
+            return r
+        if word == "nouă" and (before == "și" or after in ("sute", "mii", "milioane", "miliarde")):
+            return "now(ə)"
+        if w.endswith("zeci") and after == "și":
+            return ways(sounds(w)[:-2] + ["(t͡ʃ)"])         # douăzeci și: t͡ʃ and ʃ become one
         if w in _SPELL or len(w) > 1 and not any(c in VOW or c == "y" or c in _FOREIGN for c in w):
             return "".join(_NAMES.get(c, "") for c in w)
         if len(w) == 1 and w not in VOW:
             return _NAMES.get(w, "")
-        if _ENGLISH.search(w) and not w.startswith("kilo") and not w.endswith("ia"):
+        if _ENGLISH.search(w) and not re.search(r"^kilo|ia$|stan(ul|ului|e[zn]\w*)?$", w):
             e = adapted(w, _AS_SAID)
             if e:
-                return e
+                # the e of the language; the vowel of "bank" is also read as it is written
+                return [e.replace("ɛ", "e"), e] + [e.replace("ɛ", "a")] * ("æ" in english(w))
         parts = [p for p in w.split("-") if p]
         if len(parts) > 1:
             # a short pronoun leans on the word beside it and is read as one with it (mi-a, dându-l, i-au)
@@ -261,6 +292,11 @@ class Romanian(RuleG2P):
         if after[:1] in ("p", "b", "m") and w in ("în", "din", "prin", "un"):
             r = [r[0], r[0][:-1] + "m"]
         return r
+
+
+def feminine(noun: str) -> bool:
+    """A plural that is counted with două: all in -uri, nearly all in -e, some in -i."""
+    return bool(re.search(r"uri$|[^i]e$|[țz]ii$", noun)) and len(noun) > 2 and noun not in _NOT_NOUN or noun in _FEMININE_I
 
 
 def roman(w: str) -> int:
