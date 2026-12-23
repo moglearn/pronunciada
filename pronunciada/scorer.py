@@ -101,8 +101,8 @@ class Scorer:
         from .variants import NativeStats
 
         self.lang = normalize_lang(lang)
-        # "core": the language's own adapter, native statistics and calibration. "extended" has an
-        # adapter and native statistics and reads the universal models under the config key GENERIC.
+        # "core": the language's own adapter, native statistics and calibration. "extended" and "experimental" have an
+        # adapter and native statistics and read the universal models under the config key GENERIC.
         # "ipa" has only the universal models (docs/LANGUAGES.md)
         self.tier = lang_tier(self.lang)
         ck = self.lang if self.tier == "core" else GENERIC
@@ -1058,7 +1058,8 @@ class Scorer:
             from . import judge as _J
 
             # the judge's log-odds move with the strictness as the calibrators' do
-            ps = _J.mix(ps, jd["sound"], (s - 0.5) * (np.minimum(c["s_zs"], c["s_zl"]) - c["s_zl"]))
+            ps = _J.mix(ps, jd["sound"] - _J.stricter("sound", self.lang, self.tier),
+                         (s - 0.5) * (np.minimum(c["s_zs"], c["s_zl"]) - c["s_zl"]))
         s_score = None if c.get("s_reg") is None else np.clip(np.asarray(c["s_reg"], np.float64) / 2.0, 0.0, 1.0)
         for i, p in enumerate(ref.phones):
             sl = ev.slots[i]
@@ -1210,7 +1211,7 @@ class Scorer:
                 prob = _UW.apply(prob, self.uncertain_shift)
             if jd is not None:
                 # the judge has not been taught what a skipped word looks like, so it is read more strictly there
-                less = (_J.SKIPPED if om else 0.0) + (_J.EXTENDED if self.tier == "extended" else 0.0)
+                less = _J.stricter("word", self.lang, self.tier) + (_J.SKIPPED if om else 0.0)
                 prob = float(_J.mix(prob, jd["word"][wi] - less,
                                     (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi])))
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,

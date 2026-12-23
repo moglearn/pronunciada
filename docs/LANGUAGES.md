@@ -1,4 +1,4 @@
-# Languages: core and IPA
+# Languages
 
 Every language runs on the same acoustic model, which hears sounds, not words. What differs is
 how much Pronunciada knows about the language around it.
@@ -6,17 +6,20 @@ how much Pronunciada knows about the language around it.
 | tier | languages | where the expected sounds come from | models | scores |
 |---|---|---|---|---|
 | core | the ten below | the language's own dictionary and sound rules | its own adapter, native statistics and calibration; tone, stress or length where the language has them | calibrated and benchmarked for the language |
+| extended | the 20 below | spelling rules written for the language, no dictionary | the universal models and the language's native statistics; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
+| experimental | Arabic, Danish, Hebrew, Romanian, Vietnamese | as extended | as extended | missed the mark on that test |
 | IPA | any language | you write the pronunciation in IPA | the universal models, nothing fitted to the language | as good as your transcription; not checked per language |
 
-`result.tier` says which one produced a result: `"core"` or `"ipa"`. `pronunciada langs` and
+`result.tier` says which one produced a result: `"core"`, `"extended"`, `"experimental"` or `"ipa"`. `pronunciada langs` and
 `pronunciada.languages.languages()` list every code with its tier.
 
-The API is the same in both:
+The API is the same in all of them:
 
 ```python
 import pronunciada
 
 pronunciada.score("clip.wav", "Los luchadores le rindieron homenaje", "es")     # core
+pronunciada.score("clip.wav", "De kinderen spelen buiten", "nl")                 # extended
 pronunciada.score("clip.wav", "ɣudəˈmɔrɣə ˈɑləmaːl", "ipa")                     # IPA
 ```
 
@@ -35,6 +38,22 @@ A region tag falls back to the language: `es-ES`, `en-AU` and `fr-CA` are `es`, 
 The scorer is fitted to one variety of each (American English, Brazilian Portuguese, Latin
 American and European Spanish), so a speaker of another variety is judged against that one.
 `zh-HK` is refused, because Cantonese is not Mandarin.
+
+## Extended
+
+Bulgarian `bg`, Catalan `ca`, Croatian `hr`, Czech `cs`, Dutch `nl`, Filipino `fil`, Finnish `fi`, Greek `el`, Hindi `hi`, Hungarian `hu`, Indonesian `id`, Malay `ms`, Norwegian Bokmål `nb`, Polish `pl`, Slovak `sk`, Swahili `sw`, Swedish `sv`, Thai `th`, Turkish `tr`, Ukrainian `uk`.
+
+These are read by spelling rules. A foreign name or an irregular word can get the wrong expected sounds, and then a right
+word scores low. Each language had to catch at least 83 % of planted mistakes in native speech while flagging at
+most 5 % of the right words. They catch 84 to 96 % ([results/extended_languages.md](../results/extended_languages.md)).
+Nobody has rated learners of these languages for us, so how closely the scores follow a teacher is not known. Tones in
+Thai and vowel length are not scored.
+
+## Experimental
+
+Arabic `ar`, Danish `da`, Hebrew `he`, Romanian `ro`, Vietnamese `vi`. They work the same way and missed the same
+test: Romanian 83 %, Vietnamese 82 %, Arabic 80 %, Danish 78 %, Hebrew 54 %. Do not grade anyone with them. Vietnamese
+tones are not scored. Arabic and Hebrew are better with the vowels written.
 
 ## IPA
 
@@ -77,8 +96,7 @@ language it is scored with that language's models and the stress marks become st
 
 You get sound, word and sentence probabilities, the 0 to 1 scores, word timings, the audio check,
 and `contrast()` when you name the sound to compare against (`against=`). You do not get stress,
-tone or length scores, coaching, the nativeness estimate, or scores calibrated on learners of the
-language.
+tone or length scores, or scores calibrated on learners of the language.
 
 The tier has no language of its own to be tested on, so it is measured on the ten core languages
 ([results/ipa_tier.md](../results/ipa_tier.md)): each one's own dictionary writes the
@@ -95,12 +113,12 @@ That is with a careful dictionary transcription. Yours will usually do worse, an
 measures a language outside the ten. Expect the tier to be usable for "this word was not what the
 transcription says" and weaker at "this vowel was slightly off"; treat low sound scores as hints.
 
-If you need more for a language, open an issue: a core language needs a pronunciation dictionary
-under a usable license and native recordings.
+If you need another language, open an issue. An extended one needs spelling rules and native recordings, a core
+one also a pronunciation dictionary under a usable license.
 
 ## Other entry points
 
 - Command line: `pronunciada check clip.wav "ˈxɔr.xɛ" --lang ipa`.
 - Server: `lang=ipa` on `/v1/score`; `/v1/languages` lists the tiers.
-- The C++ core, the browser build and the npm package have the ten core languages only. The IPA
-  tier is in the Python package.
+- The C++ core, the browser build and the npm package have the ten core languages only. The other
+  tiers are in the Python package.

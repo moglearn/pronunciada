@@ -143,7 +143,9 @@ def test_cli_langs_version_and_errors(capsys, tmp_path):
     assert main(["langs", "--json"]) == 0
     L = json.loads(capsys.readouterr().out)
     assert {x["code"] for x in L if x["tier"] == "core"} == {"en", "zh", "ja", "es", "fr", "de", "it", "pt", "ru", "ko"}
-    assert L[-1]["code"] == "ipa" and {x["tier"] for x in L} == {"core", "extended", "ipa"}
+    assert L[-1]["code"] == "ipa" and {x["tier"] for x in L} == {"core", "extended", "experimental", "ipa"}
+    assert {x["code"] for x in L if x["tier"] == "experimental"} == {"ar", "da", "he", "ro", "vi"}
+    assert sum(x["tier"] == "extended" for x in L) == 20
     with pytest.raises(SystemExit) as e:
         main(["--version"])
     assert e.value.code == 0 and f"pronunciada {pronunciada.__version__}" in capsys.readouterr().out

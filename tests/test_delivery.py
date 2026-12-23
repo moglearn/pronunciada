@@ -120,9 +120,10 @@ def test_features_on_speech(tts):
     pooled = res._pronunciada["pooled"]
     assert pooled is not None and pooled["final"].shape == (1024,)
     # the same features as calling the module directly on the cached evidence
-    from pronunciada.audio import fbank
+    from pronunciada.audio import edge_room, fbank
     from pronunciada.prosody.f0 import track
 
+    wav = edge_room(wav)[0]                  # as score() does
     c = res._pronunciada
     lpa = sc._posteriors(wav, {})[0]
     d2 = D.features(wav, fbank(wav), lpa, c["ref"], c["ev"], track(wav))

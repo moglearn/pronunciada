@@ -32,10 +32,10 @@ def test_words_and_sounds_are_mixed(tts):
     alone = sc._assemble(dict(c, judge=None), 0.5)
     assert len(j["word"]) == len(res.words) and len(j["sound"]) == len(c["ref"].phones)
     for a, b, z in zip(res.words, alone.words, j["word"]):
-        assert a.prob == pytest.approx(b.prob if a.omitted else float(J.mix(b.prob, z)))
+        assert a.prob == pytest.approx(b.prob if a.omitted else float(J.mix(b.prob, z - J.stricter("word", "en", "core"))))
     new = [p.prob for w in res.words for p in w.phones]
     old = [p.prob for w in alone.words for p in w.phones]
-    assert np.allclose(new, J.mix(np.array(old), j["sound"]))
+    assert np.allclose(new, J.mix(np.array(old), j["sound"] - J.stricter("sound", "en", "core")))
     assert "judge" in res.timing_ms
 
 

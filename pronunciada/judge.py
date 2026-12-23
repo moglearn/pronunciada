@@ -23,9 +23,11 @@ import numpy as np
 
 WEIGHT = 0.5
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
-# taken off it for every word of the languages read by spelling rules, so that they flag as many right words
-# as the ten core languages do (about 1 in 90). One number for all of them, set on their dev recordings.
-EXTENDED = 1.0
+# taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
+# judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
+# English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
+STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "experimental": 1.0},
+            "sound": {"core": 1.75, "extended": 1.5, "experimental": 1.5}}
 # inner layers, and the size each is divided by to bring them to a common range
 LAYERS = (("enc0", 1.05), ("enc1", 0.62), ("enc5", 0.094))
 COLUMNS = ("llr_sub", "llr_del", "n_frames", "peak_post", "llr_sub_per_frame", "can_mean", "can_max", "comp_mean",
@@ -103,6 +105,11 @@ def inputs(lp: np.ndarray, emb: dict, track, ref, dur: float) -> dict:
         "evidence": np.concatenate([signed, np.isnan(x)], 1).astype(np.float32),
         "symbols": symbols, "asked": asked, "start": s.astype(np.int64),
         "end": np.maximum(np.minimum(end, rows), s + 1).astype(np.int64), "words": words, "clip": clip}
+
+
+def stricter(kind: str, lang: str, tier: str) -> float:
+    t = STRICTER[kind]
+    return t.get(lang, t[tier])
 
 
 def judge(lp, emb: dict, track, ref, dur: float, threads: int = 1) -> dict | None:

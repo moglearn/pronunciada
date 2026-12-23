@@ -47,6 +47,8 @@ RULES: dict[str, tuple[str, ...]] = {
     "sw": ("sw", "sw-ke", "swh", "swa", "swahili"),
     "fil": ("fil", "tl", "fil-ph", "tgl", "filipino", "tagalog"),
 }
+# of those, the ones that did not reach the pass mark on native recordings (results/extended_languages.md)
+EXPERIMENTAL = frozenset({"ar", "da", "he", "ro", "vi"})
 _ALIASES = {a: k for d in (LANGS, RULES) for k, v in d.items() for a in v}
 
 # The IPA tier: the prompt is the pronunciation itself, in IPA. Any language, no data of its own
@@ -59,9 +61,10 @@ _NOT_CORE = {"zh-hk": "Cantonese", "zh-mo": "Cantonese", "zh-yue": "Cantonese", 
 
 
 def tier(code: str) -> str:
-    """"core", "extended" or "ipa" for a language code (docs/LANGUAGES.md)."""
+    """"core", "extended", "experimental" or "ipa" for a language code (docs/LANGUAGES.md)."""
     code = normalize_lang(code)
-    return "ipa" if code == IPA else "core" if code in LANGS else "extended"
+    return ("ipa" if code == IPA else "core" if code in LANGS else "experimental" if code in EXPERIMENTAL
+            else "extended")
 
 
 def _unsupported(code) -> ValueError:
