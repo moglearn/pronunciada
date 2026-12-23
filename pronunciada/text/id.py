@@ -175,7 +175,7 @@ rétro rétrospéktif révans révisi révolusi révolusioner rézim ritmé ros�
 séfalopoda ségmén ségregasi séismik sék sékréksi sékrési sékrétariat sékretaris sekrup séks séksi séksisme séksual séksualitas séktarian sékte séktor
 sékuel sékuéns sékuler sékunder sékuritas sél séla sélandia sélébrasi sélébriti séléksi séléktif sélofan séluler sémantik séménit séméster sémifinal
 sémikonduktor séminar sémiotika sén sénat sénator sénégal sénilitas sénior sénsasi sénsasional sénsitif sénsitivitas sénsor sénsorik sénsus sénter
-séntimén séntiméter séntral séparatis séparatisme sépia séptémber séptik serama sérangan sérbia séréal sérebrum séremoni sérénade sérengéti sérial
+séntimén séntiméter séntral séparatis séparatisme sépia séptémber séptik serama serangan sérbia séréal sérebrum séremoni sérénade sérengéti sérial
 sérialisasi série sériés sérius sérotonin sérsan sértifikasi sértifikat sérum sérver sérvis sési sét siéna simétri simetris simpansé simpati sintésis
 sintétis siréna siréne sistem sistém sistematis sistemik skéma skénario sképtis skétsa slédér sokét solénoid sosét soviét sovyét spéktakuler spéktral
 spéktrum spékulasi spékulatif spérma spésial spésialis spésialisasi spésiasi spésies spésifik spésifikasi spésimén sponsor stabilitas stadion

@@ -4,17 +4,19 @@ The spelling is close to the sounds, with these gaps. "ng" and "mga" are short f
 glottal stop is written only as a hyphen or an accent. It stands between two vowels and ends many words ("hindi",
 "wala"), and is not asked for: the letters do not show it and the speech model does not hear it. In the last
 syllable o and u, and e and i, are not kept apart. English words keep their spelling and are said the English way.
+A number written in digits is read in Filipino or in English: years, percentages, decimals and measures mostly in
+English, things that are counted mostly in Filipino. The day of the month is also said in Spanish ("a-otso").
 """
 from __future__ import annotations
 
 import re
 
-from ._loan import LoanG2P
+from ._loan import LoanG2P, english
 
 # whole words: short forms and words whose usual sound is not what the letters say
 WHOLE = {k: v.split(",") for k, v in (x.split("=") for x in """
 ng=naŋ,nəŋ mga=maŋa,məŋa ay=a͡j,e at=at,a may=ma͡j,me kay=ka͡j,ke mayroon=ma͡jroon,meron mayroong=ma͡jrooŋ,meroŋ
-iyon=ijon,jon iyan=ijan,jan iyong=ijoŋ,joŋ iyo=ijo,jo
+iyon=ijon,jon iyan=ijan,jan iyong=ijoŋ,joŋ iyo=ijo,jo kaysa=ka͡jsa,kesa mobile=moba͡jl,mobil,mobel ebay=ibe͡j,iba͡j
 """.split())}
 # English words that the letters do not give away
 ENGLISH = frozenset("""
@@ -23,7 +25,7 @@ desktop dinosaur display download drone edit email engine fountain frame gazebo 
 imaging impulse interior internet kayaking laptop line live mainland media microwave midterm mile mobile model modem module mortgage mural network
 news note online outbreak pilgrimage plum podcast polymorphic pound premium prime print printer pub radar rate ride roller royalties rugby sample
 satellite scale server shuttle site skate slang sloth smartphone snowboard software solar spam sport stamp staple stop storyboarding style subtitle
-superb switch tablet tarpaulin telecommute television time timeline title tool touring trailer train training transgender trunk update upload wave
+subprime superb switch tablet tarpaulin telecommute television time timeline title tool touring trailer train training transgender trunk update upload wave
 website weekend wild wireless world writer
 """.split())
 # e at the end is said in these although English has the same letters
@@ -32,10 +34,33 @@ base parte tanke korte tore klase bise sine dose tagine ate kape tape sige pare 
 pook umookupa nanonood manonood panonood manood noon doon roon loob poon totoo naroon ganoon mayroon
 """.split())
 
+# the English numbers, the Spanish days of the month and the English units in Filipino sounds
+_EN = dict(zip([*range(20), *range(20, 100, 10)], """siɾo wan tu tɾi foɾ fa͡jv siks seven e͡jt na͡jn ten ileven twelv teɾtin foɾtin fiftin sikstin seventin
+e͡jtin na͡jntin twenti teɾti foɾti fifti siksti seventi e͡jti na͡jnti""".split()))
+_ES = "- uno dos tɾes kwatɾo siŋko sa͡js sjete otso nwebe djes onse dose tɾese katoɾse kinse disisa͡js disisjete disiotso disinwebe bejnte".split()
+_EN_UNIT = {"%": "peɾsent", "km": "kilomiteɾ", "m": "miteɾ", "cm": "sentimiteɾ", "mm": "milimiteɾ", "kg": "kilo", "mph": "ma͡jls peɾ awaɾ",
+            "kph": "kilomiteɾs peɾ awaɾ", "ft": "fit"}
+_MONTH = frozenset("enero pebrero marso abril mayo hunyo hulyo agosto setyembre septyembre oktubre nobyembre disyembre".split())
+
+
+def _english(n: int, year: bool = False) -> str:
+    """1981 -> "na͡jntin e͡jti wan"."""
+    if n < 20 or n < 100 and n % 10 == 0:
+        return _EN[n]
+    if n < 100:
+        return _EN[n // 10 * 10] + _EN[n % 10]
+    if year and 1100 <= n < 2000 and n % 100:
+        return _english(n // 100) + ("o" if n % 100 < 10 else "") + _english(n % 100)
+    for base, word in ((10 ** 9, "biljon"), (10 ** 6, "miljon"), (1000, "ta͡wsan(d)"), (100, "handɾed")):
+        if n >= base:
+            return _english(n // base) + word + (_english(n % base) if n % base else "")
+    return ""
+
+
 _VOWEL = "aeiou"
-_TWO = {"ts": "t͡ʃ", "sh": "ʃ"}
+_TWO = {"ts": "C", "sh": "ʃ"}      # C, D and T: sounds that speakers join or keep apart, see read()
 _ONE = {"a": "a", "e": "e", "i": "i", "o": "o", "u": "u", "b": "b", "k": "k", "d": "d", "g": "g", "h": "h", "l": "l", "m": "m", "n": "n", "p": "p", "r": "ɾ",
-        "s": "s", "t": "t", "w": "w", "y": "j", "f": "f", "v": "v", "z": "s", "c": "k", "j": "d͡ʒ", "q": "k", "x": "ks", "'": "", "’": ""}
+        "s": "s", "t": "t", "w": "w", "y": "j", "f": "f", "v": "v", "z": "z", "c": "k", "j": "d͡ʒ", "q": "k", "x": "ks", "'": "", "’": ""}
 
 _UNITS = "sero isa dalawa tatlo apat lima anim pito walo siyam".split()
 _TEENS = "sampu labing-isa labindalawa labintatlo labing-apat labinlima labing-anim labimpito labingwalo labinsiyam".split()
@@ -78,14 +103,17 @@ class Filipino(LoanG2P):
     SHORT = {"atbp": "at iba pa", "g": "ginoong", "gng": "ginang", "bb": "binibini", "dr": "doktor", "dra": "doktora", "hal": "halimbawa", "blg": "bilang", "p": "piso"}
     WORDS = frozenset({"g", "p", "hal", "dr"})
     MONEY = {"php": "piso", "us": "dolyar"}
+    WAYS = 6
     FOREIGN = re.compile(r"[cfjqvxz]|(bb|dd|ll|mm|nn|pp|rr|ss|tt|ee)|ck|[stpw]h|gh|[^aeiou]y$|oo[kmldt]|[aeou]y?[^aeiouyng]e$|[^aeiouynwr][bdgkptmnls]$|[lr][bdgkptmnls]$|nd$|nt$|nk$|ea[a-z]|ou[a-z]|^(?:wr|kn)")
     RESPELL = ((r"ck|qu(?=[ei])|q", "k"), (r"sch|sh", "sh"), (r"tch|ch", "ts"), (r"ph", "f"), (r"th(?!ala)", "t"), (r"c(?=[eiy])", "s"), (r"c", "k"), (r"ll(?=[aeiou])", "ly"),
-               (r"([bdfglmnprst])\1", r"\1"), (r"j(?=[aeou])", "dy"), (r"ee", "i"), (r"ou", "u"), (r"x", "ks"), (r"z", "s"), (r"(?<=[^aeiou])y$", "i"))
+               (r"([bdfglmnprst])\1", r"\1"), (r"j(?=[aeou])", "dy"), (r"ee", "i"), (r"ou", "u"), (r"x", "ks"), (r"(?<=[^aeiou])y$", "i"))
 
     def known(self, word: str) -> bool:
         return word in WHOLE or word in NATIVE
 
     def number(self, digits: str) -> list[str] | None:
+        if re.fullmatch(r"\d+\.00", digits):                    # a full hour: "12.00"
+            digits = digits[:-3]
         whole, dot, rest = digits.replace(",", "").replace(" ", "").partition(".")
         if not whole.isdigit() or len(whole) > 12:
             return [_UNITS[int(d)] for d in digits if d.isdigit()]
@@ -97,7 +125,41 @@ class Filipino(LoanG2P):
             t, span, parts = out[k - 1]
             if t[-1:].isdigit() and parts and (out[k][0] in self.UNIT or out[k][0] in self.SIGN and out[k][0] not in "&+="):
                 out[k - 1] = (t, span, _link(parts))
-        return out
+        return [self.both(out, k) for k in range(len(out))]
+
+    def both(self, out: list, k: int):
+        """The token with its number as one word that holds every way to say it: "=limang daan=/fa͡jvhandɾed"."""
+        t, span, parts = out[k]
+        after = out[k + 1][0] if k + 1 < len(out) else ""
+        if parts and t in _EN_UNIT and k and out[k - 1][0][-1:].isdigit():
+            return t, span, ["=/" + _EN_UNIT[t].replace(" ", "") + "=" + " ".join(parts)]
+        m = re.fullmatch(r"(\d{1,3}(?:,\d{3})+|\d{1,9})(?:\.(\d+))?", t)
+        if not parts or not m or len(parts) > 1 and parts[-1] in self.SIGN.values():
+            return out[k]
+        n, rest = int(m.group(1).replace(",", "")), m.group(2) or ""
+        rest = "" if rest == "00" else rest
+        if n >= 10 ** 6:                                        # too long to be one word
+            return out[k]
+        year = 1100 <= n < 2100 and "," not in t and not rest
+        en = _english(n, year) + ("po͡jnt" + "".join(_EN[int(d)] for d in rest) if rest else "")
+        ways = ["/" + en, " ".join(parts)]
+        date = k and out[k - 1][0].lower() in _MONTH and 0 < n < 21
+        if date:
+            ways.append("/" + _ES[n])
+        if not (year or rest or date or after in _EN_UNIT):
+            ways.reverse()
+        return t, span, ["=" + "=".join(ways)]
+
+    def digits(self, ways: list[str]) -> list[str]:
+        """Every way to say a number, the usual sounds of each first; "/" marks one given in sounds."""
+        out = []
+        for way in ways:
+            if way[0] == "/":
+                out.append([way[1:]])
+                continue
+            said = [r if isinstance(r, list) else [r] for r in map(self.say, way.split())]
+            out.append(["".join(r[min(i, len(r) - 1)] for r in said) for i in range(max(map(len, said)))])
+        return [w[0] for w in out] + [x for w in out for x in w[1:]]
 
     def money(self, out: list) -> list:
         out = super().money(out)
@@ -106,6 +168,11 @@ class Filipino(LoanG2P):
     def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
         word = word.replace("ñ", "ny").replace("Ñ", "NY" if word.isupper() else "Ny")       # before accents are dropped
         low = word.lower()
+        if low[:1] == "=":
+            return self.digits(low[1:].split("="))
+        if low in ("ang", "ng", "nang") and after[:1] in ("m", "b", "p"):     # "ang bata" runs together as "am bata"
+            w = WHOLE.get(low, ["aŋ" if low == "ang" else "naŋ"])
+            return [*w, w[0][:-1] + "m", *([w[0][:-1]] if after == "mga" else [])]
         if low in WHOLE:
             return WHOLE[low]
         if "-" in word:                             # "nag-aaral", "i-download", "taga-Canada"
@@ -120,8 +187,13 @@ class Filipino(LoanG2P):
         if low in ENGLISH:
             word = word[:1].upper() + low[1:]
             r = super().say(word)
-            return [r[1], r[0], *r[2:]] if len(r) > 1 and not self.FOREIGN.search(low) else r
-        return super().say(word, before, after)
+            r = [r[1], r[0], *r[2:]] if len(r) > 1 and not self.FOREIGN.search(low) else r
+        else:
+            r = super().say(word, before, after)
+        # the open vowel of "John" and "laptop" is an a for many
+        if len(r) > 1 and "ɑ" in (english(low) or ()) and "o" in low and (word[:1].isupper() or self.FOREIGN.search(low)):
+            r = [*r[:2], re.sub("o(?=[^aeiou]+$)", "a", r[0]), *r[2:]]
+        return r
 
     def read(self, word: str, before: str, after: str) -> list[str]:
         out, i, n = [], 0, len(word)
@@ -138,7 +210,7 @@ class Filipino(LoanG2P):
                 i += 2
                 continue
             if nxt == "y" and word[i + 2:i + 3] and word[i + 2] in _VOWEL and c in "dstn":
-                out.append({"d": "d͡ʒ", "s": "ʃ", "t": "t͡ʃ", "n": "ɲ"}[c])
+                out.append({"d": "D", "s": "ʃ", "t": "T", "n": "ɲ"}[c])
                 i += 2
                 continue
             if glide and two in ("iy", "uw"):
@@ -154,9 +226,11 @@ class Filipino(LoanG2P):
             else:
                 out.append(_ONE.get(c, ""))
             i += 1
-        w = "".join(out)
-        # the ways speakers vary
-        v = re.sub("s(?=i?j)|ʃ", "s͡j", w)
+        made = "".join(out)
+        w = made.translate({ord("z"): "s", ord("C"): "t͡ʃ", ord("D"): "d͡ʒ", ord("T"): "t͡ʃ"})
+        # the ways speakers vary; z keeps its sound in names, "petsa" and "medyo" are also said letter by letter
+        v = made.translate({ord("C"): "t͡s", ord("D"): "d͡j", ord("T"): "t͡j"})
+        v = re.sub("s(?=i?j)|ʃ", "s͡j", v)
         v = re.sub("i(?=[^aeiou]*$)", "e", re.sub("o(?=[^aeiou]*$)", "u", v))
         v = re.sub("^es(?=[ptk])", "is", v).replace("ɾ", "r")
         u = re.sub(r"s\(i\)j", "ʃ", re.sub(r"n\(i\)j", "ɲ", re.sub(r"d\(i\)j", "d͡ʒ", re.sub(r"t\(i\)j", "t͡ʃ", w))))

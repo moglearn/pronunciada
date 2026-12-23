@@ -4,7 +4,8 @@ Every letter is said and every vowel is its own syllable: two in a row are two s
 long vowel. m before a consonant that is not b, and n before n or ch, are syllables of their own ("mtu", "nne");
 that changes the beat, not the sounds. mb, nd, ng, nj, nz and nv begin a syllable together. b, d, g and j may be
 drawn inwards, which the scoring does not ask for. dh, th, gh and kh come from Arabic: many speakers say them as
-d or z, t or s, g, and h, so the plain stop or h is taken as well.
+d or z, t or s, g, and h, so the plain stop or h is taken as well. j is a stop made at the hard palate for many
+speakers, an affricate for others.
 """
 from __future__ import annotations
 
@@ -22,6 +23,10 @@ maalum salaam salam takriban hususan rais bin binti kwamba inshallah alhamdulill
 """.split())
 
 
+# arobaini and arubaini are both in the dictionaries
+WAYS_OF = {"arobaini": ("arobaini", "arubaini"), "(na)": ("(na)",)}
+
+
 class Swahili(LoanG2P):
     lang = "sw"
     decimal_comma = False
@@ -37,7 +42,17 @@ class Swahili(LoanG2P):
                (r"([bdfgklprstvz])\1", r"\1"), (r"ee", "i"), (r"oo(?=[kmdnt]$)", "u"), (r"wh", "w"), (r"(?<=[^aeiou])y(?=$|[^aeiouw])", "i"))
 
     def known(self, word: str) -> bool:
-        return word in OWN
+        return word in OWN or word in WAYS_OF
+
+    def number(self, digits: str) -> list[str] | None:
+        """Only the last "na" of a number is always said: "elfu moja (na) mia tisa (na) tisini na nane". Before
+        a round ten at the end it is free too: "mia mbili (na) hamsini". 100,000 is "laki moja"."""
+        whole = digits.replace(",", "")
+        if whole.isdigit() and 10 ** 5 <= int(whole) < 10 ** 6 and int(whole) % 10 ** 5 == 0:
+            return ["laki", *super().number(str(int(whole) // 10 ** 5))]
+        out = " ".join(super().number(digits) or ()).split()
+        big = {"kumi", "ishirini", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini", "mia"}
+        return ["(na)" if w == "na" and out[k + 1] in big else w for k, w in enumerate(out)]
 
     def _tokens(self, text: str):
         """What is counted comes first: "5 km" is kilomita tano, "25%" asilimia ishirini na tano."""
@@ -59,6 +74,13 @@ class Swahili(LoanG2P):
         if len(parts) > 1:
             parts = [self.read(p, "", "") for p in parts]
             return ["".join(p[min(i, len(p) - 1)] for p in parts) for i in range(max(map(len, parts)))]
+        if word in WAYS_OF:
+            return [x for w in WAYS_OF[word] for x in self.sounds(w)][:4]
+        return self.sounds(word)
+
+    def sounds(self, word: str) -> list[str]:
+        if word == "(na)":
+            return ["(n)(a)"]
         out, i = [], 0
         while i < len(word):
             for a, b in _SOUNDS:
@@ -71,6 +93,9 @@ class Swahili(LoanG2P):
         w = re.sub(r"([mn])\1", r"\1(\1)", "".join(out))        # "mmoja", "nne": one long sound
         v = w.translate({ord("ð"): "d", ord("θ"): "t", ord("ɣ"): "g", ord("x"): "h", ord("ɾ"): "r"})
         v = re.sub("i(?=[aeou])", "i͡j", re.sub("u(?=[aeio])", "u͡w", v))      # a light glide between unlike vowels
+        v = v.replace("d͡ʒ", "ɟ")
+        if word in OWN and word[-2:] in ("am", "um"):           # "wataalam" is also written wataalamu
+            v += "u"
         z = w.replace("ð", "z").replace("θ", "s")
         return [w, v] + ([z] if z != w else [])
 
