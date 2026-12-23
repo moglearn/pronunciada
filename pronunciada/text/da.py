@@ -52,7 +52,7 @@ to=toː tre=tʁɛː|tʁeː fire=fiːɐ|fiːʁə fem=fɛm seks=sɛks syv=syw|syː
 seksten=sɑjstən sytten=søtən atten=atən nitten=netən tyve=tyːvə tredive=tʁaðvə|tʁɛðvə fyrre=fœːɐ|fœʁə halvtreds=haltʁɛs|haltʁas tres|treds=tʁɛs|tʁas halvfjerds=halfjɛɐs
 firs=fiɐs halvfems=halfɛms hundrede=hunɐð|hunʁəðə|hunʁəð hundreder=hunɐðɐ|hunʁəðɐ tusind=tuːsən|tusən tusinder=tuːsənɐ tusinde=tuːsənə første=fœɐstə først=fœɐst anden=anən|an
 tredje=tʁɛðjə fjerde=fjɛːɐ femte=fɛmtə sjette=ʃɛːtə|ʃɛtə syvende=syːvənə ottende=ʌtənə niende=niːənə tiende=tiːənə million=miljoːn millioner=miljoːnɐ
-dag=dæː|dæːj dage=dæːə|dæː dagen=dæːən|dæːjən dagene=dæːənə dagens=dæːəns|dæːjəns daglig=dɑwli dagligt=dɑwlit daglige=dɑwliːə idag=idæː mandag=manda|mandæː tirsdag=tiɐsda|tiɐsdæː onsdag=ɔnsda|ʌnsdæː torsdag=tɒːsda|tɒːsdæː
+dag=dæː|dæːj dage=dæːə|dæːjə|dæː dagen=dæːən|dæːjən dagene=dæːənə dagens=dæːəns|dæːjəns daglig=dɑwli dagligt=dɑwlit daglige=dɑwliːə idag=idæː mandag=manda|mandæː tirsdag=tiɐsda|tiɐsdæː onsdag=ɔnsda|ʌnsdæː torsdag=tɒːsda|tɒːsdæː
 fredag=fʁɛda|fʁɛdæː lørdag=lœɐda|lœɐdæː søndag=sœnda|sœndæː ugen=uːən uge=uːə|uː uger=uːɐ ugentlig=uːəntli år=ɒː året=ɒːəð årene=ɒːənə årets=ɒːəðs årlig=ɒːli årlige=ɒːliːə årligt=ɒːlit
 januar=januɑː februar=febʁuɑː marts=mɑːts april=apʁil maj=mɑj juni=juːni juli=juːli august=ɑwɡɔst september=sɛptɛmbɐ oktober=ʌktoːbɐ november=novɛmbɐ 
 danmark=danmɑːk dansk=dansk danske=danskə danskere=danskɐ københavn=køpənhɑwn sverige=svɛɐi|svɛɐiə norge=nɒːwə|nɒːɡə norsk=nɒːsk norske=nɒːskə tyskland=tysklan tysk=tysk tyske=tyskə england=ɛŋlan engelsk=ɛŋəlsk
@@ -82,14 +82,14 @@ krig=kʁiː|kʁiːj krigen=kʁiːən|kʁiːjən verdenskrig=vɛɐdənskʁiː tid
 mulig=muːli muligt=muːlit mulige=muːliːə mulighed=muːliheð muligheder=muːliheːðɐ muligheden=muːliheːðən muligvis=muːliviːs forskellige=fʌskɛliːə|fɒskɛliːə forskellig=fʌskɛli forskelligt=fʌskɛlit forskel=fɒːskɛl
 vigtig=veɡti vigtigt=veɡtit vigtige=veɡtiːə vigtigste=veɡtistə rigtig=ʁɛɡti rigtigt=ʁɛɡtit rigtige=ʁɛɡtiːə nødvendig=nøðvɛndi nødvendigt=nøðvɛndit nødvendige=nøðvɛndiːə nødvendigvis=nøðvɛndiviːs
 færdig=fɛɐdi færdige=fɛɐdiːə heldig=hɛldi heldigvis=hɛldiviːs veldig=vɛldi gyldig=ɡyldi gyldigt=ɡyldit indisk=endisk indiske=endiskə
-kilometer=kilomeɐ|kilomeːtɐ meter=meːtɐ kilo=kiːlo centimeter=sɛntimeːtɐ millimeter=milimeːtɐ procent=pʁosɛnt grader=ɡʁɑːðɐ grad=ɡʁɑːð euro=œwʁo dollar=dʌlɑ kvadrat=kvadʁɑːt klokken=klʌkən nul=nɔl komma=kʌma eksempel=ɛksɛmpəl minut=minut minutter=minutɐ
+kilometer=kilomeːtɐ|kilomeɐ meter=meːtɐ kilo=kiːlo centimeter=sɛntimeːtɐ millimeter=milimeːtɐ procent=pʁosɛnt grader=ɡʁɑːðɐ grad=ɡʁɑːð euro=œwʁo dollar=dʌlɑ kvadrat=kvadʁɑːt klokken=klʌkən nul=nɔl komma=kʌma eksempel=ɛksɛmpəl minut=minut minutter=minutɐ
 timer=tiːmɐ timen=tiːmən sekund=sekɔnd|sekɔn sekunder=sekɔndɐ måned=mɔːnəð måneder=mɔːnəðɐ måneden=mɔːnəðən måne=mɔːnə månen=mɔːnən århundrede=ɒːhunɐð|ɒːhunʁəðə århundreder=ɒːhunɐðɐ
 præsident=pʁɛsidɛnt præsidenten=pʁɛsidɛntən regering=ʁɛɡeːʁeŋ regeringen=ʁɛɡeːʁeŋən regeringens=ʁɛɡeːʁeŋəns politi=politiː politiet=politiːəð politiske=politiskə politisk=politisk politik=politik minister=ministɐ premierminister=pʁɛmjeministɐ
 person=pɛɐsoːn personer=pɛɐsoːnɐ personen=pɛɐsoːnən personlig=pɛɐsoːnli historie=histoɐiə|histoːɐjə historien=histoːɐiən historier=histoːɐiɐ historisk=histoːɐisk historiske=histoːɐiskə international=entɐnaɕonal internationale=entɐnaɕonæːlə
 job=djʌb computer=kʌmpjuːtɐ computere=kʌmpjuːtɐ internettet=entɐnɛtəð internet=entɐnɛt weekend=wiːkɛnd service=sœːvis site=sɑjt mail=mɛjl showet=ɕʌwəð city=siti restaurant=ʁɛstoʁɑŋ restauranter=ʁɛstoʁɑŋɐ
 chef=ɕeːf chance=ɕɑŋsə ingeniør=enɕenjøɐ genre=ɕɑŋʁɐ journalist=ɕoɐnalist etage=etæːɕə bagage=baɡæːɕə milliarder=miljɑːdɐ familie=famiːljə familien=famiːljən familier=famiːljɐ linje=linjə linjer=linjɐ
 søge=søːə|søːj søger=søːɐ lægge=lɛɡə lægger=lɛɡɐ lagt=laɡt ligge=leɡə ligger=leɡɐ lå=lɔː bør=bœɐ|bøɐ burde=buɐdə skete=skeːtə sker=skeɐ tro=tʁoː vide=viːðə vidste=vestə tænke=tɛŋkə
-tænker=tɛŋkɐ gør=ɡœɐ|ɡɶɐ høre=høːɐ hører=høːɐ hørt=høɐt køre=køːɐ kører=køːɐ kørt=køɐt lære=lɛːɐ lærer=lɛːɐ lærte=lɛɐtə bære=bɛːɐ bærer=bɛːɐ kræve=kʁɛːvə kræver=kʁɛːvɐ|kʁɛːwɐ krævede=kʁɛːvəðə tillade=telæːðə tillader=telæːðɐ tilladt=telat
+tænker=tɛŋkɐ gør=ɡœɐ høre=høːɐ hører=høːɐ hørt=høɐt køre=køːɐ kører=køːɐ kørt=køɐt lære=lɛːɐ lærer=lɛːɐ lærte=lɛɐtə bære=bɛːɐ bærer=bɛːɐ kræve=kʁɛːvə kræver=kʁɛːvɐ|kʁɛːwɐ krævede=kʁɛːvəðə tillade=telæːðə tillader=telæːðɐ tilladt=telat
 følge=føljə følger=føljɐ fulgte=fulɡtə ifølge=iføljə sælge=sɛljə sælger=sɛljɐ solgt=sʌlt solgte=sʌltə følgende=føljənə spørge=spœɐə spørger=spœɐɐ spurgte=spuɐtə spørgsmål=spœɐsmɔːl spørgsmålet=spœɐsmɔːləð bjerg=bjɛɐw bjerge=bjɛɐwə bjerget=bjɛɐwəð bjergene=bjɛɐwənə
 sørg=sœɐw|sœɐ sørge=sœɐwə|sœɐə sørger=sœɐwɐ borger=bɒːwɐ borgere=bɒːwɐ borgerne=bɒːwɐnə borg=bɒːw farve=fɑːvə farver=fɑːvɐ energi=enɛɐɡiː mor=moɐ
 regne=ʁɑjnə tegne=tɑjnə løgn=lʌjn døgn=dʌjn døgnet=dʌjnəð egn=ɑjn fugl=fuːl fugle=fuːlə fuglen=fuːlən regel=ʁɛːəl|ʁɛjəl regler=ʁɛːlɐ|ʁɛjlɐ reglerne=ʁɛːlɐnə|ʁɛjlɐnə læge=lɛːə læger=lɛːɐ lægen=lɛːən
@@ -118,7 +118,7 @@ nationalt=naɕonæːlt internationalt=entɐnaɕonæːlt web=wɛb world=wɔːld w
 play=plɛj team=tiːm online=ʌnlɑjn show=ɕɔw charles=tɕɑːls john=djʌn james=djɛjms michael=mikæːl george=djɒːdj david=dæːvid peter=peːtɐ
 canada=kanada kenya=kɛnja alonso=alʌnso alessandro=alɛsandʁo washington=wʌɕeŋtʌn hawaii=hawɑj miami=mɑjami harvard=hɑːvɑd westjet=wɛstdjɛt
 microsoft=mɑjkʁosʌft google=ɡuːɡəl boston=bʌstʌn bush=buɕ obama=obæːma clinton=klentʌn trump=tʁɔmp royal=ʁoːjæːl navy=nɛjvi air=ɛːɐ force=fɔːs
-university=junivɶːsiti corporation=kɒpoʁɛjɕən association=asosiɛjɕən state=stɛjt states=stɛjts united=junɑjtəd security=sekjuːʁiti blue=bluː black=blak
+university=junivœːsiti corporation=kɒpoʁɛjɕən association=asosiɛjɕən state=stɛjt states=stɛjts united=junɑjtəd security=sekjuːʁiti blue=bluː black=blak
 white=wɑjt enhver=enveɐ|envɛɐ ethvert=etvɛɐt enhvert=envɛɐt nævne=nɛwnə nævner=nɛwnɐ nævnt=nɛwnt nævnte=nɛwntə stævne=stɛwnə evne=ɛwnə evner=ɛwnɐ
 evnen=ɛwnən revne=ʁɑwnə hævn=hɛwn nem=nɛm|nem nemt=nɛmt|nemt nemme=nɛmə|nemə tror=tʁoɐ talere=tæːlɐ taler=tæːlɐ rovdyr=ʁɒwdyɐ dyr=dyɐ|dyːɐ
 dyrene=dyːɐnə dyret=dyːɐəð opret=ʌpʁat oprettet=ʌpʁatəð oprette=ʌpʁatə oprettede=ʌpʁatəðə opretter=ʌpʁatɐ oprettelse=ʌpʁatəlsə oprettelsen=ʌpʁatəlsən
@@ -132,6 +132,18 @@ trettende=tʁatənə fjortende=fjoɐtənə femtende=fɛmtənə sekstende=sɑjst�
 kaffe=kɑfə forud=foːɐuð erobre=eʁoːbʁɐ erobrer=eʁoːbʁɐ erobret=eʁoːbʁəð erobrede=eʁoːbʁəðə erobring=eʁoːbʁeŋ erobringen=eʁoːbʁeŋən generobring=ɡɛneʁoːbʁeŋ generobringen=ɡɛneʁoːbʁeŋən generobre=ɡɛneʁoːbʁɐ
 vaner=væːnɐ sne=sneː sneen=sneːən industri=endustʁiː industrien=endustʁiːən bureau=byʁoː bureauet=byʁoːəð bureauer=byʁoːɐ niveau=nivoː niveauer=nivoːɐ niveauet=nivoːəð fuldføre=fulføːɐ design=disɑjn designet=disɑjnəð
 undgå=ɔnɡɔː undgår=ɔnɡɒː undgået=ɔnɡɔːəð undgik=ɔnɡik opnå=ʌpnɔː opnås=ʌpnɔːs opnår=ʌpnɒː opnået=ʌpnɔːəð opnåede=ʌpnɔːəðə opstå=ʌpstɔː opstår=ʌpstɒː opstået=ʌpstɔːəð opstod=ʌpstoːð forstå=fʌstɔː forstår=fʌstɒː bestå=bestɔː
+billig=bili billige=biliːə billigt=bilit billigere=biliːɐ billigst=bilist billigste=bilistə villig=vili villige=viliːə villigt=vilit frivillig=fʁivili frivillige=fʁivilə|fʁiviliːə frivilligt=fʁivilit
+fremmed=fʁaməð fremmede=fʁaməðə baser=bæːsɐ marker=mɑːkɐ noter=noːtɐ server=sœːvɐ|sɛɐvɐ glas=ɡlas tal=tal tallet=taləð tallene=talənə antal=antal antallet=antaləð flertal=fleːɐtal flertallet=fleːɐtaləð
+haven=hæːvən havene=hæːvənə haver=hæːvɐ heraf=hɛɐæː herefter=hɛɐɛftɐ herover=hɛɐɒwɐ herunder=hɛɐɔnɐ hertil=hɛɐtel hermed=hɛɐmɛð herved=hɛɐveð herpå=hɛɐpɔː dertil=dɛɐtel derved=dɛɐveð derpå=dɛɐpɔː derimod=dɛɐimoːð
+derudaf=dɛɐuðæː derhen=dɛɐhɛn hinanden=hinanən hinandens=hinanəns forbi=fʌbiː foran=fɒːɑn forår=fɒːɒː foråret=fɒːɒːəð elev=eleːw elever=eleːvɐ elevers=eleːvɐs elevens=eleːvəns eleven=eleːvən elevernes=eleːvɐnəs eleverne=eleːvɐnə
+belgien=bɛlɡjən thailand=tɑjlan budget=bydɕɛt|byɕɛt budgettet=bydɕɛtəð|byɕɛtəð direkte=diʁɛktə|diːɐɛktə ordentlig=oɐdəntli|ɒːdəntli ordentligt=oɐdəntlit|ɒːdəntlit olie=oljə olien=oljən
+interesseret=entʁəseːɐð interesserede=entʁəseːɐðə interesserer=entʁəseːɐ interessere=entʁəseːɐ interessant=entʁəsant|entʁəsɑŋ interessante=entʁəsantə|entʁəsɑŋtə leveres=leveːɐs leveret=leveːɐð leverede=leveːɐðə leverer=leveːɐ levering=leveːʁeŋ
+overalt=ɒwɐalt partier=pɑtiːɐ partiet=pɑtiːəð partierne=pɑtiːɐnə visse=vesə mødte=møtə således=sʌleːðəs|sɔleːðəs kønnet=kœnəð stadigvæk=stæːðivɛk|stæːdivɛk metal=metal metaller=metalɐ metallet=metaləð
+museum=musɛːɔm museet=musɛːəð museer=musɛːɐ museerne=musɛːɐnə jungle=djɔŋlə junglen=djɔŋlən resterende=ʁɛsteːɐnə frisk=fʁɛsk friske=fʁɛskə morgenmad=mɒːɒnmað kristen=kʁɛstən kristne=kʁɛstnə kristendom=kʁɛstəndʌm
+unikke=unikə umiddelbare=umiðəlbɑːɑ|umiðəlbɑːɐ universet=univɛɐsəð glasset=ɡlasəð statens=stæːtəns stater=stæːtɐ staten=stæːtən staterne=stæːtɐnə hundrederne=hunɐðɐnə par=pɑː|pɑ mister=mestɐ miste=mestə mistet=mestəð mistede=mestəðə ellevte=ɛlftə tolvte=tʌltə
+trettende=tʁatənə tyvende=tyːvənə tredivte=tʁaðvtə|tʁɛðvtə specialret=sbeɕæːlʁat bakterie=bakteːɐiə bakterier=bakteːɐiɐ bakterierne=bakteːɐiɐnə same=sæːmə samer=sæːmɐ samerne=sæːmɐnə samernes=sæːmɐnəs desuden=desuːðən legering=leɡeːʁeŋ legeringer=leɡeːʁeŋɐ
+schweiz=svɑjts schweizisk=svɑjtsisk schweiziske=svɑjtsiskə email=iːmɛjl emails=iːmɛjls formiddag=fɒːmeda|fɒːmedæː formiddagen=fɒːmedæːən eftermiddag=ɛftɐmeda|ɛftɐmedæː eftermiddagen=ɛftɐmedæːən middagen=medæːən
+armenien=ɑmeːniən brasilien=bʁɑsiːljən kroatien=kʁoæːtiən rumænien=ʁumɛːniən syrien=syːɐiən østrig=østʁi holland=hʌlan grækenland=ɡʁakənlan mexico=mɛksiko egypten=ɛɡyptən finland=fenlan fyrretyvende=fœɐtyːvənə
 """)
 
 # Stems with a reading of their own; the endings are regular. A stem also counts as a part of compounds.
@@ -146,7 +158,7 @@ navn=nɑwn havn=hɑwn hav=hɑw liv=liw livs=liws gavn=ɡɑwn ravn=ʁɑwn skriv=s
 tolv=tʌl sølv=søl gulv=ɡɔlv ulv=ulv elv=ɛlv arv=ɑːv kurv=kuɐv farv=fɑːv nerv=nɛɐv lav=læːv hav=hɑw grav=ɡʁɑːv grave=ɡʁɑːvə krav=kʁɑwə krav=kʁɑːv ov=ɒw over=ɒwɐ oven=ɒwən under=ɔnɐ efter=ɛftɐ for=fʌ fore=fɒːɐ om=ʌm op=ʌp ud=uð ind=en af=ɑw an=an på=pɔ
 ved=veð med=mɛð til=tel fra=fʁɑ frem=fʁam sam=sɑm hjem=jɛm mis=mis und=ɔn imod=imoð mod=moð gen=ɡɛn bi=biː tid=tið sid=sið side=siːðə bred=bʁɛð bredde=bʁɛːdə fred=fʁɛð sted=stɛð stad=stað mad=mað glad=ɡlað blad=blað had=hað bad=bað rad=ʁɑːð grad=ɡʁɑːð
 føde=føːðə født=føt fødsel=føsəl fødsler=føslɐ blod=bloð fod=foð mod=moð god=ɡoːð gud=ɡuð råd=ʁɔːð tråd=tʁɔːð båd=bɔːð gåde=ɡɔːðə nåde=nɔːðə skade=skæːðə skad=skæːð hed=heːð syd=syð lyd=lyːð betyd=betyːð betød=betøːð byd=byːð
-møde=møːðə mød=møːð mødt=møt sidde=seðə sidd=seð bidd=bið red=ʁɛð redn=ʁɛdn redd=ʁɛd plads=plas kunst=kɔnst kunstner=kɔnstnɐ punkt=pɔŋt frugt=fʁɔɡt flugt=flɔɡt bugt=bɔɡt brugt=bʁɔɡt nytt=nøt stykk=støk tryk=tʁœk trykk=tʁœk lykk=løk tyk=tyk byg=byɡ bygg=byɡ 
+møde=møːðə mød=møːð mødt=møt sidde=seðə sidd=seð bidd=bið red=ʁɛð redn=ʁɛðn plads=plas kunst=kɔnst kunstner=kɔnstnɐ punkt=pɔŋt frugt=fʁɔɡt flugt=flɔɡt bugt=bɔɡt brugt=bʁɔɡt nytt=nøt stykk=støk tryk=tʁœk trykk=tʁœk lykk=løk tyk=tyk byg=byɡ bygg=byɡ 
 bygning=byɡneŋ skygge=skyɡə flyv=flyːv fly=flyː sky=skyː by=byː ny=nyː syg=syː syge=syːə sygdom=syːdʌm syn=syːn type=tyːpə typ=tyːp hytte=hytə stjerne=stjɛɐnə hjerne=jɛɐnə hjerte=jɛɐtə hjørne=jœɐnə værk=vɛɐk stærk=stɛɐk mærk=mɛɐk mark=mɑːk park=pɑːk
 folk=fʌlk guld=ɡul kold=kʌl hold=hʌl hold=hʌl vold=vʌl indhold=enhʌl forhold=fɒːhʌl ophold=ʌphʌl told=tʌl sold=sʌl skold=skʌl solgt=sʌlt valg=valw salg=salw følg=følj helg=hɛlj vælg=vɛlj sælg=sɛlj hånd=hʌn ånd=ʌn sand=san land=lan strand=stʁan vand=van mand=man
 kvinde=kvenə vind=ven vinde=venə vinder=venɐ vindue=vendu find=fen bind=ben sind=sen kind=ken ting=teŋ ring=ʁɛŋ spring=spʁɛŋ bring=bʁɛŋ konge=kʌŋə ung=ɔŋ tung=tɔŋ lunge=lɔŋə sprung=spʁɔŋ dreng=dʁɛŋ streng=stʁɛŋ
@@ -158,6 +170,16 @@ arm=ɑːm varm=vɑːm larm=lɑːm time=tiːmə rum=ʁɔm rumm=ʁɔm dum=dɔm dum
 magt=mɑɡt mønster=mønstɐ mønstr=mønstʁ hotel=hotɛl hotell=hotɛl model=modɛl modell=modɛl ryg=ʁœɡ rygg=ʁœɡ tryg=tʁyɡ trygg=tʁyɡ sten=steːn ben=beːn gren=ɡʁeːn ren=ʁeːn scene=seːnə scen=seːn alen=aleːn
 hule=huːlə huler=huːlɐ ulemp=uːlɛmp kort=kɒːt mord=moɐ job=djʌb jobb=djʌb kollega=kʌleːɡa komite=komiteː komité=komiteː moden=moːðən død=døːð rød=ʁœːð brød=bʁœːð nød=nøːð glød=ɡløːð diagnos=diɑɡnoːs diabetes=diabeːtəs
 alarm=alɑːm abort=abɒːt karriere=kɑʁiɛːɐ klaver=klaveːɐ kvarter=kvɑteːɐ militær=militɛːɐ frø=fʁœː film=film union=unioːn plan=plæːn drøm=dʁœm drømm=dʁœm hoved=hoːəð
+amerikansk=ameʁikæːnsk afrikansk=afʁikæːnsk italiensk=italjeːnsk japansk=japæːnsk anbefal=anbefæːl anbefaling=anbefæːleŋ anmeld=anmɛl anmelder=anmɛlɐ anerkend=anɐkɛn anvend=anvɛn avancer=avɑŋseːɐ dater=dateːɐ opdater=ʌpdateːɐ
+baghold=bɑwhʌl bekymr=bekømʁ bekymring=bekømʁeŋ billet=bilɛt bibliotek=biblioteːk bogstav=bɔwstæːv bryllup=bʁœlʌp cykel=sykəl cykl=sykl cykler=syklɐ detalje=detaljə ekspert=ɛkspɛɐt eksport=ɛkspɒːt fornuft=fʌnɔft
+fotograf=fotoɡʁɑːf gas=ɡas græs=ɡʁas pas=pas straf=stʁɑf stof=stʌf hof=hʌf bus=bus sol=soːl stat=stæːt støv=støw støvle=stœwlə hukommelse=hukʌməlsə individ=endivið intern=entɛɐn ekstern=ɛkstɛɐn koncert=kʌnsɛɐt patient=paɕɛnt
+social=soɕæːl special=speɕæːl specialiser=speɕaliseːɐ specialist=speɕalist projekt=pʁoɕɛkt kampagne=kɑmpɑnjə kommentar=kʌmɛntɑː kommander=kʌmandeːɐ kommenter=kʌmɛnteːɐ kommuniker=kʌmunikeːɐ konkurrer=kʌŋkuʁeːɐ kontor=kʌntoɐ kopi=kopiː
+kulstof=kɔlstʌf latin=latiːn latinsk=latiːnsk medie=meːðjə medicinsk=medisiːnsk metode=metoːðə middel=miðəl midler=miðlɐ midlertidig=miðlɐtiːði umiddelbar=umiðəlbɑː miljø=miljøː ministerium=ministeːɐiɔm ministerie=ministeːɐiə
+mobil=mobiːl offentlig=ʌfəntli væsentlig=vɛsəntli orden=ɒːdən ordn=ɒːdn ordning=ɒːdneŋ passager=pasaɕeːɐ passage=pasæːɕə periode=peɐioːðə planet=planeːt plante=plantə princip=pʁinsip proces=pʁosɛs produkt=pʁodɔkt produktion=pʁodɔkɕoːn
+profil=pʁofiːl protest=pʁotɛst provins=pʁovens reaktor=ʁeɑktɒ recept=ʁesɛpt redd=ʁɛð reform=ʁefɒːm rekord=ʁekɒːt reserve=ʁesɛɐvə samarbejd=sɑmɑːbɑjd sammenlign=sɑmənliːn satellit=satəlit skraber=skʁɑːbɐ specifik=spesifik stabil=stabiːl
+strøm=stʁœm studie=stuːdjə stadie=stæːdjə succes=syksɛ sæson=sɛsʌŋ|sɛsʌn teknik=tɛknik temperatur=tɛmpʁɑtuɐ terræn=taʁɛŋ titel=titəl titl=titl toilet=toalɛt turist=tuʁist uafhængig=uɑwhɛŋi udelukkende=uːðəlɔkənə univers=univɛɐs vulkan=vulkæːn musiker=musikɐ tilsyneladende=telsyːnəlæːðənə kloster=klʌstɐ grøntsag=ɡʁœntsæː katastrofe=katastʁoːfə ambassade=ɑmbasæːðə hygiejne=hyɡiɑjnə europæer=œwʁopɛːɐ
+australsk=ɑwstʁɑːlsk vaccine=vɑksiːnə teori=teoʁiː epidemi=epidemiː kategori=katəɡoʁiː garanti=ɡɑɑntiː industri=endustʁiː kemi=kemiː energi=enɛɐɡiː magi=maɡiː melodi=melodiː allergi=alɛɐɡiː strategi=stʁɑteɡiː
+vågn=vɔwn overvågning=ɒwɐvɔwneŋ gør=ɡœɐ gøre=ɡœːɐ opfordr=ʌpfɒːdʁ opfordring=ʌpfɒːdʁeŋ enhed=eːnheːð langsigtet=lɑŋseɡtəð arkitekt=ɑkitɛkt fodbold=foðbʌld bold=bʌld hævd=hɛwd pege=pɑjə udpege=uðpɑjə stege=stɑjə lege=lɑjə kriterie=kʁiteːɐiə pleje=plɑjə plej=plɑj vel=vɛl drag=dʁɑw vrag=vʁɑw bidrag=bidʁɑw uddrag=uðdʁɑw foredrag=fɒːɐdʁɑw baggrund=bɑwɡʁɔn forårsag=fʌɒːsæː
 """)
 
 # Regular words that make compounds; the letter rules read them.
@@ -168,7 +190,7 @@ forsker forskning fremmed fri front frugt frø fugle funktion fyr følelse gang 
 ide industri information insekt instrument interesse is jagt jern jet jul kabel kaffe kage kamera kammer kampagne kanal kandidat kant kapital kasse kat katastrofe kemi kilde kirke klasse klima klippe klæde klud knap kniv knogle koncert kontinent kontor kop koral krise kraft kreds krydse kryds krystal kul kultur kunde kurs kursus kvalitet kylling kyst
 kæde kæmpe kærlighed kød køkken køn laks lager lampe landbrug lastbil ledelse leder led lejr linje liste litteratur loft luft lufthavn lufthavns luge lygte lyn lys lyst læder længde lærer læse løn løve mad magt maler mandag marked masse materiale maskine medie medlem mening metal miljø militær minde mine misbrug mobil mode model morgenmad motion motor mos mur museum musik mus muskel mælk mængde mærke møbel mønster mål måling måltid
 natur nat navne net netværk niveau note nyhed nytte nål næse offer olie onkel opera operation oplysning opgave ordning orkan os ost pakke palads papir par park parti partner pas passager patient perle person pige pil pind plade plan plante plast plet politi post pose pris privat program projekt protest præst præmie prøve pumpe punkt
-rad radio rand rapport regering regel regnskab rejse rekord religion rest restaurant ret rettighed revolution ribben ris risiko robot rolle rose rute ryg ræv røg rør saft sal salat salt samfund samling sand sang satellit seng serie side sikkerhed signal ski skat skatte skjold skridt skrift skade skole skrue skud skuespil skuespiller skulder skærm skønhed slange slot slutning smag smør smykke smerte snak soldat sommer sten stil stemme sti stjerne stof stol storm straf strand strøm studie stue styrke støtte stål suppe svamp svin sving svømme sygdom sygehus symbol system sæde sæbe sæson sæt sø sølv søn søvn
+rad radio rand rapport regering regel regnskab rejse rekord religion rest restaurant ret rettighed revolution ribben ris risiko robot rolle rose rute ryg ræv røg rør saft sal salat salt samfund samling sand sang satellit seng serie side sikkerhed signal ski skat skatte skjold skridt skrift skade skole skrue skud skuespil skuespiller skulder skærm skønhed slange slot slutning smag smør smykke smerte snak soldat sommer sten stil stille forslag givning ændring finans begrænsning attraktion stemme sti stjerne stof stol storm straf strand strøm studie stue styrke støtte stål suppe svamp svin sving svømme sygdom sygehus symbol system sæde sæbe sæson sæt sø sølv søn søvn
 tag tal tale tank tand tanke tegning teknik teknologi tekst telefon telt tempel teori test tilstand time tobak top torden torsk trafik trappe tråd træ træning tur turist type tårn uddannelse uge ulykke undersøgelse undervisning ungdom universitet valuta vandfald vane vare varme vask vej verden verdens vegetation viden videnskab videnskabs vikar vin vindues vinge vinter virus virksomhed visum vulkan vægt væg værelse værdi våben væske vækst væv
 zone ægte æble æg økonomi øl ønske øre ørken årsag aktivitet aftens forsvar forsvars embeds medlems stats stat statens stads skibs arbejds fiskeri vindmølle skyts mølle selskab selskabs formand minister ministeriet ministerium kommune kommissionen bæltet reservat koloni hold holds banko klub hinde celle udvalg stykke stander klatring løber løb
 """.split())
@@ -179,23 +201,32 @@ _TAIL = {"hed": "heːð", "heden": "heːðən", "heder": "heːðɐ", "hederne": 
          "løs": "løːs", "løst": "løːst", "løse": "løːsə", "fuld": "ful", "fuldt": "fult", "fulde": "fulə", "som": "sʌm", "somt": "sʌmt", "somme": "sʌmə",
          "bar": "bɑː", "bart": "bɑːt", "bare": "bɑːɐ", "mæssig": "mɛsi", "mæssige": "mɛsiːə", "mæssigt": "mɛsit", "agtig": "ɑɡti", "agtige": "ɑɡtiːə", "dom": "dʌm", "dommen": "dʌmən", "domme": "dʌmə",
          "vis": "viːs", "tion": "ɕoːn", "tionen": "ɕoːnən", "tioner": "ɕoːnɐ", "tionerne": "ɕoːnɐnə", "tions": "ɕoːns", "sion": "ɕoːn", "sionen": "ɕoːnən", "sioner": "ɕoːnɐ",
-         "tional": "ɕonæːl", "tionale": "ɕonæːlə", "tionalt": "ɕonæːlt", "tionel": "ɕonɛl", "tionelle": "ɕonɛlə", "tionelt": "ɕonɛlt", "ering": "eːʁeŋ", "eringen": "eːʁeŋən", "eringer": "eːʁeŋɐ"}
+         "tional": "ɕonæːl", "tionale": "ɕonæːlə", "tionalt": "ɕonæːlt", "tionel": "ɕonɛl", "tionelle": "ɕonɛlə", "tionelt": "ɕonɛlt", "ering": "eːʁeŋ", "eringen": "eːʁeŋən", "eringer": "eːʁeŋɐ",
+         "kaner": "kæːnɐ", "kanere": "kæːnɐ", "kanerne": "kæːnɐnə", "kanernes": "kæːnɐnəs",
+         "eri": "əʁiː", "eriet": "əʁiːəð", "erier": "əʁiːɐ", "erierne": "əʁiːɐnə",
+         **{a + e: b + x for a, b in (("logi", "loɡiː"), ("nomi", "nomiː"), ("grafi", "ɡʁɑfiː"), ("krati", "kʁatiː"))
+            for e, x in (("", ""), ("en", "ən"), ("er", "ɐ"))},
+         "ance": "ɑŋsə", "ancen": "ɑŋsən", "ancer": "ɑŋsɐ", "ence": "ɑŋsə", "encen": "ɑŋsən", "encer": "ɑŋsɐ",
+         **{a + "iel" + b: "ɕɛl" + c for a in "cst" for b, c in (("", ""), ("t", "t"), ("le", "ə"))}}
+# endings that take the stress, so that what stands before is unstressed: situation
+_STRESSED_TAIL = re.compile(r"[ts]ion|ering|eri|kaner|logi|nomi|grafi|krati|[ae]nce|[cst]iel")
 _ENDINGS = {"e": "ə", "en": "ən", "et": "əð", "er": "ɐ", "ene": "ənə", "ens": "əns", "ets": "əðs", "enes": "ənəs", "ers": "ɐs", "s": "s", "ere": "ɐ", "erne": "ɐnə", "ernes": "ɐnəs",
             "est": "əst", "este": "əstə", "t": "t", "te": "tə", "ig": "i", "ige": "iːə", "igt": "it", "lig": "li", "lige": "liːə", "ligt": "lit", "ligere": "liːɐ", "ligste": "listə", "ligst": "list",
             "ing": "eŋ", "ingen": "eŋən", "inger": "eŋɐ", "ingerne": "eŋɐnə", "ning": "neŋ", "ningen": "neŋən", "ninger": "neŋɐ", "ningerne": "neŋɐnə", "nings": "neŋs", "isk": "isk", "iske": "iskə",
             "ende": "ənə", "ede": "əðə", "eren": "ɐn", "erens": "ɐns", "eres": "ɐs", "es": "əs", "else": "əlsə", "elsen": "əlsən", "elser": "əlsɐ", "ne": "nə", "n": "n", "ns": "ns", "r": "ɐ", "de": "ðə", "elig": "əli", "eligt": "əlit", "elige": "əliːə"}
 
 # Endings of loanwords that carry the stress.
-_LOAN_STRESS = tuple("ist isme itet em ogen ik el al ent ant ent ans ens ur ør ær at et iv om on oid gram graf log nom fon krat skop ment tek ese ose ine age iel id in ale".split())
+_LOAN_STRESS = tuple("ansk ist isme itet em ogen ik el al ent ant ent ans ens ur ør ær at et iv om on oid gram graf log nom fon krat skop ment tek ese ose ine age iel id in ale".split())
 _LOAN_END = ("", "en", "et", "er", "ene", "erne", "e", "s", "t", "ens", "ets", "ers", "lig", "ligt", "lige", "ere", "ne", "men", "ernes", "le", "ler", "ker", "ken", "ter")
 _LATE_I = re.compile(r"[^aeiouyæøå](?:i)(?:en|er|erne|et|ens|)$")
 # first parts of compounds that show themselves: uddannelses-program, sikkerheds-kontrol
 _LINKED = re.compile(r"(.{2,}?(?:[^aeiouyæøå]ings|tions|sions|[^aeiouyæøå]heds|igheds|itets|elses|skabs|doms|ments))((?!$|en$|et$|er$|ene$)(?=.*[aeiouyæøå]).{3,})$")
+_FIRST = {"af": "ɑw", "bag": "bɑw"}                      # as the first part of a word: afgang, bagside
 _WEAK = frozenset("""else elses elser elsen elsens est este estes ens elt elte ent ente ens ends endt els elst eltes enhed enheden enheder edst
 elsk elske elsket ently entlig entlige entligt""".split())
-_NO_PART = frozenset("red rede reder ring rings ringen ringer ringerne ling linger lingen dring ningen ninger ning eret erede erer eres erede ering ede edes eder eden edet ene ens ere inde ende else este erne eren ing ingen inger ingerne lig isk ert elig enes endes elt ud et er en".split())
-_PREFIX = re.compile(r"(gennem|over|under|efter|frem|fore|hoved|selv|inter|super|til|ind|mod|med|sam|gen|mis|ned|for|an|af|på|ud|op|om|und|bi|u)(?=[^aeiouyæøå])(.{3,})")
-_NOT_PREFIX = re.compile(r"be(?:ds|dr|gg|in|n|r|vis?$|ge|lt|nd)|ge(?:n|it|o|v)|er(?:e|t|l|m|st?$|k|$)|for(?:e|m|[aou]|r|t?$|k|d$|$|n)")
+_NO_PART = frozenset("ret red rede reder ring rings ringen ringer ringerne ling linger lingen dring ningen ninger ning eret erede erer eres erede ering ede edes eder eden edet ene ens ere inde ende else este erne eren ing ingen inger ingerne lig isk ert elig enes endes elt ud et er en".split())
+_PREFIX = re.compile(r"(gennem|over|under|efter|frem|fore|hoved|selv|inter|super|til|ind|mod|med|sam|gen|mis|ned|for|an|af|på|ud|op|om|und|bi|u)((?:(?<=[a-zæøå]{4})|(?=[^aeiouyæøå])).{3,})")
+_NOT_PREFIX = re.compile(r"be(?:ds|dr|gg|in|n(?!yt)|r(?!øm|ør|øv|yg|egn|ett|et$|o[^l])|vis?$|ge|lt|nd)|ge(?:n|it|o|v)|er(?:e|t|l|m|st?$|k|$)|for(?:e|m|[aou]|r|t?$|k|d$|$|n)")
 _ONSETS = frozenset("""b bl br bj d dr dj f fl fr fj g gl gr gj gn h hj hv j k kl kr kj kv kn l lj m mj n nj p pl pr pj ps r s sj sk skj skl skr skv sl sm sn sp spl spr spj st str stj sv t tr tj tv v vr c ch qu w z sh th""".split())
 
 _VOWEL = {      # long; short; before the stress
@@ -204,6 +235,7 @@ _VOWEL = {      # long; short; before the stress
 _BEFORE_R = {"a": ("ɑː", "ɑː"), "e": ("eːɐ", "ɛɐ"), "i": ("iːɐ", "iɐ"), "o": ("oːɐ", "ɒː"), "u": ("uːɐ", "uɐ"), "y": ("yːɐ", "yɐ"), "æ": ("ɛːɐ", "ɛɐ"),
              "ø": ("øːɐ", "œɐ"), "å": ("ɒː", "ɒː")}
 _AFTER_R = {"æː": "ɑː", "a": "ɑ", "ɛː": "ɛː", "ɛ": "a", "eː": "eː", "e": "ɛ", "ø": "œ", "øː": "œː", "y": "œ"}
+_OPENS_NEXT = re.compile("[ptkbdgfv][rl]")            # consonants that go to the next syllable: de-mo-krati
 _STOP = {"p": "p", "t": "t", "k": "k", "b": "b", "d": "d", "g": "ɡ"}
 
 
@@ -223,8 +255,8 @@ def _soft(prev: str, c: str, nxt: str) -> tuple[str, str] | None:
         return "ʌj", c[1:]
     if c[:2] == "gn" and prev == "o":
         return "ɔw", c[1:]
-    if c[0] == "v" and c[1:2] in ("n", "l", "r", "s", "t", "d") and prev in "aoe":
-        return {"a": "ɑw", "o": "ɒw", "e": "ɛw"}[prev], c[1:]
+    if c[0] == "v" and c[1:2] in ("n", "l", "r", "s", "t", "d") and prev in "aoeæøi":
+        return {"a": "ɑw", "o": "ɒw", "e": "ɛw", "æ": "ɛw", "ø": "œw", "i": "iw"}[prev], c[1:]
     if c == "v" and nxt == "" and prev in "aoeiy":
         return {"a": "æːv", "o": "ɒw", "e": "ew", "i": "iw", "y": "yw"}[prev], ""
     if c == "v" and prev == "o" and nxt == "e":
@@ -237,11 +269,12 @@ def _soft(prev: str, c: str, nxt: str) -> tuple[str, str] | None:
 
 
 # The sounds as the speech model writes them: the usual symbol, then others it uses for the same sound.
-# P T K are p t k after a vowel or s, where they sound like b d g.
+# P T K are p t k after a vowel or s, where they sound like b d g; V is v between a long vowel and ə, often w.
 HEARD = {
-    "P": "b p", "T": "d t", "K": "ɡ k", "t": "t ts", "ʁ": "ʁ r ɾ", "ɐ": "ɐ ɑ r", "ð": "ð l d", "ɕ": "ʃ s", "w": "w v ʊ",
+    "P": "b p", "V": "v w", "T": "d t", "K": "ɡ k", "t": "t ts", "ʁ": "ʁ r ɾ", "ɐ": "ɐ ɑ r", "ð": "ð l d", "ɕ": "ʃ s", "w": "w v ʊ",
     "ʌ": "ʌ ɔ o", "ɔ": "ɔ o", "ɔː": "ɔː oː", "ɒ": "ɒ ɔ o", "ɒː": "ɒː oː ɔː", "a": "a ɛ", "æ": "æ ɛ a", "æː": "æː ɛː eː", "ɛ": "ɛ e", "e": "e ɪ", "i": "i ɪ",
     "ɑ": "ɑ a", "ɑː": "ɑː aː a", "ɛː": "ɛː ɛ", "eː": "eː e", "iː": "iː i", "oː": "oː o", "uː": "uː u", "yː": "yː y", "øː": "øː ø", "œː": "œː œ", "ø": "ø œ", "œ": "œ ø"}
+_HIATUS = re.compile("([aæɑɛeiɪouʊyøœɶɔʌɒɐ]ː?)(\\(?)(?=ə)")            # a vowel and ə side by side are two sounds
 _SOUND = re.compile("|".join(sorted(HEARD, key=len, reverse=True)))
 
 
@@ -250,13 +283,16 @@ def _heard(ipa: str, k: int) -> str:
     def one(m):
         c = HEARD[m[0]].split()
         return c[min(k, len(c) - 1)] if k < 3 else c[0]
-    return _SOUND.sub(one, ipa)
+    return _HIATUS.sub(r"\1.\2", _SOUND.sub(one, ipa))
 
 
 def _weaken(x: str) -> str:
-    """p t k after s, or not before a full vowel."""
-    x = re.sub(r"([aæɑɛeiouyøœɶɔʌɒɐəːwjðnlŋmsɡfʁ])(\.?)([ptk])(?![aæɑɛeiouyøœɶɔʌɒɐʁlvj])", lambda m: m[1] + m[2] + m[3].upper(), x)
-    x = re.sub(r"(?<=[pbtdkɡfvsPTK])ʁə", "ʁɐ", x)
+    """p t k after s, or not before a full vowel; v at the end of a word; -re."""
+    x = re.sub(r"([aæɑɛeiouyøœɶɔʌɒɐəːwjðnlŋmsɡfʁ])(\.?)([ptk])(?![aæɑɛeiouyøœɶɔʌɒʁlvj])", lambda m: m[1] + m[2] + m[3].upper(), x)
+    x = re.sub(r"(?<=[ɡfɐ])t(?=i(?:ːə|ːɐ|[tT]|s[tT]|s[tT]ə)?$)", "T", x)               # vigtig, hurtigt
+    x = re.sub(r"(?<=[aæɑɛeiouyøœɔʌɒɐː])v$", "w", x)                          # liv, krav, erhverv
+    x = re.sub(r"(?<=[aæɑɛeiouyøœɔ]ː)v(?=[əɐ])", "V", x)                      # leve, prøver
+    x = re.sub(r"(?<=[pbtdkɡfvsPTKjwðnml])ʁə", "ʁɐ", x)
     return re.sub(r"ɐ\.*[ɐə]+", "ɐ", re.sub(r"s([ptk])", lambda m: "s" + m[1].upper(), x))
 
 
@@ -264,8 +300,16 @@ _CLUSTERS = (("hv", "v"), ("hj", "j"), ("gj", "ɡj"), ("ng", "ŋ"), ("nk", "ŋK"
              ("dst", "sT"), ("ds", "s"), ("sch", "ɕ"), ("sj", "ɕ"), ("sh", "ɕ"), ("ch", "ɕ"), ("ck", "K"), ("ph", "f"), ("th", "t"), ("qu", "kv"), ("gt", "ɡT"), ("wh", "v"), ("gh", "ɡ"))
 _TAILS = sorted(_TAIL, key=len, reverse=True)
 
+_ORDINAL = dict(enumerate("""første anden tredje fjerde femte sjette syvende ottende niende tiende ellevte tolvte trettende fjortende
+femtende sekstende syttende attende nittende tyvende""".split(), 1)) | {30: "tredivte"}
+
 # short forms with a point inside come as two words: f.eks., bl.a., m.m.
 _PAIR = {("f", "eks"): "for", ("f", "eksempel"): "for", ("bl", "a"): "blandt", ("bl", "a", ""): "andet", ("m", "m"): "med", ("m", "m", ""): "mere"}
+
+
+# words inside numbers that may be left out, and the digit 1, said en or et
+_IN_NUMBERS = {"(hundrede)": ["(h)(u)(n)(ɐ)(ð)", "(h)(u)(n)(ɐ)(l)"], "(og)": ["(ʌ)", "(ɔ)", "(ɑ)"],
+               "(1)": ["en", "ɪd", "ɛt"]}
 
 
 class Danish(RuleG2P):
@@ -277,10 +321,31 @@ class Danish(RuleG2P):
     def number(self, digits: str) -> list[str] | None:
         n = super().number
         if re.fullmatch(r"1[1-9]\d\d", digits):                       # 1997: nitten hundrede syv og halvfems
-            return n(digits[:2]) + ["hundrede"] + (["og"] + n(digits[3]) if digits[2] == "0" != digits[3] else n(digits[2:]) if digits[2:] != "00" else [])
+            if digits[2:] == "00":
+                return n(digits[:2]) + ["hundrede"]
+            return n(digits[:2]) + ["(hundrede)"] + (["og"] + n(digits[3]) if digits[2] == "0" else n(digits[2:]))
+        if digits == "1":                                              # formel et, but en meter
+            return ["(1)"]
+        if re.fullmatch(r"20[0-9][1-9]|20[1-9]0", digits):             # 2009: to tusind og ni
+            return n(digits[0]) + ["tusind", "(og)"] + n(str(int(digits[2:])))
         if re.fullmatch(r"\d{1,2}\.\d\d", digits):                    # a time, 14.30
             return n(digits.split(".")[0]) + n(digits.split(".")[1])
         return n(digits)
+
+    def _tokens(self, text):
+        out = []
+        for t, span, ps in super()._tokens(text):
+            if t.isdigit() and len(t) < 3 and re.match(r"\. ?[a-zæøå]", text[span[1]:]):      # den 8. juli
+                ps = self._ordinal(int(t)) or ps
+            out.append((t, span, ps))
+        return out
+
+    def _ordinal(self, n: int) -> list[str] | None:
+        if n in _ORDINAL:
+            return [_ORDINAL[n]]
+        if 20 < n < 40:
+            return super().number(str(n % 10)) + ["og", _ORDINAL[n - n % 10]]
+        return None
 
     def _stressed(self, s: str, groups: list[str]) -> int:
         """Which vowel (counted from 0) carries the stress."""
@@ -315,11 +380,11 @@ class Danish(RuleG2P):
                 return 1
         return 0
 
-    def _letters(self, s: str) -> str:
-        """One part of a word (no compound) by the letter rules."""
+    def _letters(self, s: str, at: int | None = None) -> str:
+        """One part of a word (no compound) by the letter rules; at: the number of the stressed vowel."""
         parts = re.findall(r"eu|au|[aeiouyæøå]|[^aeiouyæøå]+", s)
         vowels = [p for p in parts if p[0] in _V]
-        at = self._stressed(s, vowels)
+        at = self._stressed(s, vowels) if at is None else at
         out: list[str] = []
         v, k, n = -1, 0, len(parts)
         while k < n:
@@ -364,19 +429,21 @@ class Danish(RuleG2P):
                     out.append({"g": "i" if not nxt else "iː", "gt": "it", "gst": "ist", "gs": "is"}[c])
                     k += 2
                     continue
-                if u == "i" and c[:2] == "ng":
+                if u == "u" and c == "m" and not nxt:                  # museum, publikum
+                    out.append("ɔ")
+                elif u == "i" and c[:2] == "ng":
                     out.append("e")
                 elif u == "i":
-                    out.append("i")
+                    out.append("e" if v == 0 and len(c) > 1 and re.match(r"i[mn][^mn]", s) else "i")     # information
                 elif c[:1] == "r" and (len(c) > 1 or not nxt):
                     out.append({"a": "ɑ", "e": "ɛɐ", "o": "ɒ", "u": "uɐ", "i": "iɐ", "y": "yɐ", "æ": "ɛɐ", "ø": "øɐ", "å": "ɒ"}[u])
                     parts[k + 1] = c[1:]
                     if not parts[k + 1]:
                         del parts[k + 1]
                         n -= 1
-                elif u == "e" and len(c) > 1:
+                elif u == "e" and len(c) > 1 and not (_OPENS_NEXT.fullmatch(c) or v == 0 and s.startswith("be")):
                     out.append("ɛ")
-                elif u == "o" and len(c) > 1:
+                elif u == "o" and len(c) > 1 and not _OPENS_NEXT.fullmatch(c):
                     out.append("ʌ")
                 elif u == "a" and (after_r or c[:1] in tuple("mpbfkgv") and len(c) > 1):
                     out.append("ɑ")
@@ -424,11 +491,14 @@ class Danish(RuleG2P):
                 continue
             single = len(c) == 1 and c != "x"
             long = not c or u == "e" and c == "t" and k > 1 and parts[k - 1] in ("t", "lt") and parts[k - 2] == "i" or single and u in "iuyåæ" and c == "n" and s != "in" or single and (nxt != "" or c not in "mnk" and not (c in "tp" and u in "aeoiuæø"))
+            long = long or u == "a" and c == "nsk" and v > 0        # cubansk
             x = _VOWEL[u][0 if long else 1]
             if not long:
                 if u == "a" and (c[0] in "mpbfkgvx" or c[:2] in ("ng", "nk")):
                     x = "ɑ"
-                elif u == "i" and (c[:2] in ("ll", "ld", "sk", "ss", "lt", "tt", "lm", "ks", "st") or not nxt and single):
+                elif u == "i" and (c[:2] in ("ll", "ld", "sk", "ss", "lt", "tt", "lm", "ks", "st") or not nxt and single and (c != "k" or v)):
+                    x = "i"
+                elif u == "i" and c == "kk" and v and not after_r:     # musikken
                     x = "i"
                 elif u == "u" and (c[:2] in ("ll", "ld", "lt", "ss", "sk", "tt", "sl", "ks") or not nxt and single and c not in "mn"):
                     x = "u"
@@ -592,7 +662,7 @@ class Danish(RuleG2P):
         r = self._part(s)
         if r:
             return r
-        piece = lambda x: ("ɑw",) if x == "af" else STEMS.get(x) or self._read(x)      # noqa: E731
+        piece = lambda x: (_FIRST[x],) if x in _FIRST and x != s else STEMS.get(x) or self._read(x)      # noqa: E731
         if s not in ROOTS:
             m = _LINKED.match(s)
             p = m.groups() if m and re.match(r"[^aeiouyæøå]*", m[2]).group() in _ONSETS | {""} else self._split(s)
@@ -601,9 +671,14 @@ class Danish(RuleG2P):
                 return tuple(a[min(k, len(a) - 1)] + "." + b[min(k, len(b) - 1)] for k in range(min(max(len(a), len(b)), 3)))
         for t in _TAILS:
             if s.endswith(t) and len(s) > len(t) + 1 and any(ch in _V for ch in s[:-len(t)]):
-                if t.startswith("ering") and not re.search(r"[aeiouyæøå][^aeiouyæøå]+$|i$", s[:-len(t)]) or s in ROOTS and t in ("som", "vis", "bar", "løs"):
+                if t.startswith("ering") and not re.search(r"[aeiouyæøå][^aeiouyæøå]+$|i$", s[:-len(t)]) or s in ROOTS and t in ("som", "vis", "bar", "løs", "eri"):
                     continue
-                return tuple(x + "." + _TAIL[t] for x in self._read(s[:-len(t)]))
+                stem = s[:-len(t)]
+                full = not _STRESSED_TAIL.match(t) or stem in STEMS or _PREFIX.match(stem)
+                return tuple(x + "." + _TAIL[t] for x in (self._read(stem) if full else (self._letters(stem, 99),)))
+        m = re.match(r"for(?=and|ans|ene|ure|ær|æl|år|ag|arg|åb)(.{3,})", s)
+        if m:                                                        # forandre, forening
+            return tuple("fʌ." + y for y in self._read(m[1])[:3])
         m = _PREFIX.match(s)
         if m and re.match(r"[^aeiouyæøå]*", m[2]).group() in _ONSETS and (m[1] not in ("for", "om", "an", "mis", "bi", "sam", "u", "gen", "und") or m[1] == "mod" and m[2][:1] != "n" or self._known(m[2])):
             a = {"u": "u", "inter": "entɐ", "super": "suːpɐ", "af": "ɑw"}.get(m[1]) or piece(m[1])[0]
@@ -611,6 +686,8 @@ class Danish(RuleG2P):
         return (self._letters(s),)
 
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
+        if word in _IN_NUMBERS:
+            return _IN_NUMBERS[word]
         s = re.sub(r"[^a-zæøå]", "", word.translate(_FOLD))
         s = _PAIR.get((s, after), _PAIR.get((before, s, ""), s))
         if not s:

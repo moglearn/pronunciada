@@ -86,12 +86,14 @@ def sounds(syllable: str, south: bool = False, easy: bool = False) -> str:
             c = "n" if close == "nh" else "t̚"
     elif close in ("ng", "c") and vowel in ("o", "ô", "u"):     # the lips close as well
         c = {"ng": "ŋ͡m", "c": "k͡p"}[close]
-    elif south and close in ("n", "t") and vowel not in ("i", "y", "ê", "ơ", "e") and vowel != "o":
+    elif south and close in ("n", "t") and vowel not in ("i", "y", "ê") and (easy or vowel not in ("e", "o", "ơ")):
         c = {"n": "ŋ", "t": "k̚"}[close]
     if easy and w and vowel == "â" and op != "qu":              # luật
         o, v = o[:-1], "o"
-    elif easy and close in ("nh", "ch") and v == "i":           # lịch, hình
+    elif easy and close in ("nh", "ch") and v in ("i", "e"):    # lịch, hình, bệnh
         v = "ə"
+    if easy and op in ("qu", "h") and w:                        # quân, hoa
+        o = "w"
     return o + v + c
 
 
@@ -99,9 +101,13 @@ def sounds(syllable: str, south: bool = False, easy: bool = False) -> str:
 # native speakers: taken as a poor match, not as a wrong sound.
 NOTATION = {
     "ɓ": "=b", "ɗ": "=d", "p̚": "=p", "t̚": "=t", "k̚": "=k", "t͡ɕ": "=t͡ʃ =c =t͡j", "x": "=kʰ =k͡h", "ɣ": "=g", "tʰ": "=t͡h", "ʈ": "=t͡r =t͡ʃ", "ʂ": "=ʃ",
-    "aː": "=a", "əː": "=ə =ɤ =œ !a", "ə": "=ɤ", "ɯ": "=ɨ =y", "ŋm": "=ŋ ~m", "kp": "=k ~p", "r": "=ɾ =ʐ",
+    "aː": "=a", "əː": "=ə =ɤ =œ !a", "ə": "=ɤ", "ɯ": "=ɨ =y", "ŋm": "=ŋ ~m", "kp": "=k ~p", "r": "=ɾ =ʐ =ʒ",
     "iə": "=i͡e =i͡a ~i ~e", "uə": "=u͡o =u͡a ~u ~o", "ɯə": "=ɨ͡ə =y͡ə ~ɯ ~ø !u !o",
 }
+# The same for a vowel before a certain sound: ong, ông, oc, ôc end with a glide of the lips [awŋm, əwŋm]; an open high
+# vowel glides as well [ij, ej, uw, ow].
+BEFORE = {("ɔ", "ŋm"): "=a =aw", ("ɔ", "kp"): "=a =aw", ("o", "ŋm"): "=ə =əw !a", ("o", "kp"): "=ə =əw !a",
+          ("ə", "j"): "!a", ("ə", "w"): "!a", ("i", ""): "=ɪ =ij ~ej", ("e", ""): "=ej", ("u", ""): "=ʊ =uw", ("o", ""): "=ow"}
 WEIGHT = {"=": 0.0, "~": -1.5, "!": -3.0}
 
 
@@ -113,7 +119,8 @@ class VietnameseG2P(RuleG2P):
     def number(self, digits):
         if digits in ("²", "³"):                                # km²
             return ["vuông" if digits == "²" else "khối"]
-        return super().number(digits) if re.fullmatch(r"[0-9.,\s]+", digits) else None
+        ws = super().number(digits) if re.fullmatch(r"[0-9.,\s]+", digits) else None
+        return [IN_NUMBERS.get(x, x) for x in ws] if ws else ws
 
     def _tokens(self, text):
         out = []
@@ -126,7 +133,11 @@ class VietnameseG2P(RuleG2P):
 
     def _word(self, *args):
         w = super()._word(*args)
-        for p in w.phones if w else ():
+        phones = w.phones if w else []
+        for p, q in zip(phones, [q.ipa for q in phones[1:]] + [""]):
+            for x in BEFORE.get((p.ipa, q), "").split():
+                p.add_alt(x[1:], WEIGHT[x[0]])
+        for p in phones:
             for q in (p.ipa, *(a for a, _ in p.alts)):
                 for x in NOTATION.get(q.replace("tɕ", "t͡ɕ"), "").split():
                     p.add_alt(x[1:].replace("͡", ""), WEIGHT[x[0]])
@@ -134,13 +145,19 @@ class VietnameseG2P(RuleG2P):
 
     def say(self, word, before="", after=""):
         word = unicodedata.normalize("NFC", word)
+        if "/" in word:                                         # nghìn/ngàn, linh/lẻ: said either way
+            a, b = word.split("/")
+            return [sounds(a), sounds(b, True), sounds(b), sounds(a, True)]
         if len(word) == 1 and word in LETTER:
             word = LETTER[word].partition("-")[0]
         first = sounds(word)
         if not first:
-            return WORDS.get(word) or foreign(word)
+            return WORDS.get(word) or [foreign(word), foreign(word, True)]
         return [sounds(word, True), first, sounds(word, True, True)]
 
+
+# words of written-out numbers that differ between north and south
+IN_NUMBERS = {"nghìn": "nghìn/ngàn", "linh": "linh/lẻ"}
 
 # common words borrowed with their foreign spelling
 WORDS = {
@@ -156,8 +173,12 @@ FOREIGN = (("sch", "s"), ("sh", "s"), ("ch", "t͡ɕ"), ("th", "tʰ"), ("ph", "f"
            ("s", "s"), ("t", "t"), ("u", "u"), ("v", "v"), ("w", "w"), ("x", "s"), ("y", "i"), ("z", "z"), ("đ", "ɗ"))
 
 
-def foreign(word: str) -> str:
+def foreign(word: str, easy: bool = False) -> str:
+    """easy: the closing r and s left out and l as in Vietnamese mouths: tours [tua], brazil [bazin]."""
     s = "".join(c for c in unicodedata.normalize("NFD", word) if not unicodedata.combining(c))
+    s = re.sub(r"([b-df-hj-np-tv-z])\1", r"\1", s)
+    if easy:
+        s = re.sub(r"(?<=[aeiouy])l$", "n", re.sub(r"(?<=[aeiouy])r(?=[^aeiouy]|$)|(?<=[^aeiouy])s$", "", s))
     out, i = "", 0
     while i < len(s):
         for a, b in FOREIGN:
