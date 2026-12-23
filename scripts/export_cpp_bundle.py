@@ -1,10 +1,16 @@
 """Write one language's scoring data as a single flat file for the C++ core (cpp/, docs/CPP_PORT.md).
 
     python scripts/export_cpp_bundle.py --lang en [--out DIR]
+    python scripts/export_cpp_bundle.py --lang ipa [--out DIR]
 
 Output: DIR/pronunciada-<lang>.bin (default DIR: ~/.cache/pronunciada/cpp/bundles). The C++ reader
 (cpp/pronunciada/csrc/pronunciation-bundle.cc) maps the file and hands out typed arrays by name; it
 reads no .npz, zip or JSON.
+
+--lang ipa writes the bundle of the IPA tier (docs/LANGUAGES.md), pronunciada-ipa.bin: the
+universal models that the Python Scorer("ipa") loads and nothing of any language (no adapter, no
+native statistics, no caps, heads, tones or stress). With it the core scores a target of lang "ipa",
+made beforehand by pronunciada.core.phones_from_ipa.
 
 File layout (little-endian):
     bytes 0-7    b"PRNCBNDL"
@@ -194,11 +200,14 @@ def build(lang: str) -> Bundle:
     from pronunciada import audio as AU
     from pronunciada import calibrate as C
     from pronunciada import variants as V
-    from pronunciada.text import ipa as IPA
     from pronunciada.scorer import GENERIC
-    from pronunciada.text.base import tier
+    from pronunciada.text import ipa as IPA
+    from pronunciada.text.base import normalize_lang, tier
 
-    # the languages read by spelling rules use the universal models, under the config key GENERIC
+    lang = normalize_lang(lang)        # a supported language or "ipa"; anything else raises
+    # the config key under which the Python Scorer reads its sound, sentence and word-score models
+    # (pronunciada/scorer.py): a core language, or GENERIC for the languages read by spelling rules
+    # and the IPA tier. Everything else is looked up under the language itself
     ck = lang if tier(lang) == "core" else GENERIC
     data = Path(pronunciada.__file__).resolve().parent / "data"
     calib = data / "calib"
@@ -259,7 +268,8 @@ def build(lang: str) -> Bundle:
     add_prosody(b, lang, cfg, data)
     add_scores(b, lang, ck, cfg, calib)
     add_heads(b, lang)
-    add_judge(b, lang, tier(lang), data)
+    if tier(lang) != "ipa":            # as in Python: the IPA tier runs without the second network
+        add_judge(b, lang, tier(lang), data)
     return b
 
 
@@ -705,10 +715,18 @@ def main() -> None:
                     help="ko / zh: the aspiration head fitted without share-alike data (PRONUNCIADA_PERMISSIVE=1); "
                          "the file is written as pronunciada-<lang>-permissive.bin")
     a = ap.parse_args()
+    from pronunciada.text.base import normalize_lang
+
+    try:
+        lang = normalize_lang(a.lang)          # "en-GB" -> "en"; "und" -> "ipa"
+    except ValueError as e:
+        ap.error(str(e))
+    if a.permissive and lang == "ipa":
+        ap.error("--permissive is for ko and zh; the IPA tier has no such head")
     if a.permissive:
         os.environ["PRONUNCIADA_PERMISSIVE"] = "1"
-    b = build(a.lang)
-    dest = a.out / f"pronunciada-{a.lang}{'-permissive' if a.permissive else ''}.bin"
+    b = build(lang)
+    dest = a.out / f"pronunciada-{lang}{'-permissive' if a.permissive else ''}.bin"
     n = b.write(dest)
     print(f"{dest}  {n / 1e6:.2f} MB  {len(b.entries)} entries")
 

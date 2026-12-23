@@ -120,5 +120,11 @@ one also a pronunciation dictionary under a usable license.
 
 - Command line: `pronunciada check clip.wav "ˈxɔr.xɛ" --lang ipa`.
 - Server: `lang=ipa` on `/v1/score`; `/v1/languages` lists the tiers.
-- The C++ core, the browser build and the npm package have the ten core languages only. The other
-  tiers are in the Python package.
+- The C++ core and the npm package score every tier. For anything but the core languages, make the
+  target ahead of time in Python. The browser demo has the ten core languages.
+- For the IPA tier, build the target with `phones_from_ipa`, ship it with your content, and load the
+  tier's own bundle, `pronunciada-ipa.bin` (`python scripts/export_cpp_bundle.py --lang ipa`). The
+  results are those of `score_phones(samples, 16000, target, "ipa")`
+  ([results/cpp_parity_ipa.md](../results/cpp_parity_ipa.md)). A symbol the front-end dropped is
+  named in the target's `warnings`, which the core passes on; read them when you build the target.
+  Steps: [cpp/README.md](../cpp/README.md).
