@@ -80,3 +80,29 @@ def test_german_tops_up_every_short_margin():
     assert edge_pad(wav) == (0, 0)                                       # the default leaves a normal margin alone
     assert edge_pad(wav, trigger_s=EDGE_TRIGGER_BY_LANG["de"]) == (10, 10)   # German: up to 0.3 s on each side
     assert EDGE_TRIGGER_BY_LANG == {"de": EDGE_TARGET_S}
+
+
+def test_edge_room_only_touches_tight_sides():
+    from pronunciada.audio import EDGE_ROOM_S, edge_room
+
+    n = int(EDGE_ROOM_S * SAMPLE_RATE)
+    wav, lead = edge_room(_speech(0.6))
+    assert len(wav) == len(_speech(0.6)) + 2 * n and lead == EDGE_ROOM_S and not wav[:n].any()
+    normal = np.concatenate([_sil(0.5), _speech(0.6), _sil(0.5)])
+    same, lead = edge_room(normal)
+    assert same is normal and lead == 0.0
+    late, lead = edge_room(np.concatenate([_sil(0.5), _speech(0.6)]))
+    assert lead == 0.0 and len(late) == int(1.1 * SAMPLE_RATE) + n
+
+
+def test_tight_clip_keeps_its_own_clock():
+    from types import SimpleNamespace as N
+
+    from pronunciada.scorer import Scorer
+
+    phone, syllable, word = N(start=0.2, end=0.3), N(start=0.2, end=0.3), N(start=0.1, end=0.9)
+    word.phones, word.syllables = [phone], [syllable]
+    fake = N(_assemble_padded=lambda c, s: N(words=[word]))
+    Scorer._assemble(fake, {"edge": (0.2, 0.5)}, 0.5)
+    assert (phone.start, phone.end) == (0.0, 0.1) and (syllable.start, syllable.end) == (0.0, 0.1)
+    assert (word.start, word.end) == (0.0, 0.5)

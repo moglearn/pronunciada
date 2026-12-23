@@ -203,6 +203,25 @@ def edge_pad(wav: np.ndarray, target_s: float = EDGE_TARGET_S,
     return (want - lead if lead < min(trig, want) else 0), (want - trail if trail < min(trig, want) else 0)
 
 
+EDGE_ROOM_S = 0.2            # silence a tightly cut clip keeps at that edge for every stage after the speech model
+
+
+def edge_room(wav: np.ndarray) -> tuple[np.ndarray, float]:
+    """`wav` with EDGE_ROOM_S of silence on each side where the speech starts or ends within
+    EDGE_TRIGGER_S of the edge, and the seconds added in front. Other clips come back as they are.
+    PRONUNCIADA_EDGE_ROOM (seconds, 0 = off) is for A/B runs."""
+    from ._overrides import env_number
+
+    room = env_number("PRONUNCIADA_EDGE_ROOM")
+    n = int(round((EDGE_ROOM_S if room is None else max(0.0, room)) * SAMPLE_RATE / EDGE_FRAME))
+    k, m = edge_pad(wav)
+    if not n or not (k or m):
+        return wav, 0.0
+    k, m = n * bool(k), n * bool(m)
+    return (np.concatenate([np.zeros(k * EDGE_FRAME, np.float32), wav, np.zeros(m * EDGE_FRAME, np.float32)]),
+            k * EDGE_FRAME / SAMPLE_RATE)
+
+
 # Issue #10: on a lone short word the speech model, which is told nothing about the language, often
 # does not hear a French nasal vowel as nasal (vingt heard as "va"); the same audio after a stretch
 # of French speech scores as native. A clip whose speech is at most CARRIER_MAX_SPEECH_S long is

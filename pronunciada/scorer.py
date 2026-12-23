@@ -532,6 +532,12 @@ class Scorer:
             t = time.perf_counter()
             aq = Q.check(wav, len(ref.syllables), self.lang)
             timing["audio_check"] = (time.perf_counter() - t) * 1e3
+        # A clip cut right at its first or last sound is scored with a little silence there, so that the
+        # sounds at the edge have room for every later stage; _assemble gives times on the clip's own clock.
+        from .audio import edge_room
+
+        wav, edge = edge_room(wav)
+        clip_s, dur = dur, len(wav) / SAMPLE_RATE
         lpa, fb, emb = self._posteriors(wav, timing)
         t = time.perf_counter()
         # round 19: the extra-sound (insertion) evidence between sounds (pronunciada.align, ~1 ms;
@@ -756,6 +762,7 @@ class Scorer:
                 mm = extra_counts(ref, ev)
             cache["word_step_in"] = {"s": _JI.evidence(ref, V19), "cls": _JI.classes(ref), "extra": mm}
             timing["word_step"] = (time.perf_counter() - t) * 1e3
+        cache.update(edge=(edge, clip_s) if dur != clip_s else None)
         cache.update(prosody=pros, dur=dur, warnings=warnings, f0=trk, wav=wav,   # f0 / wav: coaching only
                      length=lres)
         t = time.perf_counter()
@@ -1002,6 +1009,14 @@ class Scorer:
 
     # ------------------------------------------------------------------ result objects
     def _assemble(self, c: dict, strictness: float) -> SentenceResult:
+        res = self._assemble_padded(c, strictness)
+        if c.get("edge"):                       # silence was added at an edge: back to the clip's own times
+            lead, clip_s = c["edge"]
+            for x in (x for w in res.words for x in (w, *w.syllables, *w.phones)):
+                x.start, x.end = (round(min(max(v - lead, 0.0), clip_s), 3) for v in (x.start, x.end))
+        return res
+
+    def _assemble_padded(self, c: dict, strictness: float) -> SentenceResult:
         s = C.clip_strictness(strictness)
         ref, ev, tab = c["ref"], c["ev"], c["tab"]
         ps = C.sigmoid(C.blend_logit(c["s_zl"], c["s_zs"], s))
