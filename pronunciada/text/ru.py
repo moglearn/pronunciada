@@ -170,6 +170,29 @@ CONS_ZIPA = {
     "tɕ": ("ʈʂ", ["tʂ", "tɕ", "tʃ", "tsʲ"]), "ɕː": ("ʂʲ", ["ʂ", "ɕ", "ɕː", "sʲ", "ʃ"]),
     "ʑː": ("ʐʲ", ["ʐ", "ʑ"]),
 }
+# Written-out lexicon entries that came in another notation (issue 23): the same sound in the notation
+# the rest of the lexicon uses. Left alone, these symbols matched nothing the model writes.
+EXC_SYMBOL = {"tʂ": "tɕ", "tʃ": "tɕ", "ʋ": "v", "ʃ": "ʂ", "ʒ": "ʐ", "ʑ": "ʐ", "dʑ": "dʐ", "ɔ": "o", "ʝ": "gʲ",
+              "ɦ": "g", "t̪": "t", "t̪ˠ": "t", "t̪ʲ": "tʲ", "mˠ": "m", "ɨɪ": "ɨ"}
+# Entries with a wrong or rare pronunciation (issue 23)
+EXC_WORD = {"друг": "d r u1 k", "ног": "n o1 k", "кто": "k t o1", "ходят": "x o1 dʲ ə t", "хорошо": "x ə r ɐ ʂ o1",
+            "любовь": "lʲ ʊ b o1 fʲ", "что-то": "ʂ t o1 t ə", "что-нибудь": "ʂ t o1 nʲ ɪ b ʊ tʲ",
+            "что-либо": "ʂ t o1 lʲ ɪ b ə"}
+
+
+def written_out(word: str, v: str) -> list[str]:
+    """Sounds of a lexicon entry given as a full transcription, stress marked by a final 1."""
+    v = EXC_WORD.get(word, v)
+    if v.startswith("ɕ tɕ ") and word.startswith("сч"):          # считать: one long ɕ, like щ
+        v = "ɕː " + v[5:]
+    out = []
+    for x in v.split():
+        p = x.rstrip("1")
+        p = EXC_SYMBOL.get(p, p)
+        out.append(EXC_VOWEL.get(p, p) + ("1" if x.endswith("1") else ""))
+    return out
+
+
 PLAIN_BEFORE_V = set("kgxf")
 VOWEL_ALTS = {"a": ["ɐ", "ə", "ɑ", "ʌ"], "i": ["ɪ", "ɛ", "ɨ"], "ɛ": ["ɪ", "i", "e"], "u": ["ʊ"],
               "ɨ": ["ɪ", "a"]}
@@ -324,6 +347,8 @@ class Russian(EuG2P):
     def lookup(self, w):
         w2, marked = self._strip_accent(w)
         v = self.stress.get(w2)
+        if v is None or not v.isdigit():
+            v = EXC_WORD.get(w2, v)
         self._src[w] = "lex" if v is not None else "stem"
         if marked is not None:
             self._src[w] = "accent"
@@ -331,8 +356,7 @@ class Russian(EuG2P):
                 ph = v.split()
                 nuc = [i for i, x in enumerate(ph) if C.is_nucleus_ipa(x.rstrip("1"))]
                 if marked < len(nuc) and ph[nuc[marked]].endswith("1"):
-                    return [[EXC_VOWEL.get(x.rstrip("1"), x.rstrip("1")) + ("1" if x.endswith("1") else "")
-                             for x in ph]]
+                    return [written_out(w2, v)]
             return [rules(w2, marked, True)]
         if w2 in CLITICS and (v is None or v.isdigit()):
             self._src[w] = "clitic"
@@ -344,9 +368,7 @@ class Russian(EuG2P):
                 self._resp[w] = fx[0][1]
             return [rules(resp or w2, idx, True) for idx, resp in fx]
         if v is not None:
-            return [rules(w2, int(v), True)] if v.isdigit() else [[EXC_VOWEL.get(x.rstrip("1"), x.rstrip("1")) +
-                                                                     ("1" if x.endswith("1") else "")
-                                                                     for x in v.split()]]
+            return [rules(w2, int(v), True)] if v.isdigit() else [written_out(w2, v)]
         vow = [c for c in w2 if c in VOWELS]
         if "ё" in vow:
             self._src[w] = "yo"
