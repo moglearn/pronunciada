@@ -1,0 +1,40 @@
+name: Clones badge
+
+# Once a day: add GitHub's clone counts to the running total on the `badges` branch, which the README badge shows.
+# Needs the secret TRAFFIC_TOKEN, a fine-grained token for this repository with "Administration: read".
+# The workflow's own token cannot read the counts.
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: clones
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the count
+        env:
+          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::notice::TRAFFIC_TOKEN is not set, nothing to do"; exit 0; fi
+          mkdir badges
+          if git fetch -q origin badges; then git show FETCH_HEAD:days.json > badges/days.json; fi
+          gh api "repos/$GITHUB_REPOSITORY/traffic/clones" > report.json
+          python3 .github/scripts/clones.py badges < report.json
+          echo "updated=1" >> "$GITHUB_ENV"
+      - name: Publish it
+        if: env.updated
+        run: |
+          cd badges
+          git init -q -b badges
+          git add days.json clones.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update the clone count"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY.git" badges
+        env:
+          TOKEN: ${{ github.token }}

@@ -12,7 +12,7 @@
   <a href="https://github.com/moglearn/pronunciada/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/moglearn/pronunciada/ci.yml?branch=main&amp;label=CI&amp;labelColor=121c31&amp;color=147969" alt="Test status"></a>
   <a href="https://github.com/moglearn/pronunciada/commits/main/pronunciada/data"><img src="https://img.shields.io/github/last-commit/moglearn/pronunciada/main?path=pronunciada%2Fdata&amp;label=model%20data&amp;labelColor=121c31&amp;color=2455ab" alt="Last update to the model data"></a>
   <a href="https://pepy.tech/projects/pronunciada"><img src="https://img.shields.io/pepy/dt/pronunciada?label=downloads&amp;labelColor=121c31&amp;color=2455ab" alt="Total PyPI downloads"></a>
-  <img src="https://img.shields.io/badge/clones%20%C2%B7%2030%20Nov%E2%80%9313%20Dec%20%E2%80%9926-2%2C344-2455ab?labelColor=121c31" alt="2,344 GitHub clones from November 30 to December 13, 2026">
+  <a href="https://github.com/moglearn/pronunciada/tree/badges"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmoglearn%2Fpronunciada%2Fbadges%2Fclones.json" alt="GitHub clones since November 30, 2026"></a>
 </p>
 
 <p align="center">
