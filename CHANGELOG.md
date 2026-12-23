@@ -14,6 +14,9 @@ Each release has full notes, with the measurements behind every change, on the
   and are marked `experimental` (`docs/LANGUAGES.md`, `results/extended_languages.md`).
 - The C++ core, the npm package and the browser build have the second network, the 25 languages and the one-word
   models too. Their language files are larger (7 to 15 MB) and belong to this version.
+- The C++ core scores a pronunciation written in IPA, for any language, from a target made ahead of time in Python
+  (#22, by @jaysonvirissimo). Its bundle is `pronunciada-ipa.bin`. The exporter used to build that bundle with the
+  wrong language's models (`docs/CPP_PORT.md`).
 - A recording cut tight at its start or end no longer costs the first or last word its score.
 - Korean and Japanese text whose letters are stored in pieces (macOS file names and some editors do
   this) is now read correctly. Korean gave no sounds at all, and Japanese lost its voicing marks.

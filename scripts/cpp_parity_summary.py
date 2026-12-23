@@ -57,6 +57,11 @@ def main() -> None:
         f = T / f"cpp_parity_{key}.json"
         if f.exists():
             L.append(row(name, json.loads(f.read_text(encoding="utf-8"))))
+    L += ["", "The runs above are package 1.5.0 (23 December 2026), with its second scoring network on both sides. "
+          "Both sides use the same number of threads: ONNX Runtime adds in another order on another number of "
+          "threads, and in five of these runs one or two clips differed by up to 0.2 on one value when the two "
+          "sides did not match. The 20 `extended` languages and the IPA tier have their own checks "
+          "(`docs/CPP_PORT.md`, `results/cpp_parity_ipa.md`)."]
     L += ["", "## The five values that were over 1e-4 before 29 November, evening", "",
           "The first full run had one value over the tolerance in five places (table below). The C++ posteriors put "
           "into Python gave the C++ numbers on every one (`scripts/cpp_flip_check.py`), so the difference was in "
@@ -77,7 +82,9 @@ def main() -> None:
           "| `fleurs-ja-train-16839407793754876766` | a sound's length probability | 6.3e-3 | within 1e-4 |",
           "| `fleurs-es-train-10063558363705353521` (numbers) | a sound's probability | 1.4e-4 | within 1e-4 |",
           "", "Per-language reports: `results/cpp_parity_<lang>.md`."]
-    a.out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    old = a.out.read_text(encoding="utf-8") if a.out.exists() else ""
+    k = old.find("\n## 5 December: short prompts")          # written by hand: kept as it is
+    a.out.write_text("\n".join(L) + "\n" + (old[k:] if k >= 0 else ""), encoding="utf-8")
     print("\n".join(L[-16:]))
 
 

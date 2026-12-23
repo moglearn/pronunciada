@@ -6,18 +6,20 @@ The reference is Python with one change made inside `scripts/cpp_parity.py` only
 
 | language | clips | values compared | largest difference | values over 1e-4 | clips within 1e-4 of the unchanged package | Python unstable |
 |---|---|---|---|---|---|---|
-| English | 60 | 28,808 | 1.3e-06 | none | 59 of 60 | 2 |
-| German | 60 | 33,668 | 1.2e-06 | none | 53 of 60 | 6 |
-| Spanish | 60 | 37,542 | 1.7e-06 | none | 59 of 60 | 3 |
-| French | 60 | 29,272 | 1.9e-15 | none | 60 of 60 | 0 |
-| Italian | 60 | 35,726 | 2.1e-06 | none | 52 of 60 | 6 |
-| Japanese | 60 | 36,913 | 2.5e-06 | none | 60 of 60 | 1 |
+| English | 60 | 28,878 | 1.0e-06 | none | 60 of 60 | 1 |
+| German | 60 | 33,668 | 1.2e-06 | none | 60 of 60 | 0 |
+| Spanish | 60 | 37,572 | 2.6e-06 | none | 60 of 60 | 2 |
+| French | 60 | 29,272 | 8.9e-07 | none | 60 of 60 | 0 |
+| Italian | 60 | 35,768 | 1.4e-05 | none | 60 of 60 | 0 |
+| Japanese | 60 | 36,953 | 1.8e-06 | none | 60 of 60 | 2 |
 | Korean | 60 | 29,452 | 2.6e-06 | none | 60 of 60 | 0 |
-| Portuguese | 60 | 31,678 | 1.7e-06 | none | 56 of 60 | 2 |
-| Russian | 60 | 32,820 | 2.3e-06 | none | 48 of 60 | 14 |
-| Mandarin | 60 | 29,985 | 1.3e-06 | none | 51 of 60 | 4 |
-| French, short clips (carrier recordings) | 30 | 1,280 | 8.1e-07 | none | 30 of 30 | 0 |
-| Spanish, prompts with numbers | 40 | 26,741 | 1.8e-06 | none | 38 of 40 | 3 |
+| Portuguese | 60 | 31,798 | 1.9e-06 | none | 60 of 60 | 0 |
+| Russian | 60 | 32,880 | 2.4e-06 | none | 60 of 60 | 7 |
+| Mandarin | 60 | 29,985 | 1.7e-06 | none | 60 of 60 | 1 |
+| French, short clips (carrier recordings) | 30 | 1,280 | 4.3e-07 | none | 30 of 30 | 3 |
+| Spanish, prompts with numbers | 40 | 26,838 | 1.5e-06 | none | 40 of 40 | 3 |
+
+The runs above are package 1.5.0 (23 December 2026), with its second scoring network on both sides. Both sides use the same number of threads: ONNX Runtime adds in another order on another number of threads, and in five of these runs one or two clips differed by up to 0.2 on one value when the two sides did not match. The 20 `extended` languages and the IPA tier have their own checks (`docs/CPP_PORT.md`, `results/cpp_parity_ipa.md`).
 
 ## The five values that were over 1e-4 before 29 November, evening
 
