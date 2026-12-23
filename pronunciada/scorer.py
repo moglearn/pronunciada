@@ -101,9 +101,9 @@ class Scorer:
         from .variants import NativeStats
 
         self.lang = normalize_lang(lang)
-        # "core": the language's own adapter, native statistics and calibration. "extended" and "experimental" have an
-        # adapter and native statistics and read the universal models under the config key GENERIC.
-        # "ipa" has only the universal models (docs/LANGUAGES.md)
+        # "core": the language's own adapter, native statistics and calibration. "extended" and
+        # "experimental" have spelling rules and read the universal models under the config key
+        # GENERIC; "ipa" has only the universal models (docs/LANGUAGES.md)
         self.tier = lang_tier(self.lang)
         ck = self.lang if self.tier == "core" else GENERIC
         self.strictness = float(strictness)
@@ -1211,7 +1211,7 @@ class Scorer:
                 prob = _UW.apply(prob, self.uncertain_shift)
             if jd is not None:
                 # the judge has not been taught what a skipped word looks like, so it is read more strictly there
-                less = _J.stricter("word", self.lang, self.tier) + (_J.SKIPPED if om else 0.0)
+                less = _J.stricter("word", self.lang, self.tier, len(ref.words)) + (_J.SKIPPED if om else 0.0)
                 prob = float(_J.mix(prob, jd["word"][wi] - less,
                                     (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi])))
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,

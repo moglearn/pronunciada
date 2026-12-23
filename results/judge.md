@@ -1,0 +1,69 @@
+# The second scoring network
+
+Until 1.4.1 every sound was judged from one row of numbers: how well the expected sound fits the recording, how well
+its neighbors do, how long it is. `data/judge/judge.onnx` (3.9 MB) also reads the speech model's 20 ms rows around
+the sound, with pitch and loudness. Its answer is averaged with the earlier one in log-odds, half and half, for words,
+sounds and Mandarin tones, and for the sentence grades in English and Mandarin. The 0 to 1 grades of single words and sounds
+are unchanged.
+
+It was trained on native recordings in 35 languages, with the right text and with texts that have one mistake planted,
+and on rated learners: the training half of speechocean762 and the development half of OMPAL. One in five speakers or
+sentences was kept out to choose settings on. `PRONUNCIADA_JUDGE=0` turns it off.
+
+## Sentences with a planted mistake, ten languages
+
+The benchmark of [azure_swap.md](azure_swap.md), 4,650 scored texts, averages over the languages.
+
+| | 1.4.1 | now | Azure |
+|---|---|---|---|
+| a similar sound: right word named | 79.5 % | 84.3 % | 59.2 % |
+| a similar sound: caught at 5 % false alarms | 89.0 % | 92.1 % | 69.0 % |
+| another word: right word named | 94.7 % | 96.5 % | 88.9 % |
+| native words flagged | 2.4 % | 2.1 % | 3.2 % |
+| Mandarin tones, area under the curve | 0.833 | 0.886 | 0.846 |
+
+Of 73 comparisons, 26 are better than 1.4.1, 47 level and none worse. Against Azure 53 are better, 20 level and none
+worse (p < 0.05).
+
+## Learners rated by people
+
+| | 1.4.1 | now |
+|---|---|---|
+| Mandarin characters with any error (OMPAL test), area | 0.862 | 0.889 |
+| Mandarin sentence accuracy (OMPAL test), correlation with teachers | 0.634 | 0.696 |
+| English stories, native or learner (LeaP, exact readings), area | 0.755 | 0.827 |
+| English sentence total (speechocean762 test), correlation | 0.806 | 0.814 (level) |
+| English word grade (speechocean762 test), correlation | 0.674 | 0.672 |
+| English marked sounds (L2-ARCTIC / EpaDB), area | 0.773 / 0.755 | 0.773 / 0.754 (level) |
+
+German, Spanish, French and Italian learner rows are level. One Mandarin row is slightly lower: the order in which it puts
+sentences by teacher accuracy, 0.639 to 0.636. On rated learners of English the gain is small: at 0.5 it flags 3.7 %
+of the good words instead of 4.4 % and finds about the same share of the bad ones (56 %).
+
+## Single words
+
+Real recordings of one word from Common Voice test speakers, 739 words in seven languages, each with the right text and with
+one sound changed, one dropped, or another word.
+
+| | right words failed | wrong words caught |
+|---|---|---|
+| 1.4.1 | 6.5 % | 49 % |
+| now | 7.4 % | 62 % |
+
+A dropped sound in a single word is still mostly missed (about 1 in 5 caught).
+
+## Reading along (`Scorer.live`)
+
+On 80 recordings of English learners it marks as many words while the speaker reads (68 %), none of them wrong at
+the end (0.6 % before), and 6 of 40 badly rated words instead of 13. In Mandarin it waits more: 53 % of words marked while
+reading, 64 % before.
+
+## Where the 0.5 line sits
+
+The network alone passes more words than the earlier scorer did, so a fixed amount is taken off its answer. The amounts
+were chosen on the recordings kept out of training, so that about as many right words fall under 0.5 as before. A
+prompt of one word has its own amount.
+
+## Cost
+
+About 40 ms for a 10 s recording on a laptop CPU. The C++ core, the npm package and the browser build do not have it yet.

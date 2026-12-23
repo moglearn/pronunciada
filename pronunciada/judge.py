@@ -28,6 +28,8 @@ SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks lef
 # English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
 STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "experimental": 1.0},
             "sound": {"core": 1.75, "extended": 1.5, "experimental": 1.5}}
+# the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
+ONE_WORD = -0.75
 # inner layers, and the size each is divided by to bring them to a common range
 LAYERS = (("enc0", 1.05), ("enc1", 0.62), ("enc5", 0.094))
 COLUMNS = ("llr_sub", "llr_del", "n_frames", "peak_post", "llr_sub_per_frame", "can_mean", "can_max", "comp_mean",
@@ -107,7 +109,9 @@ def inputs(lp: np.ndarray, emb: dict, track, ref, dur: float) -> dict:
         "end": np.maximum(np.minimum(end, rows), s + 1).astype(np.int64), "words": words, "clip": clip}
 
 
-def stricter(kind: str, lang: str, tier: str) -> float:
+def stricter(kind: str, lang: str, tier: str, words: int = 2) -> float:
+    if kind == "word" and words == 1:
+        return ONE_WORD
     t = STRICTER[kind]
     return t.get(lang, t[tier])
 

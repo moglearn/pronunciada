@@ -5,6 +5,14 @@ Each release has full notes, with the measurements behind every change, on the
 
 ## Unreleased
 
+- A second scoring network (3.9 MB) reads the speech model's own rows around every sound, and its answer is averaged
+  with the one from before. It finds more wrong words in all ten languages and hears Mandarin tones better
+  (`results/judge.md`). In single words it catches 62 % of planted mistakes, 49 % before. Scoring takes about 40 ms longer for a 10 s recording. `PRONUNCIADA_JUDGE=0` turns it off.
+- 25 more languages, read by spelling rules. 20 passed a test on native speech and are the new `extended` tier: Bulgarian,
+  Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish,
+  Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark
+  and are marked `experimental` (`docs/LANGUAGES.md`, `results/extended_languages.md`).
+- A recording cut tight at its start or end no longer costs the first or last word its score.
 - Korean and Japanese text whose letters are stored in pieces (macOS file names and some editors do
   this) is now read correctly. Korean gave no sounds at all, and Japanese lost its voicing marks.
 - Audio passed as 32- or 64-bit integers that hold 16- or 24-bit samples no longer loads as near

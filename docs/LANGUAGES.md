@@ -6,7 +6,7 @@ how much Pronunciada knows about the language around it.
 | tier | languages | where the expected sounds come from | models | scores |
 |---|---|---|---|---|
 | core | the ten below | the language's own dictionary and sound rules | its own adapter, native statistics and calibration; tone, stress or length where the language has them | calibrated and benchmarked for the language |
-| extended | the 20 below | spelling rules written for the language, no dictionary | the universal models and the language's native statistics; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
+| extended | the 20 below | spelling rules written for the language, no dictionary | the universal models and the second scoring network, which was also trained on native speech in these languages; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
 | experimental | Arabic, Danish, Hebrew, Romanian, Vietnamese | as extended | as extended | missed the mark on that test |
 | IPA | any language | you write the pronunciation in IPA | the universal models, nothing fitted to the language | as good as your transcription; not checked per language |
 
