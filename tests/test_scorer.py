@@ -178,6 +178,7 @@ def test_prosody_channel(tts, monkeypatch):
     # (tests/test_english_word_settings.py covers them); off here
     monkeypatch.setenv("PRONUNCIADA_STRESS_REL", "0")
     monkeypatch.setenv("PRONUNCIADA_UNCERTAIN_WORD", "0")
+    monkeypatch.setenv("PRONUNCIADA_JUDGE", "0")            # the judge is averaged in last (tests/test_judge.py)
     for lang, text in (("en", TEXT), ("zh", "你好")):
         sc = pronunciada.Scorer(lang, threads=4)
         res = sc.score(tts("ni hao" if lang == "zh" else TEXT), text)

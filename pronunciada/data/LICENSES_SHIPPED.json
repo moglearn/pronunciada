@@ -63,18 +63,18 @@
    "share_alike_question": false
   },
   {
-   "path": "calib/word.npz",
-   "licence": "Apache-2.0",
-   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
-   "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
-   "notes": "",
-   "share_alike_question": false
-  },
-  {
    "path": "calib/sound_lone.json",
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences, with the expert sound ratings",
    "basis": "bench/shortword/sound_lone_fit.py; results/shortword_sounds.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "calib/word.npz",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train + FLEURS validation planted errors (refit 2026-11-17)",
+   "basis": "bench/calib/train_word2.py, recal_word.py; results/licence_refit.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -111,12 +111,12 @@
    "share_alike_question": false
   },
   {
-   "path": "zipa_tokens.txt",
-   "licence": "CC-BY-4.0",
-   "source": "token list of anyspeech/zipa-small-crctc-500k (CC BY 4.0)",
-   "basis": "docs/LICENSING.md section 1",
-   "notes": "same licence as the ZIPA model (Zhu et al.)",
-   "share_alike_question": false
+   "path": "judge/judge.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (Apache-2.0), OMPAL development half (CC BY 4.0)",
+   "basis": "results/judge.md",
+   "notes": "Trained on references from the shipped lexicons.",
+   "share_alike_question": true
   },
   {
    "path": "timing/refiner_knf.onnx",
@@ -140,6 +140,14 @@
    "source": "project: articulatory description of the speech model's symbols (pronunciada/articulatory.py)",
    "basis": "results/timings.md",
    "notes": "",
+   "share_alike_question": false
+  },
+  {
+   "path": "zipa_tokens.txt",
+   "licence": "CC-BY-4.0",
+   "source": "token list of anyspeech/zipa-small-crctc-500k (CC BY 4.0)",
+   "basis": "docs/LICENSING.md section 1",
+   "notes": "same licence as the ZIPA model (Zhu et al.)",
    "share_alike_question": false
   }
  ],
@@ -2763,6 +2771,14 @@
    "basis": "results/timings.md",
    "notes": "",
    "share_alike_question": false
+  },
+  "judge/judge.onnx": {
+   "path": "judge/judge.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (Apache-2.0), OMPAL development half (CC BY 4.0)",
+   "basis": "results/judge.md",
+   "notes": "Trained on references from the shipped lexicons.",
+   "share_alike_question": true
   }
  }
 }

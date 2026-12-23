@@ -1,0 +1,79 @@
+"""Standard Swahili, as read aloud in Kenya and Tanzania.
+
+Every letter is said and every vowel is its own syllable: two in a row are two sounds, and two alike make one
+long vowel. m before a consonant that is not b, and n before n or ch, are syllables of their own ("mtu", "nne");
+that changes the beat, not the sounds. mb, nd, ng, nj, nz and nv begin a syllable together. b, d, g and j may be
+drawn inwards, which the scoring does not ask for. dh, th, gh and kh come from Arabic: many speakers say them as
+d or z, t or s, g, and h, so the plain stop or h is taken as well.
+"""
+from __future__ import annotations
+
+import re
+
+from ._loan import LoanG2P
+
+_SOUNDS = (("ng'", "ŋ"), ("ng’", "ŋ"), ("ng", "ŋg"), ("ny", "ɲ"), ("nk", "ŋk"), ("ch", "t͡ʃ"), ("sh", "ʃ"), ("dh", "ð"), ("th", "θ"), ("gh", "ɣ"), ("kh", "x"),
+           ("a", "a"), ("e", "e"), ("i", "i"), ("o", "o"), ("u", "u"), ("b", "b"), ("c", "k"), ("d", "d"), ("f", "f"), ("g", "g"), ("h", "h"), ("j", "d͡ʒ"),
+           ("k", "k"), ("l", "l"), ("m", "m"), ("n", "n"), ("p", "p"), ("q", "k"), ("r", "ɾ"), ("s", "s"), ("t", "t"), ("v", "v"), ("w", "w"), ("x", "ks"), ("y", "j"),
+           ("z", "z"))
+# words that end in a consonant or hold odd letters and are Swahili all the same
+OWN = frozenset("""
+maalum salaam salam takriban hususan rais bin binti kwamba inshallah alhamdulillah ramadhan ramadhani swalah insha allah islam wataalam utaalam mtaalam bismillah shaaban
+""".split())
+
+
+class Swahili(LoanG2P):
+    lang = "sw"
+    decimal_comma = False
+    POINT = "nukta"
+    SIGN = {"%": "asilimia", "°": "digrii", "°C": "digrii selsiasi", "°F": "digrii farenhaiti", "$": "dola", "€": "yuro", "£": "pauni", "&": "na", "+": "jumlisha", "=": "sawa na"}
+    UNIT = {"km": "kilomita", "m": "mita", "cm": "sentimita", "mm": "milimita", "kg": "kilo", "g": "gramu", "mg": "miligramu", "l": "lita", "ml": "mililita",
+            "km2": "kilomita za mraba", "ha": "hekta", "mph": "maili kwa saa", "ft": "futi"}
+    SHORT = {"bw": "bwana", "bi": "bibi", "dkt": "daktari", "dr": "daktari", "prof": "profesa", "mh": "mheshimiwa", "nk": "na kadhalika", "tsh": "shilingi", "ksh": "shilingi"}
+    WORDS = frozenset({"bi", "dr", "mh"})
+    SOUND = {"r": "ɾ", "ɛ": "e", "ɔ": "o", "ʒ": "ʃ", "ə": "a"}
+    FOREIGN = re.compile(r"[xq]|c(?!h)|([bcdfgklprstvz])\1|ph|ck|wh|oo[kmdnt]$|ee[kdmnptl]$|ea[mdkr]$|[^aeiou]$|[^aeioun]y[^aeiou]|^y[^aeiou]|[^aeiou]e$(?<=[bcgkst][lr]e)|[^aeiou]{5}")
+    RESPELL = ((r"ck|q(?!u)|qu(?=[ei])", "k"), (r"qu", "kw"), (r"tch", "ch"), (r"sch", "sh"), (r"ph", "f"), (r"c(?=[eiy])", "s"), (r"c(?!h)", "k"), (r"x", "ks"),
+               (r"([bdfgklprstvz])\1", r"\1"), (r"ee", "i"), (r"oo(?=[kmdnt]$)", "u"), (r"wh", "w"), (r"(?<=[^aeiou])y(?=$|[^aeiouw])", "i"))
+
+    def known(self, word: str) -> bool:
+        return word in OWN
+
+    def _tokens(self, text: str):
+        """What is counted comes first: "5 km" is kilomita tano, "25%" asilimia ishirini na tano."""
+        out = []
+        text = re.sub(r"\bn\.\s?k\.", lambda m: "nk".ljust(len(m.group())), text)          # "n.k.", the same length
+        for t, span, parts in super()._tokens(text):
+            last = out[-1] if out else None
+            if last and last[2] and last[0][-1:].isdigit() and parts and (t in self.UNIT or t in self.SIGN and t not in "&+=") and text[last[1][1]:span[0]].strip() == "":
+                k = len(parts) - 2 if parts[-2:] == ["kwa", "saa"] else len(parts)      # "kilomita tisini kwa saa"
+                out[-1] = (last[0], (last[1][0], span[1]), parts[:k] + last[2] + parts[k:])
+            else:
+                if parts and len(parts) > 1 and any(c.isdigit() for c in t) and parts[-1] in ("dola", "yuro", "pauni"):
+                    parts = parts[-1:] + parts[:-1]
+                out.append((t, span, parts))
+        return out
+
+    def read(self, word: str, before: str, after: str) -> list[str]:
+        parts = [p for p in word.split("-") if p]
+        if len(parts) > 1:
+            parts = [self.read(p, "", "") for p in parts]
+            return ["".join(p[min(i, len(p) - 1)] for p in parts) for i in range(max(map(len, parts)))]
+        out, i = [], 0
+        while i < len(word):
+            for a, b in _SOUNDS:
+                if word.startswith(a, i):
+                    out.append(b)
+                    i += len(a)
+                    break
+            else:
+                i += 1
+        w = re.sub(r"([mn])\1", r"\1(\1)", "".join(out))        # "mmoja", "nne": one long sound
+        v = w.translate({ord("ð"): "d", ord("θ"): "t", ord("ɣ"): "g", ord("x"): "h", ord("ɾ"): "r"})
+        v = re.sub("i(?=[aeou])", "i͡j", re.sub("u(?=[aeio])", "u͡w", v))      # a light glide between unlike vowels
+        z = w.replace("ð", "z").replace("θ", "s")
+        return [w, v] + ([z] if z != w else [])
+
+
+def build() -> Swahili:
+    return Swahili()

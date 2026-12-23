@@ -19,7 +19,35 @@ LANGS: dict[str, tuple[str, ...]] = {
     "ru": ("ru", "ru-ru", "rus", "russian"),
     "ko": ("ko", "ko-kr", "kor", "korean"),
 }
-_ALIASES = {a: k for k, v in LANGS.items() for a in v}
+# languages read by spelling rules (pronunciada/text/_rules.py), with no dictionary: the "extended" tier
+RULES: dict[str, tuple[str, ...]] = {
+    "nl": ("nl", "nl-nl", "nld", "dutch"),
+    "ar": ("ar", "arb", "ar-001", "arabic"),
+    "pl": ("pl", "pl-pl", "pol", "polish"),
+    "cs": ("cs", "cs-cz", "ces", "czech"),
+    "sk": ("sk", "sk-sk", "slk", "slovak"),
+    "sv": ("sv", "sv-se", "swe", "swedish"),
+    "da": ("da", "da-dk", "dan", "danish"),
+    "nb": ("nb", "no", "nb-no", "nob", "nor", "norwegian"),
+    "tr": ("tr", "tr-tr", "tur", "turkish"),
+    "hu": ("hu", "hu-hu", "hun", "hungarian"),
+    "fi": ("fi", "fi-fi", "fin", "finnish"),
+    "uk": ("uk", "uk-ua", "ukr", "ukrainian"),
+    "bg": ("bg", "bg-bg", "bul", "bulgarian"),
+    "hr": ("hr", "hr-hr", "hrv", "croatian"),
+    "ro": ("ro", "ro-ro", "ron", "romanian"),
+    "ca": ("ca", "ca-es", "cat", "catalan"),
+    "el": ("el", "el-gr", "ell", "greek"),
+    "he": ("he", "iw", "he-il", "heb", "hebrew"),
+    "hi": ("hi", "hi-in", "hin", "hindi"),
+    "vi": ("vi", "vi-vn", "vie", "vietnamese"),
+    "th": ("th", "th-th", "tha", "thai"),
+    "id": ("id", "id-id", "ind", "indonesian"),
+    "ms": ("ms", "ms-my", "zsm", "msa", "malay"),
+    "sw": ("sw", "sw-ke", "swh", "swa", "swahili"),
+    "fil": ("fil", "tl", "fil-ph", "tgl", "filipino", "tagalog"),
+}
+_ALIASES = {a: k for d in (LANGS, RULES) for k, v in d.items() for a in v}
 
 # The IPA tier: the prompt is the pronunciation itself, in IPA. Any language, no data of its own
 # (pronunciada/text/generic.py, docs/LANGUAGES.md).
@@ -31,12 +59,13 @@ _NOT_CORE = {"zh-hk": "Cantonese", "zh-mo": "Cantonese", "zh-yue": "Cantonese", 
 
 
 def tier(code: str) -> str:
-    """"core" or "ipa" for a language code (docs/LANGUAGES.md)."""
-    return "ipa" if normalize_lang(code) == IPA else "core"
+    """"core", "extended" or "ipa" for a language code (docs/LANGUAGES.md)."""
+    code = normalize_lang(code)
+    return "ipa" if code == IPA else "core" if code in LANGS else "extended"
 
 
 def _unsupported(code) -> ValueError:
-    return ValueError(f"unsupported language {code!r}; supported: {', '.join(sorted(LANGS))}; any other "
+    return ValueError(f"unsupported language {code!r}; supported: {', '.join(sorted([*LANGS, *RULES]))}; any other "
                       "language: lang='ipa' with the pronunciation written in IPA")
 
 
@@ -44,7 +73,7 @@ def normalize_lang(code: str) -> str:
     """The canonical code of a language, or "ipa". A region the table does not list falls back to
     its language ("es-ES" -> "es")."""
     if not isinstance(code, str):
-        raise ValueError(f"lang must be a language code such as 'en', not {code!r}; supported: {sorted(LANGS)}")
+        raise ValueError(f"lang must be a language code such as 'en', not {code!r}; supported: {sorted([*LANGS, *RULES])}")
     key = code.strip().lower().replace("_", "-")
     for k in (key, key.split("-")[0]):
         if k in _NOT_CORE:
@@ -62,7 +91,7 @@ def normalize_lang(code: str) -> str:
 MAX_TEXT_CHARS = 10000      # a prompt longer than this is refused (a page of text is about 3,000)
 MAX_WORD_LETTERS = 100      # an unbroken run of letters longer than this is not a word
 # languages that put spaces between words
-_SPACED = frozenset(("en", "es", "fr", "de", "it", "pt", "ru", "ko"))
+_SPACED = frozenset(("en", "es", "fr", "de", "it", "pt", "ru", "ko", *RULES)) - {"th"}
 # characters that are invisible in a text box but split or hide words: zero-width and direction
 # marks, the soft hyphen, the byte-order mark
 _INVISIBLE = dict.fromkeys([0x00AD, 0xFEFF, *range(0x200B, 0x2010), *range(0x202A, 0x202F),
@@ -137,7 +166,7 @@ def get_g2p(lang: str) -> G2P:
     is pronunciada/text/generic.py."""
     code = normalize_lang(lang)
     if code not in _CACHE:
-        if code in LANGS:
+        if code in LANGS or code in RULES:
             _CACHE[code] = importlib.import_module(f"pronunciada.text.{code}").build()
         else:
             from . import generic

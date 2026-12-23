@@ -203,7 +203,9 @@ class LiveScorer:
         s = max(0, f - int(left / FRAME))
         lp1, _, emb1 = sc._posteriors(np.ascontiguousarray(wav[s * 320:]), {}, use_carriers=False)
         lp = np.concatenate([lp0[:f], lp1[f - s:]])
-        emb = None if emb0 is None or emb1 is None else {k: np.concatenate([emb0[k][:f], emb1[k][f - s:]]) for k in emb0}
+        emb = None if emb0 is None or emb1 is None else type(emb0)(
+            {k: np.concatenate([emb0[k][:f], emb1[k][f - s:]]) for k in emb0},
+            np.concatenate([emb0.lp[:f], emb1.lp[f - s:]]))
         self._kept = (lp, emb, max(f, len(lp) - int(right / FRAME)))
         return lp, emb
 
@@ -245,7 +247,7 @@ class LiveScorer:
             xf = sc.am._features(x)
             n = min(sc.am.num_output_frames(len(xf)), len(lp))
             part = (np.ascontiguousarray(lp[:n]), xf,
-                    None if emb is None else {name: np.ascontiguousarray(v[:n]) for name, v in emb.items()})
+                    None if emb is None else emb.first(n))
             key = hashlib.sha1(x.tobytes()).hexdigest() + f":{len(sc._carriers(x))}"
             with sc._cache_lock:
                 sc._lp_cache[key] = part

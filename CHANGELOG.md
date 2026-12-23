@@ -16,8 +16,8 @@ Each release has full notes, with the measurements behind every change, on the
 - Russian: written-out dictionary entries are read in one notation, and друг, кто, хорошо and others
   have their right sounds (#23). German: tun, Daten, Beamte, China and words in -ungen. Italian: c and g
   are soft in plurals such as nemici and scientifici.
-- Short forms are read by what stands next to them: "no." is number only before a number, "8 h" and
-  "km/h" are read as hours and per hour, "$5" is five dollars, "v. Chr." and "a.C." are written out,
+- Short forms are read by what stands next to them: "no." is number only before a number, "8 h" is
+  read as hours and "km/h" as kilometers per hour, "$5" is five dollars, "v. Chr." and "a.C." are written out,
   "secolo XV" is an ordinal and 11:00 is said without the zeros.
 
 ## 1.4.1 (2026-12-17)

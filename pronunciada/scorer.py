@@ -77,6 +77,17 @@ def _word_ctx(blend, p_len, p_str, word_of_sound, n_words: int) -> np.ndarray:
     return out
 
 
+class Activations(dict):
+    """The speech model's inner layers by name, with its own log probabilities (before the adapter)."""
+
+    def __init__(self, layers: dict, lp: np.ndarray):
+        super().__init__(layers)
+        self.lp = lp
+
+    def first(self, rows: int) -> "Activations":
+        return Activations({k: np.ascontiguousarray(v[:rows]) for k, v in self.items()}, self.lp[:rows])
+
+
 class Scorer:
     def __init__(self, lang: str, model: str = "zipa-small-crctc-500k", precision: str | None = None,
                  strictness: float = 0.5, threads: int | None = None, *,
@@ -90,8 +101,9 @@ class Scorer:
         from .variants import NativeStats
 
         self.lang = normalize_lang(lang)
-        # "core": the language's own adapter, native statistics and calibration. "ipa" has
-        # none: the universal models, read under the config key GENERIC (docs/LANGUAGES.md)
+        # "core": the language's own adapter, native statistics and calibration. "extended" has an
+        # adapter and native statistics and reads the universal models under the config key GENERIC.
+        # "ipa" has only the universal models (docs/LANGUAGES.md)
         self.tier = lang_tier(self.lang)
         ck = self.lang if self.tier == "core" else GENERIC
         self.strictness = float(strictness)
@@ -172,7 +184,12 @@ class Scorer:
             from .prosody import needs_embeddings
 
             want_emb = want_emb or needs_embeddings(self.lang)
+        from . import judge as _J
+
+        self.judge = self.tier != "ipa" and _J.enabled()
         extra_layers = {k.split(".")[0] for k in (self.sentence_proj or {}).get("layers", [])}
+        if self.judge:
+            extra_layers |= {k for k, _ in _J.LAYERS}
         if self.seq_head is not None:
             extra_layers |= set(self.seq_head.layers)
         if want_emb and extra_layers - {"enc1", "enc3", "enc5", "final"}:
@@ -408,6 +425,8 @@ class Scorer:
         timing["model"] = (time.perf_counter() - t) * 1e3
         t = time.perf_counter()
         lpa = self.adapter(lp) if self.adapter is not None else lp
+        if emb is not None:
+            emb = Activations(emb, lp)
         timing["adapter"] = (time.perf_counter() - t) * 1e3
         out = (lpa, x, emb)
         with self._cache_lock:
@@ -740,6 +759,16 @@ class Scorer:
         cache.update(prosody=pros, dur=dur, warnings=warnings, f0=trk, wav=wav,   # f0 / wav: coaching only
                      length=lres)
         t = time.perf_counter()
+        if getattr(self, "judge", False) and emb and not nh and np.isfinite(ev.L_can) and ev.L_can > -1e5:
+            from . import judge as _J
+
+            if cache["f0"] is None:
+                from .prosody.f0 import track as _f0_track
+
+                cache["f0"] = _f0_track(np.asarray(wav, dtype=np.float32))
+            cache["judge"] = _J.judge(emb.lp, emb, cache["f0"], ref, dur)
+            timing["judge"] = (time.perf_counter() - t) * 1e3
+            t = time.perf_counter()
         res = self._assemble(cache, self.strictness if strictness is None else strictness)
         timing["assemble"] = (time.perf_counter() - t) * 1e3
         if not _second:                          # round 20 word-level passes (pronunciada.r20.DEFAULTS)
@@ -800,9 +829,15 @@ class Scorer:
             raise ValueError("result has no cached evidence (was it produced by Scorer.score?)")
         if c["s_reg"] is None:
             c["s_reg"] = self.sound.predict(c["tab"], heads=("reg",))["reg"]
+        sentence = {k: float(c["sent"][f"reg_{k}"][0]) for k in ("accuracy", "fluency", "prosodic", "total")}
+        if c.get("judge") is not None and self.lang == "en":
+            from . import judge as _J
+
+            sentence = {k: 10 * v for k, v in _J.sentence_grades(
+                {k: min(max(v / 10, 0.0), 1.0) for k, v in sentence.items()}, c["judge"]["sentence"], "en").items()}
         return {"phone_score": c["s_reg"], "phone_z_len": c["s_zl"], "phone_z_str": c["s_zs"],
                 "word_accuracy": c["w_reg"], "word_z_len": c["w_zl"], "word_z_str": c["w_zs"],
-                "sentence": {k: float(c["sent"][f"reg_{k}"][0]) for k in ("accuracy", "fluency", "prosodic", "total")},
+                "sentence": sentence,
                 "sentence_z_len": float(c["sent_zl"]), "sentence_z_str": float(c["sent_zs"]),
                 "omitted": c["W"]["omitted_f"].astype(bool)}
 
@@ -1003,6 +1038,12 @@ class Scorer:
         lres = c.get("length")
         f2t = self.am.frame_to_time
         phones = []
+        jd = c.get("judge")
+        if jd is not None:
+            from . import judge as _J
+
+            # the judge's log-odds move with the strictness as the calibrators' do
+            ps = _J.mix(ps, jd["sound"], (s - 0.5) * (np.minimum(c["s_zs"], c["s_zl"]) - c["s_zl"]))
         s_score = None if c.get("s_reg") is None else np.clip(np.asarray(c["s_reg"], np.float64) / 2.0, 0.0, 1.0)
         for i, p in enumerate(ref.phones):
             sl = ev.slots[i]
@@ -1152,6 +1193,8 @@ class Scorer:
                 prob = _WS.apply(prob, st19)
             if unc is not None and unc[wi]:
                 prob = _UW.apply(prob, self.uncertain_shift)
+            if jd is not None and not om:        # the judge has not been taught what a skipped word looks like
+                prob = float(_J.mix(prob, jd["word"][wi], (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi])))
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,
                                     stress_prob=stress, tone_prob=tone,
                                     present_prob=present, omitted=om, length_prob=p_len, contrast_prob=p_con,
@@ -1184,6 +1227,25 @@ class Scorer:
                   for k in ("accuracy", "fluency", "prosodic", "total")}
         if self.sent_recal:
             scores = _sentence_recal(self.sent_recal, scores, [sy.tone_prob for w in words for sy in w.syllables])
+        if jd is not None:
+            scores = _J.sentence_grades(scores, jd["sentence"], self.lang)
+            if self.lang == "en":
+                flu = scores["fluency"]
+            if self.lang == "zh":
+                for w, r in zip(words, ref.words):
+                    tones = []
+                    for sy, si in zip(w.syllables, range(*r.syllables)):
+                        a, b = ref.syllables[si].phones
+                        v = next((i for i in range(a, b) if ref.phones[i].is_nucleus), None)
+                        if v is None:
+                            continue
+                        if sy.tone_prob is not None:
+                            tones.append(jd["tone"][v])
+                            sy.tone_prob = float(_J.mix(sy.tone_prob, jd["tone"][v]))
+                        if sy.prob is not None:
+                            sy.prob = float(_J.mix(sy.prob, _J.character(jd["tone"][v], jd["sound"][a:b])))
+                    if tones and w.tone_prob is not None:
+                        w.tone_prob = float(_J.mix(w.tone_prob, min(tones)))
         if len(words) == 1:
             w0 = words[0]
             if w0.score is not None and w0.prob < 0.5:
