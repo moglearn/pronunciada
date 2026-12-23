@@ -570,8 +570,8 @@ def _guess(s: str) -> list[tuple[float, str, str, str]]:
     return [(9.0, _join(pre, art, v) if v else "", "" if v[-1:] in _V else _CASE, "g")] if v else []
 
 
-_NAMES = dict(zip("abcdefghijklmnopqrstuvwxyz", "'ay bI sI dI 'I 'if jI 'it$ 'Ay jay kay 'il 'im 'in 'U bI kyU 'Ar 'is tI yU vI dablyU 'iks wAy zad".split()))
-_LATIN = dict(zip("abcdefghijklmnopqrstuvwxyz", "a b k d i f g h i j k l m n o b k r s t u v w ks i z".split()))
+_NAMES = dict(zip("abcdefghijklmnopqrstuvwxyz", "'ay bI sI dI 'I 'if jI 'it$ 'Ay jay kay 'il 'im 'in 'U bI kyU 'Ar 'is tI yU VI dablyU 'iks wAy zad".split()))
+_LATIN = dict(zip("abcdefghijklmnopqrstuvwxyz", "a b k d i f G h i j k l m n o b k r s t u V w ks i z".split()))
 
 
 def _latin(word: str) -> list[str]:
@@ -634,9 +634,10 @@ _IPA = {"'": "ʔ", "b": "b", "t": "t", "v": "θ", "j": "dʒ", "H": "ħ", "x": "x
 _DARK = frozenset("SDTZq")
 OFTEN = C.P_COMMON
 # the ways a sound is realised or written by the speech model
+# Arabic has one open vowel; how far back it is said depends on the consonants around it, the region and the reader
 ALSO: dict[str, tuple[str, ...]] = {
     "dʒ": ("ʒ", "g"), "ħ": ("h",), "x": ("χ",), "ɣ": ("ʁ",), "g": ("ɣ", "ʁ"), "sˤ": ("s",), "dˤ": ("d",), "tˤ": ("t",), "ðˤ": ("zˤ", "z", "ð"), "ʕ": ("", "a", "ʔ"), "ʔ": ("",), "q": ("k",), "r": ("ɾ",),
-    "a": ("æ", "ɛ"), "ɑ": ("a", "ɔ"), "i": ("ɪ", "e"), "u": ("ʊ", "o"), "aː": ("a", "æː", "ɛː", "æ", "ɛ"), "ɑː": ("ɑ", "aː", "a", "ɔː"), "iː": ("i", "eː"), "uː": ("u", "oː"),
+    "a": ("æ", "ɛ", "ɑ"), "ɑ": ("a", "ɔ"), "i": ("ɪ", "e"), "u": ("ʊ", "o"), "aː": ("a", "æː", "ɛː", "æ", "ɛ", "ɑː"), "ɑː": ("ɑ", "aː", "a", "ɔː"), "iː": ("i", "eː"), "uː": ("u", "oː"),
 }
 Slot = tuple[str, dict]
 
@@ -656,6 +657,7 @@ def _sounds(v: str, end: str, before: str, after: str) -> list[Slot]:
     out: list[Slot] = []
     n = len(v)
     wasl = after[:1] == "ا" and after[1:2] not in ("", "ا")
+    nisba = n - 3 if n > 4 and v.endswith("iyy") else n             # -iyy is said -ii where the case ending is dropped
     for i, c in enumerate(v):
         nxt = v[i + 1] if i + 1 < n else ""
         near = lambda: any(x in _DARK for x in (v[i - 1: i] or "", nxt))
@@ -663,6 +665,8 @@ def _sounds(v: str, end: str, before: str, after: str) -> list[Slot]:
             s = _slot(_IPA[c])
             if c == "j" and nxt == "j":
                 s = _slot("d", {"ʒ": OFTEN, "g": OFTEN})
+            if i > nisba:
+                s = _slot("j", {"": OFTEN})
             out.append(s)
         elif c == "p":
             t = _slot("t", {} if end == "!" else {"": OFTEN})
@@ -690,6 +694,8 @@ def _sounds(v: str, end: str, before: str, after: str) -> list[Slot]:
                 out.append(_slot("ʔ"))
             if long and i == n - 1:
                 more[_vowel(q, False, near())] = OFTEN
+            if i == nisba:
+                more = {**more, "iː": OFTEN}
             ipa = _vowel(q, long, near())
             out.append(_slot(ipa, more) if ipa in ALSO else (ipa, {**({q: OFTEN} if long else {}), **more}))
     if end and end != "!" and after:
