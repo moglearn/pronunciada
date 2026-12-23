@@ -278,7 +278,16 @@ class Portuguese(EuG2P):
                "@": "arroba", "°": "graus"}
     abbrev = {"sr": "senhor", "sra": "senhora", "dr": "doutor", "dra": "doutora", "etc": "etcétera",
               "km": "quilômetros", "kg": "quilos", "cm": "centímetros", "av": "avenida", "pág": "página",
-              "nº": "número", "eua": "estados unidos"}
+              "nº": "número", "eua": "estados unidos", "a.c": "antes de cristo", "d.c": "depois de cristo"}
+    after_num = {"h": "horas"}
+    after_km = {"h": "por hora"}
+    times = "por"
+    _century = (
+        "primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono",
+        "décimo", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito",
+        "dezenove", "vinte", "vinte e um",
+    )
+    roman = {"século": _century}
     onsets = frozenset(tuple(x.split()) for x in (
         "p ɾ", "p l", "b ɾ", "b l", "t ɾ", "d ɾ", "k ɾ", "k l", "g ɾ", "g l", "f ɾ", "f l", "v ɾ", "t l"))
 

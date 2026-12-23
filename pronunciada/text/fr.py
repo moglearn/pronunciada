@@ -57,6 +57,9 @@ class French(EuG2P):
     abbrev = {"m": "monsieur", "mme": "madame", "mlle": "mademoiselle", "dr": "docteur", "st": "saint",
               "ste": "sainte", "etc": "et cetera", "km": "kilomètres", "kg": "kilogrammes", "cm": "centimètres",
               "env": "environ", "av": "avenue", "bd": "boulevard", "n°": "numéro"}
+    after_num = {"h": "heures"}
+    after_km = {"h": "heure"}
+    times = "fois"
 
     def expand_token(self, tok, warnings):
         items = super().expand_token(tok, warnings)

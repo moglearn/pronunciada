@@ -10,6 +10,16 @@ Each release has full notes, with the measurements behind every change, on the
 - Audio passed as 32- or 64-bit integers that hold 16- or 24-bit samples no longer loads as near
   silence, and stereo whose two sides cancel out uses the louder side.
 
+- Text reading, checked against native recordings in seven languages. A second dictionary pronunciation
+  is now accepted when it is longer or shorter than the first (about 11,000 English, German, French and
+  Italian words, such as "discounted" without its second t).
+- Russian: written-out dictionary entries are read in one notation, and друг, кто, хорошо and others
+  have their right sounds (#23). German: tun, Daten, Beamte, China and words in -ungen. Italian: c and g
+  are soft in plurals such as nemici and scientifici.
+- Short forms are read by what stands next to them: "no." is number only before a number, "8 h" and
+  "km/h" are read as hours and per hour, "$5" is five dollars, "v. Chr." and "a.C." are written out,
+  "secolo XV" is an ordinal and 11:00 is said without the zeros.
+
 ## 1.4.1 (2026-12-17)
 
 - `timings`: more exact word and sound edges. A second small network (1.6 MB) places the same edges from

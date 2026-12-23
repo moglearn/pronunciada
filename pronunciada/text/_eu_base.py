@@ -5,12 +5,22 @@ hooks `rewrite` (ZIPA convention fixes on a word's phones), `oov` (rules / LTS) 
 from __future__ import annotations
 
 import functools
+import re
 import unicodedata
 
 from ..types import Reference
 from . import _eu_common as C
 from ._eu_lts import LTS, StressModel
 from .base import G2P
+
+
+def roman_value(s: str) -> int:
+    """I to XXXIX as a number, 0 when the letters are not a well-formed Roman numeral."""
+    m = re.fullmatch(r"(X{0,3})(IX|IV|V?I{0,3})", s)
+    if not m or not s:
+        return 0
+    small = {"IX": 9, "IV": 4}.get(m.group(2))
+    return 10 * len(m.group(1)) + (small if small is not None else 5 * m.group(2).count("V") + m.group(2).count("I"))
 
 
 class EuG2P(G2P):
@@ -24,6 +34,16 @@ class EuG2P(G2P):
     letters: dict[str, str] = {}       # letter -> spelled word(s) for acronyms
     symbols: dict[str, str] = {}       # symbol -> word(s)
     abbrev: dict[str, str] = {}        # lower-case abbreviation (no dot) -> expansion
+    abbrev_num: frozenset[str] = frozenset()    # also ordinary words: short for something only before a number ("no. 5")
+    abbrev_caps: frozenset[str] = frozenset()   # also ordinary words: short for something only in capitals (it "USA")
+    after_num: dict[str, str] = {}     # unit letters read as a word after a number: fr "8 h" -> heures
+    after_km: dict[str, str] = {}      # the h of km/h
+    before_word: dict[tuple[str, str], str] = {}   # (abbreviation, next token) -> words: de "v. Chr." -> vor
+    times = ""                         # x or × between two numbers
+    money_first: dict[str, str] = {}   # currency signs written before the amount and said after it
+    roman: dict[str, tuple[str, ...]] = {}      # word next to a Roman numeral ("secolo") -> its readings from 1 up
+    optional_words: dict[str, str] = {}         # number words that may be left out: de "einhundert", hundert
+    scales: frozenset[str] = frozenset()        # words that belong to the amount: "$2 million"
     onsets: frozenset = frozenset()
     default_stress: int | None = 0     # None for French
     stress_name = ""                   # suffix stress model file (without .tsv.gz)
@@ -91,13 +111,15 @@ class EuG2P(G2P):
         """Cross-word optional processes: add alts in place."""
 
     def word_alts(self, w: C.W, prons: list[list[str]]) -> None:
-        """Homographs: second reading as per-phone alts when lengths align."""
+        """Homographs and second dictionary readings: as per-phone alts, also when one is longer."""
         if len(prons) > 1:
             a = [C.parse_phone(x)[0] for x in prons[1]]
             if len(a) == len(w.phones):
                 for p, x in zip(w.phones, a):
                     if x != p.ipa and C.is_valid(x):
                         p.add_alt(x, C.P_MED)
+            else:
+                C.add_word_variant(w, a, C.P_MED)
 
     # ----------------------------------------------------------------- core
     def _pron_uncached(self, norm: str) -> tuple[tuple[tuple[str, ...], ...], bool, str]:
@@ -152,17 +174,35 @@ class EuG2P(G2P):
                         newp, oldp = self.inflect_phones.get(new), self.inflect_phones.get(old)
                         if newp is None or oldp is None:
                             continue
+                        # c and g change sound before e and i: nemico, nemici
+                        swap = self.soft_cg and stem[-1:] in ("c", "g") and (new[0] in "ei") != (old[0] in "ei")
                         n = len(newp)
                         tail = [C.parse_phone(x)[0] for x in ph[len(ph) - n:]] if n else []
                         if tail != newp:
                             continue
                         stem_ph = ph[: len(ph) - n]
+                        if swap:
+                            stem_ph = self.soften(stem, stem_ph, old[0] in "ei")
+                            if stem_ph is None:
+                                continue
                         if not any(C.is_nucleus_ipa(C.parse_phone(x)[0]) and x[-1] == "1" for x in stem_ph):
                             continue            # stress was on the replaced ending: unsafe
                         return stem_ph + list(oldp)
         return None
 
     inflect_phones: dict[str, list[str]] = {}
+    soft_cg = False              # it: c, g and sc are soft before e and i, hard before a, o, u and h
+
+    @staticmethod
+    def soften(stem: str, ph: list[str], soft: bool) -> list[str] | None:
+        """The stem's sounds with its last c / g / sc soft or hard (None: the sounds do not fit the letters)."""
+        ipa = [C.parse_phone(x)[0] for x in ph]
+        pairs = [(["s", "k"], ["ʃ"])] if stem.endswith("sc") else [(["k"], ["tʃ"])] if stem.endswith("c") else [(["g"], ["dʒ"])]
+        for hard, sweet in pairs:
+            a, b = (hard, sweet) if soft else (sweet, hard)
+            if ipa[-len(a):] == a:
+                return ph[:-len(a)] + b
+        return None
 
     def split_compound(self, w: str) -> list[str] | None:
         """Min-pieces DP segmentation into lexicon words (optionally with linking letters);
@@ -244,6 +284,8 @@ class EuG2P(G2P):
                 prons_first.append([list(p) for p in prons])
         w = C.word_from_prons(tok.text, tok.span, phones_all, self.onsets, default_stress=self.default_stress) \
             if phones_all else C.W(tok.text, tok.span)
+        if tok.kind == "num" and self.optional_words:
+            self._optional(w, items)
         w.norm = " ".join(items)
         w.oov = oov_any
         w.info["items"] = items
@@ -251,13 +293,88 @@ class EuG2P(G2P):
             self.word_alts(w, prons_first[0])
         return w
 
+    def _optional(self, w: C.W, items: list[str]) -> None:
+        """The sounds of a number word that is often left out may be missing."""
+        for word, after in self.optional_words.items():      # written as one word: "einhundert"
+            if items[0].startswith(tuple(word + x for x in after.split())):
+                for p in w.phones[:len(self._cache(word)[0][0])]:
+                    p.add_alt("", C.P_COMMON)
+        at = 0
+        for i, it in enumerate(items):
+            n = sum(len(self._cache(s)[0][0]) for s in it.split() if self._cache(s)[0])
+            if it in self.optional_words and i + 1 < len(items) and items[i + 1] in self.optional_words[it].split():
+                for p in w.phones[at:at + n]:
+                    p.add_alt("", C.P_COMMON)
+            at += n
+
+    def in_context(self, toks: list[C.Tok], text: str) -> dict[int, tuple[str, str]]:
+        """Tokens whose reading depends on their neighbours: index -> (what to do, words)."""
+        out: dict[int, tuple[str, str]] = {}
+        low = [self.normalise_word(t.text.rstrip(".")) if t.kind == "word" else t.text for t in toks]
+        num = [t.kind == "num" for t in toks]
+        for i, t in enumerate(toks):
+            nxt = low[i + 1] if i + 1 < len(toks) else ""
+            near = i > 0 and not text[toks[i - 1].span[1]:t.span[0]].strip(" \u00a0\u202f")
+            if t.kind == "sym":
+                if t.text in self.money_first and i + 1 < len(toks) and num[i + 1] and t.span[1] == toks[i + 1].span[0]:
+                    j = i + 1
+                    while j + 1 < len(toks) and low[j + 1] in self.scales:
+                        j += 1
+                    out[i], out[j] = ("drop", ""), ("add", self.money_first[t.text])
+                elif t.text == "×" and self.times and 0 < i < len(toks) - 1 and num[i - 1] and num[i + 1]:
+                    out[i] = ("say", self.times)
+                continue
+            if num[i] and t.text == "00" and i > 0 and num[i - 1] and text[toks[i - 1].span[1]:t.span[0]] == ":":
+                out[i] = ("drop", "")                        # 11:00 is said without the zeros
+            if t.kind != "word" or i in out:
+                continue
+            w = low[i]
+            if self.roman and t.text.isupper() and not set(t.text) - set("IVX"):
+                for k in (i - 1, i + 1):             # siglo XVIII, XV secolo, World War II
+                    said = self.roman.get(low[k]) if 0 <= k < len(toks) else None
+                    n = roman_value(t.text) if said else 0
+                    if 0 < n <= len(said or ()):
+                        out[i] = ("say", said[n - 1])
+                        break
+                if i in out:
+                    continue
+            if t.text.endswith(".") and f"{w}.{nxt}" in self.abbrev and len(w) == len(nxt) == 1 and toks[i + 1].text.endswith("."):
+                out[i], out[i + 1] = ("say", self.abbrev[f"{w}.{nxt}"]), ("drop", "")      # "a. C." like "a.C."
+            elif (w, nxt) in self.before_word:
+                out[i] = ("say", self.before_word[w, nxt])
+            elif w == "x" and self.times and near and num[i - 1] and nxt and num[i + 1]:
+                out[i] = ("say", self.times)
+            elif w in self.after_km and i > 0 and low[i - 1] in ("km", "км") and text[toks[i - 1].span[1]:t.span[0]] == "/":
+                out[i] = ("say", self.after_km[w])
+            elif w in self.after_num and near and num[i - 1]:
+                out[i] = ("say", self.after_num[w])
+            elif w in self.abbrev_num and not (t.text.endswith(".") and nxt and num[i + 1]):
+                out[i] = ("word", "")
+            elif w in self.abbrev_caps:
+                out[i] = ("say", self.abbrev[w]) if t.text.rstrip(".").isupper() else ("word", "")
+        return out
+
     def words(self, text: str, warnings: list[str]) -> list[C.W]:
         out: list[C.W] = []
         seen = bytearray(len(text))
-        for tok in C.tokenize(text, self.rx, self._abbr_dot):
+        toks = C.tokenize(text, self.rx, self._abbr_dot)
+        plan = self.in_context(toks, text)
+        for k, tok in enumerate(toks):
             a, b = tok.span
             seen[a:b] = b"\x01" * (b - a)
-            items = self.expand_token(tok, warnings)
+            how = plan.get(k)
+            if how is not None and how[0] == "drop":
+                continue
+            if how is not None and how[0] == "word":     # not an abbreviation here: the full stop ends the sentence
+                t = tok.text.rstrip(".")
+                tok = C.Tok(t, (a, a + len(t)), "word")
+                items = [self.normalise_word(t)]
+            elif how is not None and how[0] == "say":
+                items = [self.normalise_word(x) for x in how[1].split()]
+            else:
+                items = self.expand_token(tok, warnings)
+                if items and how is not None:            # "add": said after this token
+                    items = items + [self.normalise_word(x) for x in how[1].split()]
             if not items:
                 if tok.kind != "sym":
                     warnings.append(f"skipped:{tok.text}")

@@ -97,6 +97,13 @@ class English(EuG2P):
               "etc": "et cetera", "jr": "junior", "sr": "senior", "prof": "professor", "mt": "mount",
               "no": "number", "approx": "approximately", "e.g": "for example", "i.e": "that is",
               "km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters"}
+    abbrev_num = frozenset({"no"})
+    after_km = {"h": "per hour"}
+    times = "by"
+    roman = {"war": ("one", "two")}
+    optional_words = {"and": "one two three four five six seven eight nine ten"}
+    money_first = {"$": "dollars", "€": "euros", "£": "pounds"}
+    scales = frozenset({"hundred", "thousand", "million", "billion", "trillion"})
 
     def rewrite(self, phones, word):
         """ZIPA conventions measured on FLEURS en_us: stressed ʌ is heard as ə (62 %),

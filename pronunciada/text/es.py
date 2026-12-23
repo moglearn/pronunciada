@@ -165,7 +165,17 @@ class Spanish(EuG2P):
     abbrev = {"sr": "señor", "sra": "señora", "srta": "señorita", "dr": "doctor", "dra": "doctora",
               "ee.uu": "estados unidos", "eeuu": "estados unidos", "etc": "etcétera", "km": "kilómetros",
               "kg": "kilogramos", "cm": "centímetros", "pág": "página", "núm": "número", "aprox": "aproximadamente",
-              "ud": "usted", "uds": "ustedes", "av": "avenida"}
+              "ud": "usted", "uds": "ustedes", "av": "avenida", "sta": "santa",
+              "a.c": "antes de cristo", "d.c": "después de cristo"}
+    after_num = {"h": "horas"}
+    after_km = {"h": "por hora"}
+    times = "por"
+    _century = (
+        "primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno",
+        "décimo", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho",
+        "diecinueve", "veinte", "veintiuno",
+    )
+    roman = {"siglo": _century}
     onsets = frozenset(
         [tuple(x.split()) for x in ("p ɾ", "p l", "b ɾ", "b l", "t ɾ", "d ɾ", "k ɾ", "k l", "g ɾ", "g l",
                                      "f ɾ", "f l", "t l", "p r", "b r", "t r", "d r", "k r", "g r", "f r")]

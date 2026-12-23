@@ -43,6 +43,12 @@ FUNC_PRON = {
 }
 
 
+# German words whose dictionary entry leads with an English or another wrong reading
+LEX_FIX = {
+    "tun": ["t uː1 n"], "daten": ["d aː1 t n̩"], "beamte": ["b ə ʔ a1 m t ə"], "beamten": ["b ə ʔ a1 m t n̩"], "sir": ["z øː1 ɐ", "s œː1 ɐ"],
+    "china": ["ç iː1 n a", "k iː1 n a"], "chile": ["ç iː1 l ə", "tʃ iː1 l ə"],
+}
+
 FINAL_E = True
 LETTER_PRON = {"#aa": "ɑː1", "#ee": "eː1", "#ii": "iː1", "#oo": "oː1", "#uu": "uː1", "#be": "b eː1", "#ce": "ts eː1", "#de": "d eː1", "#ef": "ɛ1 f", "#ge": "g eː1", "#ha": "h ɑː1",
                "#jot": "j ɔ1 t", "#ka": "k ɑː1", "#el": "ɛ1 l", "#em": "ɛ1 m", "#en": "ɛ1 n", "#pe": "p eː1",
@@ -71,9 +77,17 @@ class German(EuG2P):
     abbrev = {"z.b": "zum beispiel", "d.h": "das heißt", "u.a": "unter anderem", "usw": "und so weiter",
               "bzw": "beziehungsweise", "ca": "circa", "dr": "doktor", "nr": "nummer", "km": "kilometer",
               "kg": "kilogramm", "cm": "zentimeter", "mio": "millionen", "mrd": "milliarden", "st": "sankt",
-              "prof": "professor", "hr": "herr", "fr": "frau", "evtl": "eventuell", "ggf": "gegebenenfalls"}
+              "prof": "professor", "hr": "herr", "fr": "frau", "evtl": "eventuell", "ggf": "gegebenenfalls",
+              "chr": "christus"}
+    after_num = {"h": "uhr"}
+    after_km = {"h": "h"}            # native readers of FLEURS say the letter
+    before_word = {("v", "chr"): "vor", ("n", "chr"): "nach"}
+    times = "mal"
+    optional_words = {"ein": "hundert tausend"}
 
     def rewrite(self, phones, word):
+        if phones[-2:] == ["ŋ", "ŋ"]:                # Einrichtungen: a syllabic ŋ written without its mark
+            phones = list(phones[:-1]) + ["ə", "n"]
         """ZIPA conventions on FLEURS de_de: syllabic n̩/m̩/l̩ written ən/əm/əl (69 %), r as ʀ,
         vocalic ɐ after a vowel / in -er mostly as ʀ / əʀ, tense vowels written long even when
         unstressed (poːliːtsaɪ)."""
@@ -81,8 +95,8 @@ class German(EuG2P):
         for t in phones:
             ipa, st = C.parse_phone(t)
             sd = "" if st is None else str(st)
-            if ipa in ("n̩", "m̩", "l̩"):
-                out += ["ə" + sd, ipa[0]]
+            if ipa in ("n̩", "m̩", "l̩", "ŋ̩"):              # ŋ̩ (Darstellungen, einzigen): the same -en
+                out += ["ə" + sd, "n" if ipa[0] == "ŋ" else ipa[0]]
                 continue
             if ipa in ("ʁ", "r"):
                 out.append("ʀ")
@@ -108,6 +122,8 @@ class German(EuG2P):
     def lookup(self, w):
         if w in LETTER_PRON:
             return [LETTER_PRON[w].split()]
+        if w in LEX_FIX:
+            return [x.split() for x in LEX_FIX[w]]
         if w in FUNC_PRON:
             return [FUNC_PRON[w][0].split()]
         r = super().lookup(w)

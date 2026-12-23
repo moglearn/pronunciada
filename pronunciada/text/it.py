@@ -105,7 +105,18 @@ class Italian(EuG2P):
                "@": "chiocciola", "°": "gradi"}
     abbrev = {"sig": "signor", "sigg": "signori", "sig.ra": "signora", "dott": "dottor", "prof": "professor",
               "ecc": "eccetera", "km": "chilometri", "kg": "chilogrammi", "cm": "centimetri",
-              "n": "numero", "pag": "pagina", "st": "san", "s": "san", "usa": "u esse a"}
+              "n": "numero", "pag": "pagina", "st": "san", "s": "san", "usa": "u esse a",
+              "a.c": "avanti cristo", "d.c": "dopo cristo"}
+    abbrev_num = frozenset({"n"})
+    abbrev_caps = frozenset({"usa"})
+    after_km = {"h": "all'ora"}
+    times = "per"
+    _century = (
+        "primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo", "nono", "decimo",
+        "undicesimo", "dodicesimo", "tredicesimo", "quattordicesimo", "quindicesimo", "sedicesimo",
+        "diciassettesimo", "diciottesimo", "diciannovesimo", "ventesimo", "ventunesimo",
+    )
+    roman = {"secolo": _century}
 
     def expand_token(self, tok, warnings):
         items = super().expand_token(tok, warnings)
@@ -116,6 +127,7 @@ class Italian(EuG2P):
 
     inflect_finals = (("i", ("o", "e", "a")), ("e", ("a", "o")), ("a", ("o", "e")), ("o", ("a", "e")),
                       ("he", ("a",)), ("hi", ("o",)))
+    soft_cg = True
     inflect_phones = {"a": ["a"], "o": ["o"], "e": ["e"], "i": ["i"], "he": ["e"], "hi": ["i"]}
 
     def fix_stress(self, phones, word=""):
@@ -143,6 +155,8 @@ class Italian(EuG2P):
     def lookup(self, w):
         if w in FUNC_PRON:
             return [FUNC_PRON[w].split()]
+        if w == "usa":                               # the verb; the country goes through `abbrev`
+            return ["u1 z a".split()]
         if w.endswith("'") and len(w) > 1:
             head = w[:-1]
             if head in ELIDED:
