@@ -21,11 +21,12 @@ Shipped data files with their own licenses (pronunciada/data/lex; per-file list 
             code does not apply to them. The output adapters pronunciada/data/adapters/it.npz,
             pt.npz and ru.npz, trained towards references built from these files, are treated as
             share-alike adaptations as well (CC BY-SA 4.0, same attribution).
-  ru_stress_extra.tsv.gz  stress marks (and restored ё) for 14 040 Russian word forms missing from
+  ru_stress_extra.tsv.gz  stress marks (and restored ё) for 16 376 Russian word forms missing from
             ru.tsv.gz, derived offline with silero-stress 1.5 (MIT, github.com/snakers4/silero-stress)
-            from FLEURS-ru train/validation and Common Voice ru (CC0) sentence text
+            from the sentence text of FLEURS-ru train/validation, Common Voice ru (CC0) and Tatoeba
+            (tatoeba.org, CC BY 2.0; no sentence is included)
             (bench/calib/ru_stress_lex.py). silero-stress is not a runtime dependency.
-  ru_stress_fix.tsv.gz  stress corrections for 632 word forms of ru.tsv.gz (issue #6), from the same
+  ru_stress_fix.tsv.gz  stress corrections for 1 444 word forms of ru.tsv.gz (issues #6, #23), from the same
             offline silero-stress readings; treated as part of ru.tsv.gz (CC BY-SA 4.0).
 
 Runtime text packages (optional extras, installed separately)

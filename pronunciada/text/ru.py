@@ -197,6 +197,9 @@ EXC_WORD = {"друг": "d r u1 k", "ног": "n o1 k", "кто": "k t o1", "х�
             "что-либо": "ʂ t o1 lʲ ɪ b ə"}
 # чн said ʂn by rule; in the other dictionary words with ʂn, tɕn is as common (булочная, достаточно)
 CHN_STRICT = {"конечно", "скучно", "нарочно"}
+# Both stresses are standard, so neither is demanded: одновре́менно and одновреме́нно
+TWO_STRESSES = re.compile("одновременн|творог|маркетинг|симметри[яиюе]|металлурги[яиюе]|кулинари[яиюе]|"
+                          "(иначе|обеспечени[еяию]|баржа|петля|ржаветь|тефтели)$")
 
 
 def written_out(word: str, v: str) -> list[str]:
@@ -486,6 +489,8 @@ class Russian(EuG2P):
         w = super().build_word(tok, items, warnings)
         if not w.phones:
             return w
+        if len(items) == 1 and "\u0301" not in tok.text and TWO_STRESSES.match(items[0]):
+            w.info["free_stress"] = True
         if len(items) == 1 and items[0] in CLITICS and len(w.syls) <= 2:
             w.syls = [(a, b, 0) for a, b, _ in w.syls]
             for p in w.phones:

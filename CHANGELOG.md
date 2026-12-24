@@ -26,11 +26,22 @@ Each release has full notes, with the measurements behind every change, on the
   is now accepted when it is longer or shorter than the first (about 11,000 English, German, French and
   Italian words, such as "discounted" without its second t).
 - Russian: written-out dictionary entries are read in one notation, and друг, кто, хорошо and others
-  have their right sounds (#23). German: tun, Daten, Beamte, China and words in -ungen. Italian: c and g
-  are soft in plurals such as nemici and scientifici.
+  have their right sounds. Clusters such as those in позднего, легче and отзывы are simplified the way people say
+  them, ты, любовь, езжу and менеджер are fixed, and about 1,400 words have their stress on the right syllable (#23,
+  from the lists by @itsbaratov).
+- A word whose two meanings are stressed differently (за́мок and замо́к, English "record", "present")
+  is no longer marked down for either stress.
+- German: tun, Daten, Beamte, China, geht's and words in -ungen. Italian: c and g are soft in plurals such as nemici and
+  scientifici; famiglia, miliardi and azienda. French: sœurs, suffit, viennent, and œ typed as "oe". Portuguese: the
+  four sounds of x (próximo, táxi, exame, caixa).
 - Short forms are read by what stands next to them: "no." is number only before a number, "8 h" is
-  read as hours and "km/h" as kilometers per hour, "$5" is five dollars, "v. Chr." and "a.C." are written out,
-  "secolo XV" is an ordinal and 11:00 is said without the zeros.
+  read as hours, "100 m" as meters and "km/h" as kilometers per hour, "$5" is five dollars and "$2 million" two million
+  dollars, "St Peter" and "Main St" differ, "v. Chr." and "a.C." are written out, "secolo XV" and "Louis XIV" are read
+  as numbers, "3. Oktober" is an ordinal and 11:00 is said without the zeros. Numbers may be grouped with a
+  period, a comma or any kind of space. COVID, NASA and UNICEF are words.
+- The C++ core and the npm package no longer crash on a recording shorter than 5 ms, and scale samples that hold 16-bit
+  values as Python does. The npm package builds with webpack, says why a file cannot be used, does not keep a broken
+  download, drops the `threads` option (it had no effect) and stops at 60 seconds of audio.
 
 ## 1.4.1 (2026-12-17)
 

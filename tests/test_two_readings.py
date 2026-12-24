@@ -10,7 +10,8 @@ def stresses(lang, text, k=0):
 
 
 @pytest.mark.parametrize("lang, word", [("en", "record"), ("en", "present"), ("en", "permit"), ("de", "dazu"),
-                                        ("ru", "большая"), ("ru", "стены"), ("ru", "слова")])
+                                        ("ru", "большая"), ("ru", "стены"), ("ru", "слова"), ("ru", "одновременно"),
+                                        ("ru", "творог")])
 def test_free(lang, word):
     assert set(stresses(lang, word)) == {None}
 
@@ -26,3 +27,7 @@ def test_free(lang, word):
 def test_fixed(lang, word, want):
     s = stresses(lang, word)
     assert (s.index(1) if 1 in s else 0) == want
+
+
+def test_an_accent_mark_decides():
+    assert stresses("ru", "творо\u0301г") == [0, 1]
