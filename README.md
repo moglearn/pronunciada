@@ -219,6 +219,7 @@ For playback, use `word.clip_start` and `word.clip_end`. [Timing guide](docs/TIM
 
 - Scoring needs a transcript. For unscripted speech, transcribe the recording first.
 - Learner benchmarks cover six languages. For Japanese, Korean, Portuguese and Russian, we use altered prompts and recordings rated by volunteers. The 20 languages read by spelling rules were tested on native speakers only.
+- Russian is the weakest of the ten languages with their own models. In the altered-prompt test, one in three words with a changed sound still scored above 0.6. [Table](results/languages.md)
 - Italian double consonants and Portuguese nasal vowels remain difficult. Japanese pitch accent is not scored. [Sound-by-sound tests](results/contrast_audit.md)
 
 ## About
