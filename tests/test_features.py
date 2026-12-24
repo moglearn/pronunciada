@@ -132,7 +132,8 @@ def _feature_cache():
 
 @pytest.mark.skipif(not os.path.exists(_feature_cache()), reason="feature tables not built")
 def test_parity_with_feature_table():
-    """Runtime features recomputed from the cached posteriors equal the stored table rows."""
+    """Runtime features recomputed from the cached posteriors equal the stored table rows, to the rounding of a
+    posterior cache that was computed again (it is kept in half precision)."""
     pd = pytest.importorskip("pandas")
     from bench.calib.parity import runtime_rows
     from bench.pipeline.common import records
@@ -146,5 +147,5 @@ def test_parity_with_feature_table():
         for c in ("llr_sub", "llr_del", "can_mean", "comp_mean", "comp_dist", "z_llr_sub", "word_min_llr_sub"):
             a = old[c].to_numpy(float)
             b = np.array([np.nan if r[c] is None else r[c] for r in new], float)
-            assert np.allclose(a, b, equal_nan=True, atol=1e-9), c
+            assert np.allclose(a, b, equal_nan=True, rtol=0, atol=1e-3), c
         assert list(old.comp_tok.fillna("∅")) == [r["comp_tok"] or "∅" for r in new]
