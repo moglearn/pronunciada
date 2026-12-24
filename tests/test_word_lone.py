@@ -66,7 +66,8 @@ def test_lone_word_end_to_end(tts):
     ok, wrong = sc.score(wav, "apples"), sc.score(wav, "tomorrow")
     assert ok.words[0].prob > 0.5 and ok.words[0].score > 0.7 and ok.prob == ok.words[0].prob
     assert wrong.words[0].prob < 0.5 and wrong.words[0].score <= 0.3 + 1.4 * wrong.words[0].prob + 1e-9
-    assert wrong.scores["accuracy"] <= wrong.words[0].score + 1e-9
+    assert wrong.scores["accuracy"] < 0.35
+    assert wrong.words[0].score == 0.0 or not wrong.words[0].omitted
     assert all(p.score is None or 0.0 <= p.score <= 1.0 for p in ok.words[0].phones)
     lone = sc.word_lone
     sc.word_lone = None

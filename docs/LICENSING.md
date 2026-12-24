@@ -63,6 +63,7 @@ used only to pick between candidates. Datasets that only appear in benchmark tab
 | `data/calib/word_reg_r6.npz` | `bench/calib/train_word_emb.py` | speechocean762 train. |
 | `data/calib/sentence_r4.npz`, `sentence.npz` | `bench/calib/train_word2.py` (round-2 heads), `train_delivery.py` (round-5 heads) | speechocean762 train; re-fitted 2026-11-17 on the clean word log-odds. |
 | `data/calib/config.json` (per-language biases, model choices) | `bench/calib/finalize.py`, `bias_grid.py`, `native_sentence_check.py` | FLEURS train / validation natives (bias, round-5 native guard), FLEURS validation (Russian bias rule), cv-real dev half = Common Voice (guards). |
+| `data/calib/word_lone.json` (one-word prompts) | `bench/shortword/lone_fit.py` | speechocean762 train words cut from their sentences; Common Voice 22.0 single words (CC0), development half (training). |
 | `data/calib/omission.json` | `bench/calib/fit_omission.py` | FLEURS validation planted extra words. |
 | `data/calib/phone_dist.npz` | `bench/calib/phone_dist.py` | panphon feature table (MIT), computed offline. |
 | `data/calib/prosody/<lang>.json`, `*.stress.json`, `zh.tone_zh_v2.json`, `zh.tone_zh_v3.json` | `bench/calib/fit_prosody.py` | FLEURS validation (calibration, leniency rule). `zh.tone_zh_v3.json` belongs to a retired model that is not in the repository. |

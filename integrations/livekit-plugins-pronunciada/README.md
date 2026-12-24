@@ -7,7 +7,7 @@ Your agent asks the user to say a sentence. `TurnScorer` keeps the audio of the 
 ## Installation
 
 ```bash
-pip install livekit-plugins-pronunciada
+pip install "git+https://github.com/moglearn/pronunciada#subdirectory=integrations/livekit-plugins-pronunciada"
 ```
 
 Mandarin and Japanese need Pronunciada's text front ends: `pip install "pronunciada[zh]"` or `"pronunciada[ja]"`.

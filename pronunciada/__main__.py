@@ -276,7 +276,8 @@ def cmd_langs(a) -> int:
         need = f"pronunciada[{x['extra']}]" if x["extra"] else "-"
         status = "ready" if x["ready"] else "missing " + ", ".join(x["missing"])
         print(f"{x['code']:<5} {x['name']:<29} {x['tier']:<10} {need:<22} {status}")
-    print("\ncore: calibrated for the language. "
+    print("\ncore: calibrated on learners or on tests of the language. extended: tested on native speakers and planted "
+          "mistakes. experimental: same tests, not passed yet. "
           "ipa: you write the pronunciation in IPA. Details: docs/LANGUAGES.md")
     return 0
 

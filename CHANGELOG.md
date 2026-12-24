@@ -3,11 +3,15 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
-## 1.5.0 (2026-12-23)
+## 1.5.0 (2026-12-24)
 
 - A second scoring network (3.9 MB) reads the speech model's own rows around every sound, and its answer is averaged
   with the one from before. It finds more wrong words in all ten languages and hears Mandarin tones better
-  (`results/judge.md`). In single words it catches 62 % of planted mistakes, 49 % before. Scoring takes about 40 ms longer for a 10 s recording. `PRONUNCIADA_JUDGE=0` turns it off.
+  (`results/judge.md`). In single words it catches 62 % of planted mistakes, 49 % before. `PRONUNCIADA_JUDGE=0` turns it
+  off, and so does `PRONUNCIADA_PERMISSIVE=1`.
+- Faster: the speech model runs with 8-bit arithmetic in most of its products (the weights are the same) and pitch
+  tracking runs beside it. The default model file is a new download of the same size, and the prepared copy of the old one
+  in the cache folder (`model.q4.emb-*`) can be deleted (`results/speed_2026-12-24.md`).
 - 25 more languages, read by spelling rules. 20 passed a test on native speech and are the new `extended` tier: Bulgarian,
   Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish,
   Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark
@@ -39,6 +43,17 @@ Each release has full notes, with the measurements behind every change, on the
   dollars, "St Peter" and "Main St" differ, "v. Chr." and "a.C." are written out, "secolo XV" and "Louis XIV" are read
   as numbers, "3. Oktober" is an ordinal and 11:00 is said without the zeros. Numbers may be grouped with a
   period, a comma or any kind of space. COVID, NASA and UNICEF are words.
+- The added languages compare the sounds they heard with the whole text. A recording of another sentence passed about one
+  time in twelve; it now fails, and `warnings` says so.
+- One wrong word is enough to fail a phrase of two to four words: 8 % of such phrases pass, 94 % before. A single Mandarin
+  syllable said with another tone fails more often.
+- A fast reader is no longer told that the recording is too short when every word was heard.
+- A word that was not said gets a `score` of 0. Mandarin `fluency` and `scores["fluency"]` are the same number.
+- Units after a number are read in Mandarin and Korean too (5 kg, 25 °C), and g and l in every language. English
+  words with accents (café, résumé), joined letters copied from a PDF, Portuguese "â" before m or n, French fasse, blog
+  and sherpa.
+- The server answers every method with JSON and says when its port is taken. A country code given as a language
+  (`jp`, `kr`) gets a hint.
 - The C++ core and the npm package no longer crash on a recording shorter than 5 ms, and scale samples that hold 16-bit
   values as Python does. The npm package builds with webpack, says why a file cannot be used, does not keep a broken
   download, drops the `threads` option (it had no effect) and stops at 60 seconds of audio.

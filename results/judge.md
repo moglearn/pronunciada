@@ -64,6 +64,22 @@ The network alone passes more words than the earlier scorer did, so a fixed amou
 were chosen on the recordings kept out of training, so that about as many right words fall under 0.5 as before. A
 prompt of one word has its own amount.
 
+## Tones
+
+The network accepts a tone more easily than the earlier scorer, so 3.0 is taken off its log-odds. That was set on
+rated learners (OMPAL, development speakers) and on native sentences and syllables cut from them (AISHELL-3, test
+speakers), where it lets as many wrong tones through as 1.4.1 and passes more of the right ones:
+
+| `tone_prob` at 0.5 | right tones passed, 1.4.1 | now | wrong tones passed, 1.4.1 | now |
+|---|---|---|---|---|
+| learners, 7,123 characters | 67 % | 77 % | 12 % | 12 % |
+| native sentences, one tone changed in the text, 795 | 81 % | 93 % | 6 % | 6 % |
+| syllables cut from sentences, 2,132 | 73 % | 80 % | 13 % | 14 % |
+| studio syllables of two speakers (not used to set it), 1,040 | 89 % | 89 % | 6 % | 6 % |
+
+A prompt of one syllable also fails as a word when its tone is wrong: on the studio syllables 18 % of the wrong
+tones pass as a word (29 % in 1.4.1) and 92 % of the right ones (93 %).
+
 ## Cost
 
 About 40 ms for a 10 s recording on a laptop CPU. The C++ core, the npm package and the browser build have it too, with the same scores as Python

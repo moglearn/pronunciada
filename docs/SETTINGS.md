@@ -7,7 +7,7 @@ when a `Scorer` is created or a recording is scored.
 |---|---|---|
 | `PRONUNCIADA_CACHE` | `~/.cache/pronunciada` | Folder for the downloaded speech model. |
 | `PRONUNCIADA_PRECISION` | `q4` | Model file when `precision=` is not given: `q4` (52 MB), `fp32` (the full 260 MB model) or `fp16`. |
-| `PRONUNCIADA_MAX_AUDIO_S` | `120` | Longest recording accepted, in seconds. Memory grows quickly with length: about 1 GB at 10 s and 7 GB at 3 minutes. `0` removes the limit. |
+| `PRONUNCIADA_MAX_AUDIO_S` | `120` | Longest recording accepted, in seconds. Memory grows quickly with length: about 0.5 GB at 10 s and several GB at 3 minutes. `0` removes the limit. |
 | `PRONUNCIADA_CARRIER` | unset | `1` extends the lone-word fix from French to English, German, Spanish, Italian, Russian, Japanese and Mandarin ([results/shortword_carriers.md](../results/shortword_carriers.md)); `0` turns it off everywhere. |
 | `PRONUNCIADA_NOT_HEARD` | on | `0` turns off the rule that scores a recording with no speech as 0 ([AUDIO_CHECK.md](AUDIO_CHECK.md)). |
 | `PRONUNCIADA_WORD_LONE` | on | `0` scores a single-word prompt with the sentence-trained word model, as before 1.3 ([results/shortword_lone.md](../results/shortword_lone.md)). |
@@ -40,3 +40,8 @@ On first use the scorer saves a prepared copy of the model next to the download.
 read-only it prepares that copy in memory instead. The scores are identical; loading takes a little
 longer and briefly holds the model twice. The model file itself must already be there
 ([SERVER.md](SERVER.md#the-model-file-offline-machines-and-containers)).
+
+## Keeping many results
+
+A result keeps what `rescore` needs, 4 to 5.5 MB each. To store many, keep `result.to_dict()` and let the
+result go.

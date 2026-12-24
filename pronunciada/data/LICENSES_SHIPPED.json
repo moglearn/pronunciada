@@ -2100,6 +2100,14 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/char_zh.npz": {
+   "path": "calib/char_zh.npz",
+   "licence": "Apache-2.0",
+   "source": "OMPAL development learners (CC BY 4.0) (training); FLEURS (CC BY 4.0) zh validation (guards)",
+   "basis": "bench/calib/train_char_score.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/config.json": {
    "path": "calib/config.json",
    "licence": "Apache-2.0",
@@ -2180,6 +2188,14 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/nativeness.npz": {
+   "path": "calib/nativeness.npz",
+   "licence": "Apache-2.0",
+   "source": "Common Voice Corpus 22.0 (CC0-1.0) train split, self-declared accents (training); FLEURS (CC BY 4.0) train, 200 recordings per language (reference statistics)",
+   "basis": "bench/calib/train_nativeness.py; bench/cv_native.py",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/omission.json": {
    "path": "calib/omission.json",
    "licence": "Apache-2.0",
@@ -2204,11 +2220,27 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/prosody/de.stress.json": {
+   "path": "calib/prosody/de.stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/prosody/en.json": {
    "path": "calib/prosody/en.json",
    "licence": "Apache-2.0",
    "source": "FLEURS validation (calibration of the stress / tone evidence)",
    "basis": "bench/calib/fit_prosody.py",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "calib/prosody/en.stress.json": {
+   "path": "calib/prosody/en.stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
    "notes": "",
    "share_alike_question": false
   },
@@ -2220,6 +2252,14 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/prosody/es.stress.json": {
+   "path": "calib/prosody/es.stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/prosody/it.json": {
    "path": "calib/prosody/it.json",
    "licence": "Apache-2.0",
@@ -2227,6 +2267,14 @@
    "basis": "bench/calib/fit_prosody.py",
    "notes": "planted stress errors are defined relative to the front-end's stress marks",
    "share_alike_question": false
+  },
+  "calib/prosody/it.stress.json": {
+   "path": "calib/prosody/it.stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "stress of the front-end's reference",
+   "share_alike_question": true
   },
   "calib/prosody/pt.json": {
    "path": "calib/prosody/pt.json",
@@ -2236,6 +2284,14 @@
    "notes": "planted stress errors are defined relative to the front-end's stress marks",
    "share_alike_question": false
   },
+  "calib/prosody/pt.stress.json": {
+   "path": "calib/prosody/pt.stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "stress of the front-end's reference",
+   "share_alike_question": true
+  },
   "calib/prosody/ru.json": {
    "path": "calib/prosody/ru.json",
    "licence": "Apache-2.0",
@@ -2244,11 +2300,43 @@
    "notes": "planted stress errors are defined relative to the front-end's stress marks",
    "share_alike_question": false
   },
+  "calib/prosody/ru.stress.json": {
+   "path": "calib/prosody/ru.stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "stress of the front-end's reference",
+   "share_alike_question": true
+  },
   "calib/prosody/zh.json": {
    "path": "calib/prosody/zh.json",
    "licence": "Apache-2.0",
    "source": "FLEURS validation (calibration of the stress / tone evidence)",
    "basis": "bench/calib/fit_prosody.py",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "calib/prosody/zh.tone_zh_v2.json": {
+   "path": "calib/prosody/zh.tone_zh_v2.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "calib/prosody/zh.tone_zh_v3.json": {
+   "path": "calib/prosody/zh.tone_zh_v3.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation (calibration)",
+   "basis": "bench/calib/fit_prosody.py; docs/LICENSING.md section 2",
+   "notes": "belongs to a retired model that is not shipped",
+   "share_alike_question": false
+  },
+  "calib/sentence.npz": {
+   "path": "calib/sentence.npz",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 train (CC BY 4.0)",
+   "basis": "bench/calib/train_word2.py; docs/LICENSING.md section 2",
    "notes": "",
    "share_alike_question": false
   },
@@ -2265,14 +2353,6 @@
    "licence": "Apache-2.0",
    "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train (training); FLEURS validation English natives (native guard)",
    "basis": "bench/calib/train_sentence_ctx.py",
-   "notes": "",
-   "share_alike_question": false
-  },
-  "calib/nativeness.npz": {
-   "path": "calib/nativeness.npz",
-   "licence": "Apache-2.0",
-   "source": "Common Voice Corpus 22.0 (CC0-1.0) train split, self-declared accents (training); FLEURS (CC BY 4.0) train, 200 recordings per language (reference statistics)",
-   "basis": "bench/calib/train_nativeness.py; bench/cv_native.py",
    "notes": "",
    "share_alike_question": false
   },
@@ -2324,14 +2404,6 @@
    "notes": "",
    "share_alike_question": false
   },
-  "calib/sound_E_emb.npz": {
-   "path": "calib/sound_E_emb.npz",
-   "licence": "Apache-2.0",
-   "source": "FLEURS-en train (native prototypes)",
-   "basis": "bench/calib/sound_emb.py",
-   "notes": "",
-   "share_alike_question": false
-  },
   "calib/sound_E2.npz": {
    "path": "calib/sound_E2.npz",
    "licence": "Apache-2.0",
@@ -2348,11 +2420,19 @@
    "notes": "",
    "share_alike_question": false
   },
-  "calib/word_reg_r7.npz": {
-   "path": "calib/word_reg_r7.npz",
+  "calib/sound_E2_rank.npz": {
+   "path": "calib/sound_E2_rank.npz",
    "licence": "Apache-2.0",
-   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
-   "basis": "bench/calib/train_word_ctx.py",
+   "source": "speechocean762 train (CC BY 4.0)",
+   "basis": "bench/calib/train_sound_rank.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "calib/sound_E_emb.npz": {
+   "path": "calib/sound_E_emb.npz",
+   "licence": "Apache-2.0",
+   "source": "FLEURS-en train (native prototypes)",
+   "basis": "bench/calib/sound_emb.py",
    "notes": "",
    "share_alike_question": false
   },
@@ -2364,11 +2444,35 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/sound_lone.json": {
+   "path": "calib/sound_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences, with the expert sound ratings",
+   "basis": "bench/shortword/sound_lone_fit.py; results/shortword_sounds.md",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/stress_rel/de.json": {
    "path": "calib/stress_rel/de.json",
    "licence": "Apache-2.0",
    "source": "round-19 German dev fit fold (Common Voice 22.0 dev split + FLEURS validation)",
    "basis": "bench/round19/stress_save.py; commit 9110699",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "calib/stress_rel/en.json": {
+   "path": "calib/stress_rel/en.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) en validation with planted stress errors",
+   "basis": "bench/calib/stress_rel_fit.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "calib/stress_rel/es.json": {
+   "path": "calib/stress_rel/es.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) es validation with planted stress errors",
+   "basis": "bench/calib/stress_rel_fit.py; docs/LICENSING.md section 2",
    "notes": "",
    "share_alike_question": false
   },
@@ -2388,6 +2492,14 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/word_lone.json": {
+   "path": "calib/word_lone.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 train (CC BY 4.0); Common Voice 22.0 single words, development half (CC0)",
+   "basis": "bench/shortword/lone_fit.py",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/word_reg.npz": {
    "path": "calib/word_reg.npz",
    "licence": "Apache-2.0",
@@ -2404,12 +2516,92 @@
    "notes": "",
    "share_alike_question": false
   },
+  "calib/word_reg_r7.npz": {
+   "path": "calib/word_reg_r7.npz",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train",
+   "basis": "bench/calib/train_word_ctx.py",
+   "notes": "",
+   "share_alike_question": false
+  },
   "calib/word_step/ja.json": {
    "path": "calib/word_step/ja.json",
    "licence": "Apache-2.0",
    "source": "round-19 Japanese dev set (Common Voice ja dev + FLEURS validation, planted one-word edits)",
    "basis": "bench/round19_ja/step.py, stepgrid2.py; commits 7a3dfde, dfc8ab3; file field fit_on",
    "notes": "",
+   "share_alike_question": false
+  },
+  "carrier/de.npz": {
+   "path": "carrier/de.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS de_de train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10032760189906425607, 10044319788298291524, 10061397907312982243, 10072058383574021899, 10074601474211816827, 10103113456397740699), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/en.npz": {
+   "path": "carrier/en.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS en_us train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10012216926115652402, 10035729252730569448, 10045215346264155892, 10048972069970749159, 100511566475978219, 10051780222731246788), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/es.npz": {
+   "path": "carrier/es.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS es_419 train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10005668950815513748, 10014967591781060425, 1001744349579669536, 10017728832416057322, 10039869873904366947, 10051509686512167378), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/fr.npz": {
+   "path": "carrier/fr.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS fr_fr train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10008051639162028459, 10017966023505387813, 10051137832541924170, 1008092883380037493, 10084366264099396147, 10111525558417401029), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required",
+   "share_alike_question": false
+  },
+  "carrier/it.npz": {
+   "path": "carrier/it.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS it_it train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10006672303518507506, 10009375075878339094, 10011905287562305774, 10030972158737011087, 10031478099207487396, 10044420072275960692), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/ja.npz": {
+   "path": "carrier/ja.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS ja_jp train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10025017616671300084, 10043302068327352011, 10075289864939655130, 101304794478284834, 10146128811225741321, 10168708678872000510), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/ru.npz": {
+   "path": "carrier/ru.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS ru_ru train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10002203722064200187, 1001630848620267639, 10040348467441289227, 10044588855073753644, 10076358520189964487, 10094898324901696746), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "carrier/zh.npz": {
+   "path": "carrier/zh.npz",
+   "licence": "CC-BY-4.0",
+   "source": "FLEURS cmn_hans_cn train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10009480476880474721, 10014836972030239635, 10019467836354684394, 1002494957607521242, 10040921331728444869, 10046700046924311434), cut at a word end and level-normalised",
+   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
+   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
+   "share_alike_question": false
+  },
+  "coach/aspirated_head.npz": {
+   "path": "coach/aspirated_head.npz",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) train of en zh ja es fr de ko (training), FLEURS validation (leak check, thresholds); labels: aspiration of the front-end's reference stops and affricates",
+   "basis": "bench/coach/fit_aspirated_clean.py (the 'aspirated' head of attr_heads.npz refitted by the same rule on seven languages: 2,500 sounds each; issue #14)",
+   "notes": "No it / pt / ru data: the references of the seven training languages come from the project's own rules (ko), CMUdict (en, BSD-2-Clause), ipa-dict (de / fr / es, MIT), pyopenjtalk (ja) and pypinyin (zh), none of them share-alike. Read by scoring for ko and zh in place of attr_heads.npz when PRONUNCIADA_PERMISSIVE=1 (scripts/export_cpp_bundle.py --permissive); not read by default.",
    "share_alike_question": false
   },
   "coach/attr_heads.npz": {
@@ -2420,12 +2612,12 @@
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for ja, ko, ru, zh.",
    "share_alike_question": true
   },
-  "coach/aspirated_head.npz": {
-   "path": "coach/aspirated_head.npz",
+  "coach/contrast.json": {
+   "path": "coach/contrast.json",
    "licence": "Apache-2.0",
-   "source": "FLEURS (CC BY 4.0) train of en zh ja es fr de ko (training), FLEURS validation (leak check, thresholds); labels: aspiration of the front-end's reference stops and affricates",
-   "basis": "bench/coach/fit_aspirated_clean.py (the 'aspirated' head of attr_heads.npz refitted by the same rule on seven languages: 2,500 sounds each; issue #14)",
-   "notes": "No it / pt / ru data: the references of the seven training languages come from the project's own rules (ko), CMUdict (en, BSD-2-Clause), ipa-dict (de / fr / es, MIT), pyopenjtalk (ja) and pypinyin (zh), none of them share-alike. Read by scoring for ko and zh in place of attr_heads.npz when PRONUNCIADA_PERMISSIVE=1 (scripts/export_cpp_bundle.py --permissive); not read by default.",
+   "source": "FLEURS (CC BY 4.0) train",
+   "basis": "bench/sound_feedback/contrast_fit.py; docs/LICENSING.md section 2",
+   "notes": "",
    "share_alike_question": false
   },
   "coach/contrast_heads.json": {
@@ -2441,6 +2633,14 @@
    "licence": "Apache-2.0",
    "source": "FLEURS de train natives + Common Voice 22.0 de train natives (CC0); labels: classes of the German front-end's references (ipa-dict MIT lexicon)",
    "basis": "bench/round19/identity_train.py, bench/round19/cv_train.py; commit fa3232c",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "coach/gate.json": {
+   "path": "coach/gate.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) validation",
+   "basis": "bench/coach/fit_gate.py; docs/LICENSING.md section 2",
    "notes": "",
    "share_alike_question": false
   },
@@ -2476,6 +2676,14 @@
    "notes": "",
    "share_alike_question": false
   },
+  "coach/inventory.json": {
+   "path": "coach/inventory.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) text read by the front-ends",
+   "basis": "docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
   "coach/ja_identity.npz": {
    "path": "coach/ja_identity.npz",
    "licence": "Apache-2.0",
@@ -2500,6 +2708,14 @@
    "notes": "",
    "share_alike_question": false
   },
+  "coach/model.json": {
+   "path": "coach/model.json",
+   "licence": "Apache-2.0",
+   "source": "speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0), FLEURS (CC BY 4.0) validation",
+   "basis": "bench/coach/fit_v2.py, fit_r3.py, fit_r4.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
   "coach/zh_sound.npz": {
    "path": "coach/zh_sound.npz",
    "licence": "Apache-2.0",
@@ -2507,6 +2723,14 @@
    "basis": "round 12b, bench/calib/ompal_sound_emb.py",
    "notes": "read by Scorer.score for zh (decides whether phone vectors are computed); used for coaching",
    "share_alike_question": false
+  },
+  "judge/judge.onnx": {
+   "path": "judge/judge.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
+   "basis": "results/judge.md",
+   "notes": "Trained on references from the shipped lexicons.",
+   "share_alike_question": true
   },
   "length/ja.json": {
    "path": "length/ja.json",
@@ -2604,6 +2828,22 @@
    "notes": "",
    "share_alike_question": false
   },
+  "prosody/stress.json": {
+   "path": "prosody/stress.json",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) train (training), validation (selection)",
+   "basis": "bench/prosody/stress_train.py; docs/LICENSING.md section 2",
+   "notes": "labels include the it / pt / ru front-ends' stress",
+   "share_alike_question": true
+  },
+  "prosody/stress.onnx": {
+   "path": "prosody/stress.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS (CC BY 4.0) train (training), validation (selection)",
+   "basis": "bench/prosody/stress_train.py; docs/LICENSING.md section 2",
+   "notes": "labels include the it / pt / ru front-ends' stress",
+   "share_alike_question": true
+  },
   "prosody/stress_v3.json": {
    "path": "prosody/stress_v3.json",
    "licence": "Apache-2.0",
@@ -2628,6 +2868,38 @@
    "notes": "Labels taken from the text front-end's references, which for it / pt / ru are built from the CC BY-SA WikiPron lexicons in data/lex/; docs/LICENSING.md section 5 treats the it / pt / ru adapters as CC BY-SA on this basis. Whether the same treatment applies here is an open owner decision (docs/LICENSING.md open question 4); declared licence unchanged. Shared file: read by scoring for en, de, es, it, pt, ru.",
    "share_alike_question": false
   },
+  "prosody/tone_zh_isolated.json": {
+   "path": "prosody/tone_zh_isolated.json",
+   "licence": "Apache-2.0",
+   "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
+   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "prosody/tone_zh_isolated.npz": {
+   "path": "prosody/tone_zh_isolated.npz",
+   "licence": "Apache-2.0",
+   "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
+   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "prosody/tone_zh_v2.json": {
+   "path": "prosody/tone_zh_v2.json",
+   "licence": "Apache-2.0",
+   "source": "AISHELL-3 and AISHELL-1 (Apache-2.0), Common Voice zh-TW train (CC0), FLEURS (CC BY 4.0) zh train",
+   "basis": "bench/prosody/tone2.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
+  "prosody/tone_zh_v2.onnx": {
+   "path": "prosody/tone_zh_v2.onnx",
+   "licence": "Apache-2.0",
+   "source": "AISHELL-3 and AISHELL-1 (Apache-2.0), Common Voice zh-TW train (CC0), FLEURS (CC BY 4.0) zh train",
+   "basis": "bench/prosody/tone2.py; docs/LICENSING.md section 2",
+   "notes": "",
+   "share_alike_question": false
+  },
   "prosody/tone_zh_v3z.json": {
    "path": "prosody/tone_zh_v3z.json",
    "licence": "Apache-2.0",
@@ -2649,102 +2921,6 @@
    "licence": "Apache-2.0",
    "source": "AISHELL-3, AISHELL-1 (Apache-2.0), Common Voice zh-TW train (CC0), FLEURS zh train; selection on OMPAL dev (CC BY 4.0)",
    "basis": "bench/prosody/tone3.py",
-   "notes": "",
-   "share_alike_question": false
-  },
-  "zipa_tokens.txt": {
-   "path": "zipa_tokens.txt",
-   "licence": "CC-BY-4.0",
-   "source": "token list of anyspeech/zipa-small-crctc-500k (CC BY 4.0)",
-   "basis": "docs/LICENSING.md section 1",
-   "notes": "same licence as the ZIPA model (Zhu et al.)",
-   "share_alike_question": false
-  },
-  "carrier/fr.npz": {
-   "path": "carrier/fr.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS fr_fr train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10008051639162028459, 10017966023505387813, 10051137832541924170, 1008092883380037493, 10084366264099396147, 10111525558417401029), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required",
-   "share_alike_question": false
-  },
-  "prosody/tone_zh_isolated.json": {
-   "path": "prosody/tone_zh_isolated.json",
-   "licence": "Apache-2.0",
-   "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
-   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
-   "notes": "",
-   "share_alike_question": false
-  },
-  "prosody/tone_zh_isolated.npz": {
-   "path": "prosody/tone_zh_isolated.npz",
-   "licence": "Apache-2.0",
-   "source": "AISHELL-3 train speakers, last syllable cut out of the sentence (Apache-2.0); Common Voice 22.0 zh-CN one-character recordings, dev-half speakers (CC0); inputs from prosody/tone_zh_v3z",
-   "basis": "bench/prosody/issue16/head2.py, export_head2.py (second fit, same recordings); results/issue12_single_syllable_tone.md, results/issue16_tone2_window.md",
-   "notes": "",
-   "share_alike_question": false
-  },
-  "carrier/en.npz": {
-   "path": "carrier/en.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS en_us train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10012216926115652402, 10035729252730569448, 10045215346264155892, 10048972069970749159, 100511566475978219, 10051780222731246788), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "carrier/es.npz": {
-   "path": "carrier/es.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS es_419 train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10005668950815513748, 10014967591781060425, 1001744349579669536, 10017728832416057322, 10039869873904366947, 10051509686512167378), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "carrier/it.npz": {
-   "path": "carrier/it.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS it_it train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10006672303518507506, 10009375075878339094, 10011905287562305774, 10030972158737011087, 10031478099207487396, 10044420072275960692), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "carrier/ru.npz": {
-   "path": "carrier/ru.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS ru_ru train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10002203722064200187, 1001630848620267639, 10040348467441289227, 10044588855073753644, 10076358520189964487, 10094898324901696746), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "carrier/zh.npz": {
-   "path": "carrier/zh.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS cmn_hans_cn train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10009480476880474721, 10014836972030239635, 10019467836354684394, 1002494957607521242, 10040921331728444869, 10046700046924311434), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "carrier/de.npz": {
-   "path": "carrier/de.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS de_de train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10032760189906425607, 10044319788298291524, 10061397907312982243, 10072058383574021899, 10074601474211816827, 10103113456397740699), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "carrier/ja.npz": {
-   "path": "carrier/ja.npz",
-   "licence": "CC-BY-4.0",
-   "source": "FLEURS ja_jp train (Google, CC BY 4.0): the first 1.4-1.7 s of six recordings (10025017616671300084, 10043302068327352011, 10075289864939655130, 101304794478284834, 10146128811225741321, 10168708678872000510), cut at a word end and level-normalised",
-   "basis": "pronunciada/audio.py carriers (issue #10; opt-in, results/shortword_carriers.md); docs/LICENSING.md section 2",
-   "notes": "redistributed speech audio, not a fitted model: attribution to FLEURS (Conneau et al., 2022) required. Used only with PRONUNCIADA_CARRIER=1",
-   "share_alike_question": false
-  },
-  "calib/sound_lone.json": {
-   "path": "calib/sound_lone.json",
-   "licence": "Apache-2.0",
-   "source": "speechocean762 (CC BY 4.0 on OpenSLR SLR101) train words cut out of their sentences, with the expert sound ratings",
-   "basis": "bench/shortword/sound_lone_fit.py; results/shortword_sounds.md",
    "notes": "",
    "share_alike_question": false
   },
@@ -2772,13 +2948,13 @@
    "notes": "",
    "share_alike_question": false
   },
-  "judge/judge.onnx": {
-   "path": "judge/judge.onnx",
-   "licence": "Apache-2.0",
-   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
-   "basis": "results/judge.md",
-   "notes": "Trained on references from the shipped lexicons.",
-   "share_alike_question": true
+  "zipa_tokens.txt": {
+   "path": "zipa_tokens.txt",
+   "licence": "CC-BY-4.0",
+   "source": "token list of anyspeech/zipa-small-crctc-500k (CC BY 4.0)",
+   "basis": "docs/LICENSING.md section 1",
+   "notes": "same licence as the ZIPA model (Zhu et al.)",
+   "share_alike_question": false
   }
  }
 }

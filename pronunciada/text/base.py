@@ -67,8 +67,19 @@ def tier(code: str) -> str:
             else "extended")
 
 
+# country codes and names people type instead of the language's code
+_MEANT = {"jp": "ja", "cn": "zh", "ch": "zh", "tw": "zh", "kr": "ko", "gr": "el", "cz": "cs", "dk": "da", "se": "sv",
+          "ua": "uk", "br": "pt", "us": "en", "gb": "en", "at": "de", "mx": "es", "in": "hi", "ph": "fil", "tl": "fil",
+          "my": "ms", "il": "he", "no": "nb", "iw": "he", "vn": "vi"}
+
+
 def _unsupported(code) -> ValueError:
-    return ValueError(f"unsupported language {code!r}; supported: {', '.join(sorted([*LANGS, *RULES]))}; any other "
+    from ..languages import NAMES
+
+    key = str(code).strip().lower()
+    meant = _MEANT.get(key) or next((c for c, n in NAMES.items() if len(key) > 3 and n.lower().startswith(key)), None)
+    hint = f" (did you mean {meant!r}?)" if meant else ""
+    return ValueError(f"unsupported language {code!r}{hint}; supported: {', '.join(sorted([*LANGS, *RULES]))}; any other "
                       "language: lang='ipa' with the pronunciation written in IPA")
 
 

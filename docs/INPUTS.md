@@ -72,10 +72,11 @@ Words the front-end cannot read are skipped and named in `result.warnings` (`no_
 A word or a phrase of two to four words recorded on its own is scored like any other prompt. A
 single word has its own word model in English, German, Spanish, French, Portuguese, Russian and
 Japanese, because the one trained on sentences is harsh on a word said alone. On real single-word
-recordings by native speakers, held out from the fit, 1 to 9 % of correct words score below 0.5
-(Portuguese 1 %, Russian 4 %, Spanish 5 %, English, French and German 7 %, Japanese 9 %) and 0 to 7 %
-of wrong words pass. Numbers: [results/shortword_lone.md](../results/shortword_lone.md),
-[results/shortword_real.md](../results/shortword_real.md).
+recordings held out from the fit, 7 % of correct words score below 0.5. Another word is almost always
+caught; a word with one sound changed or dropped passes more often (38 % of all the wrong versions
+pass, most of them with a dropped sound). Numbers: [results/judge.md](../results/judge.md),
+[results/shortword_lone.md](../results/shortword_lone.md). The languages added in 1.5.0 have no
+single-word model yet and let more wrong single words through.
 
 - **Show `score`, decide with `prob`.** `word.prob` is the probability that a strict listener accepts
   the word; one weak sound pulls it down fast, so a slightly accented word can sit near 0.5. `word.score`
@@ -90,8 +91,10 @@ of wrong words pass. Numbers: [results/shortword_lone.md](../results/shortword_l
   out of a longer take; on words recorded on their own it helps French and German and changes little
   elsewhere. A short clip then takes six model runs.
   [results/shortword_carriers.md](../results/shortword_carriers.md)
-- **The sentence probability of a short phrase** is never above the mean of its word probabilities,
-  so a phrase with a wrong word does not pass on the strength of the others.
+- **The sentence probability of a short phrase** (up to four words or eight syllables) is never above
+  the geometric mean of its word probabilities, so one wrong word is enough to fail it. On real
+  recordings of 2 to 4 words, 95 % of correct phrases pass and 8 % of phrases with one wrong word.
+- **A single Mandarin syllable** is judged with its tone: the word fails when the tone is wrong.
 
 ## What the speaker and the room can do to a score
 
@@ -100,7 +103,9 @@ Measured in [results/robustness_2026-12.md](../results/robustness_2026-12.md).
 - **Restarts, repeats and extra words** lower the sentence probability but not the word
   probabilities. To forgive a false start, read the words.
 - **Reading only part of the text, other text or another language** scores low, with the unsaid words
-  marked `omitted`. The 0 to 1 `scores["total"]` does not fall as far: check `completeness` first.
+  marked `omitted`. In the languages added in 1.5.0 the sounds heard are also compared with the text as a
+  whole: a recording of something else fails and `warnings` says that it does not seem to be a reading
+  of this text. The 0 to 1 `scores["total"]` does not fall as far: check `completeness` first.
 - **Pauses and speaking speed** do not matter to the probabilities.
 - **Compressed audio** (MP3, AAC, Opus down to 12 kbit/s), clipping, a fan and an ordinary room are
   safe. A telephone band costs a few hundredths.

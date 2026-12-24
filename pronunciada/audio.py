@@ -138,6 +138,8 @@ def load_audio(src, sr: int | None = None) -> np.ndarray:
     if isinstance(src, tuple) and len(src) == 2 and np.ndim(src[1]) == 0 and np.ndim(src[0]) >= 1:
         wav, sr_in = src
         wav = _to_mono_float(wav)
+    elif isinstance(src, tuple) and len(src) == 2 and np.ndim(src[0]) == 0 and np.ndim(src[1]) >= 1:
+        raise AudioError("the audio tuple is (samples, sample_rate), not (sample_rate, samples)")
     elif isinstance(src, (np.ndarray, list, tuple)):
         wav, sr_in = _to_mono_float(src), (SAMPLE_RATE if sr is None else sr)
     else:

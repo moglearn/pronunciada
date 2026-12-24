@@ -25,11 +25,13 @@ from aqt.qt import QAction, QKeySequence
 from aqt.sound import record_audio
 from aqt.utils import showWarning, tooltip
 
-LANGUAGES = ("de", "en", "es", "fr", "it", "ja", "ko", "pt", "ru", "zh")
+LANGUAGES = ("de", "en", "es", "fr", "it", "ja", "ko", "pt", "ru", "zh",
+             "ar", "bg", "ca", "cs", "da", "el", "fi", "fil", "he", "hi", "hr", "hu", "id", "ms", "nb", "nl", "pl",
+             "ro", "sk", "sv", "sw", "th", "tr", "uk", "vi")
 INSTALL_HINT = (
     "Pronunciada for Anki needs the Pronunciada program on this computer.\n\n"
     "Install it once in a terminal:\n\n    pip install pronunciada\n\n"
-    "(or: uv tool install pronunciada). Then try again. If it is installed somewhere unusual, put "
+    "(or: uv tool install pronunciada; for Mandarin and Japanese: pip install \"pronunciada[zh,ja]\"). Then try again. If it is installed somewhere unusual, put "
     "the full path of the 'pronunciada' program in this add-on's configuration, under \"command\"."
 )
 
@@ -57,7 +59,7 @@ def find_command(cfg: dict) -> list[str] | None:
         return [exe]
     uvx = shutil.which("uvx", path=path)
     if uvx:
-        return [uvx, "--from", "pronunciada", "pronunciada"]
+        return [uvx, "--from", "pronunciada[zh,ja]", "pronunciada"]
     return None
 
 

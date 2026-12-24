@@ -8,6 +8,7 @@ they should not be averaged or compared with each other.
 | `prob` | sentence, word, sound | probability that a rater would accept it | yes |
 | `score` | word, sound | a grade, on the experts' scale divided by its top mark | no |
 | `scores["accuracy"]`, `["fluency"]`, `["prosodic"]`, `["total"]` | sentence | the experts' four 0 to 10 sentence ratings, divided by 10 | no |
+| `tone_prob` | word, syllable (Mandarin) | probability that the tone was right | no |
 | `completeness` | sentence | share of the words that were said | no |
 
 ## Pass or fail: `prob`
@@ -15,6 +16,10 @@ they should not be averaged or compared with each other.
 `prob` is for decisions. At `strictness=0` it is the probability that a rater would call the word at
 least understandable, at `strictness=1` that a rater would call it fully correct, and the default 0.5
 sits halfway. Mark a word or a sound when its `prob` is under 0.5.
+
+For a prompt of one word, or of up to four, decide by the words. The sentence `prob` answers whether the
+sentence as a whole was acceptable: a long sentence with one wrong word usually still passes, and the
+wrong word is marked.
 
 The word's `prob` comes from its own model, which reads more than the sounds. Most of the time the two
 levels agree. On the speechocean762 test set (15,967 words), 3.0 % of the words fail while every one of
@@ -45,11 +50,11 @@ do not mislead:
 - as a mark out of 10 with the scale explained (7 is typical for a learner, 8 is good, 9 is rare);
 - the mean of the words' `score`, when the app wants one percentage that reads the way most commercial
   scores do;
-- the sentence `prob`, as a pass or fail at the strictness the app has chosen.
+- the words marked and unmarked, as a pass or fail at the strictness the app has chosen.
 
 ## Strictness
 
-`strictness` changes every `prob` and nothing else. An app that finds too many words marked in natural,
+`strictness` changes every `prob` and nothing else (`tone_prob` stays). An app that finds too many words marked in natural,
 connected speech can lower it: dropped or unreleased final consonants and reduced function words are
 judged against the full form of the word, and a lower strictness is the setting for accepting them.
 `scorer.rescore(result, strictness)` gives the result at another setting without running the model

@@ -55,6 +55,13 @@ Arabic `ar`, Danish `da`, Hebrew `he`, Romanian `ro`, Vietnamese `vi`. They work
 test: Romanian 83 %, Vietnamese 82 %, Arabic 80 %, Danish 78 %, Hebrew 54 %. Do not grade anyone with them. Vietnamese
 tones are not scored. Arabic and Hebrew are better with the vowels written.
 
+## Another text, and single words
+
+In the added languages the sounds heard are compared with the text as a whole. On native clips scored with another
+sentence, 8 % passed without this check and none with it, and right readings pass 98 % of the time. The result then
+carries the warning "the recording does not seem to be a reading of this text". There is no model for one-word prompts in
+these languages: a word scored against another word passes 6 to 10 % of the time in Greek, Indonesian, Turkish and Thai.
+
 ## IPA
 
 `lang="ipa"` takes the pronunciation itself. It works for any language, and for names, loanwords

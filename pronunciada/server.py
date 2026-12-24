@@ -195,7 +195,8 @@ def make_handler(app: App):
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
-            self.wfile.write(data)
+            if self.command != "HEAD":
+                self.wfile.write(data)
 
         def _body(self) -> bytes:
             if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
@@ -303,6 +304,15 @@ def make_handler(app: App):
         def do_DELETE(self):
             self._handle("DELETE")
 
+        def do_PATCH(self):
+            self._handle("PATCH")
+
+        def do_OPTIONS(self):
+            self._handle("OPTIONS")
+
+        def do_HEAD(self):
+            self._handle("HEAD")
+
     return Handler
 
 
@@ -314,7 +324,11 @@ def make_server(host: str = "127.0.0.1", port: int = 8765, **app_kw) -> Threadin
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765, **app_kw) -> int:
-    httpd = make_server(host, port, **app_kw)
+    try:
+        httpd = make_server(host, port, **app_kw)
+    except (OSError, OverflowError) as e:           # the port is taken, not allowed or not a port
+        raise ValueError(f"cannot listen on {host}:{port} ({getattr(e, 'strerror', None) or e}); "
+                         "choose another port with --port") from None
     h, p = httpd.server_address[:2]
     if host not in ("127.0.0.1", "localhost", "::1"):
         print(f"warning: listening on {host}; this server has no authentication", file=sys.stderr)
