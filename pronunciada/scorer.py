@@ -1300,6 +1300,10 @@ class Scorer:
                 # LONE_SCORE_FLOOR + (10 - LONE_SCORE_FLOOR) * prob / 0.5 (results/shortword_lone.md)
                 w0.score = min(w0.score, (LONE_SCORE_FLOOR + (10.0 - LONE_SCORE_FLOOR) * w0.prob / 0.5) / 10.0)
             sp, scores = _one_word(w0, None if w0.score is None else [10.0 * w0.score], scores)
+        elif jd is not None:
+            sp = _J.sentence(sp, [x.prob for w in words for x in w.phones],
+                             [sy.tone_prob for w in words for sy in w.syllables or []],
+                             _J.stricter("tone", self.lang, self.tier))
         elif len(words) <= SHORT_PROMPT_WORDS or len(ref.syllables) <= SHORT_PROMPT_SYLLABLES:
             # a short phrase: the sentence heads were trained on sentences and give a different phrase a
             # passing probability (German 29 %, Portuguese 15 % of real 2-4 word prompts scored against

@@ -113,6 +113,26 @@ _WRITTEN = re.compile(r"(?<![\d０-９:：])(?P<h>[01]?\d|2[0-4])[:：](?P<m>[0-
                       r"|(?<=[\d０-９])(?P<gap>[ \u3000]?)(?P<unit>km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
 
 
+# Spelling from before 1946, which texts out of copyright still have, put in today's: 思つた -> 思った, 言ふ -> 言う,
+# いゝ -> いい, 小供 -> 子供. Every change keeps the number of characters.
+_KANJI = "[\u4e00-\u9fff]"
+_OLD = [(re.compile(f"(?<={_KANJI})(?<![一二三四五六七八九十幾])つ(?=て|た(?![びめちくい]))"), "っ"),
+        (re.compile("(?<=[にくとうが])なつ(?=[たて])"), "なっ"),
+        (re.compile("(?<=[てで])いつ(?=て)"), "いっ"),
+        (re.compile("(?<=て)しまつ(?=[たて])"), "しまっ"), (re.compile("(?<=[てで])やつ(?=[たて])"), "やっ"),
+        (re.compile("(?<=[でがはも])あつ(?=[たて])"), "あっ"),
+        (re.compile("(?<=[言思会買使笑歌違習扱争拾洗祝誘従])ふ"), "う"),
+        (re.compile("(?<=[言思会買使笑歌違習扱争拾洗祝誘従])ひ(?=[まなた])"), "い"),
+        (re.compile("小供"), "子供"), (re.compile("附(?=[きくけい])"), "付"),
+        (re.compile("([ぁ-ん])ゝ"), r"\1\1"), (re.compile("([ァ-ヶ])ヽ"), r"\1\1")]
+
+
+def _modern(text: str) -> str:
+    for pat, new in _OLD:
+        text = pat.sub(new, text)
+    return text
+
+
 def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
     """Clock times and units as words (9:30 -> 9時30分, 5 km -> 5キロメートル), with the place in the written
     text where each character starts and ends."""
@@ -180,7 +200,7 @@ class JaG2P(G2P):
     def __call__(self, text: str) -> Reference:
         warnings: list[str] = []
         words: list[Wd] = []
-        said, start, end = _spelled_out(text)
+        said, start, end = _spelled_out(_modern(text))
         for seg_start, seg in self._segments(said, warnings):
             words.extend(self._segment(seg, seg_start, text, start, end, warnings))
         for w in words:

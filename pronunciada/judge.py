@@ -114,6 +114,26 @@ def inputs(lp: np.ndarray, emb: dict, track, ref, dur: float) -> dict:
         "end": np.maximum(np.minimum(end, rows), s + 1).astype(np.int64), "words": words, "clip": clip}
 
 
+# A sentence passes when its own log-odds and those of its average sound add up to more than this. Set on Common Voice
+# practice clips: as many good recordings pass as before (results/judge.md, Sentences).
+SENTENCE_LINE = 2.8
+
+
+def sentence(prob: float, sounds, tones=(), less: float = 0.0) -> float:
+    """Sentence probability of two or more words: the log-odds of the sentence heads and of the average sound, added.
+    The heads were trained on whole sentences and hardly notice one wrong word. In Mandarin the tones count as sounds,
+    without the strictness `less` that mix() took off them."""
+    sounds = [x for x in sounds if x is not None]
+    sounds += [float(mix(t, math.log(t / (1 - t)), less)) for t in tones if t is not None and 0 < t < 1]
+    if not sounds:
+        return float(prob)
+    z = -SENTENCE_LINE
+    for p in (float(prob), float(np.mean(sounds))):
+        p = min(max(p, 1e-4), 1 - 1e-4)
+        z += math.log(p / (1 - p))
+    return min(max(1 / (1 + math.exp(-z)), 1e-4), 1 - 1e-4)
+
+
 def stricter(kind: str, lang: str, tier: str, words: int = 2) -> float:
     if kind == "word" and words == 1:
         return ONE_WORD

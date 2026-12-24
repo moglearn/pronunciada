@@ -47,8 +47,21 @@ the one test with human labels in all ten languages, and the one where newer ver
 
 | | clips | 1.4.1 | now | Azure |
 |---|---|---|---|---|
-CVROWS
-None of the differences from Azure is significant. Clips are often voted down for noise, a cut start or a missing word.
+| English | 400 | 0.745 | 0.743 | 0.707 |
+| Mandarin (China) | 386 | 0.742 | 0.740 | 0.764 |
+| Mandarin (Taiwan) | 400 | 0.879 | 0.858 | 0.861 |
+| Japanese | 390 | 0.812 | 0.796 | 0.835 (ahead, p 0.043) |
+| Spanish | 396 | 0.743 | 0.731 | 0.726 |
+| French | 396 | 0.768 | 0.778 | 0.732 |
+| German | 396 | 0.819 | 0.797 | 0.782 |
+| Italian | 398 | 0.766 | 0.761 | 0.755 |
+| Portuguese | 400 | 0.708 | 0.721 | 0.760 |
+| Russian | 400 | 0.788 | 0.777 | 0.809 |
+| Korean | 22 | 0.851 | 0.868 | 0.926 |
+
+Azure is significantly ahead in Japanese (p 0.043). It was not in 1.4.1, when the gap was 0.023; it is 0.039 now. The
+other differences from Azure are not significant. On the practice half of the Japanese clips (388) 1.4.1 and the current
+version are level, 0.762 and 0.761, and Azure gets 0.753. Clips are often voted down for noise, a cut start or a missing word.
 Switching the second network off gives nearly the same German result (0.740), so it is not what lowered it.
 
 ## Single words

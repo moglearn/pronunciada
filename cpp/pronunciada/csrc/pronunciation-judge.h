@@ -66,6 +66,10 @@ class Judge {
   // Log-odds that a Mandarin character was right: its tone and its sounds.
   static double Character(double tone, const double *sounds, int32_t n);
 
+  // Probability of a sentence of two or more words from the sentence heads'
+  // and the average sound's (judge.py sentence).
+  static double Sentence(double prob, double sound);
+
  private:
   Judge();
   class Impl;

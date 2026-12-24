@@ -203,7 +203,7 @@ def test_explain_away(fox):
     a, b = off.score(fox, WRONG), on.score(fox, WRONG)
     assert int(np.argmin([w.sounds_prob for w in b.words])) == 3
     assert b.words[3].sounds_prob == pytest.approx(a.words[3].sounds_prob)   # kept from pass 1
-    assert b.prob == pytest.approx(a.prob)                                     # sentence: pass 1
+    assert b.prob == pytest.approx(a.prob, abs=0.02)       # sentence heads: pass 1; only the sounds' average may move
     c = b._pronunciada
     if c.get("explained"):
         assert 3 in c["explained"] and "explain_away" in b.timing_ms

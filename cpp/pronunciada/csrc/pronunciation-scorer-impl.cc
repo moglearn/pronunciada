@@ -2041,6 +2041,20 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
         r.accuracy = acc;
       }
     }
+  } else if (nw > 1 && judged) {
+    // The log-odds of the sentence heads and of the average sound, added
+    // (judge.py sentence).
+    double sum = 0.0;
+    for (const auto &sd : r.sounds) sum += sd.prob;
+    int32_t parts = n;
+    for (const auto &sy : r.syllables) {
+      if (sy.tone_prob <= 0.0 || sy.tone_prob >= 1.0) continue;
+      // Mandarin: the tones count as sounds, without the strictness taken off above
+      const double t = sy.tone_prob;
+      sum += judge_->Mix(t, std::log(t / (1 - t)), judge_->ToneShift());
+      ++parts;
+    }
+    r.prob = Judge::Sentence(r.prob, sum / parts);
   } else if (nw > 1 && (nw <= kShortPromptWords ||
                         static_cast<int32_t>(target.syllables.size()) <=
                             kShortPromptSyllables)) {

@@ -121,3 +121,26 @@ def test_threads_that_are_not_a_count(threads):
 
     with pytest.raises(ValueError, match="threads must be"):
         Scorer("en", threads=threads)
+
+
+def test_sentence_probability_reads_the_sounds():
+    from pronunciada.judge import sentence
+
+    assert sentence(0.95, [0.97] * 10) > 0.95                     # a good reading stays near the top
+    assert sentence(0.75, [0.95] * 8 + [0.02] * 5) < 0.5          # five wrong sounds fail it, whatever the heads say
+    assert sentence(0.2, [0.95] * 10) < 0.5
+    assert sentence(0.7, []) == pytest.approx(0.7)
+    assert sentence(0.7, [None, 0.95]) == pytest.approx(sentence(0.7, [0.95]))
+
+
+def test_japanese_old_spelling():
+    pytest.importorskip("pyopenjtalk")
+    from pronunciada.text import ja
+
+    g = ja.build()
+    say = lambda t: "".join(p.ipa for p in g(t).phones)  # noqa: E731
+    for old, new in (("不審に思つた", "不審に思った"), ("持つていつて", "持っていって"), ("きれいになつて", "きれいになって"),
+                     ("そう言ふ", "そう言う"), ("いゝ人", "いい人"), ("小供が", "子供が")):
+        assert say(old) == say(new), old
+    for t in ("立つたびに", "立つため", "一つたべた", "五つたまご", "打つ手がない"):   # today's spelling is left alone
+        assert ja._modern(t) == t

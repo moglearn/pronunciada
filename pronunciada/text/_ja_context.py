@@ -85,6 +85,18 @@ def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str |
         return "キョク"
     if (w, a) == ("夜", "極"):
         return "ヤ"
+    if w == "夜" and now == "ヨル" and (b, b2[:2]) == ("が", "明け"):
+        return "ヨ"
+    if w == "周" and b in ("る", "ら", "り", "れ", "ろ") or w == "周" and b == "っ":
+        return "マワ"
+    if w == "等" and a == "何" and b in ("か", "の"):
+        return "ラ"
+    if w == "心" and a in ("子供", "親", "女"):
+        return "ゴコロ"
+    if w == "都" and a == "全":
+        return "ト"
+    if w == "小" and b == "砂利":
+        return "コ"
     if w == "陸海" and b == "軍":
         return "リクカイ"
     return None

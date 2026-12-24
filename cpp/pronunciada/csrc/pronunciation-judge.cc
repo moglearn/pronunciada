@@ -272,6 +272,16 @@ double Judge::Grade(const std::string &kind, double released, const Result &r) c
   return Clip((1 - w) * released + w * (g[1] + g[2] * (j - g[3]) / g[4]), 0.0, 1.0);
 }
 
+double Judge::Sentence(double prob, double sound) {
+  constexpr double kLine = 2.8;  // judge.py SENTENCE_LINE
+  double z = -kLine;
+  for (double p : {prob, sound}) {
+    p = std::min(std::max(p, 1e-4), 1 - 1e-4);
+    z += std::log(p / (1 - p));
+  }
+  return std::min(std::max(1.0 / (1.0 + std::exp(-z)), 1e-4), 1 - 1e-4);
+}
+
 double Judge::Character(double tone, const double *sounds, int32_t n) {
   auto sig = [](double z) { return 1.0 / (1.0 + std::exp(-std::min(std::max(z, -30.0), 30.0))); };
   double p = sig(tone);
