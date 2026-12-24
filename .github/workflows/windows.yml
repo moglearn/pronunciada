@@ -11,6 +11,7 @@ jobs:
   test:
     name: tests (windows-latest, py3.12)
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,6 +22,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[all,dev]"
-      # The same tests as in ci.yml.
+      # The same tests as in ci.yml. A test that hangs prints where every thread is after two minutes.
       - name: Unit tests
-        run: pytest -q tests --ignore-glob="tests/test_bench_*" --ignore=tests/test_cv_build.py --ignore=tests/test_ompal.py --ignore=tests/test_eval_cv_half.py --ignore=tests/test_audit_contrasts.py
+        run: pytest -v -o faulthandler_timeout=120 tests --ignore-glob="tests/test_bench_*" --ignore=tests/test_cv_build.py --ignore=tests/test_ompal.py --ignore=tests/test_eval_cv_half.py --ignore=tests/test_audit_contrasts.py
