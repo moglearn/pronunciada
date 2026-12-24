@@ -315,7 +315,7 @@ if __name__ == "__main__":
            out / "chart-detection-1-1-7.png", W, height(len(l), 38, 40 + 112))
     s = systems()
     render(page("Overall score on real learner speech", bars(s, ticks=(0, .25, .75, 1.0), chance=0.5, label_w=336),
-                "How often a system puts two learner recordings in the same order as human judges, averaged over the languages "
+                "How often a system puts two recordings in the right order, by human rating or native before learner, averaged over the languages "
                 "both systems cover and computed on the same recordings. Judges: experts in English and Mandarin; in the other "
                 f"languages, native speakers must score above learners reading the same text. {star}",
                 legend=((OURS, "Pronunciada"), (THEIRS, "The other system"))),

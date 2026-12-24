@@ -106,7 +106,7 @@ def chart_zipa() -> str:
 
 def chart_systems() -> str:
     return pairs("Overall score on real learner speech", systems(), "The other system",
-                 "Higher is better. The score is how often a system puts two learner recordings in the same order as human judges. It is averaged over the "
+                 "Higher is better. The score is how often a system puts two recordings in the right order, by human rating or native before learner. It is averaged over the "
                  "languages both systems cover and computed on the same recordings. A score of 0.5 is chance.")
 
 

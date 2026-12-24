@@ -75,7 +75,7 @@ for word in result.words:
 
 ## Results
 
-The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the judgement of experts and teachers. A comparison is one system on one measure of one test. Of the 163 comparisons, Pronunciada is significantly better in 128, level in 35 and worse in none.
+The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the ratings of experts and teachers or, in tests without ratings, with whether the speaker is a native or a learner. A comparison is one system on one measure of one test. Of the 163 comparisons, Pronunciada is significantly better in 128, level in 35 and worse in none.
 
 <br>
 
@@ -143,7 +143,7 @@ Everything Pronunciada adds sits around ZIPA and comes to 47 MB. A dictionary an
 <summary><b>Our breakthroughs</b></summary>
 <br>
 
-1. **The speech model is never retrained.** ZIPA runs exactly as its authors released it and the same weights serve every language. On the overall test of real learner speech it scores 0.621 on its own and 0.839 with Pronunciada around it.
+1. **The speech model is never retrained.** ZIPA's trained weights are the ones its authors released, stored in fewer bits (52 MB, was 260), and they serve every language. On the overall test of real learner speech it scores 0.621 on its own and 0.839 with Pronunciada around it.
 2. **The text side runs on rules.** A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.
 3. **Every sound gets three explanations.** The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. The 0.621 above is ZIPA with the standard method.
 4. **Known mistakes are planted in native speech.** Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.
