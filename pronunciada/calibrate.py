@@ -89,6 +89,8 @@ class TreeEnsemble:
         # categorical columns: codes not seen in training are treated as missing
         self.known_cols = d.get("known_cols", np.zeros(0)).astype(np.int64)
         self.known = d.get("known", np.zeros((0, 8))).astype(np.uint32).reshape(-1, 8)
+        codes = np.arange(256)
+        self._seen = ((self.known[:, codes // 32] >> (codes % 32).astype(np.uint32)) & 1).astype(bool)
         # children are stored relative to their tree's root (int16) to keep the files small
         sizes = np.diff(np.r_[self.roots, len(self.feature)])
         base = np.repeat(self.roots, sizes)
@@ -110,9 +112,8 @@ class TreeEnsemble:
         X = np.array(X, dtype=np.float64)
         for k, j in enumerate(self.known_cols):
             x = X[:, j]
-            ok = np.isfinite(x) & (x >= 0) & (x < 256)
-            xi = np.where(ok, x, 0).astype(np.int64)
-            seen = ok & (((self.known[k, xi // 32] >> (xi % 32).astype(np.uint32)) & 1) == 1)
+            ok = (x >= 0) & (x < 256)                    # NaN: neither
+            seen = ok & self._seen[k][np.where(ok, x, 0).astype(np.int64)]
             X[~seen, j] = np.nan
         return X
 
@@ -229,19 +230,26 @@ class TreeEnsemble:
         if n == 0 or self.n_trees == 0:
             return np.full(n, self.baseline)
         X2 = self._inputs(X).ravel()
-        base = (np.arange(n) * self._ncol)[:, None]
-        g = np.broadcast_to(self._root, (n, self.n_trees))
+        T = self.n_trees                                 # one flat array of n x T walks, updated in place
+        base = np.repeat(np.arange(n) * self._ncol, T)
+        off = np.tile(self._step_off[0], n)
+        g = np.tile(self._root[0], n)
         F, TH, CB, LUT = self._F, self._TH, self._CB, self._LUT
         for _ in range(self._D):
-            x = X2[base + F[g]]
+            f = F[g]
+            f += base
+            x = X2[f]
             right = x > TH[g]
             if self._has_cat:
                 cb = CB[g]
-                isc = cb >= 0
-                if isc.any():
-                    right = np.where(isc, LUT[np.where(isc, cb + np.where(isc, x, 0).astype(np.int64), 0)] == 1, right)
-            g = 2 * g + self._step_off + right
-        return self.baseline + self._LV[g + self._leaf_off].sum(axis=1)
+                i = np.flatnonzero(cb >= 0)
+                if len(i):
+                    right[i] = LUT[cb[i] + x[i].astype(np.int64)]
+            g *= 2
+            g += off
+            g += right
+        g += np.tile(self._leaf_off[0], n)
+        return self.baseline + self._LV[g].reshape(n, T).sum(axis=1)
 
 
 class CalibMap:

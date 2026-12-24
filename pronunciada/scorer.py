@@ -188,6 +188,7 @@ class Scorer:
 
         self.judge = self.tier != "ipa" and _J.enabled()
         self._judge_threads = min(2, threads or 1)       # as the C++ core
+        self._ahead = (threads or 1) > 1                 # pitch and the judge run beside the other steps
         extra_layers = {k.split(".")[0] for k in (self.sentence_proj or {}).get("layers", [])}
         if self.judge:
             extra_layers |= {k for k, _ in _J.LAYERS}
@@ -539,6 +540,11 @@ class Scorer:
 
         wav, edge = edge_room(wav)
         clip_s, dur = dur, len(wav) / SAMPLE_RATE
+        from .ahead import Ahead
+        from .prosody.f0 import track as _f0_track
+
+        ahead = self._ahead and not _second
+        pitch = Ahead(lambda: _f0_track(np.asarray(wav, dtype=np.float32)), start=ahead)
         lpa, fb, emb = self._posteriors(wav, timing)
         t = time.perf_counter()
         # round 19: the extra-sound (insertion) evidence between sounds (pronunciada.align, ~1 ms;
@@ -552,6 +558,11 @@ class Scorer:
         timing["align"] = (time.perf_counter() - t) * 1e3
         if not np.isfinite(ev.L_can) or ev.L_can <= -1e5:
             warnings.append("the text is too long for the audio (the expected sounds cannot all fit)")
+        judged = None
+        if getattr(self, "judge", False) and emb and np.isfinite(ev.L_can) and ev.L_can > -1e5:
+            from . import judge as _J
+
+            judged = Ahead(lambda: _J.judge(emb.lp, emb, pitch(), ref, dur, self._judge_threads), start=ahead)
         t = time.perf_counter()
         tab = F.phone_table(lpa, ref, ev, self.native, dur)
         if self.sound_aux is not None:
@@ -603,13 +614,12 @@ class Scorer:
         trk = dv = pooled = wpooled = spans = None
         if self.delivery and not _second:
             from . import delivery as D
-            from .prosody.f0 import track
 
             t = time.perf_counter()
             # the pitch track is shared with the prosody channel; skipped when neither needs it
             need_pitch = self.prosody is not None or any(k in D.PITCH or k.startswith("f0_") for k in self._dcols) \
                 or self._delivery_forced
-            trk = track(wav) if need_pitch else None
+            trk = pitch() if need_pitch else None
             dv = D.features(wav, fb, lpa, ref, ev, trk, pitch=need_pitch)
             from . import sentence_head as SH
 
@@ -727,9 +737,7 @@ class Scorer:
             t = time.perf_counter()
             try:
                 if trk is None:     # the same track ProsodyScorer.score would compute; kept for coaching
-                    from .prosody.f0 import track as _f0_track
-
-                    trk = _f0_track(np.asarray(wav, dtype=np.float32))
+                    trk = pitch()
                 pros = self.prosody.score(wav, ref, ev, track=trk, embeddings=emb)
             except Exception as e:  # noqa: BLE001
                 warnings.append(f"prosody failed: {type(e).__name__}: {e}")
@@ -767,14 +775,10 @@ class Scorer:
         cache.update(prosody=pros, dur=dur, warnings=warnings, f0=trk, wav=wav,   # f0 / wav: coaching only
                      length=lres)
         t = time.perf_counter()
-        if getattr(self, "judge", False) and emb and not nh and np.isfinite(ev.L_can) and ev.L_can > -1e5:
-            from . import judge as _J
-
+        if judged is not None and not nh:
             if cache["f0"] is None:
-                from .prosody.f0 import track as _f0_track
-
-                cache["f0"] = _f0_track(np.asarray(wav, dtype=np.float32))
-            cache["judge"] = _J.judge(emb.lp, emb, cache["f0"], ref, dur, self._judge_threads)
+                cache["f0"] = pitch()
+            cache["judge"] = judged()
             timing["judge"] = (time.perf_counter() - t) * 1e3
             t = time.perf_counter()
         res = self._assemble(cache, self.strictness if strictness is None else strictness)
