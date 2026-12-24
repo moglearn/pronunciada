@@ -2,52 +2,52 @@
  "lang": "ja",
  "data": "FLEURS test, shipped Scorer defaults",
  "n_clips": 400,
- "n_native_judged_sounds": 27315,
- "sound_threshold_5": 0.6778354655901987,
- "word_threshold_5": 0.8520031740952523,
- "native_word_accept_0.5": 0.9771428571428571,
+ "n_native_judged_sounds": 27358,
+ "sound_threshold_5": 0.677434595013568,
+ "word_threshold_5": 0.8603175814480167,
+ "native_word_accept_0.5": 0.9779562695225346,
  "sound": {
   "gemination:A>B": {
    "n": 254,
    "hit5": 0.9645669291338582
   },
   "gemination:B>A": {
-   "n": 539,
-   "hit5": 0.9907235621521335
+   "n": 538,
+   "hit5": 0.9907063197026023
   },
   "vowel_length:A>B": {
-   "n": 623,
-   "hit5": 0.956661316211878
+   "n": 624,
+   "hit5": 0.9567307692307693
   },
   "vowel_length:B>A": {
-   "n": 701,
-   "hit5": 0.9800285306704708
+   "n": 702,
+   "hit5": 0.9814814814814815
   },
   "all": {
-   "n": 2117,
-   "hit5": 0.9740198393953708
+   "n": 2118,
+   "hit5": 0.9745042492917847
   }
  },
  "word": {
   "gemination:A>B": {
-   "n": 333,
-   "hit5": 0.22822822822822822
+   "n": 334,
+   "hit5": 0.23952095808383234
   },
   "gemination:B>A": {
    "n": 800,
-   "hit5": 0.855
+   "hit5": 0.86625
   },
   "vowel_length:A>B": {
-   "n": 747,
-   "hit5": 0.3078982597054886
+   "n": 748,
+   "hit5": 0.3114973262032086
   },
   "vowel_length:B>A": {
    "n": 800,
-   "hit5": 0.92375
+   "hit5": 0.92625
   },
   "all": {
-   "n": 2680,
-   "hit5": 0.6451492537313432
+   "n": 2682,
+   "hit5": 0.65137956748695
   }
  }
 }

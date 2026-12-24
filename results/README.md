@@ -17,7 +17,7 @@ The scoreboard and the README describe version 1.1.7 (2026-11-29, every benchmar
 benchmark and the Common Voice table were scored again: no learner comparison changed side, and three
 Common Voice rows (English, French, German) are no longer significantly ahead of Azure, so the tally
 against Azure is 52 of 84 (55 before). For 1.5.0 every benchmark was scored again on 24 December
-2026 with the default 52 MB model, and the tally against Azure is 60 of 84
+2026 with the default 52 MB model, and the tally against Azure is 62 of 84
 ([judge.md](judge.md), [learner_benchmark.md](learner_benchmark.md)). The numbers for 1.0.2 are
 the scoreboard at tag `v1.0.2` (frozen run of 2026-11-17, after the license-clean refit:
 [licence_refit.md](licence_refit.md)).

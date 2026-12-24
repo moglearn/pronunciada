@@ -5,7 +5,7 @@
 Every number on the page is read from results/tables/learner_benchmark_*.json (written by
 `python -m bench.learnerbench.report`) and results/tables/learner_benchmark_cost/, so the page
 cannot drift from the published tables. The page borrows the home page's stylesheet, header and
-footer. Outputs: site/benchmarks/index.html, docs/assets/benchmark-accuracy-size.png, docs/assets/benchmark-cost.png.
+footer. Outputs: site/benchmarks/index.html, docs/assets/benchmark-accuracy-size-150.png, docs/assets/benchmark-cost-150.png.
 """
 from __future__ import annotations
 
@@ -215,7 +215,7 @@ def tp_row(row: dict):
     """TonePerfect's row for the same test and measure, from its own run (speechocean762: a sample)."""
     test = row["test"]
     key = ("speechocean762 test, TonePerfect sample" if test.startswith("speechocean762 test")
-           else "OMPAL test, TonePerfect sample" if test.startswith("OMPAL test")
+           else "OMPAL test, TonePerfect" if test.startswith("OMPAL test")
            else test if test.startswith("Heroico") else None)
     if key is None:
         return None
@@ -830,7 +830,7 @@ def github_charts() -> None:
             ".rk-r.own .ch-track i{background:#fff}.rk-r b{color:rgba(255,255,255,.5)}.rk-r.own b{color:#fff}"
             ".sp-row.own .ch-track i{background:#fff}.ch-row b,.sp-row b{color:rgba(255,255,255,.5)}.ch-row.own b,.sp-row.own b{color:#fff}")
     head = f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}{css}{EXTRA_CSS}{dark}</style></head><body>"
-    for body, name in ((chart_size(), "benchmark-accuracy-size.png"), (chart_cost(), "benchmark-cost.png")):
+    for body, name in ((chart_size(), "benchmark-accuracy-size-150.png"), (chart_cost(), "benchmark-cost-150.png")):
         html_ = head + body + "</body></html>"
         render(html_, ROOT / "docs/assets" / name, 920, height_of(html_, 920))
 
@@ -838,4 +838,4 @@ def github_charts() -> None:
 if __name__ == "__main__":
     pages()
     github_charts()
-    print("wrote site/benchmarks/ (four pages), docs/assets/benchmark-accuracy-size.png and benchmark-cost.png")
+    print("wrote site/benchmarks/ (four pages), docs/assets/benchmark-accuracy-size-150.png and benchmark-cost-150.png")

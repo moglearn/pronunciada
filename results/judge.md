@@ -16,14 +16,15 @@ The benchmark of [azure_swap.md](azure_swap.md), 4,650 scored texts, averages ov
 
 | | 1.4.1 | now | Azure |
 |---|---|---|---|
-| a similar sound: right word named | 79.5 % | 84.3 % | 59.2 % |
-| a similar sound: caught at 5 % false alarms | 89.0 % | 92.1 % | 69.0 % |
-| another word: right word named | 94.7 % | 96.5 % | 88.9 % |
-| native words flagged | 2.4 % | 2.1 % | 3.2 % |
-| Mandarin tones, area under the curve | 0.833 | 0.886 | 0.846 |
+| a similar sound: right word named | 79.5 % | 84.8 % | 59.2 % |
+| a similar sound: caught at 5 % false alarms | 89.0 % | 92.3 % | 69.0 % |
+| another word: right word named | 94.7 % | 96.7 % | 88.9 % |
+| native words flagged | 2.4 % | 1.9 % | 3.2 % |
+| Mandarin tones, area under the curve | 0.833 | 0.888 | 0.846 |
 
-Of 73 comparisons with planted mistakes, 26 are better than 1.4.1, 47 level and none worse. Against Azure 53 are better, 20 level and none
-worse (p < 0.05).
+Of 73 comparisons with planted mistakes, 26 were better than 1.4.1, 47 level and none worse (p < 0.05, build of
+23 December; the averages above moved by at most half a point since). [SCOREBOARD.md](SCOREBOARD.md) has every
+comparison with Azure.
 
 ## Learners rated by people
 

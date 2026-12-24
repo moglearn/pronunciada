@@ -322,10 +322,21 @@ GUIDES = (
 )
 
 
+WAYS = """\
+| Where | How | Details |
+| --- | --- | --- |
+| Command line | `pronunciada check clip.wav "Buenos días" --lang es` | [docs/CLI.md](docs/CLI.md) |
+| Local HTTP server | `pronunciada serve --port 8765` | [docs/SERVER.md](docs/SERVER.md) |
+| In place of Azure | `pronunciada serve --azure-compat` answers in Azure's JSON layout | [docs/AZURE_COMPAT.md](docs/AZURE_COMPAT.md) |
+| Browser, C and C++ | the scoring core in C++, with a WebAssembly build; it gives the Python package's numbers in every language | [docs/CPP_PORT.md](docs/CPP_PORT.md) |
+| Pipecat voice agents | `pip install pipecat-pronunciada` scores each turn the learner speaks | [pipecat-pronunciada](https://github.com/moglearn/pipecat-pronunciada) |
+"""
+
+
 def docs_page() -> str:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     langs = md_table(readme, "English")
-    ways = md_table(readme, "Command line", ("Where", "How", "Details"))
+    ways = md_table(WAYS, "Command line")
     for _, _, path in GUIDES:
         assert (ROOT / path).exists(), path
     guides = "".join(f'<a href="{GITHUB}/blob/main/{path}"><b>{name}</b><span>{what}</span></a>' for name, what, path in GUIDES)
@@ -363,7 +374,7 @@ result = scorer.score("clip.wav", "我家有四口人")</pre>
 <p><a href="https://github.com/moglearn/pipecat-pronunciada">pipecat-pronunciada</a> is a processor for <a href="https://github.com/pipecat-ai/pipecat">Pipecat</a> pipelines. It goes after the voice activity detector and scores each turn the learner speaks. In this 40-second walkthrough a learner interrupts the tutor, and the tutor answers with a tip for the weakest sound in "float".</p>
 <pre>pip install pipecat-pronunciada</pre>
 <video class="film" controls playsinline preload="none" poster="../assets/pipecat.jpg" aria-label="Pronunciada in a Pipecat pipeline, a 40-second terminal walkthrough">
-<source src="../assets/pipecat.mp4" type="video/mp4">
+<source src="../assets/pipecat.mp4?v=35a53919" type="video/mp4">
 <track kind="captions" src="../assets/pipecat.vtt" srclang="en" label="English">
 </video>
 

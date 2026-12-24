@@ -4,20 +4,20 @@
   "en": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.904,
-    "pron_tips_per_clip": 1.788
+    "share_clips_with_pron_tip": 0.896,
+    "pron_tips_per_clip": 1.8
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.232,
-    "pron_tips_per_clip": 0.268
+    "share_clips_with_pron_tip": 0.22,
+    "pron_tips_per_clip": 0.252
    }
   },
   "zh": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.096,
-    "pron_tips_per_clip": 0.108
+    "share_clips_with_pron_tip": 0.104,
+    "pron_tips_per_clip": 0.116
    },
    "after": {
     "clips": 250,
@@ -28,97 +28,97 @@
   "ja": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.692,
-    "pron_tips_per_clip": 1.112
+    "share_clips_with_pron_tip": 0.664,
+    "pron_tips_per_clip": 1.068
    },
    "after": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.204,
-    "pron_tips_per_clip": 0.244
+    "pron_tips_per_clip": 0.24
    }
   },
   "es": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.728,
-    "pron_tips_per_clip": 1.324
+    "share_clips_with_pron_tip": 0.744,
+    "pron_tips_per_clip": 1.364
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.128,
-    "pron_tips_per_clip": 0.156
+    "share_clips_with_pron_tip": 0.132,
+    "pron_tips_per_clip": 0.16
    }
   },
   "fr": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.88,
+    "share_clips_with_pron_tip": 0.888,
     "pron_tips_per_clip": 2.0
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.24,
-    "pron_tips_per_clip": 0.292
+    "share_clips_with_pron_tip": 0.236,
+    "pron_tips_per_clip": 0.288
    }
   },
   "de": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.476,
-    "pron_tips_per_clip": 0.704
+    "share_clips_with_pron_tip": 0.46,
+    "pron_tips_per_clip": 0.696
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.08,
-    "pron_tips_per_clip": 0.096
+    "share_clips_with_pron_tip": 0.076,
+    "pron_tips_per_clip": 0.092
    }
   },
   "it": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.748,
-    "pron_tips_per_clip": 1.344
+    "share_clips_with_pron_tip": 0.72,
+    "pron_tips_per_clip": 1.308
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.116,
-    "pron_tips_per_clip": 0.132
+    "share_clips_with_pron_tip": 0.108,
+    "pron_tips_per_clip": 0.124
    }
   },
   "pt": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.412,
-    "pron_tips_per_clip": 0.596
+    "share_clips_with_pron_tip": 0.416,
+    "pron_tips_per_clip": 0.6
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.104,
+    "share_clips_with_pron_tip": 0.1,
     "pron_tips_per_clip": 0.112
    }
   },
   "ru": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.94,
-    "pron_tips_per_clip": 2.168
+    "share_clips_with_pron_tip": 0.928,
+    "pron_tips_per_clip": 2.164
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.224,
-    "pron_tips_per_clip": 0.276
+    "share_clips_with_pron_tip": 0.192,
+    "pron_tips_per_clip": 0.228
    }
   },
   "ko": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.556,
-    "pron_tips_per_clip": 0.832
+    "share_clips_with_pron_tip": 0.56,
+    "pron_tips_per_clip": 0.844
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.108,
-    "pron_tips_per_clip": 0.132
+    "share_clips_with_pron_tip": 0.116,
+    "pron_tips_per_clip": 0.148
    }
   }
  },
@@ -126,34 +126,25 @@
   "before": {
    "utterances": 2500,
    "with_marked_sound": 2297,
-   "a_marked_utts_with_pron_tip": 0.6347409664780148,
-   "b_pron_tips_right": 0.6559778305621536,
-   "n_pron_tips": 2526,
-   "c_clean_utts_with_pron_tip": 0.20689655172413793,
+   "a_marked_utts_with_pron_tip": 0.6351763169351328,
+   "b_pron_tips_right": 0.6557312252964427,
+   "n_pron_tips": 2530,
+   "c_clean_utts_with_pron_tip": 0.22167487684729065,
    "n_clean_utts": 203
   },
   "after": {
    "utterances": 2500,
    "with_marked_sound": 2297,
-   "a_marked_utts_with_pron_tip": 0.2916848062690466,
-   "b_pron_tips_right": 0.7363813229571985,
-   "n_pron_tips": 1028,
+   "a_marked_utts_with_pron_tip": 0.2929908576404005,
+   "b_pron_tips_right": 0.7463271302644466,
+   "n_pron_tips": 1021,
    "c_clean_utts_with_pron_tip": 0.04433497536945813,
    "n_clean_utts": 203
   },
-  "a_relative_change": -0.5404663923182442
+  "a_relative_change": -0.5387251542152159
  },
  "ompal_test": {
   "before": {
-   "utterances": 663,
-   "with_marked_sound": 160,
-   "a_marked_utts_with_pron_tip": 0.2375,
-   "b_pron_tips_right": 0.660377358490566,
-   "n_pron_tips": 53,
-   "c_clean_utts_with_pron_tip": 0.02385685884691849,
-   "n_clean_utts": 503
-  },
-  "after": {
    "utterances": 663,
    "with_marked_sound": 160,
    "a_marked_utts_with_pron_tip": 0.23125,
@@ -162,6 +153,15 @@
    "c_clean_utts_with_pron_tip": 0.019880715705765408,
    "n_clean_utts": 503
   },
-  "a_relative_change": -0.02631578947368407
+  "after": {
+   "utterances": 663,
+   "with_marked_sound": 160,
+   "a_marked_utts_with_pron_tip": 0.21875,
+   "b_pron_tips_right": 0.717391304347826,
+   "n_pron_tips": 46,
+   "c_clean_utts_with_pron_tip": 0.015904572564612324,
+   "n_clean_utts": 503
+  },
+  "a_relative_change": -0.05405405405405406
  }
 }

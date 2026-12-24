@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://pronunciada.dev/">
     <picture>
-      <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-compact.jpg">
-      <img src="docs/assets/readme-cover.jpg" width="100%" alt="Pronunciada — On-device pronunciation scoring in 30 languages with a 52 MB model">
+      <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-compact-30.jpg">
+      <img src="docs/assets/readme-cover-30.jpg" width="100%" alt="Pronunciada — On-device pronunciation scoring in 30 languages with a 52 MB model">
     </picture>
   </a>
 </p>
@@ -71,10 +71,10 @@ The [overall score](results/learner_benchmark.md#overall-multilingual-score-as-p
 | --- | ---: | ---: | ---: |
 | OpenPronounce | 5 | **0.850** | 0.674 |
 | OpenPronounce distilled | 1 | **0.852** | 0.828 |
-| Azure | 3 | **0.805** | 0.681 |
-| TonePerfect | 3 | **0.805** | 0.693 |
+| Azure | 3 | **0.807** | 0.681 |
+| TonePerfect | 3 | **0.807** | 0.693 |
 | Chivox | 2 | **0.822** | 0.676 |
-| Lingolix | 2 | **0.813** | 0.682 |
+| Lingolix | 2 | **0.815** | 0.682 |
 
 We left three tests on the L3HK learner recordings out of this score after seeing the results, because no system did much better than chance on them. The [score as first planned](results/learner_benchmark.md#overall-multilingual-score-as-fixed-before-the-first-run-five-languages-with-l3hk-without-l2foc) includes them, and there OpenPronounce is much closer (0.713 vs 0.665).
 
@@ -88,8 +88,8 @@ We left three tests on the L3HK learner recordings out of this score after seein
 In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.799 to Azure's 0.835, p = 0.052).
 
 <picture>
-  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-60-compact.png">
-  <img src="docs/assets/chart-azure-60-3.png" width="100%" alt="Against Azure, Pronunciada won 60 of 84 comparisons, 24 showed no significant difference and none were losses. English 15 of 19, Mandarin 8 of 16, German 6 of 7. Spanish, Italian and Russian each had 5 wins out of 6, and Japanese, French, Portuguese and Korean 4 out of 6.">
+  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-62-compact.png">
+  <img src="docs/assets/chart-azure-62-3.png" width="100%" alt="Against Azure, Pronunciada won 62 of 84 comparisons, 22 showed no significant difference and none were losses. English 16 of 19, Mandarin 8 of 16, German 6 of 7. Spanish, French, Italian and Russian each had 5 wins out of 6, and Japanese, Portuguese and Korean 4 out of 6.">
 </picture>
 
 </details>
@@ -164,7 +164,7 @@ On our [six-language benchmark](results/learner_benchmark.md#overall-multilingua
 
 <picture>
   <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-languages-compact.jpg">
-  <img src="docs/assets/languages.jpg" width="100%" alt="English, Mandarin, Japanese, Spanish, French, German, Italian, Brazilian Portuguese, Russian and Korean.">
+  <img src="docs/assets/languages-30.jpg" width="100%" alt="English, Mandarin, Japanese, Spanish, French, German, Italian, Brazilian Portuguese, Russian and Korean.">
 </picture>
 
 These ten have their own dictionaries and models. Add Mandarin and Japanese with `pip install "pronunciada[all]"`.
