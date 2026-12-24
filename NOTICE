@@ -38,6 +38,7 @@ C++ core and browser build (cpp/; fetched when building, not in this repository 
   publishes (github.com/csukuangfj/onnxruntime-libs), checked against a pinned SHA-256.
   kaldi-native-fbank (Apache-2.0, github.com/csukuangfj/kaldi-native-fbank), which bundles
   KISS FFT (BSD-3-Clause, (C) Mark Borgerding).
+  Eigen (MPL-2.0, eigen.tuxfamily.org; the source is available there), headers used unchanged.
   A binary or a web page built from cpp/ contains this code and must carry these notices. The
   browser page also loads onnxruntime-web (MIT) when it runs the speech model on several threads.
 

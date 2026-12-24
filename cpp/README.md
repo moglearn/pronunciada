@@ -58,7 +58,7 @@ probabilities and times, and with `model.q4.scoring.onnx` the 0-10 word and sent
 no stress, tone or length scores and no nativeness, as in Python. A target made for a core language
 is refused by this bundle, and an IPA target by a core language's bundle. The numbers are those of
 the Python package ([results/cpp_parity_ipa.md](../results/cpp_parity_ipa.md)); how good they are
-for a language is not measured outside the ten core languages
+for a language is measured only for languages Pronunciada also supports by name
 ([results/ipa_tier.md](../results/ipa_tier.md)).
 
 ## From another language
@@ -81,11 +81,15 @@ node test/node.mjs <folder>               # folder with model.onnx, models/pronu
 
 - No exception leaves the C interface. `PronunciadaCreateScorer` returns NULL and prints the reason;
   `PronunciadaScore` returns a result whose `error` says what was wrong (NULL only when out of memory).
+- The check of the recording itself (noise, clipping, a quiet microphone: `audio_quality` in Python),
+  the word times for playback (`timings`) and live scoring are not ported.
 - `model.q4.onnx` also loads. It gives sound and word scores without the second scoring network, tones and stress.
-- Refused with an error: a recording over 120 seconds (`PRONUNCIADA_MAX_AUDIO_S` changes it), a target
+- Refused with an error: a recording over 120 seconds (`PRONUNCIADA_MAX_AUDIO_S` changes it) or, in
+  WebAssembly, over 60 seconds, a target
   of more than 4,000 sounds, a malformed target, a negative sample count, and a model and a language
   file that do not belong together.
-- Samples that are not numbers count as silence. Audio must be 16 kHz mono.
+- Samples that are not numbers count as silence. Audio must be 16 kHz mono. Samples far outside
+  [-1, 1] are taken for 16- or 32-bit PCM and scaled, as in Python.
 - Use one scorer from one thread at a time. Several scorers can run in parallel.
 - Output does not depend on the system locale.
 

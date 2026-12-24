@@ -312,9 +312,9 @@ typed views without copying. Entries, by prefix:
 - reserved: `contrast/…` for the per-sound contrast score.
 
 A reader ignores entries it does not know, so a newer bundle works with an older library for the
-parts the library has. English is 3.2 MB (0.9 MB compressed), Mandarin 2.3 MB before the tone
-model is added (0.8 MB compressed); most of it is the tree thresholds, stored as 8-byte numbers so
-that C++ and Python compare the same values.
+parts the library has. In 1.5.0 the English file is 13.6 MB: the second scoring network, the
+sound-contrast weights and the tree thresholds, which are stored as 8-byte numbers so that C++ and
+Python compare the same values.
 
 ## 6. Parity plan
 
@@ -401,7 +401,7 @@ this model.
 **Browser.** `cpp/build-wasm-simd.sh` builds the WebAssembly module (Emscripten 4.0.23 and the
 static WebAssembly build of ONNX Runtime 1.28.2 that sherpa-onnx pins). The 52 MB model runs in it
 unchanged and gives the native numbers (`results/cpp_wasm_check.md`). `scripts/make_cpp_demo.py`
-assembles a local page for all ten languages (`cpp/wasm/index.html`, `app.js`): pick a language,
+assembles a local page for all languages (`cpp/wasm/index.html`, `app.js`): pick a language,
 read one of three sentences whose expected sounds were computed beforehand, record with the
 microphone, see the sentence, word and sound probabilities; "Measure this device" scores the
 language's sample recording five times and shows the median time per sentence, the browser and the
@@ -473,8 +473,7 @@ Extra download for the threaded way: onnxruntime-web's threaded runtime, 14.8 MB
 gzip, 2.4 MB with brotli), plus 78 KB of JavaScript, on top of the module (13.1 MB, 3.6 MB with
 gzip), the model and the language file. The page loads it only when it will use it.
 
-**Hosting decided (29 November, night): Cloudflare for the page** (static assets); the text server
-goes on AWS Lambda. The page's
+**Hosting decided (29 November, night): Cloudflare for the page** (static assets). The page's
 folder carries a `_headers` file (`cpp/wasm/_headers`) that sends the two isolation headers on every
 path, so the threaded build works from the first visit; the GitHub Pages service-worker workaround
 is not needed and was not written. The single-thread fallback and the `crossOriginIsolated` check
@@ -484,20 +483,12 @@ fetched from `MODEL_URL` (one constant at the top of `app.js`) with a CORS reque
 credentials, so it can sit on another site. `scripts/make_cpp_demo.py` also writes the WebAssembly
 check (`tests/`, 185 MB) into the folder; it is not part of the page and must not be uploaded.
 
-**Typed sentences.** Besides the three ready-made sentences per language, which need no server,
-the page can take a sentence the visitor types (at most 200 characters). Only the text goes to a
-small server (`TARGETS_URL` at the top of `app.js`; empty = no typing box); it returns the target
-(`pronunciada.core.phones_for` with the two word marks the device reads), and the recording is
-scored on the device as before. The server is `scripts/text_targets_server.py` (standard library
-and pronunciada; `GET /health`, `POST /v1/targets`; origins allowed by
-`PRONUNCIADA_ALLOWED_ORIGINS`, or none at all with `PRONUNCIADA_CORS_BY_PROXY=1` when a Lambda
-function URL does CORS; the text is never logged). `cpp/wasm/text-server/Dockerfile` makes it a
-Lambda container image: python:3.12-slim, linux/amd64, `pronunciada[zh,ja]==1.1.6` from PyPI with
-Sudachi removed, and the AWS Lambda Web Adapter 1.1.0 as an extension, so the same server runs
-unchanged in Lambda and locally (readiness check on `/health`). Run-time writes go to `/tmp`
-(jieba's dictionary cache; HOME and caches point there); the Japanese dictionary ships inside the
-package. Started locally, the process answers `/health` 0.8 to 0.9 s after launch, with the
-Japanese and Chinese front-ends already loaded. Not built yet. Check: `results/cpp_typed_check.md`.
+**Typed sentences.** Besides the ready-made sentences, the page takes a sentence the visitor types.
+Since 14 December 2026 its sounds are worked out on the device too: the page loads the Python
+package's text part in Pyodide (`scripts/make_text_bundle.py` writes one file per language), so
+neither the text nor the recording leaves the browser. The server it used before
+(`scripts/text_targets_server.py`, `cpp/wasm/text-server/`) stays in the repository for sites that
+prefer one; the page does not call it. Check: `results/cpp_typed_check.md`.
 
 The page shows the sound probabilities and times only; the exact sound heard and coaching hints
 are not shown; of the sound-level feedback, only the two-sound check is meant for the page.
