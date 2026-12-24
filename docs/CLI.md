@@ -79,11 +79,11 @@ language).
 (`pronunciada/types.py`).
 
 ```
-pronunciada check clip.wav "The quick brown cat jumps over the lazy dog" --json
+pronunciada check clip.wav "It was a beautiful day for a float" --json
 {
  "lang": "en",
- "text": "The quick brown cat jumps over the lazy dog",
- "prob": 0.911779905146861,
+ "text": "It was a beautiful day for a float",
+ "prob": 0.6704088869462931,
  "strictness": 0.5,
  "words": [
   ...

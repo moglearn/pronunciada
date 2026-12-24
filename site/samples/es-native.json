@@ -9,7 +9,7 @@
  "result": {
   "lang": "es",
   "text": "Los luchadores compañeros de Luna también le rindieron homenaje.",
-  "prob": 0.9891949615162553,
+  "prob": 0.9994264883727322,
   "strictness": 0.5,
   "words": [
    {
@@ -1338,21 +1338,21 @@
   "fluency": 0.9285626577305528,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.552,
-   "load": 1.766,
-   "audio_check": 0.489,
-   "fbank": 5.451,
-   "model": 48.536,
-   "adapter": 0.479,
-   "align": 16.405,
-   "features": 1.589,
-   "delivery": 6.661,
-   "calibrate": 6.741,
-   "prosody": 6.327,
-   "judge": 0.018,
-   "assemble": 1.143,
+   "g2p": 0.498,
+   "load": 1.679,
+   "audio_check": 0.424,
+   "fbank": 10.559,
+   "model": 135.811,
+   "adapter": 1.123,
+   "align": 15.274,
+   "features": 3.97,
+   "delivery": 15.107,
+   "calibrate": 14.498,
+   "prosody": 52.789,
+   "judge": 0.024,
+   "assemble": 5.665,
    "r20": 0.011,
-   "total": 98.425
+   "total": 261.663
   },
   "warnings": [],
   "scores": {

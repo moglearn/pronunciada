@@ -46,20 +46,18 @@ The sentence models were trained on whole sentences and hardly notice one wrong 
 two log-odds, the sentence models' and that of the average sound probability, and takes off 2.8. In Mandarin the tones
 count as sounds. One-word prompts keep the word's probability.
 
-The formula was chosen on the practice half of the Common Voice clips in nine languages. The 2.8 lets as many good
-recordings pass as before. The same clips, with the right text and with one word swapped for another:
+The formula was chosen on the practice half of the Common Voice clips. The 2.8 lets as many good recordings pass as
+before. The same 711 clips from nine languages in both versions, with the right text and with one word swapped for another:
 
-| passing | clips | without | with |
+| passing | clips | 1.4.1 | 1.5.0 |
 |---|---|---|---|
-| right text, long | 1,339 | 98.5 % | 98.1 % |
-| one word wrong, long | 528 | 92.4 % | 69.3 % |
-| right text, 2 to 4 words | 231 | 94.4 % | 97.0 % |
-| one word wrong, 2 to 4 words | 103 | 4.9 % | 6.8 % |
-| another sentence | 630 | 0.3 % | 0.0 % |
+| right text, 5 words or more | 598 | 98.3 % | 98.0 % |
+| one word wrong, 5 words or more | 598 | 92.1 % | 66.6 % |
+| right text, 2 to 4 words | 113 | 97.3 % | 98.2 % |
+| one word wrong, 2 to 4 words | 113 | 59.3 % | 6.2 % |
 
-"Without" already has a strict limit for short phrases, which this replaces. 1.4.1 had a loose one: 94 % of the short
-phrases with one wrong word passed. One wrong Mandarin tone rarely fails a
-sentence, with or without. It shows on the word and the character.
+These are the clips the formula was chosen on, so expect a little less elsewhere. One wrong Mandarin tone rarely fails a
+sentence in either version. It shows on the word and the character.
 
 ## Clips that volunteers voted right or wrong
 

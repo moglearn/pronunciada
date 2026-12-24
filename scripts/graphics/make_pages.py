@@ -337,7 +337,7 @@ def docs_page() -> str:
 
 result = pronunciada.score("clip.wav", "It was a beautiful day for a float", lang="en")
 
-result.prob                <span class="c"># 0.75, the sentence</span>
+result.prob                <span class="c"># 0.67, the sentence</span>
 result.words[7].prob       <span class="c"># 0.41, the word "float"</span>
 result.words[7].phones     <span class="c"># f 0.94, l 0.64, oʊ 0.65, t 0.80</span></pre>
 <p>You give it a recording and the text the speaker was reading. It returns the probability, from 0 to 1, that a human rater would accept each sound, each word and the sentence. The numbers above come from the first recording on the <a href="../samples/">samples page</a>.</p>

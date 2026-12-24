@@ -89,7 +89,7 @@ uv run examples/score_recording.py clip.wav "It was a beautiful day for a float"
 ```
 
 ```text
-sentence 0.75  (3.1 s)
+sentence 0.67  (3.1 s)
   It           0.95  ɪ 0.96  t 0.93
   was          0.99  w 1.00  ɑ 0.99  z 0.99
   a            0.98  ɪ 0.99

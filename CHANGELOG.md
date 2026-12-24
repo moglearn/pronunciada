@@ -48,8 +48,8 @@ Each release has full notes, with the measurements behind every change, on the
 - The added languages compare the sounds they heard with the whole text. A recording of another sentence passed about one
   time in twelve; it now fails, and `warnings` says so.
 - The sentence probability hears single wrong words: it now adds the average sound to the sentence model's answer. With
-  one word changed, 69 % of long sentences still pass instead of 92 %, and 7 % of phrases of two to four words instead of
-  94 %. Right sentences pass as often as before (`results/judge.md`).
+  one word changed, 67 % of long sentences still pass instead of 92 %, and 6 % of phrases of two to four words instead of
+  59 %. Right sentences pass as often as before (`results/judge.md`).
 - A single Mandarin syllable said with another tone fails more often.
 - Japanese texts in the spelling from before 1946, as in books out of copyright, are read correctly: 思つた, 言ふ, いゝ.
 - A fast reader is no longer told that the recording is too short when every word was heard.

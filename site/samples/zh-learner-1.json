@@ -22,7 +22,7 @@
  "result": {
   "lang": "zh",
   "text": "我家有四口人",
-  "prob": 0.8378166431185394,
+  "prob": 0.974101421839404,
   "strictness": 0.5,
   "words": [
    {
@@ -419,20 +419,20 @@
   "fluency": 0.8232138067496653,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.232,
-   "load": 1.024,
-   "audio_check": 0.401,
-   "fbank": 3.351,
-   "model": 31.461,
-   "adapter": 0.183,
-   "align": 13.645,
-   "features": 7.224,
-   "delivery": 1.074,
-   "calibrate": 1.747,
-   "prosody": 2.44,
-   "judge": 0.009,
-   "assemble": 1.136,
-   "total": 64.991
+   "g2p": 0.578,
+   "load": 1.247,
+   "audio_check": 0.466,
+   "fbank": 12.226,
+   "model": 112.856,
+   "adapter": 0.291,
+   "align": 155.179,
+   "features": 71.335,
+   "delivery": 1.334,
+   "calibrate": 2.75,
+   "prosody": 8.106,
+   "judge": 0.014,
+   "assemble": 1.543,
+   "total": 370.182
   },
   "warnings": [],
   "scores": {

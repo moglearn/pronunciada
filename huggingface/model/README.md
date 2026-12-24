@@ -87,7 +87,7 @@ Taken together, Pronunciada's overall score is significantly higher than every o
 
 | Compared with | Languages | Pronunciada | Other system |
 | --- | ---: | ---: | ---: |
-| OpenPronounce | 5 | **0.848** | 0.674 |
+| OpenPronounce | 5 | **0.850** | 0.674 |
 | OpenPronounce distilled | 1 | **0.852** | 0.828 |
 | Azure | 3 | **0.805** | 0.681 |
 | Lingolix | 2 | **0.813** | 0.682 |
@@ -143,7 +143,7 @@ Everything Pronunciada adds sits around ZIPA and comes to 47 MB. A dictionary an
 <summary><b>Our breakthroughs</b></summary>
 <br>
 
-1. **The speech model is never retrained.** ZIPA's trained weights are the ones its authors released, stored in fewer bits (52 MB, was 260), and they serve every language. On the overall test of real learner speech it scores 0.621 on its own and 0.839 with Pronunciada around it.
+1. **The speech model is never retrained.** ZIPA's trained weights are the ones its authors released, stored in fewer bits (52 MB, was 260), and they serve every language. On the overall test of real learner speech it scores 0.621 on its own and 0.840 with Pronunciada around it.
 2. **The text side runs on rules.** A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.
 3. **Every sound gets three explanations.** The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. The 0.621 above is ZIPA with the standard method.
 4. **Known mistakes are planted in native speech.** Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.

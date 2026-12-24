@@ -9,7 +9,7 @@
  "result": {
   "lang": "de",
   "text": "Parisern sagt man nach, egozentrisch, unhöflich und arrogant zu sein.",
-  "prob": 0.9914529138297357,
+  "prob": 0.9994617297964038,
   "strictness": 0.5,
   "words": [
    {
@@ -1323,20 +1323,20 @@
   "fluency": 0.9385201200635244,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.609,
-   "load": 12.189,
-   "audio_check": 3.805,
-   "fbank": 12.502,
-   "model": 42.126,
-   "adapter": 0.542,
-   "align": 9.523,
-   "features": 3.225,
-   "delivery": 1.722,
-   "calibrate": 2.728,
-   "prosody": 4.558,
-   "judge": 33.92,
-   "assemble": 0.98,
-   "total": 143.277
+   "g2p": 0.644,
+   "load": 13.901,
+   "audio_check": 5.326,
+   "fbank": 54.906,
+   "model": 121.686,
+   "adapter": 0.308,
+   "align": 38.223,
+   "features": 7.773,
+   "delivery": 2.167,
+   "calibrate": 3.205,
+   "prosody": 5.196,
+   "judge": 35.161,
+   "assemble": 1.096,
+   "total": 307.785
   },
   "warnings": [],
   "scores": {

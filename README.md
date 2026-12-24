@@ -69,7 +69,7 @@ The [overall score](results/learner_benchmark.md#overall-multilingual-score-as-p
 
 | System | Languages | Pronunciada | Other system |
 | --- | ---: | ---: | ---: |
-| OpenPronounce | 5 | **0.848** | 0.674 |
+| OpenPronounce | 5 | **0.850** | 0.674 |
 | OpenPronounce distilled | 1 | **0.852** | 0.828 |
 | Azure | 3 | **0.805** | 0.681 |
 | TonePerfect | 3 | **0.805** | 0.693 |
@@ -127,7 +127,7 @@ The [model](https://huggingface.co/kimitonatsu/pronunciada) downloads on first u
   <source media="(prefers-reduced-motion: reduce) and (max-width: 579px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 849px)" srcset="docs/assets/readme-terminal-1-5-compact.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme-terminal-1-5.png">
   <source media="(max-width: 579px), (min-width: 768px) and (max-width: 849px)" srcset="docs/assets/readme-terminal-1-5-compact.gif">
-  <img src="docs/assets/readme-terminal-1-5.gif" width="100%" alt="Running score.py on the learner recording prints the terminal report. Sentence 75%, accuracy 8.3/10, fluency 8.9/10. The words beautiful and float score 68% and 41%. For float the sounds score /f/ 94%, /l/ 64%, /oʊ/ 65% and /t/ 80%, and together 11%.">
+  <img src="docs/assets/readme-terminal-1-5.gif" width="100%" alt="Running score.py on the learner recording prints the terminal report. Sentence 67%, accuracy 8.3/10, fluency 8.9/10. The words beautiful and float score 68% and 41%. For float the sounds score /f/ 94%, /l/ 64%, /oʊ/ 65% and /t/ 80%, and together 11%.">
 </picture>
 
 <details>

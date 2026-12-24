@@ -9,7 +9,7 @@
  "result": {
   "lang": "fr",
   "text": "Les porcs sont porteurs de la maladie, qui est ensuite transmise à l'homme par les moustiques.",
-  "prob": 0.9873701016872266,
+  "prob": 0.9991636659018543,
   "strictness": 0.5,
   "words": [
    {
@@ -1536,19 +1536,19 @@
   "fluency": 0.8899826310251718,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.518,
-   "load": 2.498,
-   "audio_check": 0.538,
-   "fbank": 6.709,
-   "model": 57.506,
-   "adapter": 0.721,
-   "align": 11.268,
-   "features": 2.097,
-   "delivery": 5.28,
-   "calibrate": 8.572,
-   "judge": 4.469,
-   "assemble": 0.675,
-   "total": 104.981
+   "g2p": 0.756,
+   "load": 1.954,
+   "audio_check": 0.521,
+   "fbank": 14.938,
+   "model": 165.176,
+   "adapter": 0.318,
+   "align": 23.851,
+   "features": 5.003,
+   "delivery": 28.029,
+   "calibrate": 13.137,
+   "judge": 0.015,
+   "assemble": 0.684,
+   "total": 261.607
   },
   "warnings": [],
   "scores": {

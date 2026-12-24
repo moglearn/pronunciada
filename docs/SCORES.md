@@ -18,7 +18,7 @@ least understandable, at `strictness=1` that a rater would call it fully correct
 sits halfway. Mark a word or a sound when its `prob` is under 0.5.
 
 For a prompt of one word, or of up to four, decide by the words. The sentence `prob` answers whether the
-sentence as a whole was acceptable: a long sentence with one wrong word usually still passes, and the
+sentence as a whole was acceptable: a long sentence with one wrong word often still passes, and the
 wrong word is marked.
 
 The word's `prob` comes from its own model, which reads more than the sounds. Most of the time the two
