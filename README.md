@@ -54,6 +54,8 @@ We ranked seven systems in English and four in Mandarin by how closely their sen
 - **Sentence accuracy** measures agreement with human ratings (Pearson correlation). We tested 2,500 English recordings on speechocean762 and 663 Mandarin recordings on OMPAL. TonePerfect returned 2,496 English scores, so we compared it on those recordings.
 - **Sound errors** use ROC AUC on L2-ARCTIC and EpaDB. This measures how well each system separates correct sounds from mistakes.
 
+Pronunciada was trained on other recordings from speechocean762 and OMPAL, so it has seen their raters and prompts. The commercial systems were used as they are.
+
 Rankings cover the configurations in [our benchmark](https://pronunciada.dev/benchmarks/). OpenPronounce and its distilled model count separately.
 
 </details>
@@ -61,7 +63,7 @@ Rankings cover the configurations in [our benchmark](https://pronunciada.dev/ben
 <details>
 <summary>Overall scores and test method</summary>
 
-Each comparison uses a paired test at `p < 0.05` without adjustment for multiple tests.
+Each comparison uses a paired test at `p < 0.05` without adjustment for multiple tests. Some tests share recordings, so the 163 are not independent. Most compare scores with human ratings. The others check whether native speakers score above learners.
 
 The [overall score](results/learner_benchmark.md#overall-multilingual-score-as-published-six-languages-without-l3hk) measures how often two recordings are ranked in the expected order. Each row below uses only the tests both systems ran.
 
@@ -73,6 +75,8 @@ The [overall score](results/learner_benchmark.md#overall-multilingual-score-as-p
 | TonePerfect | 3 | **0.805** | 0.693 |
 | Chivox | 2 | **0.822** | 0.676 |
 | Lingolix | 2 | **0.813** | 0.682 |
+
+We left three tests on the L3HK learner recordings out of this score after seeing the results, because no system did much better than chance on them. The [score as first planned](results/learner_benchmark.md#overall-multilingual-score-as-fixed-before-the-first-run-five-languages-with-l3hk-without-l2foc) includes them, and there OpenPronounce is much closer (0.713 vs 0.665).
 
 [Results and confidence intervals](https://pronunciada.dev/benchmarks/) · [Reproduce the benchmark](docs/benchmarks_data.md)
 
@@ -165,7 +169,7 @@ On our [six-language benchmark](results/learner_benchmark.md#overall-multilingua
 
 These ten have their own dictionaries and models. Add Mandarin and Japanese with `pip install "pronunciada[all]"`.
 
-**20 more languages** are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. On native speech with planted mistakes they [caught 84 to 96% of the wrong words](results/extended_languages.md).
+**20 more languages** are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. On native speech with planted mistakes they [caught 84 to 96% of the wrong words](results/extended_languages.md) with 5% false alarms.
 
 <details>
 <summary>Language codes and extra features</summary>
@@ -189,7 +193,7 @@ Mandarin accepts Simplified and Traditional Chinese. Japanese adds about 300 MB 
 
 ## Forced alignment in 40+ languages
 
-Align a recording to its transcript to get word and sound timestamps in seconds. Use ordinary text for the languages above. For other languages, supply an [IPA transcription](docs/LANGUAGES.md#ipa) with `lang="ipa"`.
+Align a recording to its transcript to get word and sound timestamps in seconds. Use ordinary text for the 35 languages above. For other languages, supply an [IPA transcription](docs/LANGUAGES.md#ipa) with `lang="ipa"`.
 
 ```python
 from pronunciada import timings
