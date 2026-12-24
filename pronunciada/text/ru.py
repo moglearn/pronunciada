@@ -13,6 +13,7 @@ import gzip
 import json
 import math
 import os
+import re
 import unicodedata
 
 from . import _eu_common as C
@@ -37,6 +38,9 @@ CLITICS = {"в", "во", "к", "ко", "с", "со", "без", "до", "из", "
 PROCLITIC_NO_VOWEL = {"в", "к", "с"}
 
 
+SOFT_LIGHT = re.compile(r"(?:л[её]|мя)г[кч]")
+
+
 def _base(p: str) -> str:
     return p.replace("ʲ", "").replace("ː", "")
 
@@ -44,7 +48,9 @@ def _base(p: str) -> str:
 def rules(word: str, stress: int | None, zipa: bool = False) -> list[str]:
     """Cyrillic word (lower case, may contain ё) + stressed vowel index -> phones (Wiktionary-like
     notation: ɐ ə ɪ ʊ ɨ for reduced vowels, ʲ palatalisation, ɕː, tɕ)."""
-    w = word.replace("-", "")
+    # счастливый, завистливый: silent т; яичница: ч is ш
+    w = word.replace("-", "").replace("стлив", "слив").replace("яични", "яишни")
+    x_for_g = SOFT_LIGHT.search(w) is not None              # лёгкий, мягче: г before к, ч is x
     letters = [c for c in w if c in VOWELS or c in CONS or c in "ьъ"]
     vowel_pos = [i for i, c in enumerate(letters) if c in VOWELS]
     if stress is None:
@@ -118,6 +124,8 @@ def rules(word: str, stress: int | None, zipa: bool = False) -> list[str]:
         ph = CONS[c]
         if c == "г" and i + 2 <= n and w.endswith(("ого", "его")) and i == n - 2:
             ph = "v"                                     # -ого / -его genitive
+        elif c == "г" and x_for_g and nxt and nxt in "кч":
+            ph = "x"
         soft = False
         if c not in HARD_ONLY and c not in SOFT_ONLY:
             if nxt == "ь" or (nxt and nxt in SOFT_V):
@@ -132,8 +140,13 @@ def rules(word: str, stress: int | None, zipa: bool = False) -> list[str]:
     for a, b in (("tʲ sʲ ɐ", "ts ə"), ("t sʲ ɐ", "ts ə"), ("tʲ s ə", "ts ə"), ("t s ə", "ts ə"),
                  ("tʲ sʲ ə", "ts ə"), ("t sʲ ə", "ts ə"),
                  ("s tɕ", "ɕː"), ("z tɕ", "ɕː"), ("sʲ tɕ", "ɕː"), ("s t n", "s n"), ("z d n", "z n"),
-                 ("l n ts", "n ts"), ("v s t v", "s t v"), ("t s", "ts"), ("d s", "ts"), ("tɕ n", "tɕ n")):
+                 ("s t nʲ", "s nʲ"), ("z d nʲ", "z nʲ"), ("s t s k", "s k"), ("s t s kʲ", "s kʲ"),
+                 ("l n ts", "n ts"), ("v s t v", "s t v"), ("t ts", "ts"), ("d ts", "ts"), ("tʲ ts", "ts"),
+                 ("t s", "ts"), ("d s", "ts"), ("t tɕ", "tɕ"), ("d tɕ", "tɕ"),
+                 ("d ʐ", "dʐ"), ("t ʂ", "tʂ"), ("d ʂ", "tʂ"), ("s ʐ", "ʐː"), ("z ʐ", "ʐː"), ("s ʂ", "ʂː"),
+                 ("z ʂ", "ʂː"), ("s ɕː", "ɕː"), ("z ɕː", "ɕː")):
         s = (" " + s + " ").replace(" " + a + " ", " " + b + " ").strip()
+    # учится, учиться: said ts a, left as t sʲ a. On native recordings (337 words) ts a scored no better.
     out = s.split()
     # final devoicing and regressive voicing assimilation (right to left)
     res = out[:]
@@ -168,23 +181,33 @@ CONS_ZIPA = {
     "l": ("ɭ", ["l"]), "lʲ": ("ɭʲ", ["lʲ", "ɭ"]), "rʲ": ("r", ["rʲ"]), "mʲ": ("m", ["mʲ"]),
     "tʲ": ("ts", ["tsʲ", "tʲ", "t"]), "dʲ": ("dz", ["dzʲ", "dʲ", "zʲ", "d"]),
     "tɕ": ("ʈʂ", ["tʂ", "tɕ", "tʃ", "tsʲ"]), "ɕː": ("ʂʲ", ["ʂ", "ɕ", "ɕː", "sʲ", "ʃ"]),
-    "ʑː": ("ʐʲ", ["ʐ", "ʑ"]),
+    "tʂ": ("ʈʂ", ["tʂ", "tɕ", "tʃ", "tsʲ"]),
 }
 # Written-out lexicon entries that came in another notation (issue 23): the same sound in the notation
 # the rest of the lexicon uses. Left alone, these symbols matched nothing the model writes.
 EXC_SYMBOL = {"tʂ": "tɕ", "tʃ": "tɕ", "ʋ": "v", "ʃ": "ʂ", "ʒ": "ʐ", "ʑ": "ʐ", "dʑ": "dʐ", "ɔ": "o", "ʝ": "gʲ",
-              "ɦ": "g", "t̪": "t", "t̪ˠ": "t", "t̪ʲ": "tʲ", "mˠ": "m", "ɨɪ": "ɨ"}
+              "ɦ": "g", "ɣ": "g", "ʑː": "ʐː", "t̪": "t", "t̪ˠ": "t", "t̪ʲ": "tʲ", "mˠ": "m", "ɨɪ": "ɨ"}
+# The dictionary writes an affricate and the release after it as two sounds (менеджер "dʐ ʐ", подскажу
+# "ts s"); speech has one. Same for сч, written "ɕ tɕ" (one long ɕ), and the glottal stop in сужать.
+EXC_SEQ = (("dʐ ʐ", "dʐ"), ("dʑ ʑː", "dʐ"), ("dz z", "dz"), ("dzʲ zʲ", "dzʲ"), ("ts s", "ts"), ("ts sʲ", "tsʲ"),
+           ("tsʲ sʲ", "tsʲ"), ("tʂ ʂ", "tʂ"), ("tɕ ɕː", "t ɕː"), ("ɕ tɕ", "ɕː"), ("s ʔ", "s"))
 # Entries with a wrong or rare pronunciation (issue 23)
 EXC_WORD = {"друг": "d r u1 k", "ног": "n o1 k", "кто": "k t o1", "ходят": "x o1 dʲ ə t", "хорошо": "x ə r ɐ ʂ o1",
             "любовь": "lʲ ʊ b o1 fʲ", "что-то": "ʂ t o1 t ə", "что-нибудь": "ʂ t o1 nʲ ɪ b ʊ tʲ",
             "что-либо": "ʂ t o1 lʲ ɪ b ə"}
+# чн said ʂn by rule; in the other dictionary words with ʂn, tɕn is as common (булочная, достаточно)
+CHN_STRICT = {"конечно", "скучно", "нарочно"}
 
 
 def written_out(word: str, v: str) -> list[str]:
     """Sounds of a lexicon entry given as a full transcription, stress marked by a final 1."""
     v = EXC_WORD.get(word, v)
-    if v.startswith("ɕ tɕ ") and word.startswith("сч"):          # считать: one long ɕ, like щ
-        v = "ɕː " + v[5:]
+    v = " " + v + " "
+    for a, b in EXC_SEQ:
+        v = v.replace(" " + a + " ", " " + b + " ")
+    v = v.strip()
+    if word.endswith("ть") and v.endswith(" tsʲ"):              # дать, знать
+        v = v[:-3] + "tʲ"
     out = []
     for x in v.split():
         p = x.rstrip("1")
@@ -349,8 +372,7 @@ class Russian(EuG2P):
     def lookup(self, w):
         w2, marked = self._strip_accent(w)
         v = self.stress.get(w2)
-        if v is None or not v.isdigit():
-            v = EXC_WORD.get(w2, v)
+        v = EXC_WORD.get(w2, v)
         self._src[w] = "lex" if v is not None else "stem"
         if marked is not None:
             self._src[w] = "accent"
@@ -363,7 +385,7 @@ class Russian(EuG2P):
         if w2 in CLITICS and (v is None or v.isdigit()):
             self._src[w] = "clitic"
             return [rules(w2, -1, True)]               # unstressed: reduced vowels
-        fx = self.stress_fix.get(w2) if self.use_stress_fix and (v is None or v.isdigit()) else None
+        fx = self.stress_fix.get(w2) if self.use_stress_fix and w2 not in EXC_WORD else None
         if fx:
             self._src[w] = "fix" if len(fx) == 1 else "homograph"
             if fx[0][1]:
@@ -494,6 +516,12 @@ class Russian(EuG2P):
                 for x in dict.fromkeys((soft, mapped, mapped + "ʲ", plain)):  # ordered: a set gave hash-seed order
                     p.add_alt(x, C.P_COMMON)
                 continue
+            if p.ipa == "ʂ" and nxt is not None and nxt.ipa in ("n", "nʲ") and len(items) == 1 \
+                    and "чн" in items[0] and items[0] not in CHN_STRICT:
+                for x in ("ʈʂ", "tʂ", "tɕ"):
+                    p.add_alt(x, C.P_COMMON)
+            if p.ipa == "f" and len(items) == 1 and "вств" in items[0] and nxt is not None and nxt.ipa == "s":
+                p.add_alt("", C.P_COMMON)                       # воровство: the first в is often silent
             if p.ipa in CONS_ZIPA:
                 can, alts = CONS_ZIPA[p.ipa]
                 p.ipa = can

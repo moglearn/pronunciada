@@ -552,6 +552,8 @@ def assemble(lang: str, text: str, words: list[W], warnings: list[str]) -> Refer
         wi = len(ref.words)
         s0, p0 = len(ref.syllables), len(ref.phones)
         for (a, b, st) in w.syls:
+            if w.info.get("free_stress"):
+                st = None                        # two readings stressed differently: neither is demanded
             si = len(ref.syllables)
             ref.syllables.append(RefSyllable(word=wi, phones=(p0 + a, p0 + b), stress=st))
             for k in range(a, b):

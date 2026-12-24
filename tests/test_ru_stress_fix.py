@@ -26,4 +26,4 @@ def test_switch_and_accent_mark():
         g.set_stress_fix(True)
     assert _stress(g, "она") == 1
     assert _stress(g, "о́на") == 0                # a typed accent mark still wins
-    assert _stress(g, "доктора") == 0                  # до́ктора / доктора́: left to the lexicon
+    assert {s.stress for s in g("доктора").syllables} == {None}      # до́ктора / доктора́: either

@@ -23,6 +23,12 @@ def roman_value(s: str) -> int:
     return 10 * len(m.group(1)) + (small if small is not None else 5 * m.group(2).count("V") + m.group(2).count("I"))
 
 
+def primary_stress(pron: list[str]) -> int | None:
+    """Index of the primary stress among a reading's vowels."""
+    marks = [st for ipa, st in map(C.parse_phone, pron) if C.is_nucleus_ipa(ipa)]
+    return marks.index(1) if 1 in marks else None
+
+
 class EuG2P(G2P):
     lang = ""
     lex_name = ""
@@ -288,6 +294,8 @@ class EuG2P(G2P):
             self._optional(w, items)
         w.norm = " ".join(items)
         w.oov = oov_any
+        if len(prons_first) == 1 and len({primary_stress(p) for p in prons_first[0]} - {None}) > 1:
+            w.info["free_stress"] = True                # a REcord, to reCORD: the text does not say which
         w.info["items"] = items
         if len(prons_first) == 1 and phones_all:
             self.word_alts(w, prons_first[0])
