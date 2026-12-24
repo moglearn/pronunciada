@@ -121,7 +121,7 @@ def proof_points(layout):
             if delta is None or delta <= 0 or p is None or p >= 0.05:
                 raise ValueError(f"Recheck the {dataset} sentence accuracy ranking")
     losses, _, wins, _, _ = bench.tally()
-    timing = ROOT / "results/tables/learner_benchmark_cost/2026-12-23/pronunciada-q4__t6.json"
+    timing = ROOT / "results/tables/learner_benchmark_cost/2026-12-24/pronunciada-q4__t6.json"
     speed = times_real_time(json.loads(timing.read_text(encoding="utf-8")))
     # Reuse the original strip's type, margins and background.
     captions = {

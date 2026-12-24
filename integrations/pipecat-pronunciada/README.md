@@ -90,14 +90,14 @@ uv run examples/score_recording.py clip.wav "It was a beautiful day for a float"
 
 ```text
 sentence 0.75  (3.1 s)
-  It           0.87  ɪ 0.87  t 0.72
-  was          0.97  w 0.99  ɑ 0.98  z 0.98
-  a            0.97  ɪ 0.98
-  beautiful    0.63  b 0.92  j 0.57  u 0.64  t 0.54  ə 0.53  f 0.83  ə 0.63  l̴ 0.60
-  day          0.96  d 0.99  eɪ 0.91
-  for          0.93  f 0.97  ɔ 0.94  ɹ 0.90
-  a            0.78  ɪ 0.56
-  float        0.09  f 0.84  l 0.26  oʊ 0.35  t 0.57
+  It           0.95  ɪ 0.96  t 0.93
+  was          0.99  w 1.00  ɑ 0.99  z 0.99
+  a            0.98  ɪ 0.99
+  beautiful    0.68  b 0.99  j 0.94  u 0.93  t 0.93  ə 0.93  f 0.97  ə 0.95  l̴ 0.73
+  day          0.98  d 1.00  eɪ 0.97
+  for          0.96  f 0.98  ɔ 0.98  ɹ 0.97
+  a            0.92  ɪ 0.89
+  float        0.41  f 0.94  l 0.64  oʊ 0.65  t 0.80
 ```
 
 The recording is a learner from the speechocean762 test set. The annotators marked the /l/ of "float" as dropped.

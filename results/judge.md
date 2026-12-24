@@ -22,7 +22,7 @@ The benchmark of [azure_swap.md](azure_swap.md), 4,650 scored texts, averages ov
 | native words flagged | 2.4 % | 2.1 % | 3.2 % |
 | Mandarin tones, area under the curve | 0.833 | 0.886 | 0.846 |
 
-Of 73 comparisons, 26 are better than 1.4.1, 47 level and none worse. Against Azure 53 are better, 20 level and none
+Of 73 comparisons with planted mistakes, 26 are better than 1.4.1, 47 level and none worse. Against Azure 53 are better, 20 level and none
 worse (p < 0.05).
 
 ## Learners rated by people
@@ -39,6 +39,17 @@ worse (p < 0.05).
 German, Spanish, French and Italian learner rows are level. One Mandarin row is slightly lower: the order in which it puts
 sentences by teacher accuracy, 0.639 to 0.636. On rated learners of English the gain is small: at 0.5 it flags 3.7 %
 of the good words instead of 4.4 % and finds about the same share of the bad ones (56 %).
+
+## Clips that volunteers voted right or wrong
+
+Common Voice test clips, half of them voted down by its reviewers, area under the curve for the sentence `prob`. This is
+the one test with human labels in all ten languages, and the one where newer versions did not get better.
+
+| | clips | 1.4.1 | now | Azure |
+|---|---|---|---|---|
+CVROWS
+None of the differences from Azure is significant. Clips are often voted down for noise, a cut start or a missing word.
+Switching the second network off gives nearly the same German result (0.740), so it is not what lowered it.
 
 ## Single words
 

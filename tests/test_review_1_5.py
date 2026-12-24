@@ -102,3 +102,14 @@ def test_every_data_file_has_its_license_on_record():
     own = {"LICENSES_SHIPPED.json", "carrier/ATTRIBUTION.txt"}        # lex/ and cjk/: lex/SOURCES-eu.txt, docs/LICENSING.md
     files = [f.relative_to(data).as_posix() for f in data.rglob("*") if f.is_file() and not f.name.startswith(".")]
     assert not [f for f in files if f not in known and f not in own and not f.startswith(("lex/", "cjk/"))]
+
+
+def test_onnxruntime_reports_are_off():
+    import os
+    import subprocess
+    import sys
+
+    env = {k: v for k, v in os.environ.items() if k != "ORT_DISABLE_TELEMETRY"}
+    out = subprocess.run([sys.executable, "-c", "import os, pronunciada; print(os.environ['ORT_DISABLE_TELEMETRY'])"],
+                         env=env, capture_output=True, text=True)
+    assert out.stdout.strip() == "1", out.stderr

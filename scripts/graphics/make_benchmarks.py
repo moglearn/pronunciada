@@ -23,7 +23,7 @@ TABLES = ROOT / "results/tables"
 RES = json.loads((TABLES / "learner_benchmark_results.json").read_text(encoding="utf-8"))
 SAMPLE = json.loads((TABLES / "learner_benchmark_sample.json").read_text(encoding="utf-8"))
 TPS = json.loads((TABLES / "learner_benchmark_sample_toneperfect.json").read_text(encoding="utf-8"))
-COST_DIRS = ("2026-12-23", "quiet", "rerun")            # newest pass first
+COST_DIRS = ("2026-12-24", "2026-12-23", "quiet", "rerun")            # newest pass first
 GITHUB = "https://github.com/moglearn/pronunciada"
 FULL_TABLES = f"{GITHUB}/blob/main/results/learner_benchmark.md"
 RUN_DATE = "December 23, 2026"

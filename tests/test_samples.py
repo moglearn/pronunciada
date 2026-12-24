@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "site" / "samples"
 EXPECTED = Path(__file__).parent / "data" / "samples_expected.json"
 UPDATE = bool(os.environ.get("PRONUNCIADA_UPDATE_SNAPSHOTS"))
-TOL = 0.02            # another CPU or ONNX Runtime build moves a probability by far less than this
+TOL = 0.06            # the 8-bit products round differently on another CPU, thread count or ONNX Runtime build (docs/SETTINGS.md)
 NAMES = sorted(p.stem for p in SAMPLES.glob("*.json"))
 
 

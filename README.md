@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/4ee4bb96-5a3f-40f0-aa7a-69de84f8182f
 <picture>
   <source media="(max-width: 558px), (min-width: 768px) and (max-width: 832px)" srcset="docs/assets/readme-metrics-128-compact.jpg">
   <source media="(max-width: 1160px)" srcset="docs/assets/readme-metrics-128-medium.jpg">
-  <img src="docs/assets/readme-metrics-128.jpg" width="100%" alt="128 significant wins and no significant losses on learner speech. First for sentence accuracy among the systems we tested on speechocean762 and OMPAL. 57 times real time on an Apple M3 Pro CPU.">
+  <img src="docs/assets/readme-metrics-128.jpg" width="100%" alt="128 significant wins and no significant losses on learner speech. First for sentence accuracy among the systems we tested on speechocean762 and OMPAL. 77 times real time on an Apple M3 Pro CPU.">
 </picture>
 
 ## Accuracy
@@ -52,7 +52,7 @@ We ranked seven systems in English and four in Mandarin by how closely their sen
 | EpaDB | 1/4 | **0.754** vs 0.741 |
 
 - **Sentence accuracy** measures agreement with human ratings (Pearson correlation). We tested 2,500 English recordings on speechocean762 and 663 Mandarin recordings on OMPAL. TonePerfect returned 2,496 English scores, so we compared it on those recordings.
-- **Sound errors** use ROC AUC on L2-ARCTIC and EpaDB. This measures how well each system separates correct sounds from mistakes.
+- **Sound errors** use ROC AUC on L2-ARCTIC and EpaDB. This measures how well each system separates correct sounds from mistakes. The figures are for Pronunciada's 0–1 [`score`](docs/SCORES.md). Its pass-or-fail `prob` ranks sounds less well here (0.712 and 0.721), behind OpenPronounce.
 
 Pronunciada was trained on other recordings from speechocean762 and OMPAL, so it has seen their raters and prompts. The commercial systems were used as they are.
 
@@ -85,7 +85,7 @@ We left three tests on the L3HK learner recordings out of this score after seein
 <details>
 <summary>Ten languages against Azure</summary>
 
-In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md).
+In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, neither system was significantly ahead in any language.
 
 <picture>
   <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-60-compact.png">
@@ -96,14 +96,14 @@ In a [controlled test](results/azure_swap.md#what-was-tested), we changed one so
 
 ### Size and speed
 
-Median time per sentence was **58 ms** on an [Apple M3 Pro](results/learner_benchmark.md#added-on-23-december-2026-version-150). An earlier version took **84 ms** on an [iPhone 17 Pro Max](docs/CPP_PHONE_MEASUREMENT.md#an-iphone-measured-5-december-2026). On the same laptop CPU, Pronunciada ran **13× as fast** as OpenPronounce and loaded **96% less data**.
+Median time per sentence was **43 ms** on an [Apple M3 Pro](results/speed_2026-12-24.md). An earlier version took **84 ms** on an [iPhone 17 Pro Max](docs/CPP_PHONE_MEASUREMENT.md#an-iphone-measured-5-december-2026). On the same laptop CPU, Pronunciada ran **17× as fast** as OpenPronounce and loaded **96% less data**.
 
 <details>
 <summary>CPU timing, memory and disk use</summary>
 
 | System | Files loaded | Peak memory | Median time |
 | --- | ---: | ---: | ---: |
-| **Pronunciada** | **99 MB** | **0.39 GB** | **58 ms** |
+| **Pronunciada** | **99 MB** | **0.39 GB** | **43 ms** |
 | OpenPronounce distilled | 396 MB | 1.43 GB | 129 ms |
 | OpenPronounce | 2,603 MB | 3.77 GB | 725 ms |
 

@@ -270,7 +270,7 @@ def cost_rows() -> list[tuple[str, float, float, float]]:
     import json
     cost = ROOT / "results/tables/learner_benchmark_cost"
     out = []
-    for name, f in (("Pronunciada", "2026-12-23/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
+    for name, f in (("Pronunciada", "2026-12-24/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
                     ("OpenPronounce", "2026-12-05/openpronounce-default__t6.json")):
         j = json.loads((cost / f).read_text(encoding="utf-8"))
         out.append((name, j["weights_mb"], j["peak_rss_mb"], j["p50_s"] * 1000))

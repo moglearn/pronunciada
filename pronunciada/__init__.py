@@ -7,6 +7,11 @@
 """
 __version__ = "1.5.0"
 
+import os as _os
+
+# ONNX Runtime's official builds send usage events to Microsoft unless this is set before it starts.
+_os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
+
 from .types import (PhoneResult, Reference, SentenceResult, SoundTiming,  # noqa: E402,F401
                     SyllableResult, TimingResult, WordResult, WordTiming)
 

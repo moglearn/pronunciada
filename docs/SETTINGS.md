@@ -25,9 +25,15 @@ published figures were all measured with them unset.
 
 ## Threads and processes
 
+- Recent official builds of ONNX Runtime send usage events to Microsoft unless `ORT_DISABLE_TELEMETRY=1` is set before
+  they start. `import pronunciada` sets it. If your program imports `onnxruntime` first, set it yourself.
 - One `Scorer` can be used from several threads. Calls give the same results as one after the other.
   They do not run faster in parallel than ONNX Runtime's own threads allow, so for throughput use one
   process per CPU group and set `threads=`.
+- The same recording gives the same numbers every time on one machine with the same `threads=`. The 52 MB model
+  computes in 8 bits, so another thread count or another CPU rounds differently: on 622 learner words, 1 thread
+  against 6 moved `prob` by 0.003 on average and by more than 0.045 in 1 word of 100. Set `threads=` where a test
+  compares exact scores, and leave a margin around a pass mark. `precision="fp32"` is steadier.
 - `pronunciada.score(...)` keeps one `Scorer` per language and set of options, and is safe to call
   from several threads.
 - The bundled server scores one request at a time ([SERVER.md](SERVER.md)).

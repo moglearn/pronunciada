@@ -12,6 +12,8 @@ Each release has full notes, with the measurements behind every change, on the
 - Faster: the speech model runs with 8-bit arithmetic in most of its products (the weights are the same) and pitch
   tracking runs beside it. The default model file is a new download of the same size, and the prepared copy of the old one
   in the cache folder (`model.q4.emb-*`) can be deleted (`results/speed_2026-12-24.md`).
+- ONNX Runtime's usage reports to Microsoft are switched off. Its recent official builds send them unless told not
+  to (`docs/SETTINGS.md`).
 - 25 more languages, read by spelling rules. 20 passed a test on native speech and are the new `extended` tier: Bulgarian,
   Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish,
   Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark
