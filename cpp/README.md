@@ -107,7 +107,7 @@ switches them off.
 ## In a browser, without building
 
 The WebAssembly build with the model, the ten language files and a minimal page is one download
-(93 MB): <https://huggingface.co/kimitonatsu/pronunciada/resolve/main/browser/pronunciada-browser.zip>.
+(129 MB): <https://huggingface.co/kimitonatsu/pronunciada/resolve/main/browser/pronunciada-browser.zip>.
 Unpack it, serve the folder (`python3 -m http.server 8000`) and open `example.html`: it loads the
 scorer, records from the microphone and shows the sentence, word and sound scores, in about 100
 lines ([wasm/example.html](wasm/example.html)). Keep the files on the same server as your page.
