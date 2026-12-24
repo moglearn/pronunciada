@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs: install Pronunciada and score a recording · Pronunciada</title>
-<meta name="description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers ten languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
+<meta name="description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers 30 languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
 <meta property="og:title" content="Docs: install Pronunciada and score a recording · Pronunciada">
-<meta property="og:description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers ten languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
+<meta property="og:description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers 30 languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pronunciada.dev/docs/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-52mb.jpg">
@@ -133,6 +133,7 @@ li{margin:0 0 12px;padding-left:4px}
 .langs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 36px;font-family:var(--display),"Noto Sans CJK SC","PingFang SC","Hiragino Sans","Apple SD Gothic Neo",sans-serif;font-weight:300;font-size:36px;line-height:50px;letter-spacing:-.02em}
 .langs li{margin:0;padding:0}
 .langs li:lang(zh),.langs li:lang(ja),.langs li:lang(ko){letter-spacing:0;font-size:33px;font-weight:400}
+.langs a{color:inherit}
 .langs p{margin:30px 0 0;font-size:14px;line-height:20px;color:rgba(255,255,255,.72)}
 
 
@@ -365,14 +366,16 @@ table.dt{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px;li
 
 result = pronunciada.score("clip.wav", "It was a beautiful day for a float", lang="en")
 
-result.prob                <span class="c"># 0.75, the sentence</span>
-result.words[7].prob       <span class="c"># 0.09, the word "float"</span>
-result.words[7].phones     <span class="c"># f 0.84, l 0.26, oʊ 0.35, t 0.57</span></pre>
+result.prob                <span class="c"># 0.67, the sentence</span>
+result.words[7].prob       <span class="c"># 0.41, the word "float"</span>
+result.words[7].phones     <span class="c"># f 0.94, l 0.64, oʊ 0.65, t 0.80</span></pre>
 <p>You give it a recording and the text the speaker was reading. It returns the probability, from 0 to 1, that a human rater would accept each sound, each word and the sentence. The numbers above come from the first recording on the <a href="../samples/">samples page</a>.</p>
 
-<h2>10 languages</h2>
-<div class="tw"><table class="dt"><thead><tr><th>Language</th><th>Code</th><th>Install</th><th>Also scored</th></tr></thead><tbody><tr><td>English</td><td><code>en</code></td><td><code>pronunciada</code></td><td>word stress</td></tr><tr><td>Mandarin, Simplified and Traditional</td><td><code>zh</code></td><td><code>pronunciada[zh]</code></td><td>tone of each syllable, a score for each character, aspiration</td></tr><tr><td>Japanese</td><td><code>ja</code></td><td><code>pronunciada[ja]</code></td><td>vowel and consonant length</td></tr><tr><td>Spanish</td><td><code>es</code></td><td><code>pronunciada</code></td><td>word stress</td></tr><tr><td>French</td><td><code>fr</code></td><td><code>pronunciada</code></td><td></td></tr><tr><td>German</td><td><code>de</code></td><td><code>pronunciada</code></td><td>word stress</td></tr><tr><td>Italian</td><td><code>it</code></td><td><code>pronunciada</code></td><td>word stress</td></tr><tr><td>Portuguese (Brazil)</td><td><code>pt</code></td><td><code>pronunciada</code></td><td>word stress</td></tr><tr><td>Russian</td><td><code>ru</code></td><td><code>pronunciada</code></td><td>word stress, palatalization</td></tr><tr><td>Korean</td><td><code>ko</code></td><td><code>pronunciada</code></td><td>aspirated and tense consonants</td></tr></tbody></table></div>
+<h2>Languages</h2>
+<p>These ten have their own dictionaries and models.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Language</th><th>Code</th><th>Install</th><th>Extra checks</th></tr></thead><tbody><tr><td>English</td><td><code>en</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Mandarin</td><td><code>zh</code></td><td><code>pronunciada[zh]</code></td><td>Tone, aspiration, per-character scores</td></tr><tr><td>Japanese</td><td><code>ja</code></td><td><code>pronunciada[ja]</code></td><td>Vowel and consonant length</td></tr><tr><td>Spanish</td><td><code>es</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>French</td><td><code>fr</code></td><td><code>pronunciada</code></td><td>—</td></tr><tr><td>German</td><td><code>de</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Italian</td><td><code>it</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Brazilian Portuguese</td><td><code>pt</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Russian</td><td><code>ru</code></td><td><code>pronunciada</code></td><td>Word stress, palatalization</td></tr><tr><td>Korean</td><td><code>ko</code></td><td><code>pronunciada</code></td><td>Aspirated and tense consonants</td></tr></tbody></table></div>
 <p><code>pip install "pronunciada[all]"</code> installs every language. The Japanese extra adds about 300 MB of dictionaries.</p>
+<p>20 more languages are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. They are scored without tone, stress or length checks and were tested on native speakers only. Their codes are in the <a href="https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md#extended">language guide</a>.</p>
 
 <h2>More than one recording</h2>
 <p>Create a <code>Scorer</code> once and reuse it, so the model is loaded once.</p>
@@ -380,10 +383,10 @@ result.words[7].phones     <span class="c"># f 0.84, l 0.26, oʊ 0.35, t 0.57</s
 
 scorer = Scorer("zh")                    <span class="c"># precision="fp32" loads the full 260 MB model instead</span>
 result = scorer.score("clip.wav", "我家有四口人")</pre>
-<p>Besides the probabilities, a result has the timing of every sound and word, fluency and completeness scores, how native the speaker sounds, the tone of each Mandarin syllable and a score for each Mandarin character, and warnings when a recording is clipped, noisy or mostly silence. <code>result.contrast(word, sound, against="i")</code> checks whether the speaker said the expected sound or the named one. A drill on “ship” and “sheep” needs that check.</p>
+<p>Besides the probabilities, a result has the timing of every sound and word, fluency and completeness scores, the tone of each Mandarin syllable and a score for each Mandarin character, and warnings when a recording is clipped, noisy or mostly silence. <code>result.contrast(word, sound, against="i")</code> checks whether the speaker said the expected sound or the named one. A drill on “ship” and “sheep” needs that check.</p>
 
 <h2>Outside Python</h2>
-<div class="tw"><table class="dt"><thead><tr><th>Where</th><th>How</th><th>Details</th></tr></thead><tbody><tr><td>Command line</td><td><code>pronunciada check clip.wav "Buenos días" --lang es</code></td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/CLI.md">docs/CLI.md</a></td></tr><tr><td>Local HTTP server</td><td><code>pronunciada serve --port 8765</code></td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/SERVER.md">docs/SERVER.md</a></td></tr><tr><td>In place of Azure</td><td><code>pronunciada serve --azure-compat</code> answers in Azure's JSON layout</td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/AZURE_COMPAT.md">docs/AZURE_COMPAT.md</a></td></tr><tr><td>Browser, C and C++</td><td>the scoring core in C++, with a WebAssembly build; it gives the Python package's numbers in all 10 languages</td><td><a href="https://github.com/moglearn/pronunciada/tree/main/cpp/">cpp/</a>, <a href="https://github.com/moglearn/pronunciada/blob/main/results/cpp_parity_summary.md">results</a></td></tr><tr><td>Pipecat voice agents</td><td><code>pip install pipecat-pronunciada</code> scores each turn the learner speaks</td><td><a href="https://github.com/moglearn/pipecat-pronunciada">pipecat-pronunciada</a></td></tr></tbody></table></div>
+<div class="tw"><table class="dt"><thead><tr><th>Where</th><th>How</th><th>Details</th></tr></thead><tbody><tr><td>Command line</td><td><code>pronunciada check clip.wav "Buenos días" --lang es</code></td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/CLI.md">docs/CLI.md</a></td></tr><tr><td>Local HTTP server</td><td><code>pronunciada serve --port 8765</code></td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/SERVER.md">docs/SERVER.md</a></td></tr><tr><td>In place of Azure</td><td><code>pronunciada serve --azure-compat</code> answers in Azure's JSON layout</td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/AZURE_COMPAT.md">docs/AZURE_COMPAT.md</a></td></tr><tr><td>Browser, C and C++</td><td>the scoring core in C++, with a WebAssembly build; it gives the Python package's numbers in every language</td><td><a href="https://github.com/moglearn/pronunciada/blob/main/docs/CPP_PORT.md">docs/CPP_PORT.md</a></td></tr><tr><td>Pipecat voice agents</td><td><code>pip install pipecat-pronunciada</code> scores each turn the learner speaks</td><td><a href="https://github.com/moglearn/pipecat-pronunciada">pipecat-pronunciada</a></td></tr></tbody></table></div>
 
 <h2>In a Pipecat voice agent</h2>
 <p><a href="https://github.com/moglearn/pipecat-pronunciada">pipecat-pronunciada</a> is a processor for <a href="https://github.com/pipecat-ai/pipecat">Pipecat</a> pipelines. It goes after the voice activity detector and scores each turn the learner speaks. In this 40-second walkthrough a learner interrupts the tutor, and the tutor answers with a tip for the weakest sound in "float".</p>
