@@ -10,7 +10,8 @@ from __future__ import annotations
 import functools
 import re
 
-from ._rules import RuleG2P
+from ._respelled import respelled
+from ._rules import RuleG2P, shouted
 from .ipa import VOWELS
 
 VOWEL = "aáeéiíoóöőuúüű"
@@ -185,7 +186,7 @@ class Hungarian(RuleG2P):
         for i, w in enumerate(out[:-1]):
             if w == "kettő" and out[i + 1] != "egész":
                 out[i] = "két"
-        m = re.search(r",(\d{1,3})$", digits)
+        m = re.fullmatch(r"[^,]*,(\d{1,3})", digits)
         if m:                                                           # 3,5: három egész öt tized
             out.append(("tized", "század", "ezred")[len(m.group(1)) - 1])
         return out
@@ -196,12 +197,16 @@ class Hungarian(RuleG2P):
         for t, (a, b) in units:
             text = text[:a] + " " * (b - a) + text[b:]
         out, toks, k = [], super()._tokens(text), 0
+        shout = shouted(text)
         while k < len(toks):
             t, span, parts = toks[k]
             raw, rest = text[slice(*span)], text[span[1]:]
             if raw[0].isalpha() and parts == [t.lower()]:
                 one = {"I": "első", "V": "ötödik", "X": "tizedik"}.get(raw) if re.match(r"\. \w", rest) else None
-                parts = [one] if one else [q for p in re.split("[-‐‑–]", raw) if p for q in spelled(p)]
+                parts = [one] if one else parts if respelled("hu", t.lower()) else [
+                    q for p in re.split("[-‐‑–]", raw) if p for q in ([p.lower()] if shout else spelled(p))]
+            elif raw[0].isdigit() and parts and "," in raw and re.match(r" (?:millió|milliárd|billió|ezer)", rest):
+                parts = [p for p in parts if p not in ("tized", "század", "ezred")]             # 2,3 milliárd
             elif raw[0].isdigit() and parts and "," not in raw:
                 end = re.match(r"-(j?e|a|j?[áé]n|[ae]i|i|j?[áé][a-zöő]+)\b", rest)
                 if end and int(re.sub(r"\D", "", raw)) < 1000 or re.match(r"-?ik\b", rest):        # 5-én, 3-a

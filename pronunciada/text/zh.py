@@ -9,6 +9,7 @@ Traditional prompts give identical phones and tones; only `text` fields keep the
 """
 from __future__ import annotations
 
+import math
 import re
 import threading
 import unicodedata
@@ -51,8 +52,42 @@ def _int_reading(n: int) -> str:
     return s
 
 
-def number_reading(tok: str, nxt: str, prev: str) -> str:
+# what follows a 2 that is said 两
+_TWO = re.compile("点(?!\\d)|小时|公里|公斤|公分|公尺|分钟|秒|天|周|星期|个|倍|吨|斤|元|块|美元|美分|欧元|英里|英尺|英镑|米|千米|厘米|平方|立方|磅|升|种|"
+                  "年(?!级|代|月)|岁|届|支|瓶|杯|碗|盒|包|袋|盘|件|条|张|本|只|头|匹|位|名|人|家|座|所|栋|层(?!楼)|步|句|页|场|次|遍|回|部|辆|艘|架|台|套|"
+                  "双|对|组|队|片|颗|棵|朵|根|把")
+_LENGTH = re.compile("年(?:前(?!后)|来|间|的历史|历史|以上|以前|之久)")          # 1000年前: a length of time, not a year
+_DATED = re.compile(r"(?:(?:公元|元)前?|[于在自从到至])\s*$")
+_CLOCK = re.compile(r"([01]?\d|2[0-4])[:：]([0-5]\d)(?![\d:：.])")
+
+
+def _in_context(tok: str, after: str, before: str, prev: str) -> str | None:
+    """The reading of a whole number that the text around it calls for, or None for the default."""
+    if not tok.replace(",", "").isdigit():
+        return None
+    n, after = int(tok.replace(",", "")), after.lstrip()
+    if n == 2 and prev != "第" and _TWO.match(after):
+        return "两"
+    digits = "".join(_DIG[int(c)] for c in tok if c.isdigit())
+    if len(tok) == 4 and re.match(r"(?:到|至|-|—|–|~|～)\s*\d{4}\s*年", after):          # 1998-2001年
+        return digits
+    if len(tok) == 4 and after.startswith("年") and n % 100 == 0 and (
+            not _DATED.search(before) and (n > 2100 or _LENGTH.match(after)) or n > 2100 and _LENGTH.match(after)):
+        return re.sub("^二(?=千)", "两", _int_reading(n))
+    if len(tok) == 3 and after.startswith("年") and _DATED.search(before):                 # 公元前323年
+        return digits
+    return None
+
+
+def _tens(n: int) -> str:
+    return _int_reading(n)[1 if 10 <= n < 20 else 0:]
+
+
+def number_reading(tok: str, nxt: str, prev: str, after: str = "", before: str = "") -> str:
     """Chinese reading (Simplified) of a digit token like '2019', '3.5', '7,000', '45%'."""
+    said = _in_context(tok, after, before, prev)
+    if said is not None:
+        return said
     pct = tok.endswith("%")
     tok = tok.rstrip("%")
     tok_nc = tok.replace(",", "")
@@ -80,6 +115,27 @@ _ZI_FULL = set("原电分质中离光粒量因孔老庄孟荀墨韩君男女天�
 _ZHU = {"著名", "著作", "显著", "著称", "著述", "卓著", "土著", "编著", "名著", "原著", "巨著", "专著", "论著",
         "著者", "昭著", "著录", "拙著", "遗著", "新著", "译著", "合著", "所著", "大著",
         "彰著", "撰著", "杰著", "近著", "著译"}
+
+
+# Words that the phrase table reads wrongly or that must not be split greedily.
+_WORDS = {w: r.split() for w, r in (x.split("=") for x in """
+满头大汗=man3 tou2 da4 han4|大汗淋漓=da4 han4 lin2 li2|大汗=da4 han4|大都市=da4 du1 shi4|都市=du1 shi4|都市人=du1 shi4 ren2
+很长=hen3 chang2|长时间=chang2 shi2 jian1|较长=jiao4 chang2|长文=chang2 wen2|视为=shi4 wei2|仅为=jin3 wei2|最为=zui4 wei2|名为=ming2 wei2
+变为=bian4 wei2|称之为=cheng1 zhi1 wei2|更为=geng4 wei2|以此为荣=yi3 ci3 wei2 rong2|为荣=wei2 rong2|白头发=bai2 tou2 fa4|照片=zhao4 pian4
+落下=luo4 xia4|落下来=luo4 xia4 lai2|商量=shang1 liang5|分子=fen1 zi3|水分子=shui3 fen1 zi3|大分子=da4 fen1 zi3|小分子=xiao3 fen1 zi3
+高分子=gao1 fen1 zi3|单分子=dan1 fen1 zi3|知识分子=zhi1 shi2 fen4 zi3|恐怖分子=kong3 bu4 fen4 zi3|极端分子=ji2 duan1 fen4 zi3
+犯罪分子=fan4 zui4 fen4 zi3|积极分子=ji1 ji2 fen4 zi3|不法分子=bu4 fa3 fen4 zi3|武装分子=wu3 zhuang1 fen4 zi3|极右分子=ji2 you4 fen4 zi3
+疑似=yi2 si4|感兴趣=gan3 xing4 qu4|大堡礁=da4 bao3 jiao1|吓倒=xia4 dao3|供应=gong1 ying4|文化差异=wen2 hua4 cha1 yi4
+喝倒彩=he4 dao4 cai3|小时候=xiao3 shi2 hou5|变着法儿=bian4 zhe5 fa3 er2|变着法=bian4 zhe5 fa3|和药=he2 yao4
+朝阳路=chao2 yang2 lu4|朝阳门=chao2 yang2 men2|朝阳门外=chao2 yang2 men2 wai4|朝阳市=chao2 yang2 shi4|朝阳区=chao2 yang2 qu1
+朝阳医院=chao2 yang2 yi1 yuan4|重重地=zhong4 zhong4 de5|重重的=zhong4 zhong4 de5|九华山=jiu3 hua2 shan1|志在必得=zhi4 zai4 bi4 de2
+势在必得=shi4 zai4 bi4 de2|第一场=di4 yi1 chang3|下一场=xia4 yi1 chang3|上一场=shang4 yi1 chang3|第一通=di4 yi1 tong1
+脑出血=nao3 chu1 xue4|出血热=chu1 xue4 re4|出血点=chu1 xue4 dian3|出血性=chu1 xue4 xing4|出血病=chu1 xue4 bing4
+工作坊=gong1 zuo4 fang1|漯河=luo4 he2|漯河市=luo4 he2 shi4|没着没落=mei2 zhao2 mei2 luo4|运转=yun4 zhuan3|旋转=xuan2 zhuan3
+所得=suo3 de2|非法所得=fei1 fa3 suo3 de2""".replace("\n", "|").split("|") if x)}
+_GET = frozenset("彼得 乍得 塞得 圣彼得 亚得 哈得 汉得 免得了 取得 获得 赢得 难得 心得 博得 求得 夺得 应得 只得 不得 自得 贪得 摘得 荣获得 赚得 "
+                 "喜得 购得 习得".split())                  # 得 is dé here
+_MUST = frozenset("我你他她它们您谁总都也还就必须又可才非人家")    # 你得去: děi
 
 
 INSTALL_HINT = ('the Mandarin text front-end (Chinese characters) needs the optional "zh" extra: '
@@ -164,6 +220,31 @@ class ZhG2P(G2P):
             out.append(w)
         return out
 
+    def _read(self, words: list[str]) -> list[str]:
+        """Pinyin per character. pypinyin reads a word that its phrase table does not hold one character at
+        a time (音乐节: lè); here such a word is read by the known words it is made of (音乐 + 节)."""
+        from pypinyin.constants import PHRASES_DICT as known
+
+        out: list[str] = []
+        for w in words:
+            for p in [w] if len(w) < 3 or w in known or w in _WORDS else self._split(w, known):
+                out += _WORDS[p] if p in _WORDS else self._lazy(
+                    [p], style=self._style, neutral_tone_with_five=True, errors=lambda x: ["?"] * len(x))
+        return out
+
+    def _split(self, w: str, known) -> list[str]:
+        """The split of w with the fewest single characters, then the fewest parts, then the most frequent words."""
+        best: list = [(0, 0, 0.0, [])]
+        for j in range(1, len(w) + 1):
+            ways = []
+            for i in range(max(0, j - 6), j):
+                q = w[i:j]
+                if len(q) == 1 or q in known or q in _WORDS:
+                    one, parts, rare, qs = best[i]
+                    ways.append((one + (len(q) == 1), parts + 1, rare - math.log(self._freq.get(q, 0) + 1), qs + [q]))
+            best.append(min(ways, key=lambda x: x[:3]))
+        return best[-1][3]
+
     # ----------------------------------------------------------------- main
     def __call__(self, text: str) -> Reference:
         warnings: list[str] = []
@@ -191,6 +272,12 @@ class ZhG2P(G2P):
                 simp = self.to_simplified(chunk)
                 cur.append(("han", simp, [(i + k, i + k + 1, chunk[k]) for k in range(len(chunk))]))
                 i = j
+            elif nfkc_digit(ch) is not None and (ck := _CLOCK.match(text, i)) and (i == 0 or nfkc_digit(text[i - 1]) is None):
+                h, m = int(ck[1]), int(ck[2])                      # 9:30: 九点三十
+                cur.append(("num", ("两" if h == 2 else _tens(h)) + "点", (i, ck.end(1))))
+                if m:
+                    cur.append(("num", ("零" if m < 10 else "") + _tens(m), ck.span(2)))
+                i = ck.end()
             elif nfkc_digit(ch) is not None:
                 j = i
                 while j < n and (nfkc_digit(text[j]) is not None or (
@@ -219,7 +306,8 @@ class ZhG2P(G2P):
                             cur.append(("num", number_reading(p, nxt, prev), (pos, pos + len(p))))
                         pos += len(p)
                 else:
-                    cur.append(("num", number_reading(tok, nxt, prev), (i, j)))
+                    after, before = self.to_simplified(text[j:j + 12]), self.to_simplified(text[max(0, i - 4):i])
+                    cur.append(("num", number_reading(tok, nxt, prev, after, before), (i, j)))
                 i = j
             elif is_latin(ch):
                 j = i
@@ -260,8 +348,7 @@ class ZhG2P(G2P):
                 wl.append((simp, [(s, e, c) for c in shown], True))
         # 2. syllables with pinyin and lexical tones
         syls: list[dict] = []
-        pys = self._lazy([w for w, _, _ in wl], style=self._style, neutral_tone_with_five=True,
-                         errors=lambda x: ["?"] * len(x))
+        pys = self._read([w for w, _, _ in wl])
         k = 0
         for wi, (w, chars, isnum) in enumerate(wl):
             for ci, ch in enumerate(w):
@@ -282,8 +369,46 @@ class ZhG2P(G2P):
                 break
         if not syls:
             return []
+        self._context(syls)
         self._tones(syls)
         return self._build(syls, wl, text, trad)
+
+    # ----------------------------------------------------------------- context
+    def _context(self, S: list[dict]) -> None:
+        """Characters with several readings that the words around them decide."""
+        for i, s in enumerate(S):
+            c, w = s["ch"], s["word"]
+            if c not in "得地率勒什塞长教":
+                continue
+            p, x = S[i - 1]["ch"] if i else "", S[i + 1]["ch"] if i + 1 < len(S) else ""
+            r = None
+            if c == "得" and w not in self.neutral:
+                if s["wl"] == 1 and p:
+                    if p not in _MUST:
+                        r = ("de", 5)                              # 跑得快
+                    elif x and x not in "了到出奖胜救分第知以益病":
+                        r = ("dei", 3)                             # 你得去
+                elif s["wl"] == 2 and s["ci"] == 1 and w not in _GET and s["base"] == "de":
+                    r = ("de", 5)                                  # 变得
+            elif c == "地" and s["base"] == "di" and p and x and (s["wl"] == 1 or w in ("多地", "地说", "更多地")):
+                more = p == "多" and i > 1 and S[i - 2]["ch"] in "越更许"
+                if x not in "的上下里中是很有" and (more or p not in "场源目等这块那此各两多本外当某产片陆异"):
+                    r = ("de", 5)                                  # 高兴地说
+            elif c == "率" and s["wl"] == 1 and i and x and x in "领先军队部团众兵师其代两三四五六七八九十":
+                r = ("shuai", 4)                                   # 率军
+            elif c == "勒" and x not in tuple("紧死住脖索令"):
+                r = ("le", 4)                                      # 加勒比
+            elif c == "什" and x not in ("么", "麼"):
+                r = ("shi", 2)                                     # 布什
+            elif c == "塞" and s["wl"] > 1 and (x and x in "尔罗浦纳内舌" or w in ("巴塞罗那", "巴塞尔")):
+                r = ("sai", 4)
+            elif c == "长" and s["wl"] == 1:
+                grow = x and x in "着出了得大满成高" and not (x == "了" and i and S[i - 1]["wl"] > 1)
+                r = ("zhang", 3) if grow or p and p in "队部校院局厅科班组船馆厂社团连排村镇乡县区州" else ("chang", 2)
+            elif c == "教" and s["wl"] == 1:
+                r = ("jiao", 1)
+            if r:
+                s["base"], s["lex"], s["tone"] = r[0], r[1], r[1]
 
     # ----------------------------------------------------------------- tones
     def _tones(self, S: list[dict]) -> None:

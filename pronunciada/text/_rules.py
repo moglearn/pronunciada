@@ -22,11 +22,12 @@ from ..types import Reference
 from . import _count
 from . import _eu_common as C
 from .base import G2P
+from ._respelled import respelled
 from .generic import word_from_ipa
 
 _JOINERS = "'’ʼ`´ʻ‘-‐‑·״׳\u200c\u200d"
 _NUM = re.compile(r"\d{1,3}(?:[.,\u00a0\u202f ]\d{3})+(?:[.,]\d+)?(?!\d)|\d+(?:[.,]\d+)?")
-_SIGNS = frozenset("%°$€£¥₺₴₹₪₫฿&+=")
+_SIGNS = frozenset("%°$€£¥₺₴₹₪₫฿&+=@§½×")
 MINUS = {"nl": "min", "sv": "minus", "da": "minus", "nb": "minus", "pl": "minus", "cs": "minus", "sk": "mínus",
          "uk": "мінус", "bg": "минус", "hr": "minus", "ro": "minus", "ca": "menys", "el": "μείον", "hu": "mínusz",
          "fi": "miinus", "tr": "eksi", "ar": "ناقص", "he": "מינוס", "hi": "माइनस", "vi": "âm", "th": "ลบ",
@@ -50,6 +51,39 @@ LETTERS = {
     "ms": "e bi si di i ef ji ec ai je ke el em en o pi kiu ar es ti yu vi dabelyu eks wai zet",
     "fil": "ey bi si di i ef dyi eyts ay dyey key el em en o pi kyu ar es ti yu vi dobolyu eks way zi"}
 _CLUMP = re.compile("[B-DF-HJ-NP-TV-XZ]{3}|[A-Z]*[B-DF-HJ-NP-TV-XZ]{4}")
+# A figure like 11.00 is a time beside one of these words.
+_CLOCK_BEFORE = frozenset("kl klo klockan klokka klokken kello pukul jam godz godzina godzinie saat ora ore orele klukken στις часа".split())
+_CLOCK_AFTER = frozenset("uur hod hodin hodín óra órakor gmt utc h sati часа часов година години годині годин බජේ बजे wib wita cet est pst".split())
+
+
+def shouted(text: str) -> bool:
+    """The whole text is in capitals, so that capitals do not mark a short form ("USA" alone does)."""
+    letters = [c for c in text if c.isalpha()]
+    if not letters or not all(c.isupper() for c in letters):
+        return False
+    words = [w for w in re.findall(r"[^\W\d_]+", text) if len(w) > 1]
+    return len(words) > 1 and sum(map(len, words)) > 6 or any(len(w) > 6 for w in words)
+
+
+def _hours(toks: list, text: str) -> list:
+    """The time of day said without its zeros: 11:00 is "eleven", 11.05 beside "o'clock" is "eleven five"."""
+    out = []
+    for k, (t, (a, b), kind) in enumerate(toks):
+        if kind == "num":
+            near = (k and toks[k - 1][0].lower() in _CLOCK_BEFORE
+                    or k + 1 < len(toks) and toks[k + 1][0].lower() in _CLOCK_AFTER and text[b:toks[k + 1][1][0]].isspace())
+            m = near and re.fullmatch(r"([01]?\d|2[0-4])\.([0-5]\d)", t)
+            if m:
+                out.append((m[1], (a, a + len(m[1])) if m[2] != "00" else (a, b), kind))
+                if m[2] != "00":
+                    out.append((m[2], (b - 2, b), kind))
+                continue
+            if t == "00" and text[a - 1:a] == ":" and text[b:b + 1] != ":" and out and out[-1][1][1] == a - 1 \
+                    and re.fullmatch(r"[01]?\d|2[0-4]", out[-1][0]) and text[out[-1][1][0] - 1:out[-1][1][0]] != ":":
+                out[-1] = (out[-1][0], (out[-1][1][0], b), kind)
+                continue
+        out.append((t, (a, b), kind))
+    return out
 
 
 def _letter(ch: str) -> bool:
@@ -94,6 +128,8 @@ class RuleG2P(G2P):
     SHORT: dict[str, str] = {}      # short forms -> words, without the final dot
     WORDS: frozenset[str] = frozenset()     # short forms that are also words: read as short only before a dot
     WAYS = 4                        # pronunciations kept per word
+    HOURS = True                    # 11:00 is said without its zeros by the shared rule
+    UNIT_HYPHEN = True              # "5-km": a unit may follow a hyphen (else what follows is an ending: 2-га)
 
     def __init__(self) -> None:
         if self.COUNT:
@@ -113,6 +149,9 @@ class RuleG2P(G2P):
             return None
         dec, grp = (",", ".") if self.decimal_comma else (".", ",")
         s = re.sub(r"[\u00a0\u202f ]", "", digits)
+        m = re.fullmatch(r"\d{1,3}(?:([.,])\d{3})(?:\1\d{3})+", s)          # 1,000,000: the other country's sign too
+        if m:
+            s = s.replace(m[1], "")
         if re.fullmatch(rf"\d{{1,3}}(\{grp}\d{{3}})+", s) or (dec in s and grp in s):
             s = s.replace(grp, "")
         s = s.replace(grp, dec)
@@ -130,14 +169,18 @@ class RuleG2P(G2P):
 
     def _tokens(self, text: str) -> list[tuple[str, tuple[int, int], list[str] | None]]:
         """Every token with the words it is read as (None: cannot be read)."""
-        toks, out, k = tokens(text), [], 0
+        toks, out, k = _hours(tokens(text), text) if self.HOURS else tokens(text), [], 0
         split = lambda s: [p for p in re.split(r"[\s-]+", s.lower()) if p]
         while k < len(toks):
             t, span, kind = toks[k]
             if kind == "num":
-                ws = self.number(t)
+                try:
+                    ws = self.number(t)
+                except ValueError:                              # not a number after all ("1.234,567.8")
+                    ws = None
                 out.append((t, span, [p for w in ws for p in split(w)] if ws else None))
-                if k + 1 < len(toks) and toks[k + 1][2] == "word" and toks[k + 1][0] in self.UNIT:
+                if k + 1 < len(toks) and toks[k + 1][2] == "word" and toks[k + 1][0] in self.UNIT \
+                        and (self.UNIT_HYPHEN or text[span[1]:span[1] + 1] not in "-–‑" or span[1] == len(text)):
                     k += 1
                     t, span = toks[k][:2]
                     square = t + {"²": "2", "³": "3"}.get(text[span[1]:span[1] + 1], "")    # "km²"
@@ -156,8 +199,8 @@ class RuleG2P(G2P):
                     n = self.number(toks[k + 1][0])             # "$5" is said "five dollars"
                     k += 1
                     out.append((toks[k][0], (span[0], toks[k][1][1]), [p for w in n or () for p in split(w)] + ws if n else None))
-                elif ws:
-                    out.append((t, span, ws))
+                else:
+                    out.append((t, span, ws or None))
             elif t.lower() in self.SHORT and (text[span[1]:span[1] + 1] == "." or t.lower() not in self.WORDS):
                 out.append((t, span, split(self.SHORT[t.lower()])))
             else:
@@ -165,9 +208,14 @@ class RuleG2P(G2P):
             k += 1
         return out
 
+    def _said(self, word: str, before: str, after: str) -> list[str]:
+        r = self.say(word, before, after)
+        return [r] if isinstance(r, str) else list(r or ())
+
     @functools.lru_cache(maxsize=20000)
     def _ways(self, word: str, before: str, after: str) -> tuple[str, ...]:
-        r = self.say(word, before, after)
+        own = respelled(self.lang, word.lower().replace("’", "'"))
+        r = [x for v in own for x in ([v[1:]] if v[0] == "/" else self._said(v, before, after))] or self._said(word, before, after)
         r = [r] if isinstance(r, str) else list(r or ())
         if not any(r):                      # a letter the language does not use ("õ"): without its accent
             plain = "".join(c for c in unicodedata.normalize("NFD", word) if unicodedata.category(c) != "Mn")
@@ -199,7 +247,7 @@ class RuleG2P(G2P):
     def __call__(self, text: str) -> Reference:
         shown = unicodedata.normalize("NFC", text)
         warnings, dropped, items = [], [], []
-        shout = all(c.isupper() for c in shown if c.isalpha()) and len(shown) > 6
+        shout = shouted(shown)
         for t, span, parts in self._tokens(shown):
             if parts == [t.lower()] and not shout and len(t) < 7 and t.isascii() and t.isalpha() and t.isupper() \
                     and _CLUMP.match(t):                        # "RSPCA" is spelled

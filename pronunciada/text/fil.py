@@ -114,6 +114,8 @@ class Filipino(LoanG2P):
     def number(self, digits: str) -> list[str] | None:
         if re.fullmatch(r"\d+\.00", digits):                    # a full hour: "12.00"
             digits = digits[:-3]
+        if re.fullmatch(r"\d{1,3}(\.\d{3}){2,}", digits):         # 1.000.000, the other sign
+            digits = digits.replace(".", "")
         whole, dot, rest = digits.replace(",", "").replace(" ", "").partition(".")
         if not whole.isdigit() or len(whole) > 12:
             return [_UNITS[int(d)] for d in digits if d.isdigit()]

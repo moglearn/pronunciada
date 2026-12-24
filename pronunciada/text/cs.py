@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 from . import _eu_common as C
-from ._rules import RuleG2P
+from ._rules import RuleG2P, shouted
 
 VOICE = {"p": "b", "t": "d", "ť": "ď", "k": "g", "f": "v", "s": "z", "š": "ž", "c": "dz", "č": "dž", "ch": "h", "Ř": "ř"}
 MUTE = {b: a for a, b in VOICE.items()}
@@ -249,6 +249,7 @@ def lead_of(word: str) -> str:
     return s[0]
 
 
+MONTHS = frozenset("ledna února března dubna května června července srpna září října listopadu prosince".split())
 ROMAN = {r: n for n, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI".split(), 1) if len(r) > 1}
 
 
@@ -280,7 +281,7 @@ class CzechG2P(RuleG2P):
 
     def _tokens(self, text):
         toks, out = super()._tokens(text), []
-        shout = text.upper() == text
+        shout = shouted(text)
         for k, (t, span, parts) in enumerate(toks):
             nxt = toks[k + 1] if k + 1 < len(toks) else None
             low = t.lower()
@@ -299,6 +300,15 @@ class CzechG2P(RuleG2P):
             out.append((t, span, parts))
         return out
 
+    def number(self, digits: str) -> list[str] | None:
+        """Years by the hundred (1965: devatenáct set ...); 3,5 is tři a půl."""
+        if re.fullmatch("1[1-9][0-9][0-9]", digits):
+            return [super().number(digits[:2])[0] + "set"] + (super().number(digits[2:]) if digits[2:] != "00" else [])
+        m = re.fullmatch(r"(\d+),(\d+)", digits)
+        if m and m[2] == "5" and int(m[1]):
+            return super().number(m[1]) + ["a", "půl"]
+        return super().number(digits)
+
     def ordinal(self, n: int, after: str, before: str) -> list[str] | None:
         """18, "století" -> osmnáctého; the last two figures take the ending."""
         head, tail = (n // 100 * 100, n % 100) if n % 100 else (0, n)
@@ -313,6 +323,8 @@ class CzechG2P(RuleG2P):
             elif after.endswith(("ová", "ové", "ový", "ovou", "ovém", "ového", "ská", "ské", "ský", "skou", "ského")):      # 2. světové války
                 e = re.search(r"(?:á|é|ý|ou|ém|ého)$", after)[0]
                 e = {"ém": "ím", "ého": "ího"}.get(e, "í") if soft else e
+            elif after in MONTHS:                                   # na 9. srpna
+                e = "ího" if soft else "ého"
             elif before in ("v", "ve", "na", "po", "o"):
                 e = "ím" if soft else "ém"
             elif after.endswith(("a", "u", "e", "í", "ě")):
@@ -332,7 +344,8 @@ class CzechG2P(RuleG2P):
     def say(self, word, before="", after=""):
         ways, lead = [], lead_of(after)
         clitic = word in PROCLITIC
-        for w in respell(word):
+        # devatenáct set is said in one: devatenácet
+        for w in ([re.sub("([ds])mn", r"\1umn", word[:-4]) + "et", word] if word.endswith("náctset") else respell(word)):
             ps = spell(w)
             ways.append(write(settle(ps, lead, clitic)))
             if ps[-1] in SURD or ps[-1] in SONANT:

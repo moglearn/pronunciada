@@ -22,6 +22,7 @@ from ..reading.ja import (CONS, SPLIT, VOICELESS, VOW, build_words, kana_moras, 
 from ..reading.ja import SMALL as _SMALL  # noqa: F401
 from ..types import Reference
 from ._cjk_common import Wd, assemble, is_latin
+from ._ja_context import fix_readings
 from .base import G2P
 
 _LAB = re.compile(r"\^(.+?)-(.+?)\+(.+?)=")
@@ -105,6 +106,38 @@ def import_pyopenjtalk():
     return pyopenjtalk
 
 
+# Units after a number, and how many of their moras are always said: キロ(メートル).
+_UNITS = {"km": ("キロメートル", 2), "kg": ("キログラム", 2), "cm": ("センチメートル", 3), "mm": ("ミリメートル", 2), "m": ("メートル", 4)}
+_WRITTEN = re.compile(r"(?<![\d０-９:：])(?P<h>[01]?\d|2[0-4])[:：](?P<m>[0-5]\d)(?![\d０-９:：])"
+                      r"|(?<=[\d０-９])(?P<gap>[ \u3000]?)(?P<unit>km|kg|cm|mm|m)(?![A-Za-z0-9²³/／])")
+
+
+def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
+    """Clock times and units as words (9:30 -> 9時30分, 5 km -> 5キロメートル), with the place in the written
+    text where each character starts and ends."""
+    out, start, end, i = [], [], [], 0
+
+    def put(s: str, a: int, b: int, whole: bool = False):
+        for k, c in enumerate(s):
+            out.append(c)
+            start.append(a if whole else a + k)
+            end.append(b if whole else a + k + 1)
+
+    for m in _WRITTEN.finditer(text):
+        put(text[i:m.start()], i, m.start())
+        if m["unit"]:
+            put(m["gap"], *m.span("gap"))
+            put(_UNITS[m["unit"]][0], *m.span("unit"), True)
+        else:
+            put(m["h"], *m.span("h"))
+            put("時", m.end("h"), m.start("m"), True)
+            if int(m["m"]):
+                put(m["m"].lstrip("0") + "分", *m.span("m"), True)
+        i = m.end()
+    put(text[i:], i, len(text))
+    return "".join(out), start, end
+
+
 class JaG2P(G2P):
     lang = "ja"
 
@@ -113,6 +146,7 @@ class JaG2P(G2P):
 
         self._pj = pyopenjtalk
         self._lock = threading.Lock()   # Open JTalk instance is not re-entrant
+        self._stop = pyopenjtalk.run_frontend("はい。", **FRONTEND_OPTIONS)[-1]
         self("今日は良い天気ですね。東京に行きました、3人で。")
 
     def run_frontend(self, seg: str):
@@ -125,7 +159,13 @@ class JaG2P(G2P):
         if orig is not None:
             pj.read_unknown_kanji = _unihan_only(orig)
         try:
-            return pj.run_frontend(seg, **FRONTEND_OPTIONS)
+            out = []                              # a full stop changes the reading of a short sentence: 買って。
+            for part in re.split("(。)", seg):
+                if part == "。":
+                    out.append(dict(self._stop))
+                elif part.strip():
+                    out += pj.run_frontend(part, **FRONTEND_OPTIONS)
+            return fix_readings(out)
         except RuntimeError as e:             # Open JTalk refuses a very long stretch without a break
             if "too long" in str(e):
                 raise ValueError(f"text is too long for the Japanese front-end ({len(seg)} characters "
@@ -139,8 +179,14 @@ class JaG2P(G2P):
     def __call__(self, text: str) -> Reference:
         warnings: list[str] = []
         words: list[Wd] = []
-        for seg_start, seg in self._segments(text, warnings):
-            words.extend(self._segment(seg, seg_start, text, warnings))
+        said, start, end = _spelled_out(text)
+        for seg_start, seg in self._segments(said, warnings):
+            words.extend(self._segment(seg, seg_start, text, start, end, warnings))
+        for w in words:
+            if w.text in _UNITS:                                      # キロ(メートル): the rest may be left out
+                for syl in w.syls[_UNITS[w.text][1]:]:
+                    for p in syl.phones:
+                        p.alt("", -0.3)
         return assemble("ja", text, words, warnings)
 
     @staticmethod
@@ -161,7 +207,7 @@ class JaG2P(G2P):
         if start < n:
             yield start, text[start:n]
 
-    def _segment(self, seg: str, off: int, text: str, warnings: list[str]) -> list[Wd]:
+    def _segment(self, seg: str, off: int, text: str, start: list[int], end: list[int], warnings: list[str]) -> list[Wd]:
         if not seg.strip():
             return []
         with self._lock:
@@ -204,7 +250,8 @@ class JaG2P(G2P):
         # (、。…～) anchor the positions between numbers the analyser rewrote as kanji, so that
         # "47、48、49" gives three words instead of one (issue #4).
         all_spans = self._spans([x["string"] for x in njd], seg, off)
-        spans = [all_spans[t] for t in wl_at]
+        spans = [(start[a], end[b - 1]) if b > a else (start[a] if a < len(start) else len(text),) * 2
+                 for a, b in (all_spans[t] for t in wl_at)]
         # --- build mora records over the whole segment
         recs: list[dict] = []
         k = 0

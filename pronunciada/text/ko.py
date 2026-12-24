@@ -6,6 +6,7 @@ across eojeol boundaries inside a phrase they become alternatives (fluent connec
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 
 from ..types import Reference
@@ -88,9 +89,10 @@ _NATIVE_TENS = ("", "열", "스물", "서른", "마흔", "쉰", "예순", "일�
 # Counters that take native numerals. Ambiguous ones (번, 장, 대, 층...) are left to the Sino-Korean
 # reading, which was the only reading before. 개 is native except in 개월 and 개국. Native readers in
 # FLEURS say small counts natively (8명 = 여덟 명) but larger ones in Sino-Korean (30명 = 삼십 명), so
-# the native reading is used for 1-19, for ages with 살 up to 99 and for clock hours 1-12.
-_NATIVE_COUNTERS = ("살", "시간", "명", "마리", "병", "잔", "권", "곳", "통", "벌", "켤레", "그릇", "접시",
-                    "조각", "송이", "자루", "채", "척", "군데", "가지", "달", "사람", "개")
+# the native reading is used for 1-19, for ages with 살, things with 개 and 번째 up to 99, for 2배-9배 and
+# for clock hours 1-12.
+_NATIVE_COUNTERS = re.compile("살|시간|명|마리|병(?!원|사)|잔|권(?!역)|곳|통(?!신)|벌|켤레|그릇|접시|조각|송이|자루|채(?!널)|척|군데|가지|"
+                              "달(?!러)|사람|개(?!월|국|소|년|사|교|시|항|조|정|주|입|점)")
 
 
 def _native_int(n: int) -> str:
@@ -108,13 +110,13 @@ def _counter_reading(n: int, after: str) -> str | None:
         return "유" if n == 6 else "시"          # 유월, 시월 (월 itself is read from the text)
     if not 1 <= n <= 99:
         return None
-    if a.startswith(("개월", "개국")):
-        return None
     if a.startswith("시") and not a.startswith("시간"):
         return _native_int(n) if n <= 12 else None   # 7시 = 일곱 시; 13시 and up stay Sino-Korean
-    if a.startswith("살"):
-        return _native_int(n)
-    if n <= 19 and a.startswith(_NATIVE_COUNTERS):
+    if a.startswith("번째"):
+        return "첫" if n == 1 else _native_int(n)
+    if a.startswith("배"):
+        return _native_int(n) if 2 <= n <= 9 else None
+    if _NATIVE_COUNTERS.match(a) and (n <= 19 or a[0] in "살개"):
         return _native_int(n)
     return None
 
@@ -135,6 +137,38 @@ def number_reading(tok: str, after: str = "") -> str:
     else:
         s = _sino_int(int(tok)) if len(tok) <= 16 else "".join(SINO[int(c)] for c in tok)
     return s + ("퍼센트" if pct else "")
+
+
+# Words whose sounds the spelling alone does not give, written so that the general rules end at the standard form.
+_RESPELL = [tuple(x.split("=")) for x in """
+꽃잎=꽃닙 나뭇잎=나뭇닙 깻잎=깻닙 풀잎=풀닙 솔잎=솔닙 댓잎=댓닙 한여름=한녀름 솜이불=솜니불 홑이불=홑니불 맨입=맨닙 색연필=색년필 식용유=식용뉴
+휘발유=휘발뉴 서울역=서울녁 부산역=부산녁 강남역=강남녁 지하철역=지하철녁 전철역=전철녁 담요=담뇨 영업용=영업뇽 가정용=가정뇽 학생용=학생뇽
+여행용=여행뇽 상업용=상업뇽 막일=막닐 늑막염=늑막념 관절염=관절념 내복약=내복냑 물약=물냑 알약=알냑 두통약=두통냑 물엿=물녓 콩엿=콩녓 신여성=신녀성
+남존여비=남존녀비 직행열차=직행녈차 급행열차=급행녈차 불여우=불녀우 눈요기=눈뇨기 밤윷=밤뉻 뱃일=뱃닐 볼일=볼닐 옛이야기=옛니야기 옛일=옛닐
+앞일=앞닐 뒷일=뒷닐 집안일=집안닐 별일=별닐 잡일=잡닐 베갯잇=베갯닛 뒷얘기=뒷냬기
+생산량=생산냥 판단력=판단녁 결단력=결단녁 공권력=공권녁 의견란=의견난 통신란=통신난 이원론=이원논 일원론=일원논 입원료=입원뇨 횡단로=횡단노
+동원령=동원녕 상견례=상견녜 음운론=음운논 추진력=추진녁 표현력=표현녁 정신력=정신녁 자연력=자연녁 보존력=보존녁 견인력=견인녁 출산율=출산뉼
+발전량=발전냥 유전량=유전냥 회전력=회전녁 구인란=구인난 신문로=신문노 강인력=강인녁 헌신력=헌신녁 운전력=운전녁 자본력=자본녁 산란량=산란냥
+확산력=확산녁 수분량=수분냥 진단력=진단녁
+맛없=마덦 멋없=머덦 첫인상=처딘상 헛웃음=허두슴 웃어른=우더른 겉옷=거돗 첫아이=처다이 첫아들=처다들 첫얼음=처더름 덧옷=더돗 값없=가벖 넋없=너겂
+값어치=가버치 몇월=며둴 몇인분=며딘분 홑옷=호돗 팥알=파달
+닭과=닥과 닭고기=닥고기 흙과=흑과 삶과=삼과 삶도=삼도 삶보다=삼보다 넓적=넙적 넓죽=넙죽""".split()]
+
+
+def _respell(word: str, sy: list[list[str]]) -> None:
+    """Change the letters sy of a written word where its sounds are a matter of the word (_RESPELL)."""
+    for a, b in _RESPELL:
+        i = word.find(a)
+        while i >= 0:
+            for k, (x, y) in enumerate(zip(a, b)):
+                if x != y:
+                    sy[i + k][:] = decompose(y)
+            i = word.find(a, i + 1)
+    for i, c in enumerate(word):
+        if c == "육" and i and word[i - 1] in "십백천만억점":          # 십육 [심뉵]
+            sy[i][0] = "ㄴ"
+        elif c == "여" and word[i + 1:i + 2] == "덟" and i + 2 < len(word) and sy[i + 2][0] != "ㅇ":
+            sy[i + 1][2] = "ㄹ"                                      # 여덟시: no tense s
 
 
 class KoG2P(G2P):
@@ -316,6 +350,7 @@ class KoG2P(G2P):
             for k, (ch, _) in enumerate(blocks):
                 if ch == "밟" and (k + 1 == len(sy) or sy[k + 1][0] != "ㅇ"):
                     sy[k][2] = "ㅂ"            # 밟다 -> 밥따 (exception to ㄼ -> ㄹ)
+            _respell("".join(c for c, _ in blocks), sy)
             self._apply(sy)
             canon.append(sy)
         out: list[Wd] = []
@@ -330,6 +365,11 @@ class KoG2P(G2P):
                                    last_of_word=si == len(blocks) - 1)
                 if nins and si > 0 and raw[0] == "ㅇ" and raw[1] in NINS_VOWELS and blocks[si - 1][1][2]:
                     _n_insertion_alt(blocks[si - 1][1][2], phones)
+                if orig == "육" and si and raw[0] == "ㅇ" and l in "ㄴㄹ":
+                    phones[0].alt("", -0.3)            # 십육 is also said [시뷱]: b for m n
+                    coda = wd.syls[-1].phones[-1]
+                    for a in {"m": ("b", "p"), "ŋ": ("g", "k"), "l": ("r", "ɾ")}.get(coda.ipa, ()):
+                        coda.alt(a, -0.3)
                 wd.syls.append(Syl(text=orig, phones=phones))
             if wi > 0 and prev_last is not None and wd.syls:
                 self._cross(prev_raw, canon[wi - 1][-1], blocks[0][1], sy[0], prev_last, wd.syls[0].phones)

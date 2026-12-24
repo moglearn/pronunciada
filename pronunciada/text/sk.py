@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from . import _eu_common as C
-from ._rules import RuleG2P
+from ._rules import RuleG2P, shouted
 from .cs import FOREIGN, MUTE, NAMES, ROMAN, SOFT, SONANT, SURD, VOICE, agreeing, by_name, latin
 
 VOWEL = frozenset("aáäeéiíyýoóôuú")
@@ -209,7 +209,7 @@ class SlovakG2P(RuleG2P):
 
     def _tokens(self, text):
         toks, out = super()._tokens(text), []
-        shout = text.upper() == text
+        shout = shouted(text)
         for k, (t, span, parts) in enumerate(toks):
             nxt = toks[k + 1] if k + 1 < len(toks) else None
             low = t.lower()
@@ -260,6 +260,9 @@ class SlovakG2P(RuleG2P):
         for p in w.phones if w else ():
             for a in self.ALSO.get(p.ipa, "").split():
                 p.add_alt(a, C.P_COMMON)
+        if w and w.phones[-1].ipa == "ɟ" and shown[-1:] in "ťŤ":      # formovať: often voiceless before a voiced sound
+            for a in ("c", "tʲ", "tsʲ"):
+                w.phones[-1].add_alt(a, C.P_COMMON)
         return w
 
     def say(self, word, before="", after=""):

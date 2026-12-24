@@ -65,6 +65,13 @@ microsoft /mɑjkroːsɔft; parcours /pɑrkuːrs; vertel /vɛrtɛl; versnel /vɛr
 robert robbert; vanwege /vɑnʋeːɣə; vanavond /vɑnaːvənt; vanochtend /vɑnɔxtənt; vanzelf /vɑnzɛlf; hallo /hɑloː; sorry sorrie; helaas /heːlaːs; geleden /ɣəleːdən; genaamd /ɣənaːmt; vooral /voːrɑl; overal /oːvərɑl
 """
 AS = dict(x.strip().split(" ", 1) for x in AS.replace("\n", " ").split(";"))
+AS |= dict(x.split("=") for x in """
+appartement=/ɑpɑrtəmɛnt appartementen=/ɑpɑrtəmɛntən evenement=/eːvənəmɛnt evenementen=/eːvənəmɛntən element=/eːləmɛnt
+elementen=/eːləmɛntən ongeacht=/ɔnɣəɑxt cacao=/kaːkɑu fahrenheit=/faːrənhɛit guru=/ɣuːruː bhutan=/buːtɑn smartphone=/smɑrtfoːn
+smartphones=/smɑrtfoːns sweater=/sʋɛtər sweaters=/sʋɛtərs facebook=/feːzbuːk youtube=/juːtjuːp cake=/keːk cakes=/keːks
+zoiets=/zoːiːts yoghurt=/jɔxʏrt jacket=/dʒɛkət jus=/ʒyː update=/ʏbdeːt updates=/ʏbdeːts tablet=/tɛblət tablets=/tɛbləts
+menu=/mənyː jam=/ʒɛm clown=/klɑun pizza=/piːtsaː pizza's=/piːtsaːs oma's=/oːmaːs opa's=/oːpaːs erwten=/ɛrtən
+enquête=/ɑŋkɛːtə""".split())
 
 # the letters' names, for short forms
 NAMES = dict(zip("abcdefghijklmnopqrstuvwxyz", "aː beː seː deː eː ɛf ɣeː haː iː jeː kaː ɛl ɛm ɛn oː peː kyː ɛr ɛs teː yː veː ʋeː ɪks ɛi zɛt".split()))
@@ -220,8 +227,8 @@ def cut(w: str) -> tuple[str, ...]:
 
 ONSET = re.compile("(sch[r]?|s[ptk][rl]|s[ptkmnlfc]|[pbtdkgcfv][rlw]|v[rl]|w[r]|k[nw]|gn|kn|[tdz]w|th|ch|ph|q|sj|tj|str|spr|spl|[bcdfghjklmnprstvwxyz])?[aeiouyïëüö]")
 KEEPS = {f: re.compile(x) for f, x in (y.split("=", 1) for y in """ver=(ti[ckst]|sie|s?e?$|on|te[bx]|mont|sus|sail|nis|mi[cl]|ger|a|di$|meer|b[ae]|ven$|zen$|ve$|der|re|ren|rek|st$|f|g$)
-ge=(n[ei][^kr]|ne|nu[^t]|nocid|noom|not$|o[^o]|n$|ra[ln]|rm|sti|ll|nr|or|mini|mma|lat|lei?$|isha|ving|vel|st$|vers?$|ven|zel$|den$|rard|ber|tt|rald)
-be=(i|ke[nr]s?$|ta$|lg|ll|tty|iro|nin|ch|rl|rn|zi[gn]|vers?$|ndi|dr?e$|u|o|a[^m]|e|ter|zems?$|nen$|ren$|ven$|de$|den$|ethov|th|v?er$|ca|sten?$|k$|d$|t$|s$|l$|n$)
+ge=(n[ei][^kr]|ne|nu[^t]|nocid|noom|not$|o(?!or|efen|ogst|pend|pereer)|n$|ra[ln]|rm|sti|ll|nr|or|mini|mma|lat|lei?$|isha|ving|vel|st$|vers?$|ven|zel$|den$|rard|ber|tt|rald)
+be=(i|ke[nr]s?$|ta$|lg|ll|tty|iro|nin|ch|rl|rn|zi[gn]|vers?$|ndi|dr?e$|u|o(?!or|og|ef)|a(?!m|a[mn]|dem|ntw|ngst|cht)|e|ter|zems?$|nen$|ren$|ven$|de$|den$|ethov|th|v?er$|ca|sten?$|k$|d$|t$|s$|l$|n$)
 er=(?!([vkf]a|ken|voer|op$|in$|aan$|uit$|k))
 ont=(ar|$)""".splitlines())}
 
@@ -234,7 +241,7 @@ def prefixed(w: str) -> str:
     f, r = m[0], w[m.end():]
     if not ONSET.match(r) or not has_full_vowel(r) or KEEPS[f].match(r):
         return ""
-    if f in ("ge", "be") and r[0] in "aeiouy" and not re.match("(a.*eerd(e|en)?|oor.*|am.*|ant.*|aa.*|oe.*)$", r):
+    if f in ("ge", "be") and r[0] in "aeiouy" and not re.match("(a.*eerd(e|en)?|oor.*|oog.*|am.*|ant.*|angst.*|acht.*|adem.*|aa.*|oe.*|opend.*|opereer.*)$", r):
         return ""
     return f
 
@@ -441,8 +448,10 @@ class Dutch(RuleG2P):
     CLITIC = {"t": "'t", "n": "'n", "k": "'k", "m": "'m"}
 
     def number(self, digits: str) -> list[str] | None:
-        if re.fullmatch("1[1-9][0-9][0-9]", digits):        # 1998: nineteen hundred ninety-eight
-            out = super().number(digits[:2]) + ["honderd"] + (super().number(digits[2:]) if digits[2:] != "00" else [])
+        if digits == "1,5":
+            return ["anderhalf"]
+        if re.fullmatch("1[1-9][0-9][0-9]", digits):        # 1998: nineteen (hundred) ninety-eight
+            out = super().number(digits[:2]) + ["honderd" if digits[2:] == "00" else "(honderd)"] + (super().number(digits[2:]) if digits[2:] != "00" else [])
         else:
             out = super().number(digits)
         return out and ["één" if w == "een" and out[k + 1:k + 2] not in (["miljoen"], ["miljard"]) else w for k, w in enumerate(out)]
@@ -461,6 +470,8 @@ class Dutch(RuleG2P):
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
         w = word.replace("’", "'").replace("‘", "'")
         w = self.CLITIC.get(w, w)
+        if w == "(honderd)":                                # left out in most years, said in "1550 euro"
+            return ["(ɦ)(ɔ)(n)(d)(ə)(r)(t)"]
         if w == "s" and re.match("morgens|ochtends|middags|avonds|nachts|zomers|winters|maandags|zondags|gravenhage", after):
             return ["s"]
         if w in AS:

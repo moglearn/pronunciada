@@ -399,6 +399,14 @@ class Catalan(RuleG2P):
     def _tokens(self, text):
         """Roman numerals: ordinals up to ten (Felip II, segle V), plain numbers above (segle XIX)."""
         out = super()._tokens(text)
+        for k in range(len(out) - 1, 0, -1):                    # 1r, 2n, 7a: ordinals
+            t, span, _ = out[k - 1]
+            end = out[k][0].lower()
+            if t.isdigit() and 0 < int(t) <= 10 and len(t) < 3 and out[k][1][0] == span[1] and end in ("r", "n", "t", "è", "a"):
+                n = int(t) - 1
+                said = "primera segona tercera quarta cinquena sisena setena vuitena novena desena".split()[n] if end == "a" \
+                    else _ORDINAL[n]
+                out[k - 1:k + 1] = [(text[span[0]:out[k][1][1]], (span[0], out[k][1][1]), [said])]
         for k, (t, span, words) in enumerate(out):
             v = roman(t.lower()) if words and t.isupper() else 0
             if v and (len(t) > 1 and t.lower() not in ("xi", "vi") or k and out[k - 1][0].lower() in _ROMAN_AFTER):
@@ -430,7 +438,9 @@ class Catalan(RuleG2P):
             tail = re.search(r"'(n|m|ls?|ns|s|t)$", p)
             p, extra = (p[:tail.start()], tail[1]) if tail else (p, "")
             follow = nxt if last else _begins(parts[k + 1])
-            if p in EXCEPT:
+            if p == "vint" and not last and parts[k + 1] == "i":
+                s = ["b", "i", "n", "t"]                            # vint-i-cinc: the t is said
+            elif p in EXCEPT:
                 e = EXCEPT[p]
                 if len(parts) == 1 and not out and not extra and isinstance(e, list):
                     return e

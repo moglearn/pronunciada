@@ -115,6 +115,7 @@ class VietnameseG2P(RuleG2P):
     lang = "vi"
     SHORT = {"tp": "thành phố", "ts": "tiến sĩ", "gs": "giáo sư", "ths": "thạc sĩ", "vn": "việt nam", "tphcm": "thành phố hồ chí minh"}
     WORDS = frozenset(("ts",))
+    UNIT = {"đ": "đồng"}
 
     def number(self, digits):
         if digits in ("²", "³"):                                # km²

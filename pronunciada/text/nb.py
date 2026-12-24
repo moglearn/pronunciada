@@ -400,6 +400,10 @@ def _verb(s: str) -> bool:
         or stem.endswith(("ntr", "nstr", "ant", "ust", "ist", "sent", "ment", "esent", "nst", "pt", "kt", "nn", "ll", "ss")) and len(stem) > 4
 
 
+_ORDINAL = dict(enumerate("""første andre tredje fjerde femte sjette sjuende åttende niende tiende ellevte tolvte trettende
+fjortende femtende sekstende syttende attende nittende tjuende""".split(), 1)) | {30: "trettiende"}
+
+
 class Norwegian(RuleG2P):
     lang = "nb"
     SHORT = {"ca": "cirka", "kr": "kroner", "mrd": "milliarder", "mill": "millioner", "pga": "på grunn av", "dvs": "det vil si", "evt": "eventuelt",
@@ -413,6 +417,15 @@ class Norwegian(RuleG2P):
         if re.fullmatch(r"\d{1,2}\.\d\d", digits):                    # a time, 14.30
             return n(digits.split(".")[0]) + n(digits.split(".")[1])
         return n(digits)
+
+    def _tokens(self, text):
+        out = []
+        for t, span, ps in super()._tokens(text):
+            if t.isdigit() and 0 < int(t) < 40 and len(t) < 3 and re.match(r"\. ?[a-zæøå]", text[span[1]:]):    # 21. mars
+                n = int(t)
+                ps = [_ORDINAL[n]] if n in _ORDINAL else [("tjue" if n < 30 else "tretti") + _ORDINAL[n % 10]]
+            out.append((t, span, ps))
+        return out
 
     def _letters(self, s: str) -> str:
         """One part of a word (no compound) by the letter rules."""

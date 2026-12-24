@@ -264,8 +264,8 @@ class HindiG2P(RuleG2P):
         if re.search("[^0-9०-९.,\\s]", digits):                 # ², ①
             return None
         s = digits.replace(",", "")
-        if len(s) == 4 and s.isdigit() and digits == s and 1100 <= int(s) <= 1999 and int(s) % 100:       # a year
-            return super().number(str(int(s) // 100)) + ["सौ"] + super().number(str(int(s) % 100))
+        if len(s) == 4 and s.isdigit() and 1100 <= int(s) <= 1999 and (digits == s or not int(s) % 100):    # a year; 1,500
+            return super().number(str(int(s) // 100)) + ["सौ"] + (super().number(str(int(s) % 100)) if int(s) % 100 else [])
         return super().number(s)
 
     def _tokens(self, text):

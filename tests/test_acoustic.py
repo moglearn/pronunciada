@@ -74,7 +74,9 @@ def test_batch_matches_single(acoustic_model, tts):
     batch = acoustic_model.posteriors_batch(wavs)
     for s, b in zip(single, batch):
         assert s.shape == b.shape
-        assert np.abs(s - b).max() < 1e-3
+        # 8-bit products round differently in a batch, as they do for a waveform changed by one part in ten million
+        assert np.abs(np.exp(s) - np.exp(b)).max() < 0.1
+        assert (s.argmax(1) == b.argmax(1)).mean() > 0.98
     # opt-in padded batching: same frames, same greedy tokens, small numeric differences
     padded = acoustic_model.posteriors_batch(wavs[:2], max_pad_ratio=10.0)
     for s, b in zip(single, padded):

@@ -198,6 +198,11 @@ class SlavicG2P(RuleG2P):
     AGREE: tuple[tuple[str, str], ...] = ()  # corrections of a number in words (pattern, by)
     AGREE_NEXT: tuple[tuple[str, str], ...] = ()    # the same with the next word after it (два милиона, две хиляди)
     PER: dict[str, str] = {}                # a unit after "/" -> words
+    UNIT_HYPHEN = False
+
+    def counted(self, n: int, ending: str) -> list[str] | None:
+        """The words of "3-х" or "5-ти": a cardinal whose ending is written after the hyphen. None: an ordinal."""
+        return None
 
     def agree(self, words: list[str]) -> list[str]:
         t = " ".join(words)
@@ -236,7 +241,12 @@ class SlavicG2P(RuleG2P):
                 n = sum({"X": 10, "V": 5, "I": 1}[c] for c in t) - 2 * ("IX" in t or "IV" in t) if roman else int(t)
                 end = None
                 if gap in ("-", "–", "‑") and nxt[0].lower() in self.ENDING:
+                    counted = self.counted(n, nxt[0].lower())
                     end, b, k = self.ENDING[nxt[0].lower()], nxt[1][1], k + 1
+                    if counted:
+                        out.append((text[a:b], (a, b), counted))
+                        k += 1
+                        continue
                 elif not self.ORDINAL_DOT or gap.startswith("."):
                     end = next((e for rx, e, least in self.FOLLOWING if n >= least and re.match(rx, follow)), None)
                 if roman and not re.match(self.CENTURY, follow):
@@ -281,7 +291,19 @@ class UkrainianG2P(SlavicG2P):
         "шістдесят=шістдесят сімдесят=сімдесят вісімдесят=вісімдесят дев'яносто=дев'яност сто=сот п'ятсот=п'ятисот "
         "шістсот=шестисот сімсот=семисот вісімсот=восьмисот дев'ятсот=дев'ятисот тисяча=тисячн тисячі=тисячн").split())
     ENDING = {"й": "ий", "ий": "ий", "го": "ого", "ого": "ого", "му": "ому", "ому": "ому", "ті": "і", "і": "і", "х": "их", "их": "их",
-              "ї": "ої", "ої": "ої", "а": "а", "та": "а", "у": "у", "ту": "у", "е": "е", "те": "е", "м": "им", "им": "им", "ми": "ими"}
+              "ї": "ої", "ої": "ої", "а": "а", "та": "а", "у": "у", "ту": "у", "е": "е", "те": "е", "м": "им", "им": "им", "ми": "ими",
+              "ша": "а", "ше": "е", "га": "а", "ге": "е", "ма": "а", "ме": "е", "я": "а", "є": "е", "ти": "ий"}
+    SIGN = {"₴": "гривень"}
+
+    def counted(self, n: int, ending: str) -> list[str] | None:
+        """3-х: трьох, 54-х: п'ятдесяти чотирьох, 5-ти: п'яти (but 90-х: дев'яностих)."""
+        tens = dict(zip(range(20, 100, 10), "двадцяти тридцяти сорока п'ятдесяти шістдесяти сімдесяти вісімдесяти дев'яноста".split()))
+        ones = dict(enumerate("одного двох трьох чотирьох п'яти шести семи восьми дев'яти десяти одинадцяти дванадцяти тринадцяти "
+                              "чотирнадцяти п'ятнадцяти шістнадцяти сімнадцяти вісімнадцяти дев'ятнадцяти".split(), 1))
+        if n > 99 or n < 2 or not (ending == "ти" or ending == "х" and n % 10 in (2, 3, 4) and n not in (12, 13, 14)):
+            return None
+        return [ones[n]] if n in ones else [tens[n - n % 10]] + ([ones[n % 10]] if n % 10 else [])
+
     FOLLOWING = (("року$", "ого", 32), ("році$", "ому", 1), ("рік$", "ий", 100), ("столітті$", "ому", 1),
                  ("століття$", "ого", 1),
                  ("(січ|трав|лип|серп|верес|жовт|груд)ня$|(лютого|березня|квітня|червня|листопада)$", "ого", 1))

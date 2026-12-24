@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from ._rules import RuleG2P
+from ._rules import RuleG2P, shouted
 from .ipa import VOWELS
 
 BACK, FRONT = "aıouâû", "eiöüî"
@@ -55,6 +55,12 @@ WORDS = {
     "iphone": "ayfon", "wifi": "vayfay", "mail": "meyl", "email": "imeyl", "the": "dı",
     "chicago": "şikago", "cambridge": "kembriç", "harvard": "harvırd", "hollywood": "holivud", "disney": "dizni",
     "shakespeare": "şekspir", "smith": "simit", "loire": "luar",
+    "francisco": "fransisko", "casa": "kasa", "canada": "kanada", "cape": "keyp", "corporation": "korporeyşın",
+    "cooper": "kuper", "curtis": "kurtis", "garcia": "garsia", "covid": "kovid", "science": "sayıns", "myspace": "mayspeys",
+    "macron": "makron", "corona": "korona", "coca": "koka", "cola": "kola", "barcelona": "barselona", "descartes": "dekart",
+    "mcdonald": "mekdanıld", "mcdonalds": "mekdanılds", "cappuccino": "kapuçino", "canon": "kanon", "jackson": "cekson",
+    "jeff": "cef", "jamie": "ceymi", "johndroe": "condro", "bach": "bah", "chopin": "şopen", "washington": "vaşington",
+    "california": "kaliforniya", "cristiano": "kristiyano", "columbia": "kolumbiya",
 }
 # c is [k] in foreign words: before a consonant, at the end, and in names that begin so
 HARD_C = [(r"c(?=t|c[aouı]|q|h[rl])|^c(?=[lr])|(?<=i)c$|^c(?=orr|ost|om|ol|on[^t]|uba|ali|arl|arter|ast|ata)", "k"),
@@ -90,11 +96,16 @@ class Turkish(RuleG2P):
         units = [(m.group(2), m.span(2)) for m in re.finditer(r"(\d ?)(km/[hs]|[kcm]?m[²2³3])(?!\w)", text)]
         for t, (a, b) in units:
             text = text[:a] + " " * (b - a) + text[b:]
-        out = []
+        out, shout = [], shouted(text)
         for t, span, parts in super()._tokens(text):
             raw, rest = text[slice(*span)], text[span[1]:]
-            if raw[0].isalpha() and parts == [t.lower()]:
-                parts = self.spelled(raw, rest)
+            if raw[0].isalpha() and out and re.fullmatch("[iıuü]?nc[iıuü]", raw) and text[span[0] - 1] in "'’" \
+                    and out[-1][1][1] == span[0] - 1 and out[-1][2] and out[-1][0][:1].isdigit():
+                _, (a, _), n = out.pop()                                # 5'inci
+                span, parts = (a, span[1]), n[:-1] + [ordinal(n[-1])]
+                t = text[slice(*span)]
+            elif raw[0].isalpha() and parts == [t.lower()]:
+                parts = self.spelled(raw, rest, shout)
             elif raw[0].isdigit() and parts and re.match(r"\. +([a-zçğıöşü]|(Dünya|Yüzyıl|Ordu|Cadde|Sokak)\b)", rest):
                 parts = parts[:-1] + [ordinal(parts[-1])]               # 19. yüzyıl
             if out and raw == "%" and out[-1][0][0].isdigit() and not rest[:1].isdigit():
@@ -104,12 +115,12 @@ class Turkish(RuleG2P):
             out.append((t, span, parts))
         return sorted(out + [(t, s, UNITS[t].split()) for t, s in units], key=lambda z: z[1])
 
-    def spelled(self, raw: str, rest: str = "") -> list[str]:
+    def spelled(self, raw: str, rest: str = "", shout: bool = False) -> list[str]:
         """The words a written word is read as: letters of an abbreviation, then its suffix."""
         head, _, tail = re.sub("[’`´ʼ]", "'", raw).partition("'")
         low = lower(head)
         names = None
-        if head.isupper() and len(head) > 1 and not re.fullmatch("[IVX]+", head):
+        if head.isupper() and len(head) > 1 and not shout and not re.fullmatch("[IVX]+", head):
             if low in ENGLISH:
                 names = ENGLISH[low].split()
             elif len(head) <= 3 and not re.fullmatch(f"[^{VOWEL}]?[{VOWEL}][^{VOWEL}][{VOWEL}]?", low) \

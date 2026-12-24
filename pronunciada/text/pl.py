@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 
 from . import _eu_common as C
-from ._rules import RuleG2P
+from ._rules import RuleG2P, shouted
 
 VOICE = {"p": "b", "t": "d", "k": "g", "f": "v", "s": "z", "ʂ": "ʐ", "ɕ": "ʑ", "ts": "dz", "tʂ": "dʐ", "tɕ": "dʑ", "x": "x",
          "pʲ": "bʲ", "kʲ": "gʲ", "fʲ": "vʲ", "xʲ": "xʲ"}
@@ -344,15 +344,17 @@ class PolishG2P(RuleG2P):
     SHORT = {"tzn": "to znaczy", "tzw": "tak zwany", "itp": "i tym podobne", "godz": "godzina", "ok": "około", "ds": "do spraw", "r": "roku",
              "w": "wieku", "tys": "tysięcy", "mln": "milionów", "mld": "miliardów", "ul": "ulica", "św": "święty", "prof": "profesor", "inż": "inżynier",
              "mgr": "magister", "im": "imienia", "al": "aleja", "ang": "angielski", "łac": "łaciński", "wg": "według", "jr": "junior", "m": "między", "in": "innymi",
-             "min": "minut", "sek": "sekund", "tel": "telefon", "zł": "złotych", "gr": "groszy", "str": "strona", "zob": "zobacz", "por": "porównaj", "ww": "wyżej wymieniony"}
+             "min": "minut", "sek": "sekund", "tel": "telefon", "zł": "złotych", "gr": "groszy", "str": "strona", "zob": "zobacz", "por": "porównaj", "ww": "wyżej wymieniony", "tj": "to jest"}
     WORDS = frozenset(("ok", "w", "r", "m", "in", "im", "al", "min", "por", "str", "ang", "tel", "gr", "ds"))
     UNIT = {"g": "gramów", "l": "litrów", "ha": "hektarów", "t": "ton", "s": "sekund", "min": "minut", "zł": "złotych", "gr": "groszy", "ml": "mililitrów",
             "km/h": "kilometrów na godzinę", "tys": "tysięcy", "mln": "milionów", "mld": "miliardów", "W": "watów", "V": "woltów", "MB": "megabajtów", "GB": "gigabajtów"}
     SIGN = {"£": "funtów", "¥": "jenów", "&": "i", "+": "plus", "=": "równa się", "°C": "stopni celsjusza", "°F": "stopni fahrenheita"}
 
+    HOURS = False                   # _figure
+
     def _tokens(self, text):
         toks = super()._tokens(text)
-        shout = text.upper() == text
+        shout = shouted(text)
         out = []
         for k, (t, span, parts) in enumerate(toks):
             after = toks[k + 1][0].lower() if k + 1 < len(toks) else ""

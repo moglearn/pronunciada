@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import re
 
-from ._rules import RuleG2P
+from ._respelled import respelled
+from ._rules import RuleG2P, shouted
 from .ipa import VOWELS
 
 VOWEL = "aeiouyäöå"
@@ -74,7 +75,7 @@ class Finnish(RuleG2P):
         units = [(m.group(2), m.span(2)) for m in re.finditer(r"(\d ?)(k?m/[hs]|[kc]?m[²2³3])(?!\w)", text)]
         for t, (a, b) in units:
             text = text[:a] + " " * (b - a) + text[b:]
-        out = []
+        out, shout = [], shouted(text)
         for t, span, parts in super()._tokens(text):
             raw, rest = text[slice(*span)], text[span[1]:]
             if raw[0].isalpha() and parts == [t.lower()]:
@@ -83,11 +84,15 @@ class Finnish(RuleG2P):
                     span, parts = (a, span[1]), before[:-1] + [suffixed(before[-1], t.lower())]
                     t = text[slice(*span)]
                 else:
-                    parts = [q for p in re.split("[-‐‑]", raw) if p for q in spelled(p)]
+                    parts = parts if respelled("fi", t.lower()) else [
+                        q for p in re.split("[-‐‑]", raw) if p for q in ([p.lower()] if shout else spelled(p))]
             elif raw[0].isdigit() and parts and re.match(r"\. +[a-zäö]", rest):
                 parts = [ORDINAL.get(p, p) for p in parts]              # 5. kesäkuuta
-                if parts == ["yhdes"] or parts == ["kahdes"]:
-                    parts = [{"yhdes": "ensimmäinen", "kahdes": "toinen"}[parts[0]]]
+                if parts[-1] in ("yhdes", "kahdes"):                    # 21.: kahdeskymmenesensimmäinen
+                    parts[-1] = {"yhdes": "ensimmäinen", "kahdes": "toinen"}[parts[-1]]
+                day = re.match(r"\. +päivä(än|nä)\b", rest)             # 16. päivään: kuudenteentoista
+                if day:
+                    parts = [in_case(p, day[1]) for p in parts]
             elif raw in ("%", "$", "€", "£") and out and out[-1][2] == ["yksi"]:
                 parts = [parts[0].removesuffix("a")]                    # 1 % is prosentti
             out.append((t, span, parts))
@@ -189,6 +194,16 @@ def spelled(raw: str) -> list[str]:
             or low in ("usa", "who", "eu", "ucla")):
         return [LETTER.get(c, c) for c in low]
     return [low]
+
+
+def in_case(ordinal: str, case: str) -> str:
+    """kuudes: kuudenteen ("än", into) or kuudentena ("nä", on)."""
+    if ordinal == "toista":
+        return ordinal
+    front = not re.search("[aou]", ordinal)
+    if ordinal.endswith("nen"):                                         # ensimmäinen, toinen
+        return ordinal[:-3] + ("seen" if case == "än" else "senä" if front else "sena")
+    return ordinal[:-1] + ("nteen" if case == "än" else "ntenä" if front else "ntena")
 
 
 def suffixed(word: str, end: str) -> str:
