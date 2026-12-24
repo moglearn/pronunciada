@@ -10,9 +10,9 @@ MODEL = "zipa-small-crctc-500k"
 
 
 def test_the_file_is_pinned_and_checked():
-    assert A.PRECISION_FILES["q4"] == "model.q4.onnx"
-    url, sha = A.OWN_FILES[(MODEL, "model.q4.onnx")]
-    assert re.fullmatch(r"https://huggingface\.co/[\w-]+/[\w-]+/resolve/[0-9a-f]{40}/.+/model\.q4\.onnx", url)  # one commit
+    assert A.PRECISION_FILES["q4"] == "model.q4-fast.onnx"
+    url, sha = A.OWN_FILES[(MODEL, "model.q4-fast.onnx")]
+    assert re.fullmatch(r"https://huggingface\.co/[\w-]+/[\w-]+/resolve/[0-9a-f]{40}/.+/model\.q4-fast\.onnx", url)  # one commit
     assert re.fullmatch(r"[0-9a-f]{64}", sha)
 
 
@@ -41,7 +41,7 @@ def test_download_is_checked_against_the_sha(tmp_path):
 
 def test_other_models_have_no_q4(tmp_path):
     with pytest.raises(ValueError, match="not available"):
-        A.ensure_model_file("some-other-model", "model.q4.onnx", str(tmp_path))
+        A.ensure_model_file("some-other-model", "model.q4-fast.onnx", str(tmp_path))
 
 
 def test_cli_offers_it():

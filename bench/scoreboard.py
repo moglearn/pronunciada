@@ -368,7 +368,7 @@ def speed(L):
                 L.append(f"| {label} | {a['median_ms']:.0f} ms ({a['p95_ms']:.0f}) | {b['median_ms']:.0f} ms ({b['p95_ms']:.0f}) |")
         mb = sp.get("model_mb", {})
         L += ["", "The README and the site quote 58 ms for the default model at 6 threads and the benchmark page 131 ms at 1 thread: those are the learner benchmark's timing runs on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)), made on the same day with other recordings than the table above."]
-        L += ["", f"Acoustic model download on first use: {mb.get('model.q4.onnx', '–')} MB (the default) or "
+        L += ["", f"Acoustic model download on first use: {mb.get('model.q4-fast.onnx', '–')} MB (the default) or "
               f"{mb.get('model.onnx', '–')} MB (the full model, `Scorer(lang, precision=\"fp32\")`); MB = 10^6 bytes. "
               "The model cache keeps one file per precision (the download with the extra encoder outputs declared, "
               "the same size), so that is also the size on disk."]

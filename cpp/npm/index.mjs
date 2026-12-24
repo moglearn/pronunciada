@@ -15,6 +15,7 @@ export const EXPERIMENTAL = ['ar', 'da', 'he', 'ro', 'vi'];
 export const FILES = 'https://huggingface.co/spaces/kimitonatsu/pronunciada/resolve/main/models/';
 
 const CACHE = 'pronunciada-1';
+const MODEL = 'model.onnx?v=2';   // 2: the same weights in a faster graph (1.5.0)
 const DATA = '1.5.0';        // in the language file's address, so that a kept file of an earlier version is not used
 
 // A file as bytes: from Cache Storage when the browser has it, else downloaded and kept.
@@ -75,7 +76,7 @@ async function prune() {
     const cache = await caches.open(CACHE);
     for (const r of await cache.keys()) {
       const v = new URL(r.url).searchParams.get('v');
-      if (r.url.startsWith(FILES) && v && v !== DATA) await cache.delete(r);
+      if (r.url.startsWith(FILES) && v !== DATA && r.url !== FILES + MODEL) await cache.delete(r);
     }
   } catch (e) {
     // no Cache Storage
@@ -112,7 +113,7 @@ export async function createScorer(options = {}) {
     });
     modulePromise.catch(() => { modulePromise = null; });
   }
-  const files = [options.model || FILES + 'model.onnx', options.bundle || `${FILES}pronunciada-${lang}.bin?v=${DATA}`];
+  const files = [options.model || FILES + MODEL, options.bundle || `${FILES}pronunciada-${lang}.bin?v=${DATA}`];
   const [Module, model, bundle] = await Promise.all([modulePromise, bytes(files[0], onProgress), bytes(files[1], onProgress)]);
   prune();
 

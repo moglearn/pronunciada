@@ -473,7 +473,7 @@ def eval_speed(n=100):
     # the download it was built from; MB = 10^6 bytes
     name = "zipa-small-crctc-500k"
     out["model_mb"] = {f: round(acoustic.download_size(name, p) / 1e6, 1) for p, f in
-                       (("q4", "model.q4.onnx"), ("fp32", "model.onnx"))}
+                       (("q4", "model.q4-fast.onnx"), ("fp32", "model.onnx"))}
     out["model_file_mb"] = {p: round(_os.path.getsize(acoustic.backbone_model_file(name, p)) / 1e6, 1)
                             for p in ("q4", "fp32")}
     from pronunciada.calibrate import data_dir

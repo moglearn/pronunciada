@@ -37,7 +37,7 @@ def model_available() -> bool:
     all-outputs file that replaces it (pronunciada.acoustic.backbone_model_file) with its sidecar."""
     # tokens.txt of this model ships inside the package (pronunciada.acoustic.tokens_file): it is not in
     # the cache of a machine that downloaded the model after 1.1.5, and must not be asked for here
-    return _cached("model.q4") and _cached("model")
+    return _cached("model.q4-fast") and _cached("model")
 
 
 def pytest_collection_modifyitems(config, items):

@@ -10,7 +10,7 @@
 // device; it needs the text/ folder (scripts/make_text_bundle.py). TARGETS_URL: a text server that
 // does the same (scripts/text_targets_server.py), used only when text/ is absent. With neither,
 // there is no typing box.
-const MODEL_URL = 'models/model.onnx';
+const MODEL_URL = 'models/model.onnx?v=2'; // 2: the same weights in a faster graph (1.5.0)
 const TEXT_WORKER = 'text-worker.js';
 const TEXT_MANIFEST = 'text/manifest.json';
 const TARGETS_URL = '';

@@ -200,7 +200,7 @@ def main(argv=None) -> int:
     precisions = ["q4"] + (["fp32"] if a.fp32 else [])
     for prec in precisions:
         src = Path(ensure_model_file(MODEL, PRECISION_FILES[prec]))
-        dest = out / PRECISION_FILES[prec]
+        dest = out / {"q4": "model.q4.onnx", "fp32": "model.onnx"}[prec]
         meta[dest.name] = export_file(src, dest, METADATA)
         origin = (OWN_FILES[(MODEL, PRECISION_FILES[prec])][0] if (MODEL, PRECISION_FILES[prec]) in OWN_FILES
                   else f"{SOURCE_URL}/resolve/main/{PRECISION_FILES[prec]}")

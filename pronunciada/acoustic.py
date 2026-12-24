@@ -18,14 +18,21 @@ from .audio import fbank, load_audio
 from .text.ipa import load_tokens
 
 HF_URL = "https://huggingface.co/anyspeech/{name}/resolve/main/{file}"
-PRECISION_FILES = {"fp32": "model.onnx", "fp16": "model.fp16.onnx", "int8": "model.int8.onnx", "q4": "model.q4.onnx"}
+PRECISION_FILES = {"fp32": "model.onnx", "fp16": "model.fp16.onnx", "int8": "model.int8.onnx", "q4": "model.q4-fast.onnx"}
 # Files that are not in ZIPA's own repository: {(model, file): (address, SHA-256)}; the address names
 # one commit, so the bytes cannot change, and the download is checked against the SHA-256.
 # model.q4.onnx (52 MB) is ZIPA's model.onnx with the weights of its matrix multiplications stored
 # in 4 or 8 bits (MatMulNBits, layer by layer; the arithmetic stays 32-bit float), the other weights
 # in float16 and six identical tables merged: bench/opt/wquant.py, recipe
 # bench/opt/wq_recipes/wq-u52.json, tests in results/small_model_2026-11-29.md. CC BY 4.0, as ZIPA.
+# model.q4-fast.onnx (52 MB, the default since 1.5.0) holds the same trained weights in a graph that runs faster:
+# matrix products take their input in 8 bits, block by block, and some operations are merged
+# (bench/opt/fastgraph.py, tests in results/speed_2026-12-24.md).
 OWN_FILES = {
+    ("zipa-small-crctc-500k", "model.q4-fast.onnx"): (
+        "https://huggingface.co/kimitonatsu/pronunciada/resolve/bc614add5d373d546df6591a6803f63483209551/"
+        "zipa-small-crctc-500k/model.q4-fast.onnx",
+        "1387e0bd8a789135e841f6acdde40e9baa4a36e9f8cd0caa87f86f44453bfe4b"),
     ("zipa-small-crctc-500k", "model.q4.onnx"): (
         "https://huggingface.co/kimitonatsu/pronunciada/resolve/5859863ba5b627e5690c5ac707be723af2ea2f7f/"
         "zipa-small-crctc-500k/model.q4.onnx",

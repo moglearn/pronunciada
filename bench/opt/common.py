@@ -32,7 +32,7 @@ SECRET_VARS = ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "AZURE_SPEECH_ENDPOINT
 SECRET_PATTERN = re.compile(r"(_API_KEY|_SPEECH_KEY|_SECRET|_SECRET_KEY|_TOKEN|_PASSWORD)$")   # any other service
 THREAD_VARS =("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
 MODEL = "zipa-small-crctc-500k"
-PRECISION_FILES = {"fp32": "model.onnx", "fp16": "model.fp16.onnx", "int8": "model.int8.onnx", "q4": "model.q4.onnx"}
+PRECISION_FILES = {"fp32": "model.onnx", "fp16": "model.fp16.onnx", "int8": "model.int8.onnx", "q4": "model.q4-fast.onnx"}
 CLIPS_FILE = Path(__file__).resolve().parent / "clips.json"
 
 
