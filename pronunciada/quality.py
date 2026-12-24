@@ -40,7 +40,13 @@ SHORT_PROMPT_S = 1.5         # prompts expected to take at most this long: mostl
 MODEL_ISSUES = ("not_heard",)
 
 # median speech seconds per prompt syllable (Japanese: per mora) on FLEURS validation
-SEC_PER_SYL = {"de": 0.183, "en": 0.192, "es": 0.154, "fr": 0.171, "it": 0.173, "ja": 0.122, "ko": 0.167, "pt": 0.167, "ru": 0.158, "zh": 0.185}
+SEC_PER_SYL = {"de": 0.183, "en": 0.192, "es": 0.154, "fr": 0.171, "it": 0.138, "ja": 0.122, "ko": 0.167, "pt": 0.167,
+               "ru": 0.158, "zh": 0.185,
+               # the languages read by spelling rules: FLEURS train, 140 recordings each
+               "nl": 0.160, "pl": 0.172, "cs": 0.175, "sk": 0.176, "sv": 0.221, "nb": 0.181, "tr": 0.153,
+               "hu": 0.157, "fi": 0.160, "uk": 0.186, "bg": 0.155, "hr": 0.166, "ca": 0.167, "el": 0.138,
+               "hi": 0.199, "th": 0.217, "id": 0.171, "ms": 0.170, "sw": 0.176, "fil": 0.177, "ar": 0.126,
+               "da": 0.168, "he": 0.169, "ro": 0.161, "vi": 0.237}
 
 THRESHOLDS = {
     "clipped_share": 0.002,      # clipped:        share of clipped samples above

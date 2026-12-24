@@ -484,11 +484,13 @@ class Scorer:
         return out
 
     # ------------------------------------------------------------------ public
-    def score(self, audio, text, strictness: float | None = None, _second: bool = False) -> SentenceResult:
+    def score(self, audio, text, strictness: float | None = None, _second: bool = False,
+              _edge: bool = True) -> SentenceResult:
         """audio: path | bytes | (np.ndarray, sample_rate) | float32 16 kHz np.ndarray;
         text: the prompt (str) or a ready pronunciada.types.Reference.
         _second (internal, round 20): a word-level re-scoring pass of pronunciada.r20 on cached posteriors;
-        skips the sentence-only delivery features and sequence head and any further round-20 pass."""
+        skips the sentence-only delivery features and sequence head and any further round-20 pass.
+        _edge (internal): False for the live scorer's updates, whose cut audio is never given room at its edges."""
         from .align import score_reference
         from .audio import SAMPLE_RATE, load_audio
 
@@ -538,7 +540,7 @@ class Scorer:
         # sounds at the edge have room for every later stage; _assemble gives times on the clip's own clock.
         from .audio import edge_room
 
-        wav, edge = edge_room(wav)
+        wav, edge = edge_room(wav) if _edge else (wav, 0.0)
         clip_s, dur = dur, len(wav) / SAMPLE_RATE
         from .ahead import Ahead
         from .prosody.f0 import track as _f0_track
@@ -772,6 +774,12 @@ class Scorer:
             cache["word_step_in"] = {"s": _JI.evidence(ref, V19), "cls": _JI.classes(ref), "extra": mm}
             timing["word_step"] = (time.perf_counter() - t) * 1e3
         cache.update(edge=(edge, clip_s) if dur != clip_s else None)
+        if self.tier != "core" and not nh:
+            from . import mismatch as _MM
+
+            cache["mismatch"] = _MM.mismatch(lpa, [p.ipa for p in ref.phones])
+            if _MM.penalties(*cache["mismatch"], True)[0] >= _MM.SLOPE * _MM.WARN:
+                warnings.append(_MM.WARNING)
         cache.update(prosody=pros, dur=dur, warnings=warnings, f0=trk, wav=wav,   # f0 / wav: coaching only
                      length=lres)
         t = time.perf_counter()
@@ -1023,6 +1031,11 @@ class Scorer:
 
     def _assemble_padded(self, c: dict, strictness: float) -> SentenceResult:
         s = C.clip_strictness(strictness)
+        other = None                             # log-odds lost when this looks like another text
+        if c.get("mismatch") is not None:
+            from . import mismatch as _MM
+
+            other = _MM.penalties(*c["mismatch"], len(c["ref"].words) == 1)
         ref, ev, tab = c["ref"], c["ev"], c["tab"]
         ps = C.sigmoid(C.blend_logit(c["s_zl"], c["s_zs"], s))
         if getattr(self, "word_lang", None) is not None:      # round 19 (de): shown word P only
@@ -1219,6 +1232,8 @@ class Scorer:
                 less = _J.stricter("word", self.lang, self.tier, len(ref.words)) + (_J.SKIPPED if om else 0.0)
                 prob = float(_J.mix(prob, jd["word"][wi] - less,
                                     (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi])))
+            if other is not None:
+                prob = _MM.lower(prob, other[1])
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,
                                     stress_prob=stress, tone_prob=tone,
                                     present_prob=present, omitted=om, length_prob=p_len, contrast_prob=p_con,
@@ -1253,7 +1268,7 @@ class Scorer:
             scores = _sentence_recal(self.sent_recal, scores, [sy.tone_prob for w in words for sy in w.syllables])
         if jd is not None:
             scores = _J.sentence_grades(scores, jd["sentence"], self.lang)
-            if self.lang == "en":
+            if _J.GRADES.get(self.lang):
                 flu = scores["fluency"]
             if self.lang == "zh":
                 for w, r in zip(words, ref.words):
@@ -1270,6 +1285,8 @@ class Scorer:
                             sy.prob = float(_J.mix(sy.prob, _J.character(jd["tone"][v], jd["sound"][a:b])))
                     if tones and w.tone_prob is not None:
                         w.tone_prob = float(_J.mix(w.tone_prob, min(tones)))
+        if other is not None:
+            sp = _MM.lower(sp, other[0])
         if len(words) == 1:
             w0 = words[0]
             if w0.score is not None and w0.prob < 0.5:
@@ -1300,8 +1317,10 @@ class Scorer:
                         sy.prob = float(C.P_CLIP)
                     if sy.tone_prob is not None:
                         sy.tone_prob = float(C.P_CLIP)
-        for w in words:                          # a word that was not said has no length to judge
+        for w in words:                          # a word that was not said has no length to judge and no grade
             if w.omitted:
+                if w.score is not None:
+                    w.score = 0.0
                 w.length_prob = None
                 for x in w.phones:
                     x.length_prob = None
@@ -1315,13 +1334,10 @@ class Scorer:
 
 
 def _max_audio_s() -> float:
-    v = os.environ.get("PRONUNCIADA_MAX_AUDIO_S")
-    if v is None or not v.strip():
-        return MAX_AUDIO_S
-    try:
-        return max(0.0, float(v))
-    except ValueError:
-        return MAX_AUDIO_S
+    from ._overrides import env_number
+
+    v = env_number("PRONUNCIADA_MAX_AUDIO_S")
+    return MAX_AUDIO_S if v is None else max(0.0, v)
 
 
 NOT_HEARD = {"few_sounds": 0.2, "peak": 0.3, "voiced_frames": 5}

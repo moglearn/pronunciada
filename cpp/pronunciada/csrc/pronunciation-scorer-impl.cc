@@ -236,6 +236,7 @@ bool PronunciationScorer::Impl::Load(const PronunciationScorerConfig &config) {
   omission_clip_ = b.Scalar("omission/clip");
   uncertain_shift_ = b.Scalar("meta/uncertain_shift");
   has_uncertain_shift_ = uncertain_shift_ == uncertain_shift_;
+  if (b.Has("meta/mismatch")) mismatch_ = b.Doubles("meta/mismatch");
   // ---- tones and word stress
   std::string error;
   if (config.prosody) {
@@ -1024,13 +1025,41 @@ static bool AudioIssue(const float *wav, int32_t n, int32_t n_syllables,
     return round4(static_cast<double>(n_sp) / nf) < 0.312 || speech_s < 0.3;
   }
   static const std::map<std::string, double> kSecPerSyllable = {
-      {"de", 0.183}, {"en", 0.192}, {"es", 0.154}, {"fr", 0.171}, {"it", 0.173},
-      {"ja", 0.122}, {"ko", 0.167}, {"pt", 0.167}, {"ru", 0.158}, {"zh", 0.185}};
+      {"de", 0.183}, {"en", 0.192}, {"es", 0.154}, {"fr", 0.171}, {"it", 0.138},
+      {"ja", 0.122}, {"ko", 0.167}, {"pt", 0.167}, {"ru", 0.158}, {"zh", 0.185},
+      {"nl", 0.160}, {"pl", 0.172}, {"cs", 0.175}, {"sk", 0.176}, {"sv", 0.221},
+      {"nb", 0.181}, {"tr", 0.153}, {"hu", 0.157}, {"fi", 0.160}, {"uk", 0.186},
+      {"bg", 0.155}, {"hr", 0.166}, {"ca", 0.167}, {"el", 0.138}, {"hi", 0.199},
+      {"th", 0.217}, {"id", 0.171}, {"ms", 0.170}, {"sw", 0.176}, {"fil", 0.177},
+      {"ar", 0.126}, {"da", 0.168}, {"he", 0.169}, {"ro", 0.161}, {"vi", 0.237}};
   auto it = kSecPerSyllable.find(lang);
   double exp = round4(n_syllables * (it == kSecPerSyllable.end() ? 0.2 : it->second));
   if (round4(speech_s / exp) < 0.716) return true;                // too short
   if (exp <= 1.5) return speech_s < std::min(0.3, 0.716 * exp);   // a word: is its speech there
   return round4(static_cast<double>(n_sp) / nf) < 0.312 || speech_s < 0.3;
+}
+
+// Edits per symbol of the text between the symbols heard and the text's, against
+// the best-fitting stretch of the recording (pronunciada/mismatch.py).
+static double Mismatch(const std::vector<FreeToken> &heard,
+                       const std::vector<int32_t> &want) {
+  if (want.empty()) return 0.0;
+  std::vector<int32_t> d(heard.size() + 1, 0), next(heard.size() + 1);
+  for (size_t i = 1; i <= want.size(); ++i) {
+    next[0] = static_cast<int32_t>(i);
+    for (size_t j = 1; j <= heard.size(); ++j) {
+      next[j] = std::min({d[j] + 1, next[j - 1] + 1,
+                          d[j - 1] + (heard[j - 1].token != want[i - 1])});
+    }
+    std::swap(d, next);
+  }
+  return static_cast<double>(*std::min_element(d.begin(), d.end())) / want.size();
+}
+
+static double LowerBy(double p, double by) {
+  if (by <= 0) return p;
+  double q = std::min(std::max(p, 1e-6), 1 - 1e-6);
+  return 1.0 / (1.0 + std::exp(-(std::log(q / (1 - q)) - by)));
 }
 
 // True when the waveform itself shows that somebody spoke: the audio check
@@ -1692,6 +1721,25 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
   // ---- result (Scorer._assemble)
   double s = ClipStrictness(strictness);
   r.strictness = s;
+  double other_sentence = 0.0, other_word = 0.0;  // log-odds lost when this looks like another text
+  if (!mismatch_.empty() && !not_heard) {
+    std::vector<int32_t> want;
+    for (const Slot &slot : slots) {
+      const std::vector<int32_t> &t = slot.alts[0].ids;
+      want.insert(want.end(), t.begin(), t.end());
+    }
+    if (!want.empty()) {
+      double m = Mismatch(ev.free_tokens, want);
+      double more = mismatch_[2] / want.size();
+      other_sentence = mismatch_[3] * std::max(0.0, m - mismatch_[0] - more);
+      other_word = target.words.size() == 1
+                       ? other_sentence
+                       : mismatch_[3] * std::max(0.0, m - mismatch_[1] - more);
+      if (other_sentence >= mismatch_[3] * mismatch_[4]) {
+        r.warnings.push_back("the recording does not seem to be a reading of this text");
+      }
+    }
+  }
   const std::vector<double> &llr_del = tab.num.at("llr_del");
   r.sounds.resize(n);
   for (int32_t i = 0; i != n; ++i) {
@@ -1903,7 +1951,7 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
       prob = judge_->Mix(prob, jd.word[k] - judge_->WordShift(nw, w.omitted),
                          (s - 0.5) * (Minimum(wzs[k], wzl[k]) - wzl[k]));
     }
-    w.prob = prob;
+    w.prob = LowerBy(prob, other_word);
     if (w.omitted) ++n_omitted;
   }
   if (has_char_ && !tones.empty()) {
@@ -1970,7 +2018,7 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
       if (IsFinite(lowest) && w.tone_prob >= 0) w.tone_prob = judge_->Mix(w.tone_prob, lowest);
     }
   }
-  r.prob = Sigmoid(BlendLogit(sent_zl, Minimum(sent_zs, sent_zl), s));
+  r.prob = LowerBy(Sigmoid(BlendLogit(sent_zl, Minimum(sent_zs, sent_zl), s)), other_sentence);
   if (nw == 1) {
     // One word: the sentence is that word. The sentence heads were trained on
     // sentences and do not read the word result. Accuracy may only be lowered,
@@ -2027,9 +2075,10 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
     r.warnings.push_back("none of the text's sounds was heard (noise or "
                          "silence); all scores are 0");
   }
-  // a word that was not said has no length to judge
+  // a word that was not said has no length to judge and no grade
   for (auto &w : r.words) {
     if (!w.omitted) continue;
+    if (w.score >= 0.0) w.score = 0.0;
     w.length_prob = -1.0;
     const int32_t end = std::min<int32_t>(w.first_sound + w.num_sounds,
                                           static_cast<int32_t>(r.sounds.size()));

@@ -138,7 +138,7 @@ def cmd_timings(a) -> int:
     if a.json:
         print(json.dumps(res.to_dict(), ensure_ascii=not sys.stdout.isatty(), indent=1))
         return 0
-    if not res.fits:
+    if res.fits is False:                       # None with --no-check
         print("the recording does not fit the text: " + ("; ".join(res.warnings) or "no times"))
         return 0
     print(f"{'word':<18}{'start':>8}{'end':>8}   {'play from':>9}{'to':>8}   sounds")

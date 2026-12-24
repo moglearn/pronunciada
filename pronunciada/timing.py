@@ -404,6 +404,9 @@ def _said(scorer, wav: np.ndarray, ref, dur: float, warnings: list):
         from . import quality as Q
 
         aq = Q.check(wav, len(ref.syllables), scorer.lang)
+    from .audio import edge_room
+
+    wav, _ = edge_room(wav)
     lpa = scorer._posteriors(wav, {})[0]
     ev = score_reference(lpa, ref)
     n_words = len(ref.words)

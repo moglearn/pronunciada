@@ -5,6 +5,8 @@ OOV: learned letter-context table trained on the same lexicon (pronunciada/text/
 """
 from __future__ import annotations
 
+import unicodedata
+
 from . import _eu_common as C
 from ._eu_base import EuG2P
 
@@ -92,7 +94,7 @@ class English(EuG2P):
     num_lang = "en"
     letters = LETTERS
     symbols = {"%": "percent", "&": "and", "$": "dollars", "€": "euros", "£": "pounds", "+": "plus",
-               "=": "equals", "@": "at", "°": "degrees", "§": "section"}
+               "=": "equals", "¥": "yen", "@": "at", "°": "degrees", "§": "section"}
     abbrev = {"mr": "mister", "mrs": "missus", "ms": "miz", "dr": "doctor", "st": "saint", "vs": "versus",
               "etc": "et cetera", "jr": "junior", "sr": "senior", "prof": "professor", "mt": "mount",
               "no": "number", "approx": "approximately", "e.g": "for example", "i.e": "that is",
@@ -108,7 +110,7 @@ class English(EuG2P):
            "ounces": "ounce", "dollars": "dollar", "euros": "euro"}
     cents = "and {} cents"
     degrees = {"c": "celsius", "f": "fahrenheit"}
-    own = {"covid": "k oʊ1 v ɪ2 d"}
+    own = {"covid": "k oʊ1 v ɪ2 d", "résumé": "ɹ ɛ1 z ə0 m eɪ2"}
     abbrev_num = frozenset({"no"})
     after_km = {"h": "per hour"}
     times = "by"
@@ -214,6 +216,10 @@ class English(EuG2P):
         if w in WEAK:
             return [WEAK[w][0][0].split()]
         r = super().lookup(w)
+        if r is None and not w.isascii():                          # café, naïve, façade: as without the accents
+            plain = "".join(c for c in unicodedata.normalize("NFD", w) if not unicodedata.combining(c))
+            if plain != w:
+                r = self.lookup(plain)
         if r is None and w in ELIDED:
             return [ELIDED[w].split()]
         if r is None and w.endswith("'d") and len(w) > 3:

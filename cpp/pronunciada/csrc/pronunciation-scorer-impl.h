@@ -128,6 +128,9 @@ class PronunciationScorer::Impl {
   double omission_clip_ = 20.0;
   double uncertain_shift_ = 0.0;
   bool has_uncertain_shift_ = false;
+  // languages outside the ten core ones: limits of the wrong-text check
+  // (pronunciada/mismatch.py: sentence, words, short, slope, warn); empty = off
+  std::vector<double> mismatch_;
 
   std::unique_ptr<Judge> judge_;  // the second network; may be absent
 

@@ -254,7 +254,7 @@ class LiveScorer:
                 sc._lp_cache.move_to_end(key)
                 while len(sc._lp_cache) > sc._cache_size:      # as Scorer._posteriors: never more than cache_size
                     sc._lp_cache.popitem(last=False)
-        res = sc.score(x, prefix(self.ref, said))
+        res = sc.score(x, prefix(self.ref, said), _edge=False)
         probs = [float(w.prob) for w in res.words]
         open_ = [i for i in range(said + 1) if not R.words[i].correct]
         if any(probs[i] <= LOW and probs[j] <= LOW for i, j in zip(open_, open_[1:]) if j == i + 1):

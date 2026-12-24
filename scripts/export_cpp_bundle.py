@@ -265,6 +265,10 @@ def build(lang: str) -> Bundle:
     b.array("meta/word_alternatives", np.array([1 if R20.any_on(lang) else 0], np.int32))
     shift = cfg.get("uncertain_word", {}).get(lang)
     b.scalar("meta/uncertain_shift", float("nan") if shift is None else float(shift))
+    if tier(lang) != "core":           # another text than the one read (pronunciada/mismatch.py)
+        from pronunciada import mismatch as MM
+
+        b.array("meta/mismatch", np.asarray([MM.SENTENCE, MM.WORDS, MM.SHORT, MM.SLOPE, MM.WARN], np.float64))
     add_prosody(b, lang, cfg, data)
     add_scores(b, lang, ck, cfg, calib)
     add_heads(b, lang)

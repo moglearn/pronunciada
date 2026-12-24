@@ -297,8 +297,8 @@ def score_phones(samples, sample_rate: int, target, lang: str, strictness: float
     target: dict or JSON text (pronunciada.core format) for the same language;
     scorer: an existing Scorer(lang, frontend=False) to use, else one is built and cached per
     (lang, kw) with `kw` passed to Scorer (precision, threads, ...).
-    Returns the SentenceResult of Scorer.score (rescore / details / coaching work on it as usual).
-    A Scorer is not safe to call from several threads at once; use one per thread."""
+    Returns the SentenceResult of Scorer.score (rescore and details work on it as usual).
+    A Scorer may be called from several threads at once."""
     import numpy as np
 
     if isinstance(sample_rate, bool) or not isinstance(sample_rate, (int, float, np.integer, np.floating)) \

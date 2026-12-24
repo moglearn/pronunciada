@@ -21,7 +21,7 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PRONUNCIADA_CACHE=/opt/pronunciada
 
-# All ten languages. Sudachi comes in with pyopenjtalk-plus and is never loaded by the package
+# Every language. Sudachi comes in with pyopenjtalk-plus and is never loaded by the package
 # (tests/test_ja_no_sudachi.py), so it is removed; the check in the next step fails the build if
 # that stops being true.
 RUN --mount=type=bind,from=wheel,source=/wheel,target=/wheel \
