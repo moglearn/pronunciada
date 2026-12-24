@@ -24,7 +24,7 @@
  "result": {
   "lang": "en",
   "text": "Follow the link below to register",
-  "prob": 0.9881212461611009,
+  "prob": 0.9970542826901146,
   "strictness": 0.5,
   "words": [
    {
@@ -663,21 +663,21 @@
   "fluency": 0.8594559069751073,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.28,
-   "load": 1.84,
-   "audio_check": 0.398,
-   "fbank": 4.228,
-   "model": 36.867,
-   "adapter": 0.143,
-   "align": 3.59,
-   "features": 8.459,
-   "delivery": 3.445,
-   "calibrate": 5.445,
-   "sentence_head": 1.694,
-   "prosody": 2.821,
-   "judge": 0.013,
-   "assemble": 0.514,
-   "total": 70.476
+   "g2p": 0.809,
+   "load": 1.527,
+   "audio_check": 0.39,
+   "fbank": 10.219,
+   "model": 197.823,
+   "adapter": 0.561,
+   "align": 13.409,
+   "features": 11.767,
+   "delivery": 3.581,
+   "calibrate": 9.88,
+   "sentence_head": 3.608,
+   "prosody": 3.565,
+   "judge": 0.011,
+   "assemble": 0.539,
+   "total": 262.786
   },
   "warnings": [],
   "scores": {

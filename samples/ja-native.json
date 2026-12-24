@@ -9,7 +9,7 @@
  "result": {
   "lang": "ja",
   "text": "そのため、単にラベルとして表記が追加されがちです。",
-  "prob": 0.9799718632839373,
+  "prob": 0.9957979111363633,
   "strictness": 0.5,
   "words": [
    {
@@ -1407,21 +1407,21 @@
   "fluency": 0.9503900979233301,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 25.152,
-   "load": 1.852,
-   "audio_check": 0.619,
-   "fbank": 7.052,
-   "model": 59.693,
-   "adapter": 0.343,
-   "align": 10.483,
-   "features": 1.711,
-   "delivery": 5.525,
-   "calibrate": 9.268,
-   "length": 12.644,
-   "word_step": 7.767,
+   "g2p": 1.023,
+   "load": 1.884,
+   "audio_check": 0.555,
+   "fbank": 7.162,
+   "model": 223.445,
+   "adapter": 0.857,
+   "align": 20.827,
+   "features": 4.052,
+   "delivery": 21.423,
+   "calibrate": 2.694,
+   "length": 13.538,
+   "word_step": 7.818,
    "judge": 0.014,
-   "assemble": 0.956,
-   "total": 145.62
+   "assemble": 1.067,
+   "total": 318.61
   },
   "warnings": [],
   "scores": {

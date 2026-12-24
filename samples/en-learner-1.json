@@ -24,7 +24,7 @@
  "result": {
   "lang": "en",
   "text": "It was a beautiful day for a float",
-  "prob": 0.7494001424296688,
+  "prob": 0.6704088869462931,
   "strictness": 0.5,
   "words": [
    {
@@ -717,21 +717,21 @@
   "fluency": 0.8875733638833229,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.391,
-   "load": 1.974,
-   "audio_check": 0.493,
-   "fbank": 3.185,
-   "model": 32.036,
-   "adapter": 0.225,
-   "align": 5.132,
-   "features": 6.676,
-   "delivery": 2.9,
-   "calibrate": 7.929,
-   "sentence_head": 1.811,
-   "prosody": 1.882,
+   "g2p": 0.42,
+   "load": 1.333,
+   "audio_check": 0.419,
+   "fbank": 7.921,
+   "model": 111.518,
+   "adapter": 0.122,
+   "align": 3.509,
+   "features": 7.763,
+   "delivery": 3.981,
+   "calibrate": 6.475,
+   "sentence_head": 2.009,
+   "prosody": 11.074,
    "judge": 0.009,
-   "assemble": 0.433,
-   "total": 65.814
+   "assemble": 0.479,
+   "total": 173.419
   },
   "warnings": [],
   "scores": {

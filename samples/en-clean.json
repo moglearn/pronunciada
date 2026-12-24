@@ -18,7 +18,7 @@
  "result": {
   "lang": "en",
   "text": "It was good for me",
-  "prob": 0.9912278442399568,
+  "prob": 0.9994787189968464,
   "strictness": 0.5,
   "words": [
    {
@@ -404,21 +404,21 @@
   "fluency": 0.9652174163016256,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.288,
-   "load": 0.973,
-   "audio_check": 0.349,
-   "fbank": 2.426,
-   "model": 23.941,
-   "adapter": 0.101,
-   "align": 2.206,
-   "features": 6.109,
-   "delivery": 4.793,
-   "calibrate": 4.995,
-   "sentence_head": 2.099,
-   "prosody": 1.053,
-   "judge": 0.015,
-   "assemble": 0.328,
-   "total": 50.533
+   "g2p": 0.341,
+   "load": 0.879,
+   "audio_check": 0.31,
+   "fbank": 3.985,
+   "model": 119.193,
+   "adapter": 0.216,
+   "align": 6.854,
+   "features": 10.019,
+   "delivery": 1.214,
+   "calibrate": 13.828,
+   "sentence_head": 3.841,
+   "prosody": 2.498,
+   "judge": 0.018,
+   "assemble": 0.739,
+   "total": 165.917
   },
   "warnings": [],
   "scores": {

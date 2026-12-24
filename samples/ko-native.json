@@ -9,7 +9,7 @@
  "result": {
   "lang": "ko",
   "text": "하지만 여전히 새에는 공룡처럼 보이게 하는 것들이 많습니다.",
-  "prob": 0.9761921453210599,
+  "prob": 0.9942010211041619,
   "strictness": 0.5,
   "words": [
    {
@@ -1497,19 +1497,19 @@
   "fluency": 0.8987054169461068,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.314,
-   "load": 1.282,
-   "audio_check": 0.535,
-   "fbank": 4.674,
-   "model": 36.211,
-   "adapter": 0.893,
-   "align": 11.395,
-   "features": 23.378,
-   "delivery": 1.395,
-   "calibrate": 2.671,
-   "judge": 0.016,
-   "assemble": 0.548,
-   "total": 84.311
+   "g2p": 0.331,
+   "load": 1.363,
+   "audio_check": 0.413,
+   "fbank": 10.252,
+   "model": 148.602,
+   "adapter": 0.445,
+   "align": 59.35,
+   "features": 52.106,
+   "delivery": 1.534,
+   "calibrate": 2.777,
+   "judge": 0.012,
+   "assemble": 0.528,
+   "total": 283.53
   },
   "warnings": [],
   "scores": {
