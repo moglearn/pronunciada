@@ -144,7 +144,7 @@ The C++ core has what version 1.5.0 of the package has:
 
 - **The second scoring network** (`results/judge.md`; `pronunciation-judge.{h,cc}`, bundle entries `judge/*`). It is a
   3.9 MB ONNX file inside each language file and reads the speech model's rows, the pitch and the loudness. The rows
-  come from outputs the scoring copy of the model already declares, so the model file does not change.
+  come from outputs the scoring copy of the model already declares.
   `PRONUNCIADA_JUDGE=0` turns it off here too.
 - **Tightly cut recordings.** A clip that starts or ends in speech gets 0.2 s of silence before every stage, and the
   times are given on the clip's own clock (`Prepared.lead`).
@@ -156,7 +156,12 @@ Older files keep working: an older build ignores the new entries, and this build
 language file has none. Use the module and the language files of the same version all the same, or the scores are
 those of the older one.
 
-Parity is in `results/cpp_parity_summary.md`. Two things in the check have to be equal on both sides: the
+Parity is in `results/cpp_parity_summary.md`. The released code was compared once more on 24 December: 15 recordings in
+each of the 35 languages, with the right text, a wrong text and prompts of one and three words, 42 single Mandarin
+syllables, and 20 clips with the text in IPA. The largest difference was 2.1e-6. Both sides ran the exact copy of the
+speech model. The faster copy that ships rounds in 8 bits, and two versions of ONNX Runtime round it differently, so there
+C++ and Python differ about as much as Python does between thread counts
+(`results/speed_2026-12-24.md`). Two things in the check have to be equal on both sides: the
 pitch tracker's correlation, as before, and the number of threads. With another thread count ONNX Runtime's last bits
 differ, and a value next to a split of a tree model can then move (0.17 on one stress value in Portuguese, the
 largest seen). Python moves by the same amount against itself.

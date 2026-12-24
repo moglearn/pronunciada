@@ -63,7 +63,7 @@ STEPS = [
     Step("cv_real", ["bench.eval_cv", "--steps", "ours,report", "--workers", "3"], outputs=["cv_real.json"], workers=3),
     Step("ompal", ["bench.eval_ompal", "--steps", "ours,report", "--workers", "3"], outputs=["ompal.json"], workers=3),
     Step("coach_dump", ["bench.coach.dump", "--sets", "so762-test", "--workers", "2"], workers=2),
-    Step("coach_dump_r4", ["bench.coach.dump_r4", "--sets", "so762-test,l2arctic-test,epadb-test,ompal-test",
+    Step("coach_dump_r4", ["bench.coach.dump_r4", "--sets", "so762-test,l2arctic-test,epadb-test,ompal-test,ompal-dev",
                            "--workers", "3"], workers=3),
     Step("yardstick", ["bench.coach.azure_yardstick"], deps=["coach_dump"], outputs=["coaching_azure_yardstick.json"]),
     Step("fit_r4_eval", ["bench.coach.fit_r4", "eval"], deps=["coach_dump_r4"], outputs=["coaching_r4_heldout.json"]),

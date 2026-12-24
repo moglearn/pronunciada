@@ -113,3 +113,11 @@ def test_onnxruntime_reports_are_off():
     out = subprocess.run([sys.executable, "-c", "import os, pronunciada; print(os.environ['ORT_DISABLE_TELEMETRY'])"],
                          env=env, capture_output=True, text=True)
     assert out.stdout.strip() == "1", out.stderr
+
+
+@pytest.mark.parametrize("threads", ["2", -1, 2.5, True])
+def test_threads_that_are_not_a_count(threads):
+    from pronunciada import Scorer
+
+    with pytest.raises(ValueError, match="threads must be"):
+        Scorer("en", threads=threads)

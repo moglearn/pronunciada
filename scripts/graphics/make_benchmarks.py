@@ -26,7 +26,7 @@ TPS = json.loads((TABLES / "learner_benchmark_sample_toneperfect.json").read_tex
 COST_DIRS = ("2026-12-24", "2026-12-23", "quiet", "rerun")            # newest pass first
 GITHUB = "https://github.com/moglearn/pronunciada"
 FULL_TABLES = f"{GITHUB}/blob/main/results/learner_benchmark.md"
-RUN_DATE = "December 23, 2026"
+RUN_DATE = "December 24, 2026"
 
 # MAIN = the default model since 1.1.5 (52 MB, precision "q4"); FULL = the 260 MB model that was the default before
 MAIN, FULL = "pronunciada-q4", "pronunciada-fp32"

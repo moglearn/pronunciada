@@ -36,6 +36,9 @@ or form fields:
 
 Audio: anything libsndfile reads (WAV, FLAC, OGG), any sample rate, mono or stereo.
 
+The server sends no CORS headers, so a web page on another address cannot call it straight from the browser. Call it from
+your own backend, or put a proxy in front of it that adds them.
+
 ## Examples
 
 ```

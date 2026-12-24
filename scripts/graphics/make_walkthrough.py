@@ -107,6 +107,9 @@ def report_html(output, compact):
         # Break after the word score and after each group of four sounds.
         for i in (4, 5, 6):
             spans = list(ANSI.finditer(rows[i]))
+            if len(spans) < 2:                      # the note under a word: "the sounds together"
+                rows[i] = "  " + rows[i].strip()
+                continue
             head = rows[i][: spans[1].end()].lstrip()
             groups = ["  ".join(v[0] for v in spans[j : j + 4]) for j in range(2, len(spans), 4)]
             rows[i] = head + "\n  " + "\n  ".join(groups)

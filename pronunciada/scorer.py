@@ -107,6 +107,8 @@ class Scorer:
         self.tier = lang_tier(self.lang)
         ck = self.lang if self.tier == "core" else GENERIC
         self.strictness = float(strictness)
+        if threads is not None and (isinstance(threads, bool) or not hasattr(threads, "__index__") or threads < 0):
+            raise ValueError(f"threads must be a whole number, or None for every core, got {threads!r}")
         # frontend=False (pronunciada.core.score_phones): no text front-end is loaded; score() then
         # takes a ready Reference only
         self._g2p_error: ImportError | None = None
@@ -188,7 +190,7 @@ class Scorer:
 
         self.judge = self.tier != "ipa" and _J.enabled()
         self._judge_threads = min(2, threads or 1)       # as the C++ core
-        self._ahead = (threads or 1) > 1                 # pitch and the judge run beside the other steps
+        self._ahead = (threads or os.cpu_count() or 1) > 1   # pitch and the judge run beside the other steps
         extra_layers = {k.split(".")[0] for k in (self.sentence_proj or {}).get("layers", [])}
         if self.judge:
             extra_layers |= {k for k, _ in _J.LAYERS}
