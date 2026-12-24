@@ -57,7 +57,7 @@ Each release has full notes, with the measurements behind every change, on the
 - Units after a number are read in Mandarin and Korean too (5 kg, 25 °C), and g and l in every language. English
   words with accents (café, résumé), joined letters copied from a PDF, Portuguese "â" before m or n, French fasse, blog
   and sherpa.
-- The server answers every method with JSON and says when its port is taken. A country code given as a language
+- The server answers every method with JSON and says when its port is taken, on Windows too. A country code given as a language
   (`jp`, `kr`) gets a hint.
 - The C++ core and the npm package no longer crash on a recording shorter than 5 ms, and scale samples that hold 16-bit
   values as Python does. The npm package builds with webpack, says why a file cannot be used, does not keep a broken

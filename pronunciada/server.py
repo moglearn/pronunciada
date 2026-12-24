@@ -316,11 +316,22 @@ def make_handler(app: App):
     return Handler
 
 
+class _Server(ThreadingHTTPServer):
+    daemon_threads = True
+    # On Windows this option lets a second server share a port that is in use, and neither would say so.
+    allow_reuse_address = sys.platform != "win32"
+
+    def server_bind(self):
+        if sys.platform == "win32":
+            import socket
+
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def make_server(host: str = "127.0.0.1", port: int = 8765, **app_kw) -> ThreadingHTTPServer:
     app = App(**app_kw)
-    httpd = ThreadingHTTPServer((host, port), make_handler(app))
-    httpd.daemon_threads = True
-    return httpd
+    return _Server((host, port), make_handler(app))
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765, **app_kw) -> int:
