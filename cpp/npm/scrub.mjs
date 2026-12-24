@@ -11,4 +11,9 @@ const out = text.replace(/\/(?:Users|home)\/[\x20-\x7e]*?\/(?:build[\w-]*|(?=[\w
 });
 writeFileSync(file, Buffer.from(out, 'latin1'));
 if (out.includes(homedir())) throw new Error(`${file} still holds a path of this machine`);
+// Emscripten's loader asks for Node's "module" package behind a check that is false in a browser; webpack
+// tries to find it anyway and stops the build.
+const loader = file.replace(/\.wasm$/, '.mjs');
+const js = readFileSync(loader, 'utf8');
+writeFileSync(loader, js.replace(/import\(\s*(["'])module\1\s*\)/g, 'import(/* webpackIgnore: true */ /* @vite-ignore */ "module")'));
 console.log(`${file}: ${count} build path(s) replaced`);

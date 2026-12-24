@@ -96,14 +96,49 @@ class English(EuG2P):
     abbrev = {"mr": "mister", "mrs": "missus", "ms": "miz", "dr": "doctor", "st": "saint", "vs": "versus",
               "etc": "et cetera", "jr": "junior", "sr": "senior", "prof": "professor", "mt": "mount",
               "no": "number", "approx": "approximately", "e.g": "for example", "i.e": "that is",
-              "km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters"}
+              "km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters",
+              "a.m": "a. m.", "p.m": "p. m."}
+    after_num = {"am": "a. m."}
+    units = {"km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters", "m": "meters",
+             "km²": "square kilometers", "m²": "square meters", "cm²": "square centimeters", "mm²": "square millimeters",
+             "ft": "feet", "mi": "miles", "mph": "miles per hour",
+             "lb": "pounds", "lbs": "pounds", "oz": "ounces"}
+    one = {"1": "one", "kilometers": "kilometer", "kilograms": "kilogram", "centimeters": "centimeter",
+           "millimeters": "millimeter", "meters": "meter", "feet": "foot", "miles": "mile", "pounds": "pound",
+           "ounces": "ounce", "dollars": "dollar", "euros": "euro"}
+    cents = "and {} cents"
+    degrees = {"c": "celsius", "f": "fahrenheit"}
+    own = {"covid": "k oʊ1 v ɪ2 d"}
     abbrev_num = frozenset({"no"})
     after_km = {"h": "per hour"}
     times = "by"
-    roman = {"war": ("one", "two")}
+    _count = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+              "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
+    roman = {"war": ("one", "two"), **dict.fromkeys(("part", "chapter", "type", "phase", "title", "stage", "act", "volume",
+                                                      "book", "class", "section", "level", "apollo", "tier"), _count)}
+    regnal = tuple("the " + x for x in (
+        "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth",
+        "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth",
+        "twenty-first", "twenty-second", "twenty-third"))
+    regnal_single = ""
     optional_words = {"and": "one two three four five six seven eight nine ten"}
-    money_first = {"$": "dollars", "€": "euros", "£": "pounds"}
     scales = frozenset({"hundred", "thousand", "million", "billion", "trillion"})
+
+    def in_context(self, toks, text):
+        """"St" and "Dr" are saint and doctor before a name, with or without the dot, else street and drive."""
+        out = super().in_context(toks, text)
+        for i, t in enumerate(toks):
+            w = t.text.rstrip(".").lower()
+            if t.kind != "word" or w not in ("st", "dr"):
+                continue
+            nxt = toks[i + 1] if i + 1 < len(toks) else None
+            name = nxt is not None and nxt.kind == "word" and nxt.text[:1].isupper() \
+                and nxt.text.lower() not in FUNCTION and not text[t.span[1]:nxt.span[0]].strip()
+            if name:
+                out[i] = ("say", self.abbrev[w])
+            elif i > 0 and toks[i - 1].text[:1].isupper() and toks[i - 1].text.lower() not in FUNCTION:
+                out[i] = ("say", {"st": "street", "dr": "drive"}[w])              # Main St., Rodeo Dr
+        return out
 
     def rewrite(self, phones, word):
         """ZIPA conventions measured on FLEURS en_us: stressed ʌ is heard as ə (62 %),
@@ -211,6 +246,11 @@ class English(EuG2P):
             w.syls = [(a, b, 0) for a, b, _ in w.syls]
         if not w.phones:
             return w
+        if len(items) == 1 and items[0] != tok.text.lower() and tok.text.lower() in self.units:
+            if items[0] == "feet":                              # a 6 ft man, a 35 mm film: the singular is right too
+                C.add_word_variant(w, ["f", "ʊ", "t"], C.P_COMMON)
+            elif w.phones[-1].ipa == "z":
+                w.phones[-1].add_alt("", C.P_COMMON)
         if len(items) == 1 and items[0] in WEAK:
             for pron, prior in WEAK[items[0]][1:]:
                 C.add_word_variant(w, self.rewrite(pron.split(), items[0]), prior)

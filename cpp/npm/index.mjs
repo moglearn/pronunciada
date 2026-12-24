@@ -28,7 +28,10 @@ async function download(url, onProgress) {
     cache = null;                                      // Node, private mode: plain download
   }
   const resp = await fetch(url, { mode: 'cors', credentials: 'omit' });
-  if (!resp.ok) throw new Error(`cannot download ${url} (${resp.status})`);
+  const type = resp.headers.get('content-type') || '';
+  if (!resp.ok || /^text\//i.test(type)) {             // a sign-in page of a public network also answers 200
+    throw new Error(`cannot download ${url} (${resp.ok ? type : resp.status})`);
+  }
   const total = Number(resp.headers.get('content-length')) || 0;
   const parts = [];
   let got = 0;
@@ -56,6 +59,29 @@ async function download(url, onProgress) {
   return out;
 }
 
+// Files that could not be used are dropped, so that the next call downloads them again.
+async function forget(urls) {
+  try {
+    const cache = await caches.open(CACHE);
+    for (const u of urls) if (typeof u === 'string') await cache.delete(u);
+  } catch (e) {
+    // no Cache Storage: nothing was kept
+  }
+}
+
+// Language files of earlier versions are not used any more.
+async function prune() {
+  try {
+    const cache = await caches.open(CACHE);
+    for (const r of await cache.keys()) {
+      const v = new URL(r.url).searchParams.get('v');
+      if (r.url.startsWith(FILES) && v && v !== DATA) await cache.delete(r);
+    }
+  } catch (e) {
+    // no Cache Storage
+  }
+}
+
 async function bytes(source, onProgress) {
   if (source instanceof Uint8Array) return source;
   if (source instanceof ArrayBuffer) return new Uint8Array(source);
@@ -63,28 +89,32 @@ async function bytes(source, onProgress) {
 }
 
 let modulePromise = null;
+let said = '';                 // the last line the module wrote: the reason when a file cannot be used
 
 // options:
 //   lang        one of LANGUAGES (required unless `bundle` is given as bytes)
 //   model       URL or bytes of the speech model (default: FILES + 'model.onnx', 52 MB)
 //   bundle      URL or bytes of the language file (default: FILES + 'pronunciada-<lang>.bin', 6 to 15 MB)
-//   threads     threads for the speech model (default 1; more needs a cross-origin isolated page)
 //   onProgress  called with {url, loaded, total} while a file downloads
 //   locateFile  where pronunciada-module.wasm is, if your bundler moves it: (name) => url
 export async function createScorer(options = {}) {
-  const { lang, threads = 1, onProgress, locateFile } = options;
+  const { lang, onProgress, locateFile } = options;
   if (!options.bundle && !LANGUAGES.includes(lang)) {
     throw new Error(`lang must be one of ${LANGUAGES.join(', ')}`);
   }
   if (!modulePromise) {
-    modulePromise = createPronunciadaModule(locateFile ? { locateFile } : {});
+    modulePromise = createPronunciadaModule({
+      printErr: (line) => {
+        said = String(line);
+        console.error(line);
+      },
+      ...(locateFile ? { locateFile } : {}),
+    });
     modulePromise.catch(() => { modulePromise = null; });
   }
-  const [Module, model, bundle] = await Promise.all([
-    modulePromise,
-    bytes(options.model || FILES + 'model.onnx', onProgress),
-    bytes(options.bundle || `${FILES}pronunciada-${lang}.bin?v=${DATA}`, onProgress),
-  ]);
+  const files = [options.model || FILES + 'model.onnx', options.bundle || `${FILES}pronunciada-${lang}.bin?v=${DATA}`];
+  const [Module, model, bundle] = await Promise.all([modulePromise, bytes(files[0], onProgress), bytes(files[1], onProgress)]);
+  prune();
 
   const alloc = (n) => {
     const p = Module._malloc(n);
@@ -99,17 +129,26 @@ export async function createScorer(options = {}) {
   const pm = copyIn(model);
   const pb = copyIn(bundle);
   let handle;
+  said = '';
   try {
-    handle = Module._PronunciadaWasmCreateFromBuffers(pm, model.length, pb, bundle.length, threads);
+    handle = Module._PronunciadaWasmCreateFromBuffers(pm, model.length, pb, bundle.length, 1);
   } finally {
     Module._free(pm);
     Module._free(pb);
   }
-  if (!handle) throw new Error('could not load the model and the language file');
+  if (!handle) {
+    await forget(files);
+    throw new Error(`could not load the model and the language file${said ? ': ' + said.replace(/^pronunciada: /, '') : ''}`);
+  }
+  const language = Module.UTF8ToString(Module._PronunciadaWasmLanguage(handle));
+  if (lang && language !== lang) {
+    Module._PronunciadaWasmDestroy(handle);
+    throw new Error(`the language file is for "${language}", not "${lang}"`);
+  }
   let freed = false;
 
   return {
-    language: Module.UTF8ToString(Module._PronunciadaWasmLanguage(handle)),
+    language,
 
     // samples: Float32Array, mono, 16 kHz, in [-1, 1].
     // target: what `pronunciada.core.phones_for(text, lang)` returns in Python (object or JSON text).
@@ -119,6 +158,7 @@ export async function createScorer(options = {}) {
       if (freed) throw new Error('this scorer was freed');
       if (!(samples instanceof Float32Array)) throw new TypeError('samples must be a Float32Array');
       if (typeof strictness !== 'number' || Number.isNaN(strictness)) throw new TypeError('strictness must be a number from 0 to 1');
+      if (!target) throw new TypeError('target is missing: it is what pronunciada.core.phones_for returns in Python');
       const text = typeof target === 'string' ? target : JSON.stringify(target);
       const n = Module.lengthBytesUTF8(text) + 1;
       const pt = alloc(n);
@@ -149,14 +189,26 @@ export async function createScorer(options = {}) {
 
 // Mono Float32Array at 16 kHz from an AudioBuffer (browser), for score().
 export async function to16k(audioBuffer) {
-  if (audioBuffer.sampleRate === 16000 && audioBuffer.numberOfChannels === 1) {
-    return audioBuffer.getChannelData(0).slice();
+  let audio = audioBuffer;
+  if (audio.sampleRate !== 16000) {
+    const ctx = new OfflineAudioContext(audio.numberOfChannels, Math.max(Math.ceil(audio.duration * 16000), 1), 16000);
+    const src = ctx.createBufferSource();
+    src.buffer = audio;
+    src.connect(ctx.destination);
+    src.start();
+    audio = await ctx.startRendering();
   }
-  const length = Math.ceil(audioBuffer.duration * 16000);
-  const ctx = new OfflineAudioContext(1, Math.max(length, 1), 16000);
-  const src = ctx.createBufferSource();
-  src.buffer = audioBuffer;
-  src.connect(ctx.destination);
-  src.start();
-  return (await ctx.startRendering()).getChannelData(0).slice();
+  // the mean of the channels, or the loudest one where they cancel out (a microphone wired upside down)
+  const chans = Array.from({ length: audio.numberOfChannels }, (_, c) => audio.getChannelData(c));
+  if (chans.length === 1) return chans[0].slice();
+  const mean = new Float32Array(chans[0].length);
+  for (const c of chans) for (let i = 0; i < c.length; i += 1) mean[i] += c[i] / chans.length;
+  const power = (x) => {
+    let s = 0;
+    for (const v of x) s += v * v;
+    return s;
+  };
+  const own = chans.map(power);
+  const top = Math.max(...own);
+  return power(mean) < (0.1 * top) / Math.max(1, chans.length / 2) ** 2 ? chans[own.indexOf(top)].slice() : mean;
 }

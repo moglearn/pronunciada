@@ -195,7 +195,7 @@ def test_sentences_validate_and_align(lang):
                 if lang == "fr":
                     assert syl.stress is None
                 else:
-                    assert syl.stress in (0, 1, 2)
+                    assert syl.stress in (0, 1, 2, None)      # None: two readings, either is right
         for p in ref.phones:
             for alt, prior in p.alts:
                 assert prior <= 0

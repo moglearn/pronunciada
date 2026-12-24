@@ -7,6 +7,7 @@ letter-context table.
 from __future__ import annotations
 
 import os
+import re
 
 from . import _eu_common as C
 from ._eu_base import EuG2P
@@ -46,7 +47,9 @@ FUNC_PRON = {
 # German words whose dictionary entry leads with an English or another wrong reading
 LEX_FIX = {
     "tun": ["t uː1 n"], "daten": ["d aː1 t n̩"], "beamte": ["b ə ʔ a1 m t ə"], "beamten": ["b ə ʔ a1 m t n̩"], "sir": ["z øː1 ɐ", "s œː1 ɐ"],
-    "china": ["ç iː1 n a", "k iː1 n a"], "chile": ["ç iː1 l ə", "tʃ iː1 l ə"],
+    "fakt": ["f a1 k t"], "fakten": ["f a1 k t n̩"], "time": ["t aɪ1 m"], "unicef": ["uː1 n i ts ɛ f"],
+    "email": ["iː1 m eː l"], "emails": ["iː1 m eː l s"], "e-mail": ["iː1 m eː l"], "e-mails": ["iː1 m eː l s"],
+    "mails": ["m eː1 l s"], "china": ["ç iː1 n a", "k iː1 n a"], "chile": ["ç iː1 l ə", "tʃ iː1 l ə"],
 }
 
 FINAL_E = True
@@ -72,7 +75,7 @@ class German(EuG2P):
                "j": "#jot", "k": "#ka", "l": "#el", "m": "#em", "n": "#en", "o": "#oo", "p": "#pe", "q": "#ku", "r": "#er",
                "s": "#es", "t": "#te", "u": "#uu", "v": "#vau", "w": "#we", "x": "#ix", "y": "#ypsilon", "z": "#zet",
                "ä": "#ä", "ö": "#ö", "ü": "#ü"}
-    symbols = {"%": "prozent", "&": "und", "$": "dollar", "€": "euro", "+": "plus", "=": "gleich",
+    symbols = {"%": "prozent", "&": "und", "$": "dollar", "€": "euro", "£": "pfund", "+": "plus", "=": "gleich",
                "@": "at", "°": "grad", "§": "paragraf"}
     abbrev = {"z.b": "zum beispiel", "d.h": "das heißt", "u.a": "unter anderem", "usw": "und so weiter",
               "bzw": "beziehungsweise", "ca": "circa", "dr": "doktor", "nr": "nummer", "km": "kilometer",
@@ -80,10 +83,36 @@ class German(EuG2P):
               "prof": "professor", "hr": "herr", "fr": "frau", "evtl": "eventuell", "ggf": "gegebenenfalls",
               "chr": "christus"}
     after_num = {"h": "uhr"}
+    units = {"km": "kilometer", "kg": "kilogramm", "cm": "zentimeter", "mm": "millimeter", "m": "meter",
+             "km²": "quadratkilometer", "m²": "quadratmeter"}
+    one = {"1": "ein"}
+    cents = "{}"
+    scales = frozenset({"tausend", "million", "millionen", "milliarde", "milliarden"})
+    degrees = {"c": "celsius", "f": "fahrenheit"}
     after_km = {"h": "h"}            # native readers of FLEURS say the letter
     before_word = {("v", "chr"): "vor", ("n", "chr"): "nach"}
     times = "mal"
+    _count = ("eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn")
+    roman = dict.fromkeys(("kapitel", "typ", "phase", "teil", "band", "klasse", "stufe"), _count)
+    regnal = tuple("der " + x for x in (
+        "erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte", "neunte", "zehnte", "elfte", "zwölfte",
+        "dreizehnte", "vierzehnte", "fünfzehnte", "sechzehnte", "siebzehnte", "achtzehnte"))
+    # a day or century with a full stop is an ordinal: am 3. Oktober, das 19. Jahrhundert
+    after_ordinal = frozenset({"januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober",
+                               "november", "dezember", "jahrhundert", "jahrhunderts", "weltkrieg", "geburtstag", "platz"})
     optional_words = {"ein": "hundert tausend"}
+
+    def in_context(self, toks, text):
+        out = super().in_context(toks, text)
+        for i in range(len(toks) - 1):
+            t, nxt = toks[i], toks[i + 1]
+            if t.kind == "num" and t.text.isdigit() and int(t.text) < 100 and nxt.text.lower() in self.after_ordinal \
+                    and re.fullmatch(rf"\.[{C.GAP}]*", text[t.span[1]:nxt.span[0]]):
+                said = C.number_words(C.Tok(t.text, t.span, "num", "."), "de", True, [])
+                if said:
+                    bare = i > 0 and toks[i - 1].text.lower() in ("der", "das", "die")
+                    out[i] = ("say", said[0] + ("" if bare else "n"))
+        return out
 
     def rewrite(self, phones, word):
         if phones[-2:] == ["ŋ", "ŋ"]:                # Einrichtungen: a syllabic ŋ written without its mark

@@ -34,10 +34,15 @@ double NowMs() {
 }
 
 // The longest recording that is scored, in seconds: 120, as in the Python
-// package (pronunciada/scorer.py MAX_AUDIO_S). PRONUNCIADA_MAX_AUDIO_S sets
+// package (pronunciada/scorer.py MAX_AUDIO_S); 60 in WebAssembly, whose memory
+// ends before two minutes do. PRONUNCIADA_MAX_AUDIO_S sets
 // another limit; 0 = none.
 double MaxAudioS() {
+#ifdef __EMSCRIPTEN__
+  const double kDefault = 60.0;
+#else
   const double kDefault = 120.0;
+#endif
   const char *v = std::getenv("PRONUNCIADA_MAX_AUDIO_S");
   if (!v || !*v) return kDefault;
   double x = 0.0;
@@ -55,11 +60,33 @@ bool CheckDuration(double dur, std::string *error) {
   if (lim > 0 && dur > lim) {
     *error = "audio is " + FormatDouble("%.0f", dur) + " s long; the limit is " +
              FormatDouble("%g", lim) +
-             " s (memory grows quickly with length). Score it in sentences, "
-             "or set PRONUNCIADA_MAX_AUDIO_S";
+             " s (memory grows quickly with length). Score it in sentences"
+#ifndef __EMSCRIPTEN__
+             ", or set PRONUNCIADA_MAX_AUDIO_S"
+#endif
+        ;
     return false;
   }
   return true;
+}
+
+// Samples far outside [-1, 1] are 16- or 32-bit PCM that was made float without
+// dividing, or simply too large; clipping them would leave a square wave. The
+// divisor is the one of the Python package (pronunciada/audio.py).
+float IntegerScale(const std::vector<float> &x) {
+  float peak = 0.0f;
+  for (float v : x) {
+    if (std::isfinite(v)) peak = std::max(peak, std::fabs(v));
+  }
+  if (peak <= 4.0f) return 1.0f;
+  size_t m = std::min<size_t>(x.size(), 4096);
+  bool whole = true;
+  for (size_t i = 0; i != m && whole; ++i) {
+    whole = !std::isfinite(x[i]) || x[i] == std::nearbyint(x[i]);
+  }
+  if (whole && peak <= 32768.0f) return 32768.0f;
+  if (whole && peak <= 2147483648.0f) return 2147483648.0f;
+  return peak;
 }
 
 double Round3(double x) { return std::round(x * 1000.0) / 1000.0; }
@@ -746,9 +773,10 @@ PronunciationScorer::Prepared PronunciationScorer::Impl::Prepare(
   if (!CheckDuration(static_cast<double>(n) / AcousticModel::kSampleRate, &p.error)) return p;
   if (!CheckTarget(target, &p.error)) return p;
   p.samples.assign(samples, samples + n);
+  float scale = IntegerScale(p.samples);
   for (float &v : p.samples) {
     // a sample that is not a number counts as silence
-    v = std::isfinite(v) ? std::min(std::max(v, -1.0f), 1.0f) : 0.0f;
+    v = std::isfinite(v) ? std::min(std::max(v / scale, -1.0f), 1.0f) : 0.0f;
   }
   p.num_samples = n;
   if (edge_room_s_ > 0) {

@@ -7,8 +7,9 @@ is used for the "oov:" warning. Stress: orthographic rules (reliable for Portugu
 """
 from __future__ import annotations
 
-import os
 import gzip
+import os
+import re
 import unicodedata
 
 from . import _eu_common as C
@@ -69,6 +70,10 @@ def _units(w: str):
         if c == "x":
             if i > 0 and w[:i] in ("e", "ê", "ine", "he") and nx in VOWEL_LETTERS:
                 out.append(["C", "z", c])          # exame, exemplo, inexato
+            elif i > 0 and nx in VOWEL_LETTERS and any(m.start() <= i < m.end() for m in X_S.finditer(w)):
+                out.append(["C", "s", c])          # próximo, trouxe
+            elif i > 0 and any(m.start() <= i < m.end() for m in X_KS.finditer(w)):
+                out += [["C", "k", c], ["C", "s", c]]      # táxi, sexo
             elif i > 0 and at(i - 1) in "eê" and nx and nx not in VOWEL_LETTERS:
                 out.append(["C", "s", c])          # explicar, texto
             else:
@@ -99,8 +104,18 @@ def _units(w: str):
     return out
 
 
-QU_W = ("frequen", "sequen", "consequen", "cinquen", "tranquil", "delinquen", "eloquen", "aguent",
-        "linguiç", "pinguim", "bilíngu", "unguent", "quinquen", "arguir", "equestr", "equino")
+QU_W = ("frequen", "frequên", "sequen", "sequên", "sequestr", "cinquen", "tranquil", "delinquen", "delinquên", "eloquen",
+        "eloquên", "aguent", "linguiç", "linguis", "linguís", "pinguim", "língue", "unguent", "quinquen", "quinquên", "arguir",
+        "equestr", "equino", "guidade", "iniquidade", "ubiquidade", "sagui")
+# x between vowels is ʃ (caixa, luxo) except in these stems
+X_KS = re.compile(r"sex(?=[aãoiuê])|taxi|táxi|t[oó]xi|[oó]xi(?=[gdc])|fix|flex|nex(?=[aoãõ])|plex|flux|galáx|galax|sax(?=[oãõ])"
+                  r"|texa|ortodox|paradox|lexic|léxic|hexa|axila|maxil|box(?=e)|marx|x$")
+X_S = re.compile(r"próxim|proxim|máxim|maxim|auxíli|auxili|troux|sintax")
+# foreign words, and names of things said as a word
+OWN = {"ex": "e s", "e-mail": "i m ej1 l", "e-mails": "i m ej1 l s", "email": "i m ej1 l", "covid": "k o1 v i dʒ i", "fifa": "f i1 f a", "nasa": "n a1 z a", "unesco": "u n ɛ1 s k o", "unicef": "u n i s ɛ1 f i",
+       "câmara": "k a1 m a ɾ a", "câmaras": "k a1 m a ɾ a s", "câmera": "k a1 m e ɾ a", "câmeras": "k a1 m e ɾ a s",
+       "site": "s aj1 tʃ i", "sites": "s aj1 tʃ i s", "show": "ʃ o1 w", "shows": "ʃ o1 w s",
+       "smartphone": "s m a r t f o1 n i", "smartphones": "s m a r t f o1 n i s"}
 
 
 def rules(w: str, open_vowel: str | None = None) -> list[str]:
@@ -274,20 +289,30 @@ class Portuguese(EuG2P):
                "i": "i", "j": "jota", "k": "cá", "l": "ele", "m": "eme", "n": "ene", "o": "ó", "p": "pê",
                "q": "quê", "r": "erre", "s": "esse", "t": "tê", "u": "u", "v": "vê", "w": "dáblio",
                "x": "xis", "y": "ípsilon", "z": "zê"}
-    symbols = {"%": "por cento", "&": "e", "$": "dólares", "€": "euros", "+": "mais", "=": "igual",
+    symbols = {"%": "por cento", "&": "e", "$": "dólares", "€": "euros", "£": "libras", "R$": "reais", "+": "mais", "=": "igual",
                "@": "arroba", "°": "graus"}
     abbrev = {"sr": "senhor", "sra": "senhora", "dr": "doutor", "dra": "doutora", "etc": "etcétera",
               "km": "quilômetros", "kg": "quilos", "cm": "centímetros", "av": "avenida", "pág": "página",
               "nº": "número", "eua": "estados unidos", "a.c": "antes de cristo", "d.c": "depois de cristo"}
     after_num = {"h": "horas"}
+    units = {"km": "quilômetros", "kg": "quilos", "cm": "centímetros", "mm": "milímetros", "m": "metros",
+             "km²": "quilômetros quadrados", "m²": "metros quadrados"}
+    one = {"1": "um", "quilômetros": "quilômetro", "quilos": "quilo", "centímetros": "centímetro",
+           "milímetros": "milímetro", "metros": "metro", "quadrados": "quadrado", "dólares": "dólar",
+           "euros": "euro", "reais": "real"}
+    cents = "e {}"
+    scales = frozenset({"mil", "milhão", "milhões", "bilhão", "bilhões"})
+    amount_of = "de"
+    degrees = {"c": "celsius", "f": "fahrenheit"}
     after_km = {"h": "por hora"}
     times = "por"
     _century = (
         "primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono",
         "décimo", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito",
-        "dezenove", "vinte", "vinte e um",
+        "dezenove", "vinte", "vinte e um", "vinte e dois", "vinte e três",
     )
     roman = {"século": _century}
+    regnal = _century
     onsets = frozenset(tuple(x.split()) for x in (
         "p ɾ", "p l", "b ɾ", "b l", "t ɾ", "d ɾ", "k ɾ", "k l", "g ɾ", "g l", "f ɾ", "f l", "v ɾ", "t l"))
 
@@ -303,6 +328,8 @@ class Portuguese(EuG2P):
     def lookup(self, w):
         if w in WEAK:
             return [WEAK[w][0].split()]
+        if w in OWN:
+            return [OWN[w].split()]
         v = self.known.get(w)
         if v is None:
             # inflected forms: plural / feminine of a listed word (only affects the oov flag
@@ -321,6 +348,13 @@ class Portuguese(EuG2P):
         if v:
             return [v.split()]
         return [rules(w)]
+
+    def lookup_compound(self, w):
+        """A verb with its pronoun (lembre-se) is two words to the spelling rules, listed or not."""
+        parts = [p for p in w.split("-") if p]
+        if len(parts) < 2:
+            return super().lookup_compound(w)
+        return [x for p in parts for x in (self.lookup(p) or [self.oov(p)])[0]]
 
     def oov(self, w):
         return rules(w)

@@ -451,13 +451,19 @@ el('filelabel').onclick = () => el('file').click();
 async function decode(arrayBuffer) {
   const ctx = new OfflineAudioContext(1, 1, 16000);
   const audio = await ctx.decodeAudioData(arrayBuffer);
-  if (audio.numberOfChannels === 1) return audio.getChannelData(0).slice();
-  const off = new OfflineAudioContext(1, audio.length, 16000);
-  const src = off.createBufferSource();
-  src.buffer = audio;
-  src.connect(off.destination);
-  src.start();
-  return (await off.startRendering()).getChannelData(0).slice();
+  // the mean of the channels, or the loudest one where they cancel out (a microphone wired upside down)
+  const chans = Array.from({ length: audio.numberOfChannels }, (_, c) => audio.getChannelData(c));
+  if (chans.length === 1) return chans[0].slice();
+  const mean = new Float32Array(chans[0].length);
+  for (const c of chans) for (let i = 0; i < c.length; i += 1) mean[i] += c[i] / chans.length;
+  const power = (x) => {
+    let s = 0;
+    for (const v of x) s += v * v;
+    return s;
+  };
+  const own = chans.map(power);
+  const top = Math.max(...own);
+  return power(mean) < (0.1 * top) / Math.max(1, chans.length / 2) ** 2 ? chans[own.indexOf(top)].slice() : mean;
 }
 
 // A recording or a file -> state.samples, then the score. A failure leaves the page as it was.
@@ -611,6 +617,17 @@ async function score() {
   }
 }
 
+// The scorer's notes in plain words
+function notes(warnings) {
+  const guessed = warnings.filter((w) => w.startsWith('oov:')).map((w) => w.slice(4));
+  const skipped = warnings.filter((w) => /^(skipped|no_pron):/.test(w)).map((w) => w.replace(/^\w+:/, ''));
+  const rest = warnings.filter((w) => !/^(oov|skipped|no_pron):/.test(w));
+  const out = [];
+  if (guessed.length) out.push(`Not in the dictionary, so its sounds are a guess: ${guessed.join(', ')}.`);
+  if (skipped.length) out.push(`Not scored: ${skipped.join(', ')}.`);
+  return out.concat(rest.map((w) => w + '.')).join(' ');
+}
+
 async function scoreNow() {
   const L = language();
   const s = current();
@@ -627,7 +644,7 @@ async function scoreNow() {
   const sec = state.samples.length / 16000;
   status(
     `${sec.toFixed(1)} s of speech scored in ${Math.round(ms)} ms.` +
-      (r.warnings.length ? ' ' + r.warnings.join('; ') + '.' : '')
+      (r.warnings.length ? ' ' + notes(r.warnings) : '')
   );
   personal = {result: r, samples: state.samples, lang: L.lang};
   renderResult(r, state.samples, L.lang, false);

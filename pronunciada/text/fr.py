@@ -52,14 +52,26 @@ class French(EuG2P):
                "i": "#i", "j": "#ji", "k": "#ka", "l": "#elle", "m": "#emme", "n": "#enne", "o": "#o", "p": "#pé",
                "q": "#qu", "r": "#erre", "s": "#esse", "t": "#té", "u": "#u", "v": "#vé", "w": "#double #vé",
                "x": "#ixe", "y": "#i #grec", "z": "#zède"}
-    symbols = {"%": "pour cent", "&": "et", "$": "dollars", "€": "euros", "+": "plus", "=": "égale",
+    symbols = {"%": "pour cent", "&": "et", "$": "dollars", "€": "euros", "£": "livres", "+": "plus", "=": "égale",
                "@": "arobase", "°": "degrés"}
     abbrev = {"m": "monsieur", "mme": "madame", "mlle": "mademoiselle", "dr": "docteur", "st": "saint",
               "ste": "sainte", "etc": "et cetera", "km": "kilomètres", "kg": "kilogrammes", "cm": "centimètres",
               "env": "environ", "av": "avenue", "bd": "boulevard", "n°": "numéro"}
     after_num = {"h": "heures"}
+    units = {"km": "kilomètres", "kg": "kilogrammes", "cm": "centimètres", "mm": "millimètres", "m": "mètres",
+             "km²": "kilomètres carrés", "m²": "mètres carrés"}
+    cents = "{}"
+    scales = frozenset({"mille", "million", "millions", "milliard", "milliards"})
+    amount_of = "de"
+    degrees = {"c": "celsius", "f": "fahrenheit"}
+    own = {"covid": "k ɔ v i d", "sœurs": "s œ ʁ", "suffit": "s y f i", "suffisent": "s y f i z", "hongrie": "ɔ̃ g ʁ i",
+           "hongrois": "ɔ̃ g ʁ w a", "hongroise": "ɔ̃ g ʁ w a z", "fasse": "f a s", "fasses": "f a s", "fassent": "f a s",
+           "kong": "k ɔ̃ g", "messieurs": "m e s j ø", "eurent": "y ʁ", "jean": "ʒ ɑ̃", "ier": "p ʁ ə m j e", "xve": "k ɛ̃ z j ɛ m"}
     after_km = {"h": "heure"}
     times = "fois"
+    regnal = ("premier", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize",
+              "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt", "vingt et un", "vingt-deux",
+              "vingt-trois")
 
     def expand_token(self, tok, warnings):
         items = super().expand_token(tok, warnings)

@@ -89,6 +89,17 @@ for _k, _v in list(FUNC_PRON.items()):
         FUNC_PRON[_k] = " ".join(_t)
 
 
+# entries the word list has wrong, and capitals said as a word
+OWN = {
+    "covid": "k ɔ1 v i d", "nasa": "n a1 z a", "unicef": "u1 n i tʃ e f",
+    "famiglia": "f a m i1 ʎ ʎ a", "famiglie": "f a m i1 ʎ ʎ e", "miliardo": "m i l j a1 r d o", "miliardi": "m i l j a1 r d i",
+    "edificio": "e d i f i1 tʃ o", "edifici": "e d i f i1 tʃ i", "sindaco": "s i1 n d a k o", "sindaci": "s i1 n d a tʃ i",
+    "sfuggì": "s f u d dʒ i1", "iniziò": "i n i ts j ɔ1", "iniziava": "i n i ts j a1 v a", "iniziavano": "i n i ts j a1 v a n o",
+    "inizierà": "i n i ts j e r a1", "cambiò": "k a m b j ɔ1", "inviò": "i n v i ɔ1", "avviò": "a v v i ɔ1",
+    "ampliò": "a m p l i ɔ1", "rocce": "r ɔ1 t tʃ e", "azienda": "a dz j ɛ1 n d a", "aziende": "a dz j ɛ1 n d e",
+}
+
+
 class Italian(EuG2P):
     lang = "it"
     measured_mid = False           # round 16: see the open / close mid vowels in build_word
@@ -101,7 +112,7 @@ class Italian(EuG2P):
                "i": "i", "j": "i lunga", "k": "cappa", "l": "elle", "m": "emme", "n": "enne", "o": "o",
                "p": "pi", "q": "cu", "r": "erre", "s": "esse", "t": "ti", "u": "u", "v": "vu",
                "w": "doppia vu", "x": "ics", "y": "ipsilon", "z": "zeta"}
-    symbols = {"%": "per cento", "&": "e", "$": "dollari", "€": "euro", "+": "più", "=": "uguale",
+    symbols = {"%": "per cento", "&": "e", "$": "dollari", "€": "euro", "£": "sterline", "+": "più", "=": "uguale",
                "@": "chiocciola", "°": "gradi"}
     abbrev = {"sig": "signor", "sigg": "signori", "sig.ra": "signora", "dott": "dottor", "prof": "professor",
               "ecc": "eccetera", "km": "chilometri", "kg": "chilogrammi", "cm": "centimetri",
@@ -109,14 +120,25 @@ class Italian(EuG2P):
               "a.c": "avanti cristo", "d.c": "dopo cristo"}
     abbrev_num = frozenset({"n"})
     abbrev_caps = frozenset({"usa"})
+    units = {"km": "chilometri", "kg": "chilogrammi", "cm": "centimetri", "mm": "millimetri", "m": "metri",
+             "km²": "chilometri quadrati", "m²": "metri quadrati"}
+    one = {"1": "un", "chilometri": "chilometro", "chilogrammi": "chilogrammo", "centimetri": "centimetro",
+           "millimetri": "millimetro", "metri": "metro", "quadrati": "quadrato", "dollari": "dollaro"}
+    cents = "e {}"
+    scales = frozenset({"mila", "milione", "milioni", "miliardo", "miliardi"})
+    amount_of = "di"
+    degrees = {"c": "celsius", "f": "fahrenheit"}
+    own = OWN
     after_km = {"h": "all'ora"}
     times = "per"
     _century = (
         "primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo", "nono", "decimo",
         "undicesimo", "dodicesimo", "tredicesimo", "quattordicesimo", "quindicesimo", "sedicesimo",
         "diciassettesimo", "diciottesimo", "diciannovesimo", "ventesimo", "ventunesimo",
+        "ventiduesimo", "ventitreesimo",
     )
-    roman = {"secolo": _century}
+    roman = {"secolo": _century, "tipo": ("uno", "due", "tre", "quattro", "cinque")}
+    regnal = _century
 
     def expand_token(self, tok, warnings):
         items = super().expand_token(tok, warnings)

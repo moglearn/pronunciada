@@ -45,9 +45,16 @@ class EuG2P(G2P):
     after_num: dict[str, str] = {}     # unit letters read as a word after a number: fr "8 h" -> heures
     after_km: dict[str, str] = {}      # the h of km/h
     before_word: dict[tuple[str, str], str] = {}   # (abbreviation, next token) -> words: de "v. Chr." -> vor
+    degrees: dict[str, str] = {}       # the letter after a degree sign
     times = ""                         # x or × between two numbers
-    money_first: dict[str, str] = {}   # currency signs written before the amount and said after it
+    units: dict[str, str] = {}         # short units read in full after a number: "100 m"
+    one: dict[str, str] = {}           # after 1: the word for 1 ("1": "un") and the singular of the unit
+    cents = ""                         # what follows the currency in 5.50: "and {} cents"
+    amount_of = ""                     # between a scale and the currency: 5 millones de dólares
+    own: dict[str, str] = {}           # entries that go before the word list (its notation), and capitals said as a word
     roman: dict[str, tuple[str, ...]] = {}      # word next to a Roman numeral ("secolo") -> its readings from 1 up
+    regnal: tuple[str, ...] = ()       # a Roman numeral after a name, from 1 up: Luis XIV
+    regnal_single = "IV"               # one-letter numerals read that way (en: none, "Bill I think", "Malcolm X")
     optional_words: dict[str, str] = {}         # number words that may be left out: de "einhundert", hundert
     scales: frozenset[str] = frozenset()        # words that belong to the amount: "$2 million"
     onsets: frozenset = frozenset()
@@ -83,7 +90,7 @@ class EuG2P(G2P):
         return unicodedata.normalize("NFC", C.fold_apos(w)).lower()
 
     def lookup(self, w: str) -> list[list[str]] | None:
-        raw = self.lex.get(w)
+        raw = self.own.get(w) or self.lex.get(w)
         return C.split_prons(raw) if raw is not None else None
 
     def oov(self, w: str) -> list[str]:
@@ -263,7 +270,7 @@ class EuG2P(G2P):
                 self._number_words.update(x for x in ws if x not in self.lex)
             return ws
         if tok.kind == "sym":
-            s = self.symbols.get(tok.text)
+            s = self.symbols.get(tok.text) or self.symbols.get(tok.text[-1])       # US$ like $
             return s.split() if s else None
         t = tok.text
         low = self.normalise_word(t.rstrip("."))
@@ -322,13 +329,12 @@ class EuG2P(G2P):
         num = [t.kind == "num" for t in toks]
         for i, t in enumerate(toks):
             nxt = low[i + 1] if i + 1 < len(toks) else ""
-            near = i > 0 and not text[toks[i - 1].span[1]:t.span[0]].strip(" \u00a0\u202f")
+            near = i > 0 and not text[toks[i - 1].span[1]:t.span[0]].strip(C.GAP)
             if t.kind == "sym":
-                if t.text in self.money_first and i + 1 < len(toks) and num[i + 1] and t.span[1] == toks[i + 1].span[0]:
-                    j = i + 1
-                    while j + 1 < len(toks) and low[j + 1] in self.scales:
-                        j += 1
-                    out[i], out[j] = ("drop", ""), ("add", self.money_first[t.text])
+                if t.text[-1] in "$€£" and self.expand_token(t, []):
+                    self._money(toks, text, low, num, i, near, out)
+                elif t.text == "°" and nxt in self.degrees and t.span[1] == toks[i + 1].span[0]:      # 30 °C
+                    out[i + 1] = ("say", self.degrees[nxt])
                 elif t.text == "×" and self.times and 0 < i < len(toks) - 1 and num[i - 1] and num[i + 1]:
                     out[i] = ("say", self.times)
                 continue
@@ -337,13 +343,18 @@ class EuG2P(G2P):
             if t.kind != "word" or i in out:
                 continue
             w = low[i]
-            if self.roman and t.text.isupper() and not set(t.text) - set("IVX"):
+            if (self.roman or self.regnal) and t.text.isupper() and not set(t.text) - set("IVX"):
                 for k in (i - 1, i + 1):             # siglo XVIII, XV secolo, World War II
                     said = self.roman.get(low[k]) if 0 <= k < len(toks) else None
                     n = roman_value(t.text) if said else 0
                     if 0 < n <= len(said or ()):
                         out[i] = ("say", said[n - 1])
                         break
+                if i not in out and self.regnal and i > 0 and text[toks[i - 1].span[1]:t.span[0]] == " ":
+                    name, n = toks[i - 1].text, roman_value(t.text)         # Luis XIV, Elizabeth II
+                    if name[:1].isupper() and name[1:].islower() and 0 < n <= len(self.regnal) \
+                            and (len(t.text) > 1 or t.text in self.regnal_single):
+                        out[i] = ("say", self.regnal[n - 1])
                 if i in out:
                     continue
             if t.text.endswith(".") and f"{w}.{nxt}" in self.abbrev and len(w) == len(nxt) == 1 and toks[i + 1].text.endswith("."):
@@ -356,11 +367,52 @@ class EuG2P(G2P):
                 out[i] = ("say", self.after_km[w])
             elif w in self.after_num and near and num[i - 1]:
                 out[i] = ("say", self.after_num[w])
+            elif w in self.units and near and num[i - 1]:
+                unit = self.units[w]
+                if nxt == "2" and t.span[1] == toks[i + 1].span[0] and w + "²" in self.units:         # km2
+                    unit, out[i + 1] = self.units[w + "²"], ("drop", "")
+                if toks[i - 1].text == "1" and self.one:
+                    out[i - 1] = ("say", self.one.get("1", "1"))
+                    unit = " ".join(self.one.get(x, x) for x in unit.split())
+                out[i] = ("say", unit)
             elif w in self.abbrev_num and not (t.text.endswith(".") and nxt and num[i + 1]):
                 out[i] = ("word", "")
             elif w in self.abbrev_caps:
                 out[i] = ("say", self.abbrev[w]) if t.text.rstrip(".").isupper() else ("word", "")
         return out
+
+    def _money(self, toks: list[C.Tok], text: str, low: list[str], num: list[bool], i: int, near: bool,
+               out: dict[int, tuple[str, str]]) -> None:
+        """A currency sign is said after the amount wherever it is written: $5, $2 million, 5.50 €."""
+        name = " ".join(self.expand_token(toks[i], []) or [])
+        first = i + 1 < len(toks) and num[i + 1] and not text[toks[i].span[1]:toks[i + 1].span[0]].strip(C.GAP)
+        if near and num[i - 1]:
+            k = i - 1
+        elif first:
+            k = i + 1
+        elif low[i - 1] in self.scales and i > 0:              # 5 millions $
+            out[i] = ("say", self._after_scale(low[i - 1], name))
+            return
+        else:
+            return
+        j = k
+        while k > i and j + 1 < len(toks) and low[j + 1] in self.scales:
+            j += 1
+        m = re.fullmatch(r"(\d+)[.,](\d\d)", toks[k].text) if self.cents and j == k else None
+        amount = self.expand_token(C.Tok(m.group(1), toks[k].span, "num"), []) if m else None
+        whole = m.group(1) if m else toks[k].text
+        if j == k and whole == "1" and self.one:
+            amount, name = [self.one.get("1", "1")], " ".join(self.one.get(x, x) for x in name.split())
+        if amount:
+            c = self.expand_token(C.Tok(str(int(m.group(2))), toks[k].span, "num"), []) if m and int(m.group(2)) else None
+            out[k] = ("say", " ".join(amount + [name] + ([self.cents.format(" ".join(c))] if c else [])))
+            out[i] = ("drop", "")
+        elif k > i:
+            out[i], out[j] = ("drop", ""), ("add", self._after_scale(low[j], name) if j > k else name)
+
+    def _after_scale(self, scale: str, name: str) -> str:
+        """5 millones de dólares, but 5 mil dólares."""
+        return name if scale in ("mil", "mille", "mila") else f"{self.amount_of} {name}".strip()
 
     def words(self, text: str, warnings: list[str]) -> list[C.W]:
         out: list[C.W] = []

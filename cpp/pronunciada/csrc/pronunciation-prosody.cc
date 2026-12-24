@@ -106,6 +106,7 @@ class ProsodyScorer::Impl {
     }
 
     int32_t T = tr.NumFrames();
+    if (T == 0) return out;  // under 80 samples: no pitch frame to look at
     std::vector<float> base = PitchFrameFeatures(tr);
     std::vector<SyllableWindow> wins = SyllableWindows(target, ev, T);
 

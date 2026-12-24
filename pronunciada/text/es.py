@@ -14,6 +14,8 @@ from ._eu_base import EuG2P
 STRONG = set("aeoáéíóú")
 VOW = set("aeiouáéíóúü")
 ACC = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u"}
+# capitals said as a word, not letter by letter
+ACRONYMS = {"covid", "nasa", "fifa", "uefa", "opep", "onu", "otan", "unesco", "unicef", "ovni", "sida", "oea"}
 FUNC = {"el", "la", "lo", "los", "las", "un", "de", "del", "en", "y", "e", "o", "u", "a", "al", "que",
         "se", "su", "sus", "mi", "mis", "tu", "tus", "me", "te", "le", "les", "nos", "por", "con",
         "sin", "ni", "si", "pues", "tan"}
@@ -23,6 +25,8 @@ EXCEPT = {
     "mexicanos": "m e x i k a1 n o s", "mexicanas": "m e x i k a1 n a s", "texas": "t e1 x a s",
     "oaxaca": "w a x a1 k a", "xalapa": "x a l a1 p a", "show": "tʃ o1 w", "web": "w e1 b",
     "wifi": "w a1 i f i", "jazz": "dʒ a1 s", "rock": "r o1 k", "hockey": "x o1 k i",
+    "google": "g u1 g e l", "facebook": "f e1 i s b u k", "iphone": "a1 i f o n", "email": "i m e1 i l",
+    "e-mail": "i m e1 i l", "online": "o n l a1 i n", "youtube": "j u t u1 b", "software": "s o1 f t w e ɾ",
 }
 
 
@@ -152,7 +156,6 @@ class Spanish(EuG2P):
     lang = "es"
     lex_name = ""          # pronunciation by rules; word list only for OOV detection
     use_lts = False
-    decimal_comma = False  # es_419: "3.5" and "1,000" are both common; default to point
     thousand_space = True
     ordinals = "º|ª|°|o|a|er|ra|do|da|to|ta|vo|va|no|na|mo|ma"
     num_lang = "es"
@@ -160,22 +163,31 @@ class Spanish(EuG2P):
                "i": "i", "j": "jota", "k": "ka", "l": "ele", "m": "eme", "n": "ene", "ñ": "eñe", "o": "o",
                "p": "pe", "q": "cu", "r": "erre", "s": "ese", "t": "te", "u": "u", "v": "uve",
                "w": "doble uve", "x": "equis", "y": "ye", "z": "zeta"}
-    symbols = {"%": "por ciento", "&": "y", "$": "dólares", "€": "euros", "+": "más", "=": "igual",
+    symbols = {"%": "por ciento", "&": "y", "$": "dólares", "€": "euros", "£": "libras", "+": "más", "=": "igual",
                "@": "arroba", "°": "grados"}
     abbrev = {"sr": "señor", "sra": "señora", "srta": "señorita", "dr": "doctor", "dra": "doctora",
-              "ee.uu": "estados unidos", "eeuu": "estados unidos", "etc": "etcétera", "km": "kilómetros",
+              "ee.uu": "estados unidos", "ee.uu.": "estados unidos", "eeuu": "estados unidos", "etc": "etcétera", "km": "kilómetros",
               "kg": "kilogramos", "cm": "centímetros", "pág": "página", "núm": "número", "aprox": "aproximadamente",
               "ud": "usted", "uds": "ustedes", "av": "avenida", "sta": "santa",
               "a.c": "antes de cristo", "d.c": "después de cristo"}
     after_num = {"h": "horas"}
+    units = {"km": "kilómetros", "kg": "kilogramos", "cm": "centímetros", "mm": "milímetros", "m": "metros",
+             "km²": "kilómetros cuadrados", "m²": "metros cuadrados", "mph": "millas por hora"}
+    one = {"1": "un", "kilómetros": "kilómetro", "kilogramos": "kilogramo", "centímetros": "centímetro",
+           "milímetros": "milímetro", "metros": "metro", "cuadrados": "cuadrado", "dólares": "dólar", "euros": "euro"}
+    cents = "con {}"
+    scales = frozenset({"mil", "millón", "millones", "billón", "billones"})
+    amount_of = "de"
+    degrees = {"c": "celsius", "f": "fahrenheit"}
     after_km = {"h": "por hora"}
     times = "por"
     _century = (
         "primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno",
         "décimo", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho",
-        "diecinueve", "veinte", "veintiuno",
+        "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés",
     )
     roman = {"siglo": _century}
+    regnal = _century
     onsets = frozenset(
         [tuple(x.split()) for x in ("p ɾ", "p l", "b ɾ", "b l", "t ɾ", "d ɾ", "k ɾ", "k l", "g ɾ", "g l",
                                      "f ɾ", "f l", "t l", "p r", "b r", "t r", "d r", "k r", "g r", "f r")]
@@ -191,12 +203,21 @@ class Spanish(EuG2P):
     def lookup(self, w):
         if w in EXCEPT:
             return [EXCEPT[w].split()]
+        if w in ACRONYMS:
+            return [rules(w)]
         if w in self.words_known or len(w) == 1:
             return [rules(w)]
         return None
 
     def oov(self, w):
         return rules(w)
+
+    def in_context(self, toks, text):
+        out = super().in_context(toks, text)
+        for i in range(len(toks) - 1):
+            if toks[i].text.rstrip(".") == "EE" and toks[i + 1].text.rstrip(".") == "UU":           # EE. UU.
+                out[i], out[i + 1] = ("say", "estados"), ("say", "unidos")
+        return out
 
     def rewrite(self, phones, word):
         """ZIPA convention on FLEURS es_419: the tap is written r (86 %) and the trill ɾ (71 %)."""

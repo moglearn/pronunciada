@@ -81,12 +81,19 @@ _MARK = "̀-ͯ"           # combining marks (NFD input, Russian stress accents)
 _WORD = rf"{_LETTER}[{_MARK}]*(?:(?:[{_APOS}]|[-‐‑]|\.(?={_LETTER}\.))?{_LETTER}[{_MARK}]*)*[{_APOS}]?\.?"
 
 
+_THIN = "\u00a0\u202f\u2009\u2007"          # the spaces typesetters put inside a number
+GAP = " " + _THIN
+
+
 def make_token_re(thousand_space: bool, ordinals: str) -> re.Pattern:
-    grp = r"(?:[,.]\d{3})+" if not thousand_space else r"(?:[,.   ]\d{3})+"
-    num = rf"\d+{grp}(?:[.,]\d+)?(?!\d)|\d+(?:[.,]\d+)?"
+    # "10 000" is one number. In English, where a plain space is not the custom, only when a group is "000":
+    # "on May 12 300 people came" keeps its two numbers.
+    grouped = [r"\d+(?:[,.]\d{3})+", rf"\d{{1,3}}(?:[{_THIN}]\d{{3}})+"]
+    grouped.append(rf"\d{{1,3}}(?:[{GAP}]\d{{3}})+" if thousand_space else r"\d{1,3}(?: \d{3})* 000(?: \d{3})*")
+    num = "|".join(rf"{g}(?:[.,]\d+)?(?!\d)" for g in grouped) + r"|\d+(?:[.,]\d+)?"
     ords = rf"(?:{ordinals})(?!{_LETTER})" if ordinals else "(?!)"
     return re.compile(
-        rf"(?P<num>(?:{num}))(?P<ord>{ords})?|(?P<word>{_WORD})|(?P<sym>[%&$€£+=@§°])",
+        rf"(?P<num>(?:{num}))(?P<ord>{ords})?|(?P<sym>(?:US|R)\$|[%&$€£+=@§°])|(?P<word>{_WORD})",
         re.UNICODE,
     )
 
@@ -149,11 +156,14 @@ DECIMAL_WORD = {"en": "point", "de": "Komma", "fr": "virgule", "es": "punto", "i
 def number_words(tok: Tok, lang: str, decimal_comma: bool, warnings: list[str]) -> list[str] | None:
     """Digits -> list of words in `lang` (None if the number cannot be read)."""
     _n2w = _num2words()
-    s =(tok.num or tok.text).replace(" ", "").replace(" ", "").replace(" ", "")
+    s = re.sub(rf"[{GAP}]", "", tok.num or tok.text)
+    if lang == "es":        # 10.000 and 1.234,5 in most countries, 10,000 and 1,234.5 in Mexico
+        decimal_comma = bool(re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+(,\d+)?", s)) or (
+            "," in s and not re.fullmatch(r"[1-9]\d{0,2}(,\d{3})+(\.\d+)?", s))
     dec = "," if decimal_comma else "."
     grp = "." if decimal_comma else ","
     # a lone group separator followed by exactly 3 digits is a thousands separator
-    if re.fullmatch(rf"\d{{1,3}}(\{grp}\d{{3}})+", s):
+    if re.fullmatch(rf"[1-9]\d{{0,2}}(\{grp}\d{{3}})+", s):
         s = s.replace(grp, "")
     elif dec in s and grp in s:
         s = s.replace(grp, "")
@@ -181,6 +191,10 @@ def number_words(tok: Tok, lang: str, decimal_comma: bool, warnings: list[str]) 
                 out = re.sub(r"y$", "ies", base) if base.endswith("y") else base + "s"
             elif tok.ordinal:
                 out = _n2w(val, lang=lang, to="ordinal")
+                if tok.ordinal in ("ª", "a", "ra", "da", "ta", "va", "na", "ma") and lang in ("es", "it", "pt_BR"):
+                    out = re.sub(r"o\b", "a", out)                 # 1ª: primera
+                elif tok.ordinal in ("er", "r") and lang == "es":
+                    out = re.sub(r"ero$", "er", out)               # 1er: primer
             elif lang == "en" and len(s) == 4 and (1100 <= val <= 1999 or 2010 <= val <= 2099):
                 out = _n2w(val, lang=lang, to="year")
             elif lang == "de" and len(s) == 4 and 1100 <= val <= 1999:
