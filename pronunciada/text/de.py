@@ -160,6 +160,13 @@ class German(EuG2P):
             r = super().lookup(self.letters[w])
         return r
 
+    def lookup_compound(self, w):
+        if w.endswith("'s"):                        # geht's, King's: the sound s, not the letter's name
+            r = self.lookup(w[:-2])
+            if r:
+                return r[0] + ["s"]
+        return super().lookup_compound(w)
+
     def _pron_uncached(self, norm):
         # round 19: a hyphenated word whose pieces are not all in the lexicon is read piece by
         # piece (each piece: lexicon, compound split or letter rules) instead of sending the

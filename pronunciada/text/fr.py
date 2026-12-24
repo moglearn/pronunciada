@@ -6,6 +6,8 @@ as a liaison consonant with a "" alternative; schwa elision as "" alternatives.
 """
 from __future__ import annotations
 
+import re
+
 from . import _eu_common as C
 from ._eu_base import EuG2P
 
@@ -89,11 +91,21 @@ class French(EuG2P):
         if w.endswith("'") and w[:-1] in ELIDED:
             return [ELIDED[w[:-1]].split()]
         prons = super().lookup(w)
+        if not prons and "oe" in w:                 # soeur, coeur, oeil typed without the œ key
+            prons = super().lookup(w.replace("oe", "œ"))
+        if prons and w.endswith("iennent"):         # viennent: no nasal vowel before a spoken n
+            prons = [p[:-2] + [p[-2].replace("ɛ̃", "ɛ"), "n"] if len(p) > 2 and p[-1] == "n" else p for p in prons]
         # Lexicon compounds ending in -un / 'un (vingt-et-un, trente-et-un, quelqu'un, ...)
         # bypass FUNC_PRON["un"] = "y n", while ZIPA still emits [y n] for the final "un" piece.
         if prons and w.endswith(("-un", "'un")):
             prons = [p[:-1] + ["y", "n"] if p and p[-1] in ("œ̃", "ɛ̃") else p for p in prons]
         return prons
+
+    def oov(self, w):
+        ph = super().oov(re.sub("oe(?=[ui])", "œ", w))
+        if ph[:1] == ["z"] and w[0] in "sS":        # Samsung, Sarkozy: the letter model takes the liaison's z
+            ph = ["s"] + ph[1:]
+        return ph
 
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)

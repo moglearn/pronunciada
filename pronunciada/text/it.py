@@ -194,6 +194,16 @@ class Italian(EuG2P):
             return None
         return super().lookup(w)
 
+    def oov(self, w):
+        if w.endswith("ò") and len(w) > 4:          # negoziò from negozio: the stress moves to the ending
+            for v in "oa":
+                r = super().lookup(w[:-1] + v)
+                if r:
+                    ph = [C.parse_phone(x)[0] for x in r[0]]
+                    if C.is_nucleus_ipa(ph[-1]):
+                        return [{"ɔ": "o", "ɛ": "e"}.get(x, x) for x in ph[:-1]] + ["o1"]
+        return super().oov(w)
+
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)
         if not w.phones:
