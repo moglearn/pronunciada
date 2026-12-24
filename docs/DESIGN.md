@@ -8,9 +8,10 @@ and stress results, all controlled by one `strictness` parameter.
 ## Verified facts about the model (measured on this machine)
 
 - Default model: `anyspeech/zipa-small-crctc-500k` (64 M params, **CC-BY-4.0**). `model.onnx` 248 MB,
-  `model.fp16.onnx` 126 MB (sizes in MiB). The package default since 1.1.5 is `model.q4.onnx`, 52 MB,
-  this project's own smaller copy of `model.onnx` (4- and 8-bit weights, float arithmetic; precision `q4`,
-  ONNX Runtime 1.23+; `results/small_model_2026-11-29.md`); `precision="fp32"` loads the full file. The
+  `model.fp16.onnx` 126 MB (sizes in MiB). The package default since 1.1.5 a 52 MB copy of
+  `model.onnx` made by this project (4- and 8-bit weights; precision `q4`, ONNX Runtime 1.23+;
+  `results/small_model_2026-11-29.md`). Since 1.5.0 it is `model.q4-fast.onnx`, the same weights with the
+  operations rewritten to run faster (`results/speed_2026-12-24.md`); `precision="fp32"` loads the full file. The
   71 MB `model.int8.onnx` was an option until 1.1.4 and was removed in 1.1.5. Cached at
   `~/.cache/pronunciada/models/<name>/`.
   The `-ns-` variants are CC-BY-**NC**-SA: research comparison only, never the default.

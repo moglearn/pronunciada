@@ -268,7 +268,9 @@ def build(lang: str) -> Bundle:
     add_prosody(b, lang, cfg, data)
     add_scores(b, lang, ck, cfg, calib)
     add_heads(b, lang)
-    if tier(lang) != "ipa":            # as in Python: the IPA tier runs without the second network
+    from pronunciada.contrast_heads import permissive
+
+    if tier(lang) != "ipa" and not permissive():     # as in Python: neither runs with the second network
         add_judge(b, lang, tier(lang), data)
     return b
 
@@ -713,7 +715,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--permissive", action="store_true",
                     help="ko / zh: the aspiration head fitted without share-alike data (PRONUNCIADA_PERMISSIVE=1); "
-                         "the file is written as pronunciada-<lang>-permissive.bin")
+                         "no second scoring network; the file is written as pronunciada-<lang>-permissive.bin")
     a = ap.parse_args()
     from pronunciada.text.base import normalize_lang
 

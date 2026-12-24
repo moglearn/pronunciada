@@ -39,7 +39,7 @@ Short version:
 | model | where | license | attribution | notes |
 |---|---|---|---|---|
 | ZIPA `anyspeech/zipa-small-crctc-500k` (64 M parameters; `model.onnx` 248 MB; loaded with `precision="fp32"`) | downloaded on first use from huggingface.co into `~/.cache/pronunciada/models/` | CC BY 4.0 (model card checked 2026-11-17) | Zhu et al., "ZIPA: A family of efficient models for multilingual phone recognition", github.com/lingjzhu/zipa | `pronunciada/data/zipa_tokens.txt` is the model's token list (same license). `acoustic.add_graph_outputs` exposes internal layers as extra ONNX outputs in memory; the downloaded file is not redistributed. The `-ns-` ZIPA variants are CC BY-NC-SA and are never used. |
-| `model.q4.onnx` (52 MB), a modified copy of ZIPA's `model.onnx`: matrix-multiplication weights stored in 4 or 8 bits, other weights in float16, six identical tables merged (`bench/opt/wquant.py`, recipe `wq-u52`) | the default model since 1.1.5, downloaded on first use from huggingface.co/kimitonatsu/pronunciada (one fixed commit, checked against its SHA-256) | CC BY 4.0, as the original | same attribution as ZIPA; the changes are described next to the file and in `results/small_model_2026-11-29.md` | the only model file this project redistributes; CC BY 4.0 allows modified copies with attribution and a statement of changes |
+| `model.q4-fast.onnx` (52 MB), a modified copy of ZIPA's `model.onnx`: matrix-multiplication weights stored in 4 or 8 bits, other weights in float16, six identical tables merged (`bench/opt/wquant.py`, recipe `wq-u52`), and since 1.5.0 its operations rewritten to run faster (`bench/opt/fastgraph.py`) | the default model since 1.1.5, downloaded on first use from huggingface.co/kimitonatsu/pronunciada (one fixed commit, checked against its SHA-256) | CC BY 4.0, as the original | same attribution as ZIPA; the changes are described next to the file and in `results/small_model_2026-11-29.md` and `results/speed_2026-12-24.md` | the only model file this project redistributes; CC BY 4.0 allows modified copies with attribution and a statement of changes |
 | Models trained for this project (everything in `pronunciada/data/` outside `lex/`) | in the package | Apache-2.0 (project), subject to §2–§3 | — | trained on the data listed in §2 |
 
 ## 2. Shipped data files and what they were fitted on
@@ -166,13 +166,15 @@ same basis on which the three adapters are treated as CC BY-SA: `data/coach/iden
 `ru.npz` (sound classes of the reference), `data/prosody/stress_v3.onnx` and its `.json`
 (primary stress of the reference; one model shared by en de es it pt ru), and
 `data/coach/attr_heads.npz` (attributes of the reference sounds; FLEURS train of all ten
-languages; read by scoring for ja ko ru zh). How to classify them is open question 4.
+languages; read by scoring for ja ko ru zh), and `data/judge/judge.onnx` (the references of all
+languages; read by scoring in all of them). How to classify them is open question 4.
 
 A way round the question for Korean and Mandarin (issue #14): `data/coach/aspirated_head.npz` is
 the aspiration head of `attr_heads.npz` refitted on seven languages only (en zh ja es fr de ko,
 no it / pt / ru data; `bench/coach/fit_aspirated_clean.py`), Apache-2.0 with no open question.
 With `PRONUNCIADA_PERMISSIVE=1`, or `scripts/export_cpp_bundle.py --permissive` for the C++ core,
-scoring reads it instead of `attr_heads.npz`; a Korean bundle built that way holds no file with
+scoring reads it instead of `attr_heads.npz` and leaves out the second scoring network (`data/judge`),
+which was trained on references from all the shipped lexicons; scores are then about those of 1.4.1. A Korean bundle built that way holds no file with
 an open question. It is off by default because the published figures were measured with
 `attr_heads.npz`. Measured difference: `results/issue14_aspiration_head.md`.
 Per-file licence and provenance of every file a scoring bundle ships:
@@ -219,9 +221,10 @@ ffmpeg (system binary, offline decoding).
 ## Attribution text (for an "About" screen or documentation)
 
 > Pronunciada uses the ZIPA phone recognition model by Zhu et al. (CC BY 4.0). Trained and
-> calibrated with FLEURS (Google, CC BY 4.0; it also ships a few seconds of FLEURS French speech),
-> speechocean762 (CC BY 4.0), OMPAL (Hsieh et al., CC BY 4.0), Common Voice (Mozilla, CC0),
-> AISHELL-1 and AISHELL-3 (Apache-2.0). Pronunciation dictionaries: CMUdict (Carnegie Mellon
+> calibrated with FLEURS (Google, CC BY 4.0; it also ships short FLEURS recordings in eight
+> languages), speechocean762 (CC BY 4.0), OMPAL (Hsieh et al., CC BY 4.0), Zeroth-Korean (CC BY 4.0),
+> LibriSpeech (CC BY 4.0), DoReCo (CC BY 4.0 corpora), Common Voice (Mozilla, CC0), NB Tale (National
+> Library of Norway, CC0), AISHELL-1 and AISHELL-3 (Apache-2.0). Pronunciation dictionaries: CMUdict (Carnegie Mellon
 > University), ipa-dict (MIT), and Wiktionary data via WikiPron (CC BY-SA; Wiktionary contributors).
 
 ## Open questions

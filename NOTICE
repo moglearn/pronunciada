@@ -8,8 +8,9 @@ Acoustic model (downloaded at first use, not in this repository)
   anyspeech/zipa-small-crctc-500k, CC BY 4.0. Zhu et al., "ZIPA: A family of efficient models for
   multilingual phone recognition", github.com/lingjzhu/zipa. The "-ns-" ZIPA variants are
   CC BY-NC-SA and are not used.
-  model.q4.onnx (precision "q4", the default; downloaded from huggingface.co/kimitonatsu/pronunciada) is a modified
-  copy of that model's model.onnx: weights stored in 4, 8 or 16 bits, six identical tables merged.
+  model.q4-fast.onnx (precision "q4", the default; downloaded from huggingface.co/kimitonatsu/pronunciada) is a modified
+  copy of that model's model.onnx: weights stored in 4, 8 or 16 bits, six identical tables merged,
+  some operations rewritten to run faster.
   CC BY 4.0, same attribution.
 
 Shipped data files with their own licenses (pronunciada/data/lex; per-file list in LICENSE.txt there)
@@ -64,6 +65,18 @@ Models trained for this project (pronunciada/data; details per file in docs/LICE
   re-hosts the same corpus), Common Voice zh-TW (CC0), FLEURS zh train. One-syllable tone head
   (data/prosody/tone_zh_isolated.npz): AISHELL-3 train (Apache License 2.0) and Common Voice 22.0
   zh-CN one-character recordings (CC0).
+
+  Second scoring network (data/judge): FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache
+  License 2.0), speechocean762 train (CC BY 4.0), OMPAL dev (CC BY 4.0). Trained on references from the
+  shipped lexicons, so the same open question applies to it.
+  Timing networks (data/timing, read by timings() only): LibriSpeech (Panayotov et al., CC BY 4.0), AISHELL-3
+  train (Apache License 2.0), FLEURS train (CC BY 4.0), NB Tale (National Library of Norway, CC0) and the
+  CC BY 4.0 recordings of 27 DoReCo languages (Seifart, Paschen and Stave, doreco.huma-num.fr; credits
+  per corpus in results/timings.md).
+
+Speech shipped with the package
+  data/carrier/*.npz: the first 1.4 to 1.7 seconds of six FLEURS train recordings (Google, CC BY 4.0) in each
+  of eight languages (de en es fr it ja ru zh), cut at a word end and level-normalised.
 
 Benchmark data (not shipped; nothing shipped was fitted or selected on L2-ARCTIC or EpaDB)
   L2-ARCTIC (CC BY-NC 4.0), EpaDB, Microsoft Azure Pronunciation Assessment responses

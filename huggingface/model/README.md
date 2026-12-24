@@ -53,7 +53,7 @@ Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) 
 | `coach/` | Small classifiers on ZIPA's intermediate layers for consonant contrasts, such as Korean tense consonants. They feed the word scores and the two-sound check. |
 | `judge/` | The second scoring network (3.9 MB, 35 languages). Its answer is averaged with the calibrators'. |
 | `native/` | Accepted native variants per language. |
-| `zipa-small-crctc-500k/` | `model.q4.onnx`, a 52 MB copy of ZIPA with its weights stored in 4 or 8 bits. It is the model Pronunciada loads by default. The folder's README says what was changed. |
+| `zipa-small-crctc-500k/` | `model.q4-fast.onnx`, a 52 MB copy of ZIPA with its weights stored in 4 or 8 bits and its operations rewritten to run faster. Pronunciada loads it by default since 1.5.0. `model.q4.onnx` is the same model before that rewrite, for older versions. The folder's README says what was changed. |
 
 The small models ship inside the pip package, so there is nothing to download by hand; the pip package always has the current ones. The 52 MB copy is downloaded from here at first use. The full ZIPA model (`precision="fp32"`) is downloaded from the anyspeech repository.
 

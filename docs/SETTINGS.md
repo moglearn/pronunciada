@@ -13,7 +13,7 @@ when a `Scorer` is created or a recording is scored.
 | `PRONUNCIADA_WORD_LONE` | on | `0` scores a single-word prompt with the sentence-trained word model, as before 1.3 ([results/shortword_lone.md](../results/shortword_lone.md)). |
 | `PRONUNCIADA_SOUND_LONE` | on | `0` scores the sounds of a single-word prompt with the sentence-trained sound model, as before 1.3.1 ([results/shortword_sounds.md](../results/shortword_sounds.md)). |
 | `PRONUNCIADA_TONE_ISOLATED` | on | `0` turns off the tone model for one-syllable Mandarin prompts. |
-| `PRONUNCIADA_PERMISSIVE` | unset | `1` uses the Korean and Mandarin aspiration model trained without share-alike data ([LICENSING.md](LICENSING.md)). |
+| `PRONUNCIADA_PERMISSIVE` | unset | `1` uses the Korean and Mandarin aspiration model trained without share-alike data and leaves out the second scoring network ([LICENSING.md](LICENSING.md)). |
 | `PRONUNCIADA_KEEP_DOWNLOAD` | unset | `1` keeps the downloaded model file next to the prepared copy (twice the disk space). |
 
 A value that is not a number where a number is expected is an error that names the variable.

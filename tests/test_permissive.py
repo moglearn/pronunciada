@@ -54,3 +54,13 @@ def test_korean_scores_with_the_switch(tts, monkeypatch):
     monkeypatch.setenv("PRONUNCIADA_PERMISSIVE", "1")
     res = pronunciada.Scorer("ko", threads=2).score(tts("The quick brown fox"), "오늘 아침에 빨래를 다 널고 나서 들어왔다")
     assert "head_cap_z" in res._pronunciada["tab"] and all(np.isfinite(w.prob) for w in res.words)
+
+
+def test_the_second_network_is_left_out(monkeypatch):
+    from pronunciada import judge
+
+    monkeypatch.delenv("PRONUNCIADA_JUDGE", raising=False)
+    monkeypatch.delenv("PRONUNCIADA_PERMISSIVE", raising=False)
+    assert judge.enabled()
+    monkeypatch.setenv("PRONUNCIADA_PERMISSIVE", "1")
+    assert not judge.enabled()

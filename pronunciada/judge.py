@@ -42,6 +42,10 @@ LENGTH = {"long": 2, "short": 1}
 def enabled() -> bool:
     import os
 
+    from .contrast_heads import permissive
+
+    if permissive():                  # trained on references from the share-alike lexicons (docs/LICENSING.md)
+        return False
     return os.environ.get("PRONUNCIADA_JUDGE", "1").strip().lower() not in ("0", "off", "false", "no")
 
 

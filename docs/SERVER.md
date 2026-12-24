@@ -86,7 +86,7 @@ This is how `tests/test_entrypoints.py` runs it.
 ## The model file, offline machines and containers
 
 The package holds everything except the speech model (52 MB), which is downloaded once, on the first
-`Scorer(...)`, to `~/.cache/pronunciada/models/zipa-small-crctc-500k/model.q4.onnx`. The download is
+`Scorer(...)`, to `~/.cache/pronunciada/models/zipa-small-crctc-500k/model.q4-fast.onnx`. The download is
 checked against a recorded SHA-256 and retried twice; nothing else is fetched at run time.
 
 - **A different folder:** set `PRONUNCIADA_CACHE`. On first use the scorer also saves its own
