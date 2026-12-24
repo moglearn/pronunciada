@@ -85,7 +85,7 @@ We left three tests on the L3HK learner recordings out of this score after seein
 <details>
 <summary>Ten languages against Azure</summary>
 
-In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, neither system was significantly ahead in any language.
+In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.799 to Azure's 0.835, p = 0.052).
 
 <picture>
   <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-60-compact.png">

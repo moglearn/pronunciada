@@ -91,9 +91,9 @@ single-word model yet and let more wrong single words through.
   out of a longer take; on words recorded on their own it helps French and German and changes little
   elsewhere. A short clip then takes six model runs.
   [results/shortword_carriers.md](../results/shortword_carriers.md)
-- **The sentence probability of a short phrase** (up to four words or eight syllables) is never above
-  the geometric mean of its word probabilities, so one wrong word is enough to fail it. On real
-  recordings of 2 to 4 words, 95 % of correct phrases pass and 8 % of phrases with one wrong word.
+- **A short phrase** (up to four words or eight syllables) usually fails when one word is wrong: 97 % of
+  correct phrases pass and 7 % of phrases with one wrong word. In a longer sentence one wrong word weighs
+  less, and 69 % of such sentences still pass. Look at `words` to find it.
 - **A single Mandarin syllable** is judged with its tone: the word fails when the tone is wrong.
 
 ## What the speaker and the room can do to a score

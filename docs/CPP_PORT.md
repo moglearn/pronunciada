@@ -115,7 +115,8 @@ word read by letter rules. `scripts/make_cpp_demo.py` shows how a target is made
 The C++ core has what the package gained for short prompts:
 
 - **One-word prompts and short phrases.** A one-word prompt's sentence probability is the word's;
-  a phrase of at most 4 words or 8 syllables may not score above the mean of its words.
+  a longer prompt's is the sentence models' and the average sound's log-odds, added (`Judge::Sentence`). Without the
+  second network a phrase of at most 4 words or 8 syllables may not score above the geometric mean of its words.
 - **One-syllable Mandarin prompts** (issue 12). The tone model runs once per assumed pitch
   register and a small tree model reads those outputs with the shape of the pitch contour
   (`pronunciada/prosody/isolated.py`; bundle entries `prosody/isolated/*`). The trees split on the

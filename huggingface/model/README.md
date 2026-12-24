@@ -94,7 +94,7 @@ Taken together, Pronunciada's overall score is significantly higher than every o
 | TonePerfect | 3 | **0.805** | 0.693 |
 | Chivox | 2 | **0.822** | 0.676 |
 
-Recordings of learners graded by experts are public for only a few languages. To cover the ten languages that have their own models, Pronunciada was also compared with Azure, the cloud service most language-learning apps use, on 84 public tests with the same recordings and text given to both. Pronunciada is significantly better on 60 of them and Azure on none. On Common Voice clips that volunteers voted right or wrong, neither was significantly ahead in any language.
+Recordings of learners graded by experts are public for only a few languages. To cover the ten languages that have their own models, Pronunciada was also compared with Azure, the cloud service most language-learning apps use, on 84 public tests with the same recordings and text given to both. Pronunciada is significantly better on 60 of them and Azure on none. On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.799 to Azure's 0.835, p = 0.052).
 
 <details>
 <summary>The 84 tests against Azure, language by language</summary>

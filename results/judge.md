@@ -29,7 +29,7 @@ worse (p < 0.05).
 
 | | 1.4.1 | now |
 |---|---|---|
-| Mandarin characters with any error (OMPAL test), area | 0.862 | 0.889 |
+| Mandarin characters with any error (OMPAL test), area | 0.862 | 0.891 |
 | Mandarin sentence accuracy (OMPAL test), correlation with teachers | 0.634 | 0.696 |
 | English stories, native or learner (LeaP, exact readings), area | 0.755 | 0.827 |
 | English sentence total (speechocean762 test), correlation | 0.806 | 0.814 (level) |
@@ -40,29 +40,52 @@ German, Spanish, French and Italian learner rows are level. One Mandarin row is 
 sentences by teacher accuracy, 0.639 to 0.636. On rated learners of English the gain is small: at 0.5 it flags 3.7 %
 of the good words instead of 4.4 % and finds about the same share of the bad ones (56 %).
 
+## Sentences
+
+The sentence models were trained on whole sentences and hardly notice one wrong word. Since 1.5.0 the sentence `prob` adds
+two log-odds, the sentence models' and that of the average sound probability, and takes off 2.8. In Mandarin the tones
+count as sounds. One-word prompts keep the word's probability.
+
+The formula was chosen on the practice half of the Common Voice clips in nine languages. The 2.8 lets as many good
+recordings pass as before. The same clips, with the right text and with one word swapped for another:
+
+| passing | clips | without | with |
+|---|---|---|---|
+| right text, long | 1,339 | 98.5 % | 98.1 % |
+| one word wrong, long | 528 | 92.4 % | 69.3 % |
+| right text, 2 to 4 words | 231 | 94.4 % | 97.0 % |
+| one word wrong, 2 to 4 words | 103 | 4.9 % | 6.8 % |
+| another sentence | 630 | 0.3 % | 0.0 % |
+
+"Without" already has a strict limit for short phrases, which this replaces. 1.4.1 had a loose one: 94 % of the short
+phrases with one wrong word passed. One wrong Mandarin tone rarely fails a
+sentence, with or without. It shows on the word and the character.
+
 ## Clips that volunteers voted right or wrong
 
 Common Voice test clips, half of them voted down by its reviewers, area under the curve for the sentence `prob`. This is
-the one test with human labels in all ten languages, and the one where newer versions did not get better.
+the one test with human labels in all ten languages.
 
-| | clips | 1.4.1 | now | Azure |
-|---|---|---|---|---|
-| English | 400 | 0.745 | 0.743 | 0.707 |
-| Mandarin (China) | 386 | 0.742 | 0.740 | 0.764 |
-| Mandarin (Taiwan) | 400 | 0.879 | 0.858 | 0.861 |
-| Japanese | 390 | 0.812 | 0.796 | 0.835 (ahead, p 0.043) |
-| Spanish | 396 | 0.743 | 0.731 | 0.726 |
-| French | 396 | 0.768 | 0.778 | 0.732 |
-| German | 396 | 0.819 | 0.797 | 0.782 |
-| Italian | 398 | 0.766 | 0.761 | 0.755 |
-| Portuguese | 400 | 0.708 | 0.721 | 0.760 |
-| Russian | 400 | 0.788 | 0.777 | 0.809 |
-| Korean | 22 | 0.851 | 0.868 | 0.926 |
+| | clips | 1.4.1 | now | Azure | p against Azure |
+|---|---|---|---|---|---|
+| English | 400 | 0.745 | 0.750 | 0.707 | 0.046 (ahead) |
+| Mandarin (China) | 386 | 0.742 | 0.766 | 0.764 | 0.92 |
+| Mandarin (Taiwan) | 400 | 0.879 | 0.887 | 0.861 | 0.17 |
+| Japanese | 390 | 0.812 | 0.799 | 0.835 | 0.052 (behind) |
+| Spanish | 396 | 0.743 | 0.779 | 0.726 | 0.056 |
+| French | 396 | 0.768 | 0.802 | 0.732 | 0.007 (ahead) |
+| German | 396 | 0.819 | 0.823 | 0.782 | 0.11 |
+| Italian | 398 | 0.766 | 0.785 | 0.755 | 0.21 |
+| Portuguese | 400 | 0.708 | 0.750 | 0.760 | 0.77 |
+| Russian | 400 | 0.788 | 0.810 | 0.809 | 1.00 |
+| Korean | 22 | 0.851 | 0.818 | 0.926 | 0.39 |
 
-Azure is significantly ahead in Japanese (p 0.043). It was not in 1.4.1, when the gap was 0.023; it is 0.039 now. The
-other differences from Azure are not significant. On the practice half of the Japanese clips (388) 1.4.1 and the current
-version are level, 0.762 and 0.761, and Azure gets 0.753. Clips are often voted down for noise, a cut start or a missing word.
-Switching the second network off gives nearly the same German result (0.740), so it is not what lowered it.
+Japanese is the weak spot. The gap to Azure just misses significance at the 0.05 used everywhere here, and Japanese is
+one of two languages below 1.4.1. The other is Korean, with 22 clips.
+
+This test was run twice for 1.5.0. In the first run, before the sentence formula above and the fixes to old Japanese
+spelling, Japanese had 0.796 and Azure was significantly ahead (p 0.043). Both changes were then made on the practice
+clips, and the test was run once more. Clips are often voted down for noise, a cut start or a missing word.
 
 ## Single words
 
