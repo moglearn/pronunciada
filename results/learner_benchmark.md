@@ -19,6 +19,55 @@ with `--only chivox` (Chivox) and `--only toneperfect` (TonePerfect). Generated 
 system, intervals and paired differences), `learner_benchmark_sample.json` / `_sample_tables.md`,
 `learner_benchmark_systems.json`, `learner_benchmark_cost/`.
 
+## Added on 23 December 2026: version 1.5.0
+
+Version 1.5.0 has a second scoring network ([judge.md](judge.md)), adds silence to recordings that are cut tight, and
+reads many words with better dictionaries. Every row of its default 52 MB model was scored again on 22 and 23 December,
+every recording from scratch. The outputs of the other systems are the ones from before. The network was trained partly
+on the training half of speechocean762 and the development half of OMPAL; none of the recordings on this page were used.
+The full 260 MB model was not scored again, so its rows are still version 1.1.7 to 1.3.0.
+
+**Across all tables:** of the 163 comparisons with the five other systems, Pronunciada is now significantly better in 128,
+level in 35 and significantly worse in none (119, 44 and 0 before).
+
+| system | better / level / worse before | now |
+|---|---:|---:|
+| OpenPronounce | 37 / 21 / 0 | 43 / 15 / 0 |
+| OpenPronounce distilled | 19 / 8 / 0 | 21 / 6 / 0 |
+| Azure | 22 / 7 / 0 | 22 / 7 / 0 |
+| TonePerfect | 14 / 5 / 0 | 17 / 2 / 0 |
+| Chivox | 17 / 1 / 0 | 16 / 2 / 0 |
+| Lingolix | 10 / 2 / 0 | 9 / 3 / 0 |
+
+Eleven comparisons became significant wins. Two that were wins are now level: Chivox on Mandarin consonant and vowel
+errors (0.881 against 0.853, p 0.13) and Lingolix on telling Spanish learners from both groups of native speakers, by
+speaker (0.708 against 0.539, p 0.08).
+
+| test | before | 1.5.0 |
+|---|---:|---:|
+| overall score, six languages (ZIPA alone 0.621) | 0.831 | 0.839 |
+| Mandarin sentence accuracy, Pearson (OMPAL) | 0.634 | 0.696 |
+| Mandarin characters with any error, AUC (OMPAL) | 0.862 | 0.889 |
+| Mandarin consonant or vowel errors, AUC (OMPAL) | 0.895 | 0.881 |
+| English sentence accuracy, Pearson (speechocean762) | 0.795 | 0.801 |
+| English combined score (speechocean762) | 0.854 | 0.852 |
+| English stories, native or learner, AUC (LeaP) | 0.807 | 0.858 |
+| German stories, native or learner, AUC (LeaP) | 0.903 | 0.912 |
+| Spanish, native or learner, AUC (Heroico) | 0.750 | 0.773 |
+| Spanish, native speakers of both groups, AUC (Heroico) | 0.698 | 0.680 |
+
+**Time and memory.** The same 200 speechocean762 sentences as on 5 December, timed again with `bench/ondevice.py` on the
+same laptop (`results/tables/learner_benchmark_cost/2026-12-23/`). It ran on battery this time.
+
+| Pronunciada, 52 MB model | 1 thread | 4 threads | 6 threads | audio seconds per second of computing, 6 threads | files | peak memory |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.5.0, 23 December | 131 ms | 63 ms | 58 ms | 57 | 99 MB | 0.39 GB |
+| 1.4.1, 23 December | | | 53 ms | 62 | 95 MB | 0.36 GB |
+| 1.2.0, 5 December | | 58 ms | 51 ms | 65 | 93 MB | 0.36 GB |
+
+Measured on the same evening, 1.5.0 takes 3 to 4 ms longer per sentence than 1.4.1. That is the second network. The other
+systems were not timed again; their figures are from 5 December.
+
 ## Added on 5 December 2026: timing at six threads, after a faster pitch tracker
 
 The pitch tracker now computes its correlation with one double-precision FFT. On 1,200 recordings every

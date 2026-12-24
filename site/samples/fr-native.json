@@ -14,45 +14,45 @@
   "words": [
    {
     "text": "Les",
-    "prob": 0.998359751508517,
+    "prob": 0.9983238395159384,
     "start": 1.33,
     "end": 1.39,
     "phones": [
      {
       "ipa": "l",
-      "prob": 0.9985576854470262,
+      "prob": 0.9986913437347458,
       "start": 1.33,
       "end": 1.35,
-      "heard": null,
       "features": {
-       "llr_sub": -0.03385515430413388,
-       "llr_del": 6.7000752364348015,
-       "z_llr_sub": 0.41091691461216684,
+       "llr_sub": -0.033855120992235754,
+       "llr_del": 6.7000756956602,
+       "z_llr_sub": 0.4109169818402482,
        "n_frames": 1.0,
        "peak_post": 0.9909647703170776,
        "p_lenient": 0.9997274633773732,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "e",
-      "prob": 0.9921369873511253,
+      "prob": 0.9960988075111565,
       "start": 1.37,
       "end": 1.39,
-      "heard": null,
       "features": {
-       "llr_sub": -0.08468575136281142,
-       "llr_del": 4.024187714547925,
-       "z_llr_sub": 0.3377010807720352,
+       "llr_sub": -0.08468570479639581,
+       "llr_del": 4.024186080514529,
+       "z_llr_sub": 0.33770113893485426,
        "n_frames": 1.0,
        "peak_post": 0.9619214534759521,
        "p_lenient": 0.9974428030773659,
        "p_strict": 0.9760863034505717
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9766157178601806
      }
     ],
     "syllables": [
@@ -71,70 +71,71 @@
     "sounds_prob": 0.9984630942344666,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9998964982015396,
+    "present_prob": 0.999896498245002,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9918822899790554
    },
    {
     "text": "porcs",
-    "prob": 0.9864210002506629,
+    "prob": 0.9857827790868794,
     "start": 1.55,
     "end": 1.99,
     "phones": [
      {
       "ipa": "p",
-      "prob": 0.9986020799591524,
+      "prob": 0.9987437552832364,
       "start": 1.55,
       "end": 1.57,
-      "heard": null,
       "features": {
-       "llr_sub": -0.015500857540845736,
-       "llr_del": 6.512939753243255,
-       "z_llr_sub": 0.3442159609064483,
+       "llr_sub": -0.015500855381430867,
+       "llr_del": 6.512935958315365,
+       "z_llr_sub": 0.34421596863287535,
        "n_frames": 1.0,
        "peak_post": 0.9939019680023193,
        "p_lenient": 0.9997440010822203,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "ɔ",
-      "prob": 0.9924172636714833,
+      "prob": 0.9903824258352146,
       "start": 1.61,
       "end": 1.63,
-      "heard": null,
       "features": {
-       "llr_sub": -0.05471630824104068,
-       "llr_del": 6.126571401837293,
-       "z_llr_sub": 0.23774761974785708,
+       "llr_sub": -0.05471608302193065,
+       "llr_del": 6.126574628350921,
+       "z_llr_sub": 0.23774792827593963,
        "n_frames": 1.0,
-       "peak_post": 0.9632993340492249,
+       "peak_post": 0.9632994532585144,
        "p_lenient": 0.9983840428029985,
        "p_strict": 0.9651869164331285
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9888373438080398
      },
      {
       "ipa": "ʁ",
-      "prob": 0.9954575655967804,
+      "prob": 0.9964321676566017,
       "start": 1.95,
       "end": 1.99,
-      "heard": null,
       "features": {
-       "llr_sub": -0.03515775846606051,
-       "llr_del": 4.684407964081335,
-       "z_llr_sub": 0.6355767843077762,
+       "llr_sub": -0.03515770595126089,
+       "llr_del": 4.684410893347225,
+       "z_llr_sub": 0.6355768670910938,
        "n_frames": 2.0,
        "peak_post": 0.975781261920929,
        "p_lenient": 0.9995038679371594,
        "p_strict": 0.9597401036194958
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.97678790133666
      }
     ],
     "syllables": [
@@ -153,52 +154,53 @@
     "sounds_prob": 0.9878469888307112,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9985564681613939,
+    "present_prob": 0.9985564631588699,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9932804472151998
    },
    {
     "text": "sont",
-    "prob": 0.9939458321167565,
+    "prob": 0.9966559917368253,
     "start": 2.11,
     "end": 2.29,
     "phones": [
      {
       "ipa": "s",
-      "prob": 0.9960242422022859,
+      "prob": 0.9979247465222646,
       "start": 2.11,
       "end": 2.15,
-      "heard": null,
       "features": {
-       "llr_sub": -0.1607526121502234,
-       "llr_del": 2.5076561243098174,
-       "z_llr_sub": 0.14500193788991775,
+       "llr_sub": -0.16075303865020096,
+       "llr_del": 2.5076530875811365,
+       "z_llr_sub": 0.1450013019584963,
        "n_frames": 2.0,
-       "peak_post": 0.7303934097290039,
+       "peak_post": 0.7303935885429382,
        "p_lenient": 0.9987080851681037,
        "p_strict": 0.9878328692369914
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9745465689727657
      },
      {
       "ipa": "ɔ̃",
-      "prob": 0.9963038099008127,
+      "prob": 0.9971088507791386,
       "start": 2.21,
       "end": 2.29,
-      "heard": null,
       "features": {
-       "llr_sub": -0.318532295196829,
-       "llr_del": 13.312383796646927,
-       "z_llr_sub": 1.0360726355802907,
+       "llr_sub": -0.31853179747450167,
+       "llr_del": 13.312379452998389,
+       "z_llr_sub": 1.0360732894170654,
        "n_frames": 4.0,
        "peak_post": 0.9977733492851257,
        "p_lenient": 0.9982047941247,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9947635172963023
      }
     ],
     "syllables": [
@@ -217,124 +219,125 @@
     "sounds_prob": 0.9939460754394531,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.999999755195274,
+    "present_prob": 0.9999997551943016,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9929239190289605
    },
    {
     "text": "porteurs",
-    "prob": 0.9958016699743558,
+    "prob": 0.9960698521068173,
     "start": 2.41,
     "end": 2.85,
     "phones": [
      {
       "ipa": "p",
-      "prob": 0.998587484003358,
+      "prob": 0.9986461683434155,
       "start": 2.41,
       "end": 2.43,
-      "heard": null,
       "features": {
-       "llr_sub": -0.010382961727119167,
-       "llr_del": 7.541084470889802,
-       "z_llr_sub": 0.3625278885272636,
+       "llr_sub": -0.010382967927334619,
+       "llr_del": 7.541084865611934,
+       "z_llr_sub": 0.36252786634277595,
        "n_frames": 1.0,
        "peak_post": 0.9978967905044556,
        "p_lenient": 0.9997386210701004,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9962645198499549
      },
      {
       "ipa": "ɔ",
-      "prob": 0.998215873092957,
+      "prob": 0.9975757243396884,
       "start": 2.47,
       "end": 2.49,
-      "heard": null,
       "features": {
-       "llr_sub": -0.007611697968236797,
-       "llr_del": 6.832606105591849,
-       "z_llr_sub": 0.3022763139799042,
+       "llr_sub": -0.007611701853182495,
+       "llr_del": 6.832605441322366,
+       "z_llr_sub": 0.3022763086579098,
        "n_frames": 1.0,
        "peak_post": 0.9953346848487854,
        "p_lenient": 0.9995827552401496,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9861935134174009
      },
      {
       "ipa": "ʁ",
-      "prob": 0.9978544455939512,
+      "prob": 0.9977120643425154,
       "start": 2.55,
       "end": 2.59,
-      "heard": null,
       "features": {
-       "llr_sub": -0.013499790037041492,
-       "llr_del": 7.009445455774212,
-       "z_llr_sub": 0.3329658341542498,
+       "llr_sub": -0.013499801435630232,
+       "llr_del": 7.009445118982725,
+       "z_llr_sub": 0.332965816683975,
        "n_frames": 2.0,
        "peak_post": 0.992198646068573,
        "p_lenient": 0.9993962571758546,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9958410473397625
      },
      {
       "ipa": "t",
-      "prob": 0.9974203125247335,
+      "prob": 0.997392520942787,
       "start": 2.65,
       "end": 2.67,
-      "heard": null,
       "features": {
-       "llr_sub": -0.009450012339539349,
-       "llr_del": 6.178132824490997,
-       "z_llr_sub": 0.29490662157350267,
+       "llr_sub": -0.009450029049732578,
+       "llr_del": 6.178130594620821,
+       "z_llr_sub": 0.2949066010309569,
        "n_frames": 1.0,
        "peak_post": 0.9961556792259216,
        "p_lenient": 0.9991266910169448,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9870293338187925
      },
      {
       "ipa": "œ",
-      "prob": 0.9965072963710319,
+      "prob": 0.9965303609782025,
       "start": 2.73,
       "end": 2.75,
-      "heard": null,
       "features": {
-       "llr_sub": -0.02535517029554324,
-       "llr_del": 5.368469191877684,
-       "z_llr_sub": 0.44519971418426285,
+       "llr_sub": -0.02535513270553036,
+       "llr_del": 5.368473826144896,
+       "z_llr_sub": 0.4451997613027506,
        "n_frames": 1.0,
        "peak_post": 0.9828943610191345,
        "p_lenient": 0.9994046955384749,
        "p_strict": 0.9797931256361786
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9914976819647554
      },
      {
       "ipa": "ʁ",
-      "prob": 0.9982861934968915,
+      "prob": 0.9974654422718856,
       "start": 2.81,
       "end": 2.85,
-      "heard": null,
       "features": {
-       "llr_sub": -0.006515819327909789,
-       "llr_del": 8.029854252429825,
-       "z_llr_sub": 0.6807273849413846,
+       "llr_sub": -0.006515814863302438,
+       "llr_del": 8.02985342154629,
+       "z_llr_sub": 0.6807273919793055,
        "n_frames": 2.0,
        "peak_post": 0.9986520409584045,
        "p_lenient": 0.9996150398117208,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.982208507119491
      }
     ],
     "syllables": [
@@ -364,52 +367,53 @@
     "sounds_prob": 0.9961612224578857,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9996390619556111,
+    "present_prob": 0.9996390616814524,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9918822899790554
    },
    {
     "text": "de",
-    "prob": 0.9984009848206917,
+    "prob": 0.9979364391227822,
     "start": 2.91,
     "end": 2.99,
     "phones": [
      {
       "ipa": "d",
-      "prob": 0.9981991535087249,
+      "prob": 0.9978162264737229,
       "start": 2.91,
       "end": 2.95,
-      "heard": null,
       "features": {
-       "llr_sub": -0.022327878221815922,
-       "llr_del": 7.256873558125846,
-       "z_llr_sub": 0.3591051607852973,
+       "llr_sub": -0.022327879463508893,
+       "llr_del": 7.256873766310388,
+       "z_llr_sub": 0.35910515807580623,
        "n_frames": 2.0,
        "peak_post": 0.9957631826400757,
        "p_lenient": 0.9995748874528662,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "ə",
-      "prob": 0.9979568043580523,
+      "prob": 0.9977970691381455,
       "start": 2.97,
       "end": 2.99,
-      "heard": null,
       "features": {
-       "llr_sub": -0.021587095539965517,
-       "llr_del": 6.028898837851249,
-       "z_llr_sub": 0.7005890423211958,
+       "llr_sub": -0.021587080450325757,
+       "llr_del": 6.0288983510569185,
+       "z_llr_sub": 0.7005890694437804,
        "n_frames": 1.0,
        "peak_post": 0.9956066012382507,
        "p_lenient": 0.9994525704935912,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9851348986495727
      }
     ],
     "syllables": [
@@ -428,52 +432,53 @@
     "sounds_prob": 0.9984630942344666,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9999377949829759,
+    "present_prob": 0.9999377949948179,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9978372688161995
    },
    {
     "text": "la",
-    "prob": 0.9957633100473152,
+    "prob": 0.9969317473693405,
     "start": 3.03,
     "end": 3.09,
     "phones": [
      {
       "ipa": "l",
-      "prob": 0.9986233679836025,
+      "prob": 0.9983017091693164,
       "start": 3.03,
       "end": 3.05,
-      "heard": null,
       "features": {
-       "llr_sub": -0.09648709025925406,
-       "llr_del": 6.599517452506752,
-       "z_llr_sub": 0.28451688560772564,
+       "llr_sub": -0.09648697914274695,
+       "llr_del": 6.599515580346168,
+       "z_llr_sub": 0.2845171098564177,
        "n_frames": 1.0,
        "peak_post": 0.9972620010375977,
        "p_lenient": 0.9996148805586409,
        "p_strict": 0.9950916824928012
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "a",
-      "prob": 0.9955292239163038,
+      "prob": 0.9966335432545641,
       "start": 3.07,
       "end": 3.09,
-      "heard": null,
       "features": {
-       "llr_sub": -0.1129263752291978,
-       "llr_del": 5.98691658680571,
-       "z_llr_sub": 0.3156155675048707,
+       "llr_sub": -0.1129261219963853,
+       "llr_del": 5.98691741298353,
+       "z_llr_sub": 0.3156158878971217,
        "n_frames": 1.0,
        "peak_post": 0.9929032921791077,
        "p_lenient": 0.9973716425945295,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9783893815436036
      }
     ],
     "syllables": [
@@ -492,124 +497,125 @@
     "sounds_prob": 0.9958763122558594,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9998865298760966,
+    "present_prob": 0.9998865296818463,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9983003879421245
    },
    {
     "text": "maladie",
-    "prob": 0.9838652898361733,
+    "prob": 0.9930958534283546,
     "start": 3.13,
     "end": 3.53,
     "phones": [
      {
       "ipa": "m",
-      "prob": 0.9985287554585797,
+      "prob": 0.9986992762660398,
       "start": 3.13,
       "end": 3.17,
-      "heard": null,
       "features": {
-       "llr_sub": -0.014408666895477928,
-       "llr_del": 7.289508983919585,
-       "z_llr_sub": 0.2846400314816197,
+       "llr_sub": -0.014408655735131504,
+       "llr_del": 7.289510936484902,
+       "z_llr_sub": 0.28464004069716886,
        "n_frames": 2.0,
        "peak_post": 0.9904959201812744,
        "p_lenient": 0.9997164073377295,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "a",
-      "prob": 0.9904274522677405,
+      "prob": 0.9963789387664891,
       "start": 3.19,
       "end": 3.21,
-      "heard": null,
       "features": {
-       "llr_sub": -0.10560990071543408,
-       "llr_del": 4.53656535286884,
-       "z_llr_sub": 0.20717639868297766,
+       "llr_sub": -0.10560971746265846,
+       "llr_del": 4.5365655712643935,
+       "z_llr_sub": 0.20717662157776792,
        "n_frames": 1.0,
-       "peak_post": 0.9437418580055237,
+       "peak_post": 0.943742036819458,
        "p_lenient": 0.9986446468896506,
        "p_strict": 0.9356037999448976
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9760953001057933
      },
      {
       "ipa": "l",
-      "prob": 0.9923729791391411,
+      "prob": 0.9970828512231812,
       "start": 3.25,
       "end": 3.27,
-      "heard": null,
       "features": {
-       "llr_sub": -0.050603188325236026,
-       "llr_del": 6.501781322945434,
-       "z_llr_sub": 0.34610363337736033,
+       "llr_sub": -0.05060308696586002,
+       "llr_del": 6.501780924895751,
+       "z_llr_sub": 0.3461037296859678,
        "n_frames": 1.0,
        "peak_post": 0.9809257388114929,
        "p_lenient": 0.9990063079974523,
        "p_strict": 0.9439439306581269
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9912673781456751
      },
      {
       "ipa": "a",
-      "prob": 0.9979371372550083,
+      "prob": 0.9981920404979835,
       "start": 3.31,
       "end": 3.33,
-      "heard": null,
       "features": {
-       "llr_sub": -0.026122753173837054,
-       "llr_del": 5.945809232343836,
-       "z_llr_sub": 0.3038585417992449,
+       "llr_sub": -0.02612269026350056,
+       "llr_del": 5.945810805514565,
+       "z_llr_sub": 0.30385861831861116,
        "n_frames": 1.0,
-       "peak_post": 0.993798553943634,
+       "peak_post": 0.9937986731529236,
        "p_lenient": 0.9994419649604644,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9887768608416072
      },
      {
       "ipa": "d",
-      "prob": 0.993160006103649,
+      "prob": 0.9972253035001257,
       "start": 3.39,
       "end": 3.43,
-      "heard": null,
       "features": {
-       "llr_sub": -0.10869486702929354,
-       "llr_del": 3.4734258117590207,
-       "z_llr_sub": 0.23510708337189182,
+       "llr_sub": -0.10869482814185893,
+       "llr_del": 3.4734265577994208,
+       "z_llr_sub": 0.2351071280689515,
        "n_frames": 2.0,
-       "peak_post": 0.9193384051322937,
+       "peak_post": 0.9193382859230042,
        "p_lenient": 0.9992019138074686,
        "p_strict": 0.9439439306581269
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9865349772837353
      },
      {
       "ipa": "i",
-      "prob": 0.9976504554543567,
+      "prob": 0.9975630472729725,
       "start": 3.47,
       "end": 3.53,
-      "heard": null,
       "features": {
-       "llr_sub": -0.09522561446530808,
-       "llr_del": 6.846480925861921,
-       "z_llr_sub": 0.37635873490400723,
+       "llr_sub": -0.09522582790565437,
+       "llr_del": 6.846482954693762,
+       "z_llr_sub": 0.3763584756771478,
        "n_frames": 3.0,
        "peak_post": 0.984602689743042,
        "p_lenient": 0.9992757883375021,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9888200822290505
      }
     ],
     "syllables": [
@@ -650,52 +656,53 @@
     "sounds_prob": 0.9845644292677442,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9992898997660408,
+    "present_prob": 0.9992899010331157,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9952782154072862
    },
    {
     "text": "qui",
-    "prob": 0.9938549871064458,
+    "prob": 0.9957617358029893,
     "start": 3.95,
     "end": 4.03,
     "phones": [
      {
       "ipa": "k",
-      "prob": 0.9985438773155236,
+      "prob": 0.9988912283500955,
       "start": 3.95,
       "end": 3.97,
-      "heard": null,
       "features": {
-       "llr_sub": -0.1764129200078859,
-       "llr_del": 6.833151434481089,
-       "z_llr_sub": -0.02404353678655672,
+       "llr_sub": -0.17641288502717778,
+       "llr_del": 6.833151693766318,
+       "z_llr_sub": -0.024043496864343993,
        "n_frames": 1.0,
        "peak_post": 0.9967049956321716,
        "p_lenient": 0.9995690718282451,
        "p_strict": 0.9950916824928012
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "i",
-      "prob": 0.9957934078425696,
+      "prob": 0.9974557415134401,
       "start": 3.99,
       "end": 4.03,
-      "heard": null,
       "features": {
-       "llr_sub": -0.25511149427732693,
-       "llr_del": 4.574363515491227,
-       "z_llr_sub": 0.18217466799087478,
+       "llr_sub": -0.2551115321895079,
+       "llr_del": 4.574358637587872,
+       "z_llr_sub": 0.1821746219458989,
        "n_frames": 2.0,
-       "peak_post": 0.9114996790885925,
+       "peak_post": 0.9114995002746582,
        "p_lenient": 0.9985532654427607,
        "p_strict": 0.9878328692369914
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9844844606701704
      }
     ],
     "syllables": [
@@ -714,70 +721,71 @@
     "sounds_prob": 0.9939460754394531,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9999083568663752,
+    "present_prob": 0.9999083568881034,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9983003879421245
    },
    {
     "text": "est",
-    "prob": 0.9754089723487834,
+    "prob": 0.9913799084819144,
     "start": 4.05,
     "end": 4.15,
     "phones": [
      {
       "ipa": "ɛ",
-      "prob": 0.9931959603049099,
+      "prob": 0.9961613705183237,
       "start": 4.05,
       "end": 4.07,
-      "heard": null,
       "features": {
-       "llr_sub": -0.520041035258954,
-       "llr_del": 3.559271437225344,
-       "z_llr_sub": 0.2650265712578233,
+       "llr_sub": -0.5200413207109218,
+       "llr_del": 3.559270957775741,
+       "z_llr_sub": 0.2650262935267818,
        "n_frames": 1.0,
        "peak_post": 0.9480507373809814,
        "p_lenient": 0.9987005247864927,
        "p_strict": 0.9651869164331285
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9973130299452
      },
      {
       "ipa": "s",
-      "prob": 0.9732741645446495,
+      "prob": 0.9922604805164192,
       "start": 4.07,
       "end": 4.09,
-      "heard": null,
       "features": {
-       "llr_sub": -0.3862372327294761,
-       "llr_del": 1.0562482714973198,
-       "z_llr_sub": 0.16316302881379136,
+       "llr_sub": -0.38623687568353393,
+       "llr_del": 1.0562494349885077,
+       "z_llr_sub": 0.16316334335741325,
        "n_frames": 1.0,
        "peak_post": 0.5894012451171875,
        "p_lenient": 0.9958558533805401,
        "p_strict": 0.8465980674559161
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9754021570027012
      },
      {
       "ipa": "t",
-      "prob": 0.9933169655309314,
+      "prob": 0.9948626740416187,
       "start": 4.13,
       "end": 4.15,
-      "heard": null,
       "features": {
-       "llr_sub": -0.04232835440875782,
-       "llr_del": 5.710539068711193,
-       "z_llr_sub": 0.573978008111331,
+       "llr_sub": -0.0423283802493275,
+       "llr_del": 5.710536707950013,
+       "z_llr_sub": 0.5739779843529105,
        "n_frames": 1.0,
        "peak_post": 0.993148148059845,
        "p_lenient": 0.9989220855326537,
        "p_strict": 0.9597401036194958
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9829470289947257
      }
     ],
     "syllables": [
@@ -796,106 +804,107 @@
     "sounds_prob": 0.9783461174063693,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9969978466666046,
+    "present_prob": 0.996997840204626,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.991616337185094
    },
    {
     "text": "ensuite",
-    "prob": 0.9384291780646209,
+    "prob": 0.977642638429089,
     "start": 4.19,
     "end": 4.43,
     "phones": [
      {
       "ipa": "ɑ̃",
-      "prob": 0.9982545634113622,
+      "prob": 0.9965553864860582,
       "start": 4.19,
       "end": 4.25,
-      "heard": null,
       "features": {
-       "llr_sub": -0.39557790646256485,
-       "llr_del": 12.452382402195287,
-       "z_llr_sub": 0.5888986787501775,
+       "llr_sub": -0.3955776338112438,
+       "llr_del": 12.452378652090172,
+       "z_llr_sub": 0.5888988216274006,
        "n_frames": 3.0,
-       "peak_post": 0.9969320297241211,
+       "peak_post": 0.9969321489334106,
        "p_lenient": 0.9993805776157958,
        "p_strict": 0.9950916824928012
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "s",
-      "prob": 0.9955304091549465,
+      "prob": 0.9970564269916073,
       "start": 4.29,
       "end": 4.33,
-      "heard": null,
       "features": {
-       "llr_sub": -0.29355511675840695,
-       "llr_del": 5.100030139959803,
-       "z_llr_sub": 0.24481237698275993,
+       "llr_sub": -0.29355638714634846,
+       "llr_del": 5.100031452971358,
+       "z_llr_sub": 0.24481125782027363,
        "n_frames": 2.0,
        "peak_post": 0.9797332286834717,
        "p_lenient": 0.9990235782117217,
        "p_strict": 0.9797931256361786
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9911693069027583
      },
      {
       "ipa": "ɥ",
-      "prob": 0.9782785204152589,
+      "prob": 0.9952185634780706,
       "start": 4.35,
       "end": 4.37,
-      "heard": null,
       "features": {
-       "llr_sub": -1.2388820992290217,
-       "llr_del": 0.9754050964131373,
-       "z_llr_sub": -0.46211107858628614,
+       "llr_sub": -1.2388830422989976,
+       "llr_del": 0.9754052114624132,
+       "z_llr_sub": -0.46211198278968707,
        "n_frames": 1.0,
-       "peak_post": 0.5416590571403503,
+       "peak_post": 0.5416580438613892,
        "p_lenient": 0.9969225199613652,
        "p_strict": 0.8622878656471789
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9780517141694636
      },
      {
       "ipa": "i",
-      "prob": 0.9898643583298294,
+      "prob": 0.996243068230876,
       "start": 4.37,
       "end": 4.41,
-      "heard": null,
       "features": {
-       "llr_sub": -0.4452803677827539,
-       "llr_del": 4.613617245588432,
-       "z_llr_sub": -0.16551046809044623,
+       "llr_sub": -0.4452812424006707,
+       "llr_del": 4.613619881425345,
+       "z_llr_sub": -0.16551150479291893,
        "n_frames": 2.0,
        "peak_post": 0.9851882457733154,
        "p_lenient": 0.9975068523447747,
        "p_strict": 0.9597401036194958
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9857764833978526
      },
      {
       "ipa": "t",
-      "prob": 0.9211069594350334,
+      "prob": 0.9828063084909361,
       "start": 4.41,
       "end": 4.43,
-      "heard": null,
       "features": {
-       "llr_sub": -2.658857294205769,
-       "llr_del": -1.1586081669484516,
-       "z_llr_sub": -1.8317195330959541,
+       "llr_sub": -2.658857358919165,
+       "llr_del": -1.1586073147002693,
+       "z_llr_sub": -1.831719592594955,
        "n_frames": 1.0,
-       "peak_post": 0.22413039207458496,
+       "peak_post": 0.2241305559873581,
        "p_lenient": 0.9799001205436575,
        "p_strict": 0.7365724957434826
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9512148902440563
      }
     ],
     "syllables": [
@@ -925,142 +934,143 @@
     "sounds_prob": 0.9384351144299357,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9999936741867141,
+    "present_prob": 0.9999936741650197,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9643434963834421
    },
    {
     "text": "transmise",
-    "prob": 0.9626738273004414,
+    "prob": 0.9848134107736004,
     "start": 4.45,
     "end": 4.87,
     "phones": [
      {
       "ipa": "t",
-      "prob": 0.947177463949505,
+      "prob": 0.9906635995921758,
       "start": 4.45,
       "end": 4.49,
-      "heard": null,
       "features": {
-       "llr_sub": -2.432488727036945,
-       "llr_del": -1.1586466070041208,
-       "z_llr_sub": -3.352071195856329,
+       "llr_sub": -2.432488537475723,
+       "llr_del": -1.1586457548207605,
+       "z_llr_sub": -3.3520709144612897,
        "n_frames": 2.0,
-       "peak_post": 0.9517295360565186,
+       "peak_post": 0.9517296552658081,
        "p_lenient": 0.9819198020671368,
        "p_strict": 0.8554997756577482
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9702937670651968
      },
      {
       "ipa": "ʁ",
-      "prob": 0.9910056689038106,
+      "prob": 0.9938041807218202,
       "start": 4.51,
       "end": 4.55,
-      "heard": null,
       "features": {
-       "llr_sub": -0.6153690514065318,
-       "llr_del": 7.451719586543322,
-       "z_llr_sub": -0.5895011149964354,
+       "llr_sub": -0.615369815850566,
+       "llr_del": 7.451721418645297,
+       "z_llr_sub": -0.5895022866368587,
        "n_frames": 2.0,
        "peak_post": 0.9982300400733948,
        "p_lenient": 0.9980401876837572,
        "p_strict": 0.9597401036194958
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9859463341487744
      },
      {
       "ipa": "ɑ̃",
-      "prob": 0.9953507632096918,
+      "prob": 0.9959453385591374,
       "start": 4.57,
       "end": 4.61,
-      "heard": null,
       "features": {
-       "llr_sub": -1.075550217254177,
-       "llr_del": 9.581605351566324,
-       "z_llr_sub": -0.06482867798637248,
+       "llr_sub": -1.07555051879417,
+       "llr_del": 9.581607760170497,
+       "z_llr_sub": -0.06482884254903239,
        "n_frames": 2.0,
        "peak_post": 0.9824680685997009,
        "p_lenient": 0.9994801641902529,
        "p_strict": 0.9597401036194958
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9967862624877843
      },
      {
       "ipa": "s",
-      "prob": 0.9803844088567302,
+      "prob": 0.9954618653112277,
       "start": 4.65,
       "end": 4.67,
-      "heard": null,
       "features": {
-       "llr_sub": -0.04723910633417994,
-       "llr_del": 4.197683124678432,
-       "z_llr_sub": 0.4618072252768673,
+       "llr_sub": -0.0472390991832512,
+       "llr_del": 4.197683064698284,
+       "z_llr_sub": 0.46180723157655806,
        "n_frames": 1.0,
        "peak_post": 0.974219799041748,
        "p_lenient": 0.9987272882456629,
        "p_strict": 0.7609524109290471
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.962817680258478
      },
      {
       "ipa": "m",
-      "prob": 0.9850182155290629,
+      "prob": 0.9916147849167134,
       "start": 4.73,
       "end": 4.75,
-      "heard": null,
       "features": {
-       "llr_sub": -0.4468543360610875,
-       "llr_del": 3.9572900682713987,
-       "z_llr_sub": -0.34489713274476425,
+       "llr_sub": -0.44685517896581484,
+       "llr_del": 3.9572853451365777,
+       "z_llr_sub": -0.34489842480594995,
        "n_frames": 1.0,
-       "peak_post": 0.8410606980323792,
+       "peak_post": 0.8410602807998657,
        "p_lenient": 0.9976109583620422,
        "p_strict": 0.9119097361198018
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9867025590623475
      },
      {
       "ipa": "i",
-      "prob": 0.997837579346791,
+      "prob": 0.9978425046785071,
       "start": 4.77,
       "end": 4.79,
-      "heard": null,
       "features": {
-       "llr_sub": -0.034075319948163596,
-       "llr_del": 6.825474608525291,
-       "z_llr_sub": 0.321899270165114,
+       "llr_sub": -0.03407529597386727,
+       "llr_del": 6.825477285049542,
+       "z_llr_sub": 0.3218992985823369,
        "n_frames": 1.0,
        "peak_post": 0.9969627261161804,
        "p_lenient": 0.9993867129225006,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9934892453277475
      },
      {
       "ipa": "z",
-      "prob": 0.9907894636678397,
+      "prob": 0.9918307567933976,
       "start": 4.83,
       "end": 4.87,
-      "heard": null,
       "features": {
-       "llr_sub": -0.3874851876918717,
-       "llr_del": 4.762078989141089,
-       "z_llr_sub": 1.0229026515571429,
+       "llr_sub": -0.38748539223938483,
+       "llr_del": 4.7620783386656615,
+       "z_llr_sub": 1.0229024539245972,
        "n_frames": 2.0,
        "peak_post": 0.9456875324249268,
        "p_lenient": 0.9985774148966942,
        "p_strict": 0.9428081814509204
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9596876515200952
      }
     ],
     "syllables": [
@@ -1090,34 +1100,35 @@
     "sounds_prob": 0.9627579219679523,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9999126523235051,
+    "present_prob": 0.9999126525158871,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9733422539725849
    },
    {
     "text": "à",
-    "prob": 0.9832881977841227,
+    "prob": 0.9748784084575207,
     "start": 4.89,
     "end": 4.91,
     "phones": [
      {
       "ipa": "a",
-      "prob": 0.9927940143529661,
+      "prob": 0.9849948516132604,
       "start": 4.89,
       "end": 4.91,
-      "heard": null,
       "features": {
-       "llr_sub": -1.1755058460308856,
-       "llr_del": 3.7487679099884685,
-       "z_llr_sub": -0.6837575814351623,
+       "llr_sub": -1.1755068976467857,
+       "llr_del": 3.7487719353749718,
+       "z_llr_sub": -0.6837585127840586,
        "n_frames": 1.0,
        "peak_post": 0.9759844541549683,
        "p_lenient": 0.9991322773958413,
        "p_strict": 0.9428081814509204
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9651287656399281
      }
     ],
     "syllables": [
@@ -1136,70 +1147,71 @@
     "sounds_prob": 0.9834693786691137,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9998157737404736,
+    "present_prob": 0.9998157744185275,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9892113913616937
    },
    {
     "text": "l'homme",
-    "prob": 0.991382628915043,
+    "prob": 0.9894567763786817,
     "start": 4.97,
     "end": 5.11,
     "phones": [
      {
       "ipa": "l",
-      "prob": 0.9974870272636613,
+      "prob": 0.9942006689969882,
       "start": 4.97,
       "end": 5.01,
-      "heard": null,
       "features": {
-       "llr_sub": -0.1423306183099884,
-       "llr_del": 5.877109153608067,
-       "z_llr_sub": 0.1919982178240736,
+       "llr_sub": -0.14233059141468818,
+       "llr_del": 5.877108718570131,
+       "z_llr_sub": 0.19199827210256068,
        "n_frames": 2.0,
        "peak_post": 0.9898571968078613,
        "p_lenient": 0.9991713510059762,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "ɔ",
-      "prob": 0.9964595210696822,
+      "prob": 0.9959326573556607,
       "start": 5.03,
       "end": 5.05,
-      "heard": null,
       "features": {
-       "llr_sub": -0.18816968391870859,
-       "llr_del": 5.185393798458148,
-       "z_llr_sub": 0.05492958933713348,
+       "llr_sub": -0.18816962260570236,
+       "llr_del": 5.185396098508683,
+       "z_llr_sub": 0.05492967332993606,
        "n_frames": 1.0,
        "peak_post": 0.9837630987167358,
        "p_lenient": 0.9983531331626473,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9918681880578892
      },
      {
       "ipa": "m",
-      "prob": 0.9963369201488863,
+      "prob": 0.9967048235449001,
       "start": 5.09,
       "end": 5.11,
-      "heard": null,
       "features": {
-       "llr_sub": -0.1920763864855397,
-       "llr_del": 5.875313927013591,
-       "z_llr_sub": 0.2802293060578384,
+       "llr_sub": -0.1920763157666645,
+       "llr_del": 5.875313770191335,
+       "z_llr_sub": 0.280229353409027,
        "n_frames": 1.0,
        "peak_post": 0.9915145635604858,
        "p_lenient": 0.9982368732879057,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9895848161518861
      }
     ],
     "syllables": [
@@ -1218,70 +1230,71 @@
     "sounds_prob": 0.9939460754394531,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.997420940041162,
+    "present_prob": 0.997420939017744,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9983003879421245
    },
    {
     "text": "par",
-    "prob": 0.9942047034958091,
+    "prob": 0.9961036739363722,
     "start": 5.17,
     "end": 5.31,
     "phones": [
      {
       "ipa": "p",
-      "prob": 0.9979592784692078,
+      "prob": 0.9982506198939918,
       "start": 5.17,
       "end": 5.19,
-      "heard": null,
       "features": {
-       "llr_sub": -0.009782402146833569,
-       "llr_del": 6.444667494260192,
-       "z_llr_sub": 0.36467670201750335,
+       "llr_sub": -0.009782395246228148,
+       "llr_del": 6.444669447924559,
+       "z_llr_sub": 0.3646767267079995,
        "n_frames": 1.0,
        "peak_post": 0.9947220087051392,
        "p_lenient": 0.9994538974413809,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9974462678424734
      },
      {
       "ipa": "a",
-      "prob": 0.9972119838469501,
+      "prob": 0.9973972258933083,
       "start": 5.23,
       "end": 5.25,
-      "heard": null,
       "features": {
-       "llr_sub": -0.04628343861964712,
-       "llr_del": 6.003317626124496,
-       "z_llr_sub": 0.2793366117026363,
+       "llr_sub": -0.04628348006162941,
+       "llr_del": 6.003319071946299,
+       "z_llr_sub": 0.27933656129574935,
        "n_frames": 1.0,
        "peak_post": 0.9885962605476379,
        "p_lenient": 0.9989796672296141,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9908887712652008
      },
      {
       "ipa": "ʁ",
-      "prob": 0.9983220889229286,
+      "prob": 0.9975479022461415,
       "start": 5.27,
       "end": 5.31,
-      "heard": null,
       "features": {
-       "llr_sub": -0.11798969361117351,
-       "llr_del": 6.384900469403493,
-       "z_llr_sub": 0.5050021187655108,
+       "llr_sub": -0.11798974367325243,
+       "llr_del": 6.38490331387664,
+       "z_llr_sub": 0.5050020398486148,
        "n_frames": 2.0,
        "peak_post": 0.9917833805084229,
        "p_lenient": 0.9996310174416427,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9813278282504816
      }
     ],
     "syllables": [
@@ -1300,52 +1313,53 @@
     "sounds_prob": 0.995734539422902,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9984636106647666,
+    "present_prob": 0.9984636134055141,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9918822899790554
    },
    {
     "text": "les",
-    "prob": 0.9802505807362871,
+    "prob": 0.9930366552031933,
     "start": 5.31,
     "end": 5.39,
     "phones": [
      {
       "ipa": "l",
-      "prob": 0.9935366372669362,
+      "prob": 0.9969806833362344,
       "start": 5.31,
       "end": 5.33,
-      "heard": null,
       "features": {
-       "llr_sub": -0.6260325859712381,
-       "llr_del": 4.418768945244577,
-       "z_llr_sub": -0.7841801775826717,
+       "llr_sub": -0.6260329565335452,
+       "llr_del": 4.418770953202674,
+       "z_llr_sub": -0.7841809254293676,
        "n_frames": 1.0,
        "peak_post": 0.9801361560821533,
        "p_lenient": 0.9992878631555346,
        "p_strict": 0.9439439306581269
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9945313178116029
      },
      {
       "ipa": "e",
-      "prob": 0.9898021722574065,
+      "prob": 0.9954550299317514,
       "start": 5.37,
       "end": 5.39,
-      "heard": null,
       "features": {
-       "llr_sub": -0.12259208717997527,
-       "llr_del": 2.960476847027146,
-       "z_llr_sub": 0.29035495542631323,
+       "llr_sub": -0.12259222047024299,
+       "llr_del": 2.9604753634442496,
+       "z_llr_sub": 0.29035478894285904,
        "n_frames": 1.0,
-       "peak_post": 0.9241020083427429,
+       "peak_post": 0.9241018891334534,
        "p_lenient": 0.998791044457561,
        "p_strict": 0.9193740083849802
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9751513381518284
      }
     ],
     "syllables": [
@@ -1364,124 +1378,125 @@
     "sounds_prob": 0.9810678842923052,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9991669245634235,
+    "present_prob": 0.9991669260919132,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9949683039875323
    },
    {
     "text": "moustiques",
-    "prob": 0.9712317193573458,
+    "prob": 0.9878891197982901,
     "start": 5.43,
     "end": 5.89,
     "phones": [
      {
       "ipa": "m",
-      "prob": 0.9986188883853128,
+      "prob": 0.9985395959641736,
       "start": 5.43,
       "end": 5.45,
-      "heard": null,
       "features": {
-       "llr_sub": -0.146737533760267,
-       "llr_del": 6.853277981556476,
-       "z_llr_sub": 0.17537073695389985,
+       "llr_sub": -0.14673745327681065,
+       "llr_del": 6.853275716328996,
+       "z_llr_sub": 0.17537080341234315,
        "n_frames": 1.0,
        "peak_post": 0.9971087574958801,
        "p_lenient": 0.9997501271538506,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 1.0
      },
      {
       "ipa": "u",
-      "prob": 0.9963096541073808,
+      "prob": 0.9978395711049924,
       "start": 5.47,
       "end": 5.49,
-      "heard": null,
       "features": {
-       "llr_sub": -0.41520294991801965,
-       "llr_del": 4.523982048763135,
-       "z_llr_sub": -0.0024830168745950927,
+       "llr_sub": -0.41520304452058276,
+       "llr_del": 4.523977993952013,
+       "z_llr_sub": -0.0024831058500700536,
        "n_frames": 1.0,
-       "peak_post": 0.9613533616065979,
+       "peak_post": 0.9613532423973083,
        "p_lenient": 0.9994403147785572,
        "p_strict": 0.9760863034505717
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9911963719067776
      },
      {
       "ipa": "s",
-      "prob": 0.991705101563246,
+      "prob": 0.9965065493254467,
       "start": 5.57,
       "end": 5.59,
-      "heard": null,
       "features": {
-       "llr_sub": -0.1307615582590671,
-       "llr_del": 4.971340054857872,
-       "z_llr_sub": 0.38822718574400006,
+       "llr_sub": -0.1307615664599231,
+       "llr_del": 4.971338321283627,
+       "z_llr_sub": 0.3882271785193641,
        "n_frames": 1.0,
        "peak_post": 0.8984910249710083,
        "p_lenient": 0.9990240244332039,
        "p_strict": 0.9331723915580656
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9784182281686176
      },
      {
       "ipa": "t",
-      "prob": 0.9925614901649672,
+      "prob": 0.996848792703857,
       "start": 5.67,
       "end": 5.71,
-      "heard": null,
       "features": {
-       "llr_sub": -0.3950459996673379,
-       "llr_del": 3.1121021785434193,
-       "z_llr_sub": -0.17912279958112268,
+       "llr_sub": -0.39504557277046626,
+       "llr_del": 3.1121033587843083,
+       "z_llr_sub": -0.17912227477878137,
        "n_frames": 2.0,
-       "peak_post": 0.880643904209137,
+       "peak_post": 0.8806440234184265,
        "p_lenient": 0.9986629213444728,
        "p_strict": 0.9597401036194958
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9846526909602848
      },
      {
       "ipa": "i",
-      "prob": 0.9937675225734266,
+      "prob": 0.9955211721309519,
       "start": 5.75,
       "end": 5.79,
-      "heard": null,
       "features": {
-       "llr_sub": -0.06411737028874853,
-       "llr_del": 5.328590822303737,
-       "z_llr_sub": 0.2862898145655927,
+       "llr_sub": -0.06411725135482538,
+       "llr_del": 5.328593920022884,
+       "z_llr_sub": 0.2862899555404,
        "n_frames": 2.0,
-       "peak_post": 0.9383115768432617,
+       "peak_post": 0.9383116960525513,
        "p_lenient": 0.9980964705676872,
        "p_strict": 0.9797931256361786
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9900081705180914
      },
      {
       "ipa": "k",
-      "prob": 0.9981456587812624,
+      "prob": 0.9983028187419275,
       "start": 5.85,
       "end": 5.89,
-      "heard": null,
       "features": {
-       "llr_sub": -0.005886142766329705,
-       "llr_del": 6.850432585039129,
-       "z_llr_sub": 0.2887015595937968,
+       "llr_sub": -0.0058861351740118195,
+       "llr_del": 6.850433877138489,
+       "z_llr_sub": 0.28870157212564584,
        "n_frames": 2.0,
-       "peak_post": 0.9894969463348389,
+       "peak_post": 0.9894970655441284,
        "p_lenient": 0.9995492193796525,
        "p_strict": 0.9924051462604409
       },
       "length_expected": null,
-      "length_prob": null
+      "length_prob": null,
+      "score": 0.9940767057461917
      }
     ],
     "syllables": [
@@ -1511,27 +1526,29 @@
     "sounds_prob": 0.9722602243377211,
     "stress_prob": null,
     "tone_prob": null,
-    "present_prob": 0.9989421505121472,
+    "present_prob": 0.9989421483230635,
     "omitted": false,
     "length_prob": null,
-    "contrast_prob": null
+    "contrast_prob": null,
+    "score": 0.9908977600609956
    }
   ],
   "fluency": 0.8899826310251718,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.394,
-   "load": 8.012,
-   "audio_check": 3.005,
-   "fbank": 8.697,
-   "model": 53.393,
-   "adapter": 0.416,
-   "align": 9.046,
-   "features": 1.746,
-   "delivery": 1.418,
-   "calibrate": 2.458,
-   "assemble": 0.437,
-   "total": 89.572
+   "g2p": 0.493,
+   "load": 1.688,
+   "audio_check": 0.517,
+   "fbank": 6.243,
+   "model": 206.643,
+   "adapter": 0.367,
+   "align": 9.628,
+   "features": 1.488,
+   "delivery": 1.588,
+   "calibrate": 3.087,
+   "judge": 27.885,
+   "assemble": 0.654,
+   "total": 263.079
   },
   "warnings": [],
   "scores": {
@@ -1545,9 +1562,10 @@
    "duration_s": 6.66,
    "clipped_share": 0.0,
    "peak_dbfs": -24.9637,
-   "noise_db": -91.7248,
+   "noise_db": -87.2742,
    "speech_db": -53.1529,
-   "snr_db": 51.8183,
+   "snr_db": 47.3676,
+   "snr_all_frames_db": 51.8183,
    "speech_s": 4.42,
    "speech_share": 0.6637,
    "lead_sil_s": 1.32,
@@ -1557,7 +1575,7 @@
    "issues": [],
    "retry_recommended": false
   },
-  "coaching": [],
-  "tips": []
+  "nativeness": 0.9496237664765966,
+  "tier": "core"
  }
 }

@@ -187,6 +187,7 @@ class Scorer:
         from . import judge as _J
 
         self.judge = self.tier != "ipa" and _J.enabled()
+        self._judge_threads = min(2, threads or 1)       # as the C++ core
         extra_layers = {k.split(".")[0] for k in (self.sentence_proj or {}).get("layers", [])}
         if self.judge:
             extra_layers |= {k for k, _ in _J.LAYERS}
@@ -773,7 +774,7 @@ class Scorer:
                 from .prosody.f0 import track as _f0_track
 
                 cache["f0"] = _f0_track(np.asarray(wav, dtype=np.float32))
-            cache["judge"] = _J.judge(emb.lp, emb, cache["f0"], ref, dur)
+            cache["judge"] = _J.judge(emb.lp, emb, cache["f0"], ref, dur, self._judge_threads)
             timing["judge"] = (time.perf_counter() - t) * 1e3
             t = time.perf_counter()
         res = self._assemble(cache, self.strictness if strictness is None else strictness)

@@ -338,8 +338,8 @@ def docs_page() -> str:
 result = pronunciada.score("clip.wav", "It was a beautiful day for a float", lang="en")
 
 result.prob                <span class="c"># 0.75, the sentence</span>
-result.words[7].prob       <span class="c"># 0.09, the word "float"</span>
-result.words[7].phones     <span class="c"># f 0.84, l 0.26, oʊ 0.35, t 0.57</span></pre>
+result.words[7].prob       <span class="c"># 0.41, the word "float"</span>
+result.words[7].phones     <span class="c"># f 0.94, l 0.64, oʊ 0.65, t 0.80</span></pre>
 <p>You give it a recording and the text the speaker was reading. It returns the probability, from 0 to 1, that a human rater would accept each sound, each word and the sentence. The numbers above come from the first recording on the <a href="../samples/">samples page</a>.</p>
 
 <h2>Languages</h2>
@@ -354,7 +354,7 @@ result.words[7].phones     <span class="c"># f 0.84, l 0.26, oʊ 0.35, t 0.57</s
 
 scorer = Scorer("zh")                    <span class="c"># precision="fp32" loads the full 260 MB model instead</span>
 result = scorer.score("clip.wav", "我家有四口人")</pre>
-<p>Besides the probabilities, a result has the timing of every sound and word, fluency and completeness scores, how native the speaker sounds, the tone of each Mandarin syllable and a score for each Mandarin character, and warnings when a recording is clipped, noisy or mostly silence. <code>result.contrast(word, sound, against="i")</code> checks whether the speaker said the expected sound or the named one. A drill on “ship” and “sheep” needs that check.</p>
+<p>Besides the probabilities, a result has the timing of every sound and word, fluency and completeness scores, the tone of each Mandarin syllable and a score for each Mandarin character, and warnings when a recording is clipped, noisy or mostly silence. <code>result.contrast(word, sound, against="i")</code> checks whether the speaker said the expected sound or the named one. A drill on “ship” and “sheep” needs that check.</p>
 
 <h2>Outside Python</h2>
 {ways}
@@ -386,18 +386,6 @@ result = scorer.score("clip.wav", "我家有四口人")</pre>
                  desc="Install Pronunciada with pip and score a recording in three lines of Python. It covers 30 languages and also runs from the "
                       "command line, as a local HTTP server and in an Azure-compatible mode.",
                  body=body, css=DOCS_CSS)
-
-
-def breakthroughs() -> str:
-    """The README's fold-out under "How it works", as a fold-out for the home page: the same six items, read from README.md."""
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    block = re.search(r"<details>\s*<summary><b>(.*?)</b></summary>(.*?)</details>", readme, re.S)
-    title, body = block.group(1), block.group(2)
-    items = re.findall(r"^\d+\. \*\*(.+?)\*\* (.+)$", body, re.M)
-    assert len(items) >= 4, "the fold-out in README.md has changed shape"
-    plus = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>'
-    return (f'<details class="fold"><summary>{esc(title)}{plus}</summary><ol class="ideas">'
-            + "".join(f"<li><b>{esc(claim)}</b>{md_inline(text)}</li>" for claim, text in items) + "</ol></details>")
 
 
 def fill(name: str, block: str) -> None:
@@ -443,7 +431,6 @@ def crawl_files() -> None:
 
 if __name__ == "__main__":
     fill_home()
-    fill("breakthroughs", breakthroughs())
     fill("jsonld", jsonld())
     crawl_files()
     (SAMPLES / "index.html").write_text(samples_page(), encoding="utf-8")

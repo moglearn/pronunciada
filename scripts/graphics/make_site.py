@@ -37,7 +37,7 @@ def stats() -> str:
     """The figures under the headline, read from the scoreboard and the timing run."""
     rows = tally()
     total, better, same = (sum(r[k] for r in rows) for k in (1, 2, 3))
-    quiet = ROOT / "results/tables/learner_benchmark_cost/2026-12-05/pronunciada-q4__t6.json"       # the benchmark page's own timing
+    quiet = ROOT / "results/tables/learner_benchmark_cost/2026-12-23/pronunciada-q4__t6.json"       # the benchmark page's own timing
     q = json.loads(quiet.read_text(encoding="utf-8"))
     size = round(next(w["mb"] for w in q["weight_files"] if w["file"].startswith("model")))
     st = system_tally()
@@ -239,7 +239,7 @@ COST = ROOT / "results/tables/learner_benchmark_cost"
 
 def figure_runs() -> str:
     """Where it runs, in the key-figures strip's own form."""
-    quiet = json.loads((COST / "2026-12-05/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
+    quiet = json.loads((COST / "2026-12-23/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
     cells = [(f"{times_real_time(quiet)}<small>×</small>", "faster than real time on a laptop CPU"),
              (f"{IPHONE_TIMES_REAL_TIME}<small>×</small>", "faster than real time in an app on an iPhone"),
              ("0<small>bytes</small>", "of audio leave the device")]
@@ -306,7 +306,7 @@ def hero_wave() -> str:
 
 def runs() -> str:
     """Where it runs: three figures as page text on the gradient. The time per sentence is in the key figures and in the chart below."""
-    quiet = json.loads((COST / "2026-12-05/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
+    quiet = json.loads((COST / "2026-12-23/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
     cells = [(f"{quiet['peak_rss_mb'] / 1000:.2f}<small> GB</small>", "of memory while it scores"),
              (f"{IPHONE_TIMES_REAL_TIME}<small> ×</small>", "faster than real time in an app on an iPhone"),
              ("0<small> bytes</small>", "of audio leave the device")]
@@ -315,7 +315,7 @@ def runs() -> str:
 
 def chart_cost() -> str:
     """What each open system needs to run: size on disk, memory, time per sentence (bench.ondevice, 6 threads)."""
-    files = [("Pronunciada", "2026-12-05/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
+    files = [("Pronunciada", "2026-12-23/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
              ("OpenPronounce", "2026-12-05/openpronounce-default__t6.json")]
     rows = []
     for name, f in files:
@@ -338,7 +338,7 @@ def figure_stats() -> str:
     rows = tally()
     st = system_tally()
     ahead, behind = sum(r[2] for r in st), sum(r[4] for r in st)
-    quiet = json.loads((ROOT / "results/tables/learner_benchmark_cost/2026-12-05/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
+    quiet = json.loads((ROOT / "results/tables/learner_benchmark_cost/2026-12-23/pronunciada-q4__t6.json").read_text(encoding="utf-8"))
     size = round(next(w["mb"] for w in quiet["weight_files"] if w["file"].startswith("model")))
     cells = [(f"{ahead}–{behind}", "significant wins and losses against five other systems"), (f"{language_count()}", "languages"),
              (f"{size}<small>MB</small>", "model"), (f"{times_real_time(quiet)}<small>×</small>", "faster than real time on a laptop CPU")]
@@ -356,7 +356,7 @@ def readme_images() -> None:
     head = f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}{css}{dark}</style></head><body>"
     gradient = (ROOT / "site/assets/gradient.jpg").as_uri()
     card = f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}{CARD_CSS.replace('GRADIENT', gradient)}</style></head><body>"
-    render(card + figure_stats() + "</body></html>", ROOT / "docs/assets/key-figures-119-rt.jpg", 920, 196)
+    render(card + figure_stats() + "</body></html>", ROOT / "docs/assets/key-figures-128-rt.jpg", 920, 196)
     render(card + figure_runs() + "</body></html>", ROOT / "docs/assets/runs-rt.jpg", 920, 196)
     pipe = card.replace("</style>", PIPE_CSS + "</style>") + figure_pipeline() + "</body></html>"
     render(pipe, ROOT / "docs/assets/pipeline-line-3.jpg", 920, 400)
@@ -381,4 +381,4 @@ if __name__ == "__main__":
     space.write_text(re.sub(r"(<!-- gen:stats -->).*?(<!-- /gen:stats -->)", lambda m: f"{m.group(1)}\n{stats()}\n{m.group(2)}", text, flags=re.S),
                      encoding="utf-8")
     readme_images()
-    print(f"filled {len(BLOCKS)} blocks in site/index.html and the figures in huggingface/space_static/index.html; wrote docs/assets/key-figures-119-rt.jpg, runs-rt.jpg, pipeline-line-3.jpg and languages.jpg")
+    print(f"filled {len(BLOCKS)} blocks in site/index.html and the figures in huggingface/space_static/index.html; wrote docs/assets/key-figures-128-rt.jpg, runs-rt.jpg, pipeline-line-3.jpg and languages.jpg")

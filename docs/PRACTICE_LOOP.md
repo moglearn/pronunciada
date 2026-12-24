@@ -36,8 +36,8 @@ said = [(i, w) for i, w in enumerate(attempt.words) if not w.omitted]
 wi, word = min(said, key=lambda iw: iw[1].prob)
 pi, sound = min(enumerate(word.phones), key=lambda ip: ip[1].prob)
 
-word.text, word.prob        # "float", 0.09
-sound.ipa, sound.prob       # "l", 0.26
+word.text, word.prob        # "float", 0.41
+sound.ipa, sound.prob       # "l", 0.64
 ```
 
 Pick one sound per attempt, because a learner can work on one thing at a time.
@@ -127,7 +127,7 @@ again.words[wi].phones[pi].prob
 The text is the same, so `wi` and `pi` point at the same word and sound. Compare the new score
 with a fixed bar and not with the previous attempt. A bar of 0.5 means a rater would probably
 accept the sound. How much a score moves between two readings by the same person has not been
-measured yet, so a rise from 0.26 to 0.34 should not be shown as progress. A move across the
+measured yet, so a rise from 0.64 to 0.70 should not be shown as progress. A move across the
 bar can be.
 
 ## Minimal-pair drills

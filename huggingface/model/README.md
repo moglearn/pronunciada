@@ -32,17 +32,17 @@ tags:
 
 # Pronunciada
 
-Open source · 10 languages · runs on the device
+Open source · 30 languages · runs on the device
 
 [Website](https://pronunciada.dev) · [GitHub](https://github.com/moglearn/pronunciada) · [PyPI](https://pypi.org/project/pronunciada/) · [Benchmarks](https://pronunciada.dev/benchmarks/)
 
-Pronunciada listens to someone read a sentence and scores each sound, each word and the whole sentence. In 163 comparisons with Azure and four other systems on recordings of real learners, it was significantly better in 119 and significantly worse in none.
+Pronunciada listens to someone read a sentence and scores each sound, each word and the whole sentence. In 163 comparisons with Azure and four other systems on recordings of real learners, it was significantly better in 128 and significantly worse in none.
 
-![Key figures: 119 significant wins and no significant loss against five other systems, 10 languages, a 52 MB model, 65 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-119-rt.jpg)
+![Key figures: 128 significant wins and no significant loss against five other systems, 30 languages, a 52 MB model, 57 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-128-rt.jpg)
 
 ## What is in this repository
 
-Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) as its phone recognizer, by default in a 52 MB copy with compressed weights. This repository holds that copy and the small models that Pronunciada adds on top of ZIPA, about 26 MB in total:
+Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) as its phone recognizer, by default in a 52 MB copy with compressed weights. This repository holds that copy and the small models that Pronunciada adds on top of ZIPA, about 33 MB in total:
 
 | Folder | Contents |
 | --- | --- |
@@ -51,6 +51,7 @@ Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) 
 | `prosody/` | Mandarin tone and word stress models (ONNX). |
 | `length/` | Japanese vowel length. |
 | `coach/` | Small classifiers on ZIPA's intermediate layers for consonant contrasts, such as Korean tense consonants. They feed the word scores and the two-sound check. |
+| `judge/` | The second scoring network (3.9 MB, 35 languages). Its answer is averaged with the calibrators'. |
 | `native/` | Accepted native variants per language. |
 | `zipa-small-crctc-500k/` | `model.q4.onnx`, a 52 MB copy of ZIPA with its weights stored in 4 or 8 bits. It is the model Pronunciada loads by default. The folder's README says what was changed. |
 
@@ -74,11 +75,11 @@ for word in result.words:
 
 ## Results
 
-The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the judgement of experts and teachers. A comparison is one system on one measure of one test. Of the 163 comparisons, Pronunciada is significantly better in 119, level in 44 and worse in none.
+The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the judgement of experts and teachers. A comparison is one system on one measure of one test. Of the 163 comparisons, Pronunciada is significantly better in 128, level in 35 and worse in none.
 
 <br>
 
-![Head-to-head with every system tested. Significantly ahead, no significant difference, significantly behind: OpenPronounce 37, 21, 0. Azure 22, 7, 0. OpenPronounce distilled 19, 8, 0. TonePerfect 14, 5, 0. Chivox 17, 1, 0. Lingolix 10, 2, 0.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/chart-headtohead-119-3.png)
+![Head-to-head with every system tested. Significantly ahead, no significant difference, significantly behind: OpenPronounce 43, 15, 0. Azure 22, 7, 0. OpenPronounce distilled 21, 6, 0. TonePerfect 17, 2, 0. Chivox 16, 2, 0. Lingolix 9, 3, 0.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/chart-headtohead-128-3.png)
 
 <br>
 
@@ -86,25 +87,25 @@ Taken together, Pronunciada's overall score is significantly higher than every o
 
 | Compared with | Languages | Pronunciada | Other system |
 | --- | ---: | ---: | ---: |
-| OpenPronounce | 5 | **0.845** | 0.674 |
-| OpenPronounce distilled | 1 | **0.854** | 0.828 |
-| Azure | 3 | **0.788** | 0.681 |
-| Lingolix | 2 | **0.801** | 0.682 |
-| TonePerfect | 3 | **0.788** | 0.693 |
-| Chivox | 2 | **0.808** | 0.676 |
+| OpenPronounce | 5 | **0.848** | 0.674 |
+| OpenPronounce distilled | 1 | **0.852** | 0.828 |
+| Azure | 3 | **0.805** | 0.681 |
+| Lingolix | 2 | **0.813** | 0.682 |
+| TonePerfect | 3 | **0.805** | 0.693 |
+| Chivox | 2 | **0.822** | 0.676 |
 
-Recordings of learners graded by experts are public for only a few languages. To cover all 10, Pronunciada was also compared with Azure, the cloud service most language-learning apps use, on 84 public tests with the same recordings and text given to both. Pronunciada is significantly better on 52 of them and Azure on none.
+Recordings of learners graded by experts are public for only a few languages. To cover the ten languages that have their own models, Pronunciada was also compared with Azure, the cloud service most language-learning apps use, on 84 public tests with the same recordings and text given to both. Pronunciada is significantly better on 60 of them and Azure on none.
 
 <details>
 <summary>The 84 tests against Azure, language by language</summary>
 
 <br>
 
-![Head-to-head comparisons with Azure by language. Significantly ahead, no significant difference, significantly behind: English 13, 6, 0. Mandarin 7, 9, 0. Japanese 4, 2, 0. Spanish 4, 2, 0. French 4, 2, 0. German 5, 2, 0. Italian 4, 2, 0. Portuguese 4, 2, 0. Russian 4, 2, 0. Korean 3, 3, 0.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/chart-azure-52-3.png)
+![Head-to-head comparisons with Azure by language. Significantly ahead, no significant difference, significantly behind: English 15, 4, 0. Mandarin 8, 8, 0. Japanese 4, 2, 0. Spanish 5, 1, 0. French 4, 2, 0. German 6, 1, 0. Italian 5, 1, 0. Portuguese 4, 2, 0. Russian 5, 1, 0. Korean 4, 2, 0.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/chart-azure-60-3.png)
 
 <br>
 
-One of those tests runs the same way in all 10 languages. A native recording is scored against a text in which one word was replaced by a word one sound away, and the system has to notice the mismatch. Pronunciada notices it more often than Azure in every language, from 0.914 against 0.909 in Russian to 0.995 against 0.942 in Spanish.
+One of those tests runs the same way in all ten. A native recording is scored against a text in which one word was replaced by a word one sound away, and the system has to notice the mismatch. Pronunciada notices it more often than Azure in every language, from 0.933 against 0.909 in Russian to 0.998 against 0.942 in Spanish, and every difference is significant.
 
 </details>
 
@@ -116,17 +117,17 @@ Pronunciada runs on the device. No server is involved and the recording never le
 
 | | Size on disk | Memory | Time per sentence |
 | --- | ---: | ---: | ---: |
-| **Pronunciada** | **93 MB** | **0.36 GB** | **51 ms** |
+| **Pronunciada** | **99 MB** | **0.39 GB** | **58 ms** |
 | OpenPronounce distilled | 396 MB | 1.43 GB | 129 ms |
 | OpenPronounce | 2,603 MB | 3.77 GB | 725 ms |
 
 Size on disk is everything a system loads. For Pronunciada that is the 52 MB speech model and what Pronunciada adds around it. Times are for the first 200 speechocean762 test sentences, 3.4 seconds long on average, on an Apple M3 Pro with six CPU threads.
 
-- With one CPU thread the same sentences take 126 ms.
-- In an app on an iPhone 17 Pro Max the same sentences take 84 ms each, 39 times faster than real time ([how it was measured](https://github.com/moglearn/pronunciada/blob/main/docs/CPP_PHONE_MEASUREMENT.md)).
+- With one CPU thread the same sentences take 131 ms.
+- In an app on an iPhone 17 Pro Max an earlier version took 84 ms per sentence, 39 times faster than real time ([how it was measured](https://github.com/moglearn/pronunciada/blob/main/docs/CPP_PHONE_MEASUREMENT.md)).
 - An 11-second recording took half a second in a phone's browser.
 - A request to Azure for a nine-second sentence took 2.34 seconds. Pronunciada scored a sentence of that length in 0.36 seconds on one CPU thread.
-- The 52 MB model is a compressed copy of the 260 MB ZIPA model and scores the same, 0.831 against 0.830 ([how it was made and tested](https://github.com/moglearn/pronunciada/blob/main/results/small_model_2026-11-29.md)).
+- The 52 MB model is a compressed copy of the 260 MB ZIPA model and scored the same when it was made, 0.831 against 0.830 ([how it was made and tested](https://github.com/moglearn/pronunciada/blob/main/results/small_model_2026-11-29.md)).
 
 ## How it works
 
@@ -134,20 +135,20 @@ Size on disk is everything a system loads. For Pronunciada that is the 52 MB spe
 
 <br>
 
-Pronunciada does not retrain a speech model. [ZIPA](https://github.com/lingjzhu/zipa), an open phone recognizer, is used exactly as released for all 10 languages. It listens to the recording and reports the sounds it hears. It never sees the text.
+Pronunciada does not retrain a speech model. [ZIPA](https://github.com/lingjzhu/zipa), an open phone recognizer, is used exactly as released for every language. It listens to the recording and reports the sounds it hears. It never sees the text.
 
-Everything Pronunciada adds sits around ZIPA and comes to 36 MB. A dictionary and the sound rules of each language turn the text into the sounds a speaker should produce. A small adapter corrects ZIPA's habits in each language. For every expected sound, the scorer weighs three explanations: it was said, it was replaced by another sound, or it was dropped. Calibration models fitted on expert-scored speech turn that evidence into the probabilities you get back. Separate small models read tone, stress and length from ZIPA's inner layers.
+Everything Pronunciada adds sits around ZIPA and comes to 47 MB. A dictionary and the sound rules of each language turn the text into the sounds a speaker should produce. A small adapter corrects ZIPA's habits in each language. For every expected sound, the scorer weighs three explanations: it was said, it was replaced by another sound, or it was dropped. Calibration models fitted on expert-scored speech turn that evidence into the probabilities you get back. Separate small models read tone, stress and length from ZIPA's inner layers.
 
 <details>
 <summary><b>Our breakthroughs</b></summary>
 <br>
 
-1. **The speech model is never retrained.** ZIPA runs exactly as its authors released it and the same weights serve all 10 languages. On the overall test of real learner speech it scores 0.621 on its own and 0.831 with Pronunciada around it.
+1. **The speech model is never retrained.** ZIPA runs exactly as its authors released it and the same weights serve every language. On the overall test of real learner speech it scores 0.621 on its own and 0.839 with Pronunciada around it.
 2. **The text side runs on rules.** A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.
 3. **Every sound gets three explanations.** The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. The 0.621 above is ZIPA with the standard method.
-4. **Known mistakes are planted in native speech.** Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test all 10 languages.
+4. **Known mistakes are planted in native speech.** Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.
 5. **Tone and stress come from a model that has no symbols for them.** ZIPA only writes down sounds. Small models read tone, stress and length from its inner layers and from the pitch of the voice.
-6. **The model shrank to a fifth of its size and kept its scores.** The 260 MB speech model is stored in 52 MB by keeping its weights in 4 and 8 bits. The overall score is 0.831 for the small model and 0.830 for the full one.
+6. **The model shrank to a fifth of its size and kept its scores.** The 260 MB speech model is stored in 52 MB by keeping its weights in 4 and 8 bits. When the small model was made, the overall score was 0.831 with it and 0.830 with the full one.
 
 </details>
 
@@ -156,9 +157,9 @@ The design is described in [docs/DESIGN.md](https://github.com/moglearn/pronunci
 ## Limitations
 
 - The text being read is required. For free speech, transcribe first and pass the transcript.
-- The tests on recordings of real learners cover 6 of the 10 languages: English, Mandarin, Spanish, German, French and Italian. For Japanese, Korean, Portuguese and Russian the evidence is native speech with altered text and Common Voice recordings judged by volunteers.
+- The tests on recordings of real learners cover six languages: English, Mandarin, Spanish, German, French and Italian. For Japanese, Korean, Portuguese and Russian the evidence is native speech with altered text and Common Voice recordings judged by volunteers. The 20 languages read by spelling rules (Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian) were tested on native speech with planted mistakes only.
 - The benchmarks compare complete pronunciation-assessment systems: libraries, apps and cloud services. Research models built for a single task were not run, and neither were other commercial services such as SpeechSuper, Speechace and ELSA.
-- A native English speaker's words are marked down a little more often than by Azure. 2.7% of them score below 0.6 and Azure's figure is 2.2%. The difference is not statistically significant.
+- A native English speaker's words are marked down a little more often than by Azure. 2.5% of them score below 0.6 and Azure's figure is 2.2%. The difference is not statistically significant.
 - Italian double consonants and Portuguese nasal vowels are detected poorly, and Japanese pitch accent is not scored ([results/contrast_audit.md](https://github.com/moglearn/pronunciada/blob/main/results/contrast_audit.md)).
 - There are no packaged iOS or Android libraries yet. The C++ core has been run on macOS, in a test app on an iPhone and in desktop and phone browsers; it builds on Linux and Windows.
 - The default model needs ONNX Runtime 1.23 or newer. Pronunciada runs on the CPU; there is no GPU option.

@@ -2,7 +2,7 @@
 
     python scripts/graphics/make_charts.py
 
-Outputs docs/assets/chart-overall-119.png, chart-headtohead-119-3.png, chart-detection-1-1-7.png, chart-speed-1-1-7.png, chart-cost.png and chart-azure-52-3.png (920 px wide,
+Outputs docs/assets/chart-overall-128.png, chart-headtohead-128-3.png, chart-detection-1-1-7.png, chart-speed-1-1-7.png, chart-cost.png and chart-azure-60-3.png (920 px wide,
 2x, so the lettering stays readable at README width). Every number is read from the scoreboard tables, which `python -m bench.scoreboard`
 generates from results/tables/*.json, so the charts cannot drift from the published results.
 """
@@ -270,7 +270,7 @@ def cost_rows() -> list[tuple[str, float, float, float]]:
     import json
     cost = ROOT / "results/tables/learner_benchmark_cost"
     out = []
-    for name, f in (("Pronunciada", "2026-12-05/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
+    for name, f in (("Pronunciada", "2026-12-23/pronunciada-q4__t6.json"), ("OpenPronounce distilled", "2026-12-05/openpronounce-student__t6.json"),
                     ("OpenPronounce", "2026-12-05/openpronounce-default__t6.json")):
         j = json.loads((cost / f).read_text(encoding="utf-8"))
         out.append((name, j["weights_mb"], j["peak_rss_mb"], j["p50_s"] * 1000))
@@ -319,14 +319,14 @@ if __name__ == "__main__":
                 "both systems cover and computed on the same recordings. Judges: experts in English and Mandarin; in the other "
                 f"languages, native speakers must score above learners reading the same text. {star}",
                 legend=((OURS, "Pronunciada"), (THEIRS, "The other system"))),
-           out / "chart-overall-119.png", W, height(len(s), 64, 34 + 112))
+           out / "chart-overall-128.png", W, height(len(s), 64, 34 + 112))
     st = system_tally()
     tot = [sum(r[k] for r in st) for k in (1, 2, 3, 4)]
     render(page("Head-to-head with every system tested", stacked(st, label_w=236),
                 f"All {tot[0]} comparisons on the benchmark page, each one measure on one test of real learner speech: {tot[1]} "
                 f"significantly ahead, {tot[2]} not significantly different, {tot[3]} significantly behind (paired tests, p &lt; 0.05).",
                 legend=((OURS, "Pronunciada significantly ahead"), (THEIRS, "No significant difference"), (BEHIND, "Other system significantly ahead"))),
-           out / "chart-headtohead-119-3.png", W, 36 + 26 + 34 + 26 + len(st) * 38 + 8 + 96)
+           out / "chart-headtohead-128-3.png", W, 36 + 26 + 34 + 26 + len(st) * 38 + 8 + 96)
     ours, azure, clip = speed()
     render(page(f"Time to score a {clip:.0f}-second recording", speed_bars(ours, azure),
                 f"Lower is better. Medians over English FLEURS test recordings of about {clip:.0f} seconds. Pronunciada ran on the laptop with "
@@ -345,5 +345,5 @@ if __name__ == "__main__":
                 f"ahead, {total[2]} not significantly different, {total[3]} significantly behind (paired tests, p &lt; 0.05). "
                 "Learner speech with expert marks exists for English and Mandarin only; the other languages use native speech with altered prompts and Common Voice.",
                 legend=((OURS, "Pronunciada significantly ahead"), (THEIRS, "No significant difference"), (BEHIND, "Azure significantly ahead"))),
-           out / "chart-azure-52-3.png", W, 36 + 26 + 34 + 26 + len(t) * 38 + 8 + 112)
-    print("wrote chart-overall-119.png, chart-headtohead-119-3.png, chart-detection-1-1-7.png, chart-speed-1-1-7.png, chart-cost.png, chart-azure-52-3.png")
+           out / "chart-azure-60-3.png", W, 36 + 26 + 34 + 26 + len(t) * 38 + 8 + 112)
+    print("wrote chart-overall-128.png, chart-headtohead-128-3.png, chart-detection-1-1-7.png, chart-speed-1-1-7.png, chart-cost.png, chart-azure-60-3.png")

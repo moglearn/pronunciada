@@ -209,9 +209,8 @@ def swaps(L):
           "system's natural cut-off (0.6 / 60), lower is better (each system at its own cut-off, so this column is "
           "not a matched comparison; the hit@5 % column is). Cells: Pronunciada / Azure; the verdict is the paired "
           "utterance bootstrap on the records both systems scored (two-sided p in brackets). Source: "
-          "`bench/eval_languages.py --steps swap` → `swap_ours_vs_azure.json`. Pronunciada's side was scored again on 29 November 2026 with "
-          "the word-probability changes of that day (results/prereg_2026-11-28.md, amendments 9 and 10; all ten languages with the "
-          "current code, Azure from its cached answers).", "",
+          "`bench/eval_languages.py --steps swap` → `swap_ours_vs_azure.json`. Pronunciada's side was scored again on 23 December 2026 with "
+          "version 1.5.0 (all ten languages, Azure from its cached answers).", "",
           "| lang | far AUC | near AUC | near hit@5 % | far right word | native FA (< 0.6) |", "|---|---|---|---|---|---|"]
     keys = (("swap_far:auc", "far AUC", True), ("swap_near:auc", "near AUC", True),
             ("swap_near:hit@5%FA", "near hit@5 %", True), ("swap_far:right_word", "far right word", True),
@@ -368,7 +367,7 @@ def speed(L):
             if a and b:
                 L.append(f"| {label} | {a['median_ms']:.0f} ms ({a['p95_ms']:.0f}) | {b['median_ms']:.0f} ms ({b['p95_ms']:.0f}) |")
         mb = sp.get("model_mb", {})
-        L += ["", "The README and the site quote 51 ms for the same model at 6 threads (57 ms at 4), measured on 5 December 2026 after the pitch tracker was made faster, and the benchmark page quotes 126 ms at 1 thread from 29 November: those are the learner benchmark's timing runs on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)). They use different recordings from the table above and were made on different days."]
+        L += ["", "The README and the site quote 58 ms for the default model at 6 threads and the benchmark page 131 ms at 1 thread: those are the learner benchmark's timing runs on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)), made on the same day with other recordings than the table above."]
         L += ["", f"Acoustic model download on first use: {mb.get('model.q4.onnx', '–')} MB (the default) or "
               f"{mb.get('model.onnx', '–')} MB (the full model, `Scorer(lang, precision=\"fp32\")`); MB = 10^6 bytes. "
               "The model cache keeps one file per precision (the download with the extra encoder outputs declared, "
@@ -387,9 +386,9 @@ def speed(L):
               "fleurs-swap clips):", "", "| lang | Pronunciada median (median audio) | Azure median (mean audio) |",
               "|---|---|---|"] + rows
     L += ["", "What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first "
-          "model download, no audio leaves the device). Shipped package data ≈ 36 MB (word-check models ≈ 13 MB; "
-          "pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 11 MB; the rest ≈ 2 MB). "
-          "No phone build exists yet; nothing has been timed on a phone.", ""]
+          "model download, no audio leaves the device). Shipped package data ≈ 47 MB (word-check models ≈ 13 MB; second network ≈ 4 MB; "
+          "pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). "
+          "There is no packaged phone library; the C++ core was timed in a test app on an iPhone (docs/CPP_PHONE_MEASUREMENT.md).", ""]
 
 
 def how_to_read(L):
@@ -551,7 +550,7 @@ def main():
             "every Mandarin row re-run on that code the same day; the other nine languages give bitwise-identical outputs "
             "under it (results/round20_release_check.md). Plus the round-20 Spanish false-alarm fixes (number readings, "
             "glides), whose Spanish rows come from one held-out run on 2026-11-23; every other language is bitwise "
-            "identical to that code (results/round20_fa_release_check.md). Since 29 November 2026 every row is the default model's: the 52 MB model (`precision=\"q4\"`), the package default from 1.1.5, scored in one held-out run of every table that day. Until then the rows were the full 260 MB model's (`precision=\"fp32\"`); its run of the same day and code is compared row by row in results/small_model_2026-11-29.md. Next to "
+            "identical to that code (results/round20_fa_release_check.md). Since 29 November 2026 every row is the default model's: the 52 MB model (`precision=\"q4\"`), the package default from 1.1.5, scored in one held-out run of every table that day. On 22 and 23 December 2026 every Pronunciada row was scored again with version 1.5.0 (results/judge.md). Before 29 November the rows were the full 260 MB model's (`precision=\"fp32\"`); its run of the same day and code is compared row by row in results/small_model_2026-11-29.md. Next to "
             "Microsoft Azure Pronunciation Assessment where a comparison exists. Generated by `python -m bench.scoreboard` "
             "from `results/tables/*.json`; do not edit by hand. Commands to regenerate each table: README "
             "\"Reproducing the benchmarks\".", ""]

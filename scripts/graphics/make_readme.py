@@ -121,7 +121,7 @@ def proof_points(layout):
             if delta is None or delta <= 0 or p is None or p >= 0.05:
                 raise ValueError(f"Recheck the {dataset} sentence accuracy ranking")
     losses, _, wins, _, _ = bench.tally()
-    timing = ROOT / "results/tables/learner_benchmark_cost/2026-12-05/pronunciada-q4__t6.json"
+    timing = ROOT / "results/tables/learner_benchmark_cost/2026-12-23/pronunciada-q4__t6.json"
     speed = times_real_time(json.loads(timing.read_text(encoding="utf-8")))
     # Reuse the original strip's type, margins and background.
     captions = {
@@ -224,11 +224,11 @@ def main():
     for suffix, compact in [("", False), ("-compact", True)]:
         (ASSETS / f"readme-architecture{suffix}.svg").write_text(Diagram(compact).svg(), encoding="utf-8")
     for filename, (body, w, h) in [
-        ("readme-metrics.jpg", proof_points("wide")),
-        ("readme-metrics-medium.jpg", proof_points("medium")),
-        ("readme-metrics-compact.jpg", proof_points("compact")),
-        ("chart-headtohead-119-compact.png", compact_chart(False)),
-        ("chart-azure-52-compact.png", compact_chart(True)),
+        ("readme-metrics-128.jpg", proof_points("wide")),
+        ("readme-metrics-128-medium.jpg", proof_points("medium")),
+        ("readme-metrics-128-compact.jpg", proof_points("compact")),
+        ("chart-headtohead-128-compact.png", compact_chart(False)),
+        ("chart-azure-60-compact.png", compact_chart(True)),
         ("readme-languages-compact.jpg", language_list()),
     ]:
         render(body, ASSETS / filename, w, h)
