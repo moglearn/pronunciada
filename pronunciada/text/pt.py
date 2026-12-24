@@ -16,7 +16,7 @@ from . import _eu_common as C
 from ._eu_base import EuG2P
 
 V_ACUTE = {"á": "a", "é": "ɛ", "í": "i", "ó": "ɔ", "ú": "u", "à": "a"}
-V_CIRC = {"â": "ɐ", "ê": "e", "ô": "o"}
+V_CIRC = {"â": "a", "ê": "e", "ô": "o"}
 V_TILDE = {"ã": "ɐ̃", "õ": "õ"}
 VOWEL_LETTERS = set("aeiouáéíóúâêôãõàü")
 STRONG = set("aeoáéóâêôãõàíú")
@@ -296,9 +296,10 @@ class Portuguese(EuG2P):
               "nº": "número", "eua": "estados unidos", "a.c": "antes de cristo", "d.c": "depois de cristo"}
     after_num = {"h": "horas"}
     units = {"km": "quilômetros", "kg": "quilos", "cm": "centímetros", "mm": "milímetros", "m": "metros",
+             "g": "gramas", "l": "litros",
              "km²": "quilômetros quadrados", "m²": "metros quadrados"}
     one = {"1": "um", "quilômetros": "quilômetro", "quilos": "quilo", "centímetros": "centímetro",
-           "milímetros": "milímetro", "metros": "metro", "quadrados": "quadrado", "dólares": "dólar",
+           "milímetros": "milímetro", "metros": "metro", "gramas": "grama", "litros": "litro", "quadrados": "quadrado", "dólares": "dólar",
            "euros": "euro", "reais": "real"}
     cents = "e {}"
     scales = frozenset({"mil", "milhão", "milhões", "bilhão", "bilhões"})

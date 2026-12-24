@@ -61,6 +61,7 @@ class French(EuG2P):
               "env": "environ", "av": "avenue", "bd": "boulevard", "n°": "numéro"}
     after_num = {"h": "heures"}
     units = {"km": "kilomètres", "kg": "kilogrammes", "cm": "centimètres", "mm": "millimètres", "m": "mètres",
+             "g": "grammes", "l": "litres",
              "km²": "kilomètres carrés", "m²": "mètres carrés"}
     cents = "{}"
     scales = frozenset({"mille", "million", "millions", "milliard", "milliards"})
@@ -105,6 +106,14 @@ class French(EuG2P):
         ph = super().oov(re.sub("oe(?=[ui])", "œ", w))
         if ph[:1] == ["z"] and w[0] in "sS":        # Samsung, Sarkozy: the letter model takes the liaison's z
             ph = ["s"] + ph[1:]
+        low = w.lower()
+        if low[:2] == "sh" and ph[:1] == ["s"]:     # sherpa, Shri
+            ph = ["ʃ"] + ph[1:]
+        if len(low) > 3 and low.endswith("og") and ph[-3:] == ["ɔ", "i", "ŋ"]:                          # blog, vlog
+            ph = ph[:-2] + ["g"]
+        elif len(low) > 3 and low.endswith("ong") and ph[-2:] != ["ɔ̃", "g"]:                         # Kong, Hong
+            keep = next((k for k, p in enumerate(ph) if p[:1] in "ɔo"), None)
+            ph = ph if keep is None else ph[:keep] + ["ɔ̃", "g"]
         return ph
 
     def build_word(self, tok, items, warnings):

@@ -2008,14 +2008,18 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
         if (v == e) continue;
         if (sy.tone_prob >= 0) {
           lowest = std::min(lowest, jd.tone[v]);
-          sy.tone_prob = judge_->Mix(sy.tone_prob, jd.tone[v]);
+          // one syllable is one word for each tone
+          if (r.syllables.size() == 1) w.prob = std::min(w.prob, judge_->Mix(sy.tone_prob, jd.tone[v]));
+          sy.tone_prob = judge_->Mix(sy.tone_prob, jd.tone[v] - judge_->ToneShift());
         }
         if (sy.prob >= 0) {
           sy.prob = judge_->Mix(sy.prob, Judge::Character(jd.tone[v], &jd.sound[sy.first_sound],
                                                           sy.num_sounds));
         }
       }
-      if (IsFinite(lowest) && w.tone_prob >= 0) w.tone_prob = judge_->Mix(w.tone_prob, lowest);
+      if (IsFinite(lowest) && w.tone_prob >= 0) {
+        w.tone_prob = judge_->Mix(w.tone_prob, lowest - judge_->ToneShift());
+      }
     }
   }
   r.prob = LowerBy(Sigmoid(BlendLogit(sent_zl, Minimum(sent_zs, sent_zl), s)), other_sentence);
@@ -2040,11 +2044,11 @@ PronunciationResult PronunciationScorer::Impl::ScorePosteriors(
   } else if (nw > 1 && (nw <= kShortPromptWords ||
                         static_cast<int32_t>(target.syllables.size()) <=
                             kShortPromptSyllables)) {
-    // A short phrase: the probability may not exceed the mean of the word
-    // probabilities (scorer.py _short_phrase).
+    // A short phrase: the probability may not exceed the geometric mean of the
+    // word probabilities (scorer.py _short_phrase).
     double sum = 0.0;
-    for (const auto &w : r.words) sum += w.prob;
-    r.prob = std::min(r.prob, sum / nw);
+    for (const auto &w : r.words) sum += std::log(std::max(w.prob, 1e-4));
+    r.prob = std::min(r.prob, std::exp(sum / nw));
   }
   r.completeness = nw ? 1.0 - static_cast<double>(n_omitted) / nw : 0.0;
   if (not_heard) {

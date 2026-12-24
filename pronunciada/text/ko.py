@@ -171,6 +171,11 @@ def _respell(word: str, sy: list[list[str]]) -> None:
             sy[i + 1][2] = "ㄹ"                                      # 여덟시: no tense s
 
 
+# units after a number
+_UNIT_NAMES = {"km": "킬로미터", "kg": "킬로그램", "cm": "센티미터", "mm": "밀리미터", "m": "미터", "g": "그램", "°C": "도"}
+_UNIT = re.compile("(?:km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
+
+
 class KoG2P(G2P):
     lang = "ko"
 
@@ -228,6 +233,11 @@ class KoG2P(G2P):
                 for c in number_reading(tok, text[j:j + 8]):
                     cur_word.append((c, decompose(c)))
                 i = j
+            elif (u := _UNIT.match(text, i)) and nfkc_digit(text[:i].rstrip()[-1:] or " ") is not None:
+                if wstart is None:                          # 5 kg: 오 킬로그램
+                    wstart = i
+                cur_word += [(c, decompose(c)) for c in _UNIT_NAMES[u[0].replace("℃", "°C")]]
+                i = u.end()
             elif is_latin(ch):
                 j = i
                 while j < n and (is_latin(text[j]) or text[j] in "'-"):

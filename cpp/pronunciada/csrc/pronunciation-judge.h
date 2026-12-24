@@ -49,8 +49,9 @@ class Judge {
            const PitchTrack &track, const AcousticOutput &acoustic, double dur,
            Result *result) const;
 
-  // What is taken off the log-odds of a sound, and of a word.
+  // What is taken off the log-odds of a sound, of a tone, and of a word.
   double SoundShift() const;
+  double ToneShift() const;
   double WordShift(int32_t num_words, bool omitted) const;
 
   // The two answers averaged in log-odds; shift: how far the judge's moves

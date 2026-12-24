@@ -77,6 +77,14 @@ def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str |
         return "ショク"
     if w == "中" and now == "チュー" and a == "年" and numeral:
         return "ジュー"
+    if w == "今" and b in ("シーズン", "シリーズ", "大会"):
+        return "コン"
+    if w == "手" and b == "工芸":
+        return "シュ"
+    if (w, b) == ("極", "夜"):
+        return "キョク"
+    if (w, a) == ("夜", "極"):
+        return "ヤ"
     if w == "陸海" and b == "軍":
         return "リクカイ"
     return None

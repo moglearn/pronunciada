@@ -1271,6 +1271,7 @@ class Scorer:
             if _J.GRADES.get(self.lang):
                 flu = scores["fluency"]
             if self.lang == "zh":
+                less = _J.stricter("tone", self.lang, self.tier)
                 for w, r in zip(words, ref.words):
                     tones = []
                     for sy, si in zip(w.syllables, range(*r.syllables)):
@@ -1280,11 +1281,13 @@ class Scorer:
                             continue
                         if sy.tone_prob is not None:
                             tones.append(jd["tone"][v])
-                            sy.tone_prob = float(_J.mix(sy.tone_prob, jd["tone"][v]))
+                            if len(ref.syllables) == 1:  # one syllable is one word for each tone: 买 or 卖
+                                w.prob = min(w.prob, float(_J.mix(sy.tone_prob, jd["tone"][v])))
+                            sy.tone_prob = float(_J.mix(sy.tone_prob, jd["tone"][v] - less))
                         if sy.prob is not None:
                             sy.prob = float(_J.mix(sy.prob, _J.character(jd["tone"][v], jd["sound"][a:b])))
                     if tones and w.tone_prob is not None:
-                        w.tone_prob = float(_J.mix(w.tone_prob, min(tones)))
+                        w.tone_prob = float(_J.mix(w.tone_prob, min(tones) - less))
         if other is not None:
             sp = _MM.lower(sp, other[0])
         if len(words) == 1:
@@ -1298,8 +1301,8 @@ class Scorer:
         elif len(words) <= SHORT_PROMPT_WORDS or len(ref.syllables) <= SHORT_PROMPT_SYLLABLES:
             # a short phrase: the sentence heads were trained on sentences and give a different phrase a
             # passing probability (German 29 %, Portuguese 15 % of real 2-4 word prompts scored against
-            # another phrase). The probability may not exceed the mean of the word probabilities; the 0-1
-            # scores are kept (results/shortword_real.md)
+            # another phrase). The probability may not exceed the geometric mean of the word probabilities,
+            # which one wrong word pulls down; the 0-1 scores are kept (results/shortword_real.md)
             sp = _short_phrase(sp, [w.prob for w in words])
         if c.get("not_heard"):
             sp, flu, comp, scores = float(C.P_CLIP), 0.0, 0.0, {k: 0.0 for k in scores}
@@ -1329,6 +1332,9 @@ class Scorer:
         if self.nativeness is not None:
             res.nativeness = self.nativeness.prob(c.get("nativeness_u"))
         res.audio = c.get("audio")
+        if res.audio and "too_short" in res.audio["issues"] and sp >= 0.5 and not any(w.omitted for w in words):
+            left = [x for x in res.audio["issues"] if x != "too_short"]        # a fast reader, not a cut recording
+            res.audio = dict(res.audio, issues=left, retry_recommended=bool(left))
         res._pronunciada = c  # noqa: SLF001  (cached evidence for rescore / details)
         return res
 
@@ -1387,8 +1393,10 @@ def _not_heard(lpa, tab, n_ref: int) -> bool:
 
 
 def _short_phrase(sp: float, word_probs) -> float:
-    """Sentence probability of a short phrase: not above the mean of its word probabilities."""
-    return min(float(sp), float(np.mean(word_probs))) if len(word_probs) else float(sp)
+    """Sentence probability of a short phrase: not above the geometric mean of its word probabilities."""
+    if not len(word_probs):
+        return float(sp)
+    return min(float(sp), float(np.exp(np.mean(np.log(np.maximum(word_probs, 1e-4))))))
 
 
 LONE_SCORE_FLOOR = 3.0          # the 0-10 score a failed lone word is capped towards (the raters' "wrong word" level)

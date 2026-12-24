@@ -172,9 +172,10 @@ class Spanish(EuG2P):
               "a.c": "antes de cristo", "d.c": "después de cristo"}
     after_num = {"h": "horas"}
     units = {"km": "kilómetros", "kg": "kilogramos", "cm": "centímetros", "mm": "milímetros", "m": "metros",
+             "g": "gramos", "l": "litros",
              "km²": "kilómetros cuadrados", "m²": "metros cuadrados", "mph": "millas por hora"}
     one = {"1": "un", "kilómetros": "kilómetro", "kilogramos": "kilogramo", "centímetros": "centímetro",
-           "milímetros": "milímetro", "metros": "metro", "cuadrados": "cuadrado", "dólares": "dólar", "euros": "euro"}
+           "milímetros": "milímetro", "metros": "metro", "gramos": "gramo", "litros": "litro", "cuadrados": "cuadrado", "dólares": "dólar", "euros": "euro"}
     cents = "con {}"
     scales = frozenset({"mil", "millón", "millones", "billón", "billones"})
     amount_of = "de"

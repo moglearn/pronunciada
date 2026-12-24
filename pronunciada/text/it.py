@@ -121,9 +121,10 @@ class Italian(EuG2P):
     abbrev_num = frozenset({"n"})
     abbrev_caps = frozenset({"usa"})
     units = {"km": "chilometri", "kg": "chilogrammi", "cm": "centimetri", "mm": "millimetri", "m": "metri",
+             "g": "grammi", "l": "litri",
              "km²": "chilometri quadrati", "m²": "metri quadrati"}
     one = {"1": "un", "chilometri": "chilometro", "chilogrammi": "chilogrammo", "centimetri": "centimetro",
-           "millimetri": "millimetro", "metri": "metro", "quadrati": "quadrato", "dollari": "dollaro"}
+           "millimetri": "millimetro", "metri": "metro", "grammi": "grammo", "litri": "litro", "quadrati": "quadrato", "dollari": "dollaro"}
     cents = "e {}"
     scales = frozenset({"mila", "milione", "milioni", "miliardo", "miliardi"})
     amount_of = "di"

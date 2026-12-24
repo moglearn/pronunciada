@@ -235,7 +235,8 @@ def test_omission_channel(fox):
 def test_short_phrase_probability_follows_its_words():
     from pronunciada.scorer import SHORT_PROMPT_SYLLABLES, SHORT_PROMPT_WORDS, _short_phrase
 
-    assert _short_phrase(0.76, [0.1, 0.2, 0.05, 0.3]) == pytest.approx(0.1625)     # a different phrase
+    assert _short_phrase(0.76, [0.1, 0.2, 0.05, 0.3]) == pytest.approx(0.1316, abs=1e-3)     # a different phrase
+    assert _short_phrase(0.95, [0.97, 0.96, 0.02]) < 0.5                             # one wrong word is enough
     assert _short_phrase(0.6, [0.9, 0.95]) == pytest.approx(0.6)                     # never raised
     assert _short_phrase(0.6, []) == pytest.approx(0.6)
     assert SHORT_PROMPT_WORDS == 4 and SHORT_PROMPT_SYLLABLES == 8

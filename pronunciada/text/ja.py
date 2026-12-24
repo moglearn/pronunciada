@@ -107,9 +107,10 @@ def import_pyopenjtalk():
 
 
 # Units after a number, and how many of their moras are always said: キロ(メートル).
-_UNITS = {"km": ("キロメートル", 2), "kg": ("キログラム", 2), "cm": ("センチメートル", 3), "mm": ("ミリメートル", 2), "m": ("メートル", 4)}
+_UNITS = {"km": ("キロメートル", 2), "kg": ("キログラム", 2), "cm": ("センチメートル", 3), "mm": ("ミリメートル", 2), "m": ("メートル", 4),
+          "g": ("グラム", 3), "°C": ("度", 2), "℃": ("度", 2)}
 _WRITTEN = re.compile(r"(?<![\d０-９:：])(?P<h>[01]?\d|2[0-4])[:：](?P<m>[0-5]\d)(?![\d０-９:：])"
-                      r"|(?<=[\d０-９])(?P<gap>[ \u3000]?)(?P<unit>km|kg|cm|mm|m)(?![A-Za-z0-9²³/／])")
+                      r"|(?<=[\d０-９])(?P<gap>[ \u3000]?)(?P<unit>km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
 
 
 def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:

@@ -314,6 +314,7 @@ class Russian(EuG2P):
               "млрд": "миллиардов", "тыс": "тысяч", "др": "другие", "ул": "улица"}
     after_km = {"ч": "в час"}
     times = "на"
+    units = {"м": "метров", "л": "литров", "мм": "миллиметров"}
     onsets = frozenset()  # filled from the stress lexicon header
 
     def __init__(self):
@@ -354,6 +355,15 @@ class Russian(EuG2P):
         self.use_stress_fix = STRESS_FIX
         self._resp: dict[str, str] = {}               # word -> spelling with ё restored (extra lexicon)
         self.measured_targets = MEASURED_TARGETS
+
+    def in_context(self, toks, text):
+        out = super().in_context(toks, text)
+        for i, t in enumerate(toks):                    # 10 г is grams, 1990 г. a year
+            if t.text.lower().rstrip(".") == "г" and i and toks[i - 1].kind == "num" \
+                    and not text[toks[i - 1].span[1]:t.span[0]].strip(C.GAP) \
+                    and not re.fullmatch(r"[12]\d{3}", toks[i - 1].text):
+                out[i] = ("say", "граммов")
+        return out
 
     def normalise_word(self, w):
         w = unicodedata.normalize("NFC", C.fold_apos(w)).lower()

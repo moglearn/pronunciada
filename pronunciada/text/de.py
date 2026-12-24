@@ -46,6 +46,9 @@ FUNC_PRON = {
 
 # German words whose dictionary entry leads with an English or another wrong reading
 LEX_FIX = {
+    "kilometer": ["k i2 l o m eː1 t ɐ", "k i1 l o m eː2 t ɐ"],
+    "kilometern": ["k i2 l o m eː1 t ɐ n", "k i1 l o m eː2 t ɐ n"],
+    "kilometers": ["k i2 l o m eː1 t ɐ s", "k i1 l o m eː2 t ɐ s"],
     "tun": ["t uː1 n"], "daten": ["d aː1 t n̩"], "beamte": ["b ə ʔ a1 m t ə"], "beamten": ["b ə ʔ a1 m t n̩"], "sir": ["z øː1 ɐ", "s œː1 ɐ"],
     "fakt": ["f a1 k t"], "fakten": ["f a1 k t n̩"], "time": ["t aɪ1 m"], "unicef": ["uː1 n i ts ɛ f"],
     "email": ["iː1 m eː l"], "emails": ["iː1 m eː l s"], "e-mail": ["iː1 m eː l"], "e-mails": ["iː1 m eː l s"],
@@ -84,6 +87,7 @@ class German(EuG2P):
               "chr": "christus"}
     after_num = {"h": "uhr"}
     units = {"km": "kilometer", "kg": "kilogramm", "cm": "zentimeter", "mm": "millimeter", "m": "meter",
+             "g": "gramm", "l": "liter",
              "km²": "quadratkilometer", "m²": "quadratmeter"}
     one = {"1": "ein"}
     cents = "{}"

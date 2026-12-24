@@ -367,7 +367,7 @@ class EuG2P(G2P):
                 out[i] = ("say", self.after_km[w])
             elif w in self.after_num and near and num[i - 1]:
                 out[i] = ("say", self.after_num[w])
-            elif w in self.units and near and num[i - 1]:
+            elif w in self.units and near and num[i - 1] and (w not in ("g", "m") or t.text.islower()):    # not 5G, 5 M
                 unit = self.units[w]
                 if nxt == "2" and t.span[1] == toks[i + 1].span[0] and w + "²" in self.units:         # km2
                     unit, out[i + 1] = self.units[w + "²"], ("drop", "")

@@ -70,6 +70,7 @@ class Judge::Impl {
     one_word_ = b.Scalar("judge/one_word_shift");
     skipped_ = b.Scalar("judge/skipped_shift");
     sound_ = b.Scalar("judge/sound_shift");
+    if (b.Has("judge/tone_shift")) tone_ = b.Scalar("judge/tone_shift");
     if (b.Has("judge/grades")) {
       for (const std::string &k : b.Lines("judge/grades")) {
         grades_[k] = b.Doubles("judge/grade/" + k);
@@ -215,7 +216,7 @@ class Judge::Impl {
   std::vector<std::string> layers_, columns_;
   std::vector<double> scales_;
   double weight_ = 0.5;
-  double word_ = 0.0, one_word_ = 0.0, skipped_ = 0.0, sound_ = 0.0;
+  double word_ = 0.0, one_word_ = 0.0, skipped_ = 0.0, sound_ = 0.0, tone_ = 0.0;
   // kind -> index in the output, mean and spread of the released grade, mean
   // and spread of the network's
   std::map<std::string, std::vector<double>> grades_;
@@ -248,6 +249,8 @@ bool Judge::Run(const float *lp, int32_t T, int32_t V, const Target &target,
 }
 
 double Judge::SoundShift() const { return impl_->sound_; }
+
+double Judge::ToneShift() const { return impl_->tone_; }
 
 double Judge::WordShift(int32_t num_words, bool omitted) const {
   return (num_words == 1 ? impl_->one_word_ : impl_->word_) + (omitted ? impl_->skipped_ : 0.0);

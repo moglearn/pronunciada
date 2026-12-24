@@ -101,12 +101,12 @@ class English(EuG2P):
               "km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters",
               "a.m": "a. m.", "p.m": "p. m."}
     after_num = {"am": "a. m."}
-    units = {"km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters", "m": "meters",
+    units = {"km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters", "m": "meters", "g": "grams", "l": "liters",
              "km²": "square kilometers", "m²": "square meters", "cm²": "square centimeters", "mm²": "square millimeters",
              "ft": "feet", "mi": "miles", "mph": "miles per hour",
              "lb": "pounds", "lbs": "pounds", "oz": "ounces"}
     one = {"1": "one", "kilometers": "kilometer", "kilograms": "kilogram", "centimeters": "centimeter",
-           "millimeters": "millimeter", "meters": "meter", "feet": "foot", "miles": "mile", "pounds": "pound",
+           "millimeters": "millimeter", "meters": "meter", "grams": "gram", "liters": "liter", "feet": "foot", "miles": "mile", "pounds": "pound",
            "ounces": "ounce", "dollars": "dollar", "euros": "euro"}
     cents = "and {} cents"
     degrees = {"c": "celsius", "f": "fahrenheit"}

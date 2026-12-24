@@ -58,6 +58,9 @@ _TWO = re.compile("点(?!\\d)|小时|公里|公斤|公分|公尺|分钟|秒|天|
                   "双|对|组|队|片|颗|棵|朵|根|把")
 _LENGTH = re.compile("年(?:前(?!后)|来|间|的历史|历史|以上|以前|之久)")          # 1000年前: a length of time, not a year
 _DATED = re.compile(r"(?:(?:公元|元)前?|[于在自从到至])\s*$")
+# units after a number
+_UNIT_NAMES = {"km": "公里", "kg": "公斤", "cm": "厘米", "mm": "毫米", "m": "米", "g": "克", "°C": "摄氏度"}
+_UNIT = re.compile("(?:km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
 _CLOCK = re.compile(r"([01]?\d|2[0-4])[:：]([0-5]\d)(?![\d:：.])")
 
 
@@ -307,8 +310,13 @@ class ZhG2P(G2P):
                         pos += len(p)
                 else:
                     after, before = self.to_simplified(text[j:j + 12]), self.to_simplified(text[max(0, i - 4):i])
+                    if u := _UNIT.match(text, jn):
+                        after = _UNIT_NAMES[u[0].replace("℃", "°C")]
                     cur.append(("num", number_reading(tok, nxt, prev, after, before), (i, j)))
                 i = j
+            elif cur and cur[-1][0] == "num" and (u := _UNIT.match(text, i)) and not text[cur[-1][2][1]:i].strip():
+                cur.append(("num", _UNIT_NAMES[u[0].replace("℃", "°C")], u.span()))     # 5 kg: 五公斤
+                i = u.end()
             elif is_latin(ch):
                 j = i
                 while j < n and (is_latin(text[j]) or text[j] in "'-"):

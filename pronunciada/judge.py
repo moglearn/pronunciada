@@ -27,7 +27,8 @@ SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks lef
 # judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
 # English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
 STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "experimental": 1.0},
-            "sound": {"core": 1.75, "extended": 1.5, "experimental": 1.5}}
+            "sound": {"core": 1.75, "extended": 1.5, "experimental": 1.5},
+            "tone": {"core": 3.0, "extended": 3.0, "experimental": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
 ONE_WORD = -0.75
 # inner layers, and the size each is divided by to bring them to a common range
