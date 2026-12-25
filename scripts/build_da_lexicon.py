@@ -85,7 +85,7 @@ def main(src: str) -> None:
         for x in (r[11], r[15], r[19], r[23]):
             v = convert(x) if x and "_" not in x else None
             odd += bool(x) and v is None
-            v = today(v) if v and sys.argv[2:] != ["plain"] else v
+            v = today(v) if v else v
             if v and v not in lex[w]:
                 lex[w].append(v)
     rows = sorted((w, v[:3]) for w, v in lex.items() if v)
