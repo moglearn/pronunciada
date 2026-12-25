@@ -11,6 +11,7 @@ import re
 import unicodedata
 
 from ._loan import adapted
+from ._bg_codes import codes
 from ._rules import RuleG2P
 
 TS, DZ, CH, DJ = "t͡s", "d͡z", "t͡ʃ", "d͡ʒ"
@@ -38,7 +39,7 @@ _SOFT = re.compile(
     r"χαμόγελ|δάχτυλ|ελιά|ελιέ|πιθανόν|εννιά|εννιακ|χίλια|χίλιε|χίλιο|χιλιάδ|αλήθεια|συνήθεια|συνήθει|κεφάλια|μάτια|πόδια|χέρια|λόγια|"
     r"τραγούδια|βράδια|παιδι|αγόρια|κορίτσια|ποτάμια|καλοκαίρια|τρία|κομμάτια|κύμια|κομμάτι)|"
     r"(ιά|ιάς|ιές|[αο]υλιών|ματιών|παιδιών|σπιτιών|χωριών|ποδιών|χεριών|ιού|ιούς|ιό|ειά|ειάς|ιάζ\w+|ιάσ\w+|άκια|άκι|ίτσια|άρια|ούρια|όνια|έλια|ίλια|ύλια|ώνια|ήνια|άδια|ύδια|ούδια|"
-    r"άτια|ίτια|ήσια|ιέ[μστ]αι|ιούνται|ιόμα\w+|ιόταν|ιόντουσαν|άλια|όλια|ούλια|ένια|ένιο|ένιος|ένιου)$")
+    r"άτια|ίτια|ήσια|κόσια|κόσιες|κόσιους|ιέ[μστ]αι|ιούνται|ιόμα\w+|ιόταν|ιόντουσαν|άλια|όλια|ούλια|ένια|ένιο|ένιος|ένιου)$")
 # ... and stays a vowel in these (learned words)
 _FULL = re.compile(
     r"^(δια(?!β[άα][ζσ]|κόσι)|διά(?!β)|διε|διέ|διο|διό|βιο|βιό|βιώ|δημι|δικτυ|μειω|πλειο|επιδι|ποιοτ|ποιότ|χιλιετ|βία|βια(?!ζ|σ)|κύρι|αξι|επτα|τριώ|πρωτο\w+ιού|ευρωπαϊκ|ιδι|σχέδι|στάδι|ραδι|μέσι|άρι|εκατομμύρι|"
@@ -231,6 +232,51 @@ def ordinal(n: int, end: str) -> list[str]:
     return out
 
 
+# the numerals that change with the noun: neuter, feminine, masculine (as an object), genitive
+_FORMS = {"ένα": ("ένα", "μία", "έναν", "ενός"), "τρία": ("τρία", "τρεις", "τρεις", "τριών"),
+          "τέσσερα": ("τέσσερα", "τέσσερις", "τέσσερις", "τεσσάρων"), "δεκατρία": ("δεκατρία", "δεκατρείς", "δεκατρείς", "δεκατριών"),
+          "δεκατέσσερα": ("δεκατέσσερα", "δεκατέσσερις", "δεκατέσσερις", "δεκατεσσάρων"), "χίλια": ("χίλια", "χίλιες", "χίλιους", "χιλίων")}
+_MONTH = re.compile(r"(ιανουαρ|φεβρουαρ|μαρτ|απριλ|μα[ΐί]ου|ιουν|ιουλ|αυγο[υύ]στ|σεπτεμβρ|οκτωβρ|νοεμβρ|δεκεμβρ)\w*$")
+_MEN = re.compile(r"(μήνες|αγώνες|άντρες|άνδρες|αιώνες|πίνακες|πόντους|\w+[τκ]ες|\w+τές|\w+ους|\w+ούς|\w+οι|\w+οί)$")
+_WOMEN = re.compile(r"\w+(ες|ές|εις)$")
+_NOT_NOUN = re.compile(r"(και|είναι|ήταν|έως|ως|με|από|για|που|ή|οι|τους|στους|τις|στις|ίσως|σε|λόγω|μετά|κατά|αλλά|των|πριν|όταν|μέχρι|όπως|επίσης|"
+                       r"χθες|χτες|προς|εντός|εκτός|μόλις|άνω|έξω|πάνω|κάτω|όχι|πλην|μείον|συν|επί|τοις|ίσον|πρώην|τον|στον|όσον|ούτε|εναντίον)$")
+_TEENS = ("", "μονό", "δί", "τρί", "τετρά", "πεντά", "εξά", "επτά", "οκτά", "εννιά", "δεκά", "εντεκά", "δωδεκά", "δεκατριά", "δεκατετρά",
+          "δεκαπεντά", "δεκαεξά", "δεκαεπτά", "δεκαοκτά", "δεκαεννιά", "εικοσά")
+_ONES = ("", "ενά", "δυά", "τριά", "τετρά", "πεντά", "εξά", "επτά", "οκτά", "εννιά")
+_TENS = {20: "είκοσι", 30: "τριάντα", 40: "σαράντα", 50: "πενήντα", 60: "εξήντα", 70: "εβδομήντα", 80: "ογδόντα", 90: "ενενήντα", 100: "εκατό"}
+
+
+def bare(w: str) -> str:
+    """Without the accent."""
+    return unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", w) if c != "\u0301"))
+
+
+def compound(n: int, rest: str) -> str:
+    """53, χρονος: πενηντατριάχρονος; 24, ωρο: εικοσιτετράωρο"""
+    if n <= 20:
+        head = _TEENS[n]
+    elif n % 10:
+        head = bare(_TENS[n - n % 10]) + _ONES[n % 10]
+    else:
+        head = bare(_TENS[n])[:-1] + "ά"
+    return head + bare(rest)
+
+
+def agreeing(words: list[str], form: int) -> list[str]:
+    """The last group of a number in the given form (0 neuter, 1 feminine, 2 masculine, 3 genitive)."""
+    big = [k for k, w in enumerate(words) if w.startswith(("χιλιάδες", "εκατομμ", "δισεκ"))]
+    k = big[-1] + 1 if big else 0
+    out = words[:k]
+    for w in words[k:]:
+        if w in _FORMS:
+            w = _FORMS[w][form] if w != "ένα" or len(words) == 1 or form != 3 else "ενός"
+        elif w.endswith("κόσια"):
+            w = w[:-5] + ("κόσια", "κόσιες", "κόσιους", "κοσίων")[form]
+        out.append(w)
+    return out
+
+
 class Greek(RuleG2P):
     lang = "el"
     SIGN = {"°C": "βαθμοί κελσίου", "°F": "βαθμοί φαρενάιτ", "£": "λίρες", "+": "συν", "=": "ίσον", "&": "και"}
@@ -240,9 +286,58 @@ class Greek(RuleG2P):
              "σελ": "σελίδα"}
     DOTTED = {("π", "χ"): "παραδείγματος χάρη", ("μ", "χ"): "μετά χριστόν", ("κ", "λπ"): "και λοιπά", ("κ", "ά"): "και άλλα",
               ("κ", "α"): "και άλλα", ("μ", "μ"): "μετά μεσημβρίαν", ("π", "μ"): "προ μεσημβρίας", ("η", "π", "α"): "ηπα"}
+    MISTER = {"του": "κυρίου", "στου": "κυρίου", "τον": "κύριο", "στον": "κύριο", "η": "κυρία", "την": "κυρία", "τη": "κυρία", "στην": "κυρία",
+              "στη": "κυρία", "της": "κυρίας", "οι": "κύριοι", "τους": "κυρίους"}
+
+    def _noun(self, toks: list, k: int, text: str) -> int:
+        """The form of the number toks[k], from the words around it."""
+        t, (a, b), _ = toks[k]
+        before = toks[k - 1][0].lower() if k and text[toks[k - 1][1][1]:a].isspace() else ""
+        after = (toks[k + 1][2] or [""])[0] if k + 1 < len(toks) and not text[b:toks[k + 1][1][0]].strip() else ""
+        if "," in t:
+            return 0
+        if re.match(r":[0-5]\d(?![\d.:]\d?)", text[b:]) and int(t.split(".")[0]) < 25 or before in ("στις", "τις"):       # hours, days of the month
+            return 1
+        if text[a - 1:a] == ":" or before in ("τα", "στα"):
+            return 0
+        if before in ("των", "τους", "στους"):
+            return 3 if before == "των" else 2
+        year = re.fullmatch(r"1\d{3}|20\d\d", t)
+        if year and before in ("το", "του", "στο", "από", "έτος", "τον", "έως", "και", "ή", "μέχρι", "ως") or not after or _NOT_NOUN.match(after):
+            return 0
+        if _MONTH.match(after):
+            return int(t.isdigit() and int(t) < 32)
+        if re.search(r"\w[ωώ]ν$", after):
+            return 3
+        if t[-1] == "1" and t[-2:] != "11" and re.search("[αάηή]$", after) and not after.endswith("μα") and t == "1":
+            return 1
+        return 2 if _MEN.match(after) else 1 if _WOMEN.match(after) else 0
 
     def _tokens(self, text):
         out, toks = [], super()._tokens(text)
+        plain = list(toks)
+        for k, (t, span, words) in enumerate(plain):
+            if t[0].isdigit() and words:
+                form = self._noun(plain, k, text)
+                clock = re.fullmatch(r"([01]?\d|2[0-4])\.([0-5]\d)", t) and k and plain[k - 1][0].lower() in ("στις", "τις")
+                if clock:                                                   # στις 11.00
+                    h, m = t.split(".")
+                    words = agreeing(self.number(h), 1) + (["και"] + self.number(m.lstrip("0")) if m != "00" else [])
+                elif form:
+                    words = agreeing(words, form)
+                elif text[span[0] - 1:span[0]] == ":" and re.fullmatch("[0-5]\\d", t) and k and plain[k - 1][0].isdigit() \
+                        and int(plain[k - 1][0]) < 25 and not re.match(r"[.:]\d", text[span[1]:]) and text[span[0] - 4:span[0] - 3] != ":":
+                    words = ["και"] + words                                 # 8:46 is eight and forty-six
+                toks[k] = (t, span, words)
+            elif t in ("x", "χ", "×") and re.search(r"\d ?$", text[:span[0]]) and re.match(r" ?\d", text[span[1]:]):
+                toks[k] = (t, span, ["επί"])                                # 4x4
+            elif words == ["κύριος"]:
+                before = plain[k - 1][0].lower() if k else ""
+                if text[span[0]] == "Κ" and k and text[plain[k - 1][1][1]:span[0]].strip():
+                    words = ["κ"]                                           # an initial
+                elif text[span[1]:span[1] + 1] == ".":
+                    words = [self.MISTER.get(before, "κύριος")]
+                toks[k] = (t, span, words)
         k = 0
         while k < len(toks):
             for size in (3, 2):
@@ -255,7 +350,15 @@ class Greek(RuleG2P):
                     break
             else:
                 t, span, words = toks[k]
-                end = t.lower().strip("'’")
+                end = bare(t.lower().strip("'’"))
+                if out and out[-1][0].isdigit() and span[0] == out[-1][1][1] and 0 < int(out[-1][0]) <= 100 \
+                        and re.match(r"(χρον|ωρ|ήμερ|λεπτ|μην|μελ|σέλιδ|όροφ)\w", t.lower()):
+                    words, span = [compound(int(out[-1][0]), t.lower())], (out[-1][1][0], span[1])           # 13χρονος, 24ωρο
+                    t = text[span[0]:span[1]]
+                    out.pop()
+                    out.append((t, span, words))
+                    k += 1
+                    continue
                 if end in _ENDS and out and out[-1][0].isdigit() and span[0] == out[-1][1][1] and len(out[-1][0]) < 4:
                     n = ordinal(int(out[-1][0]), end)               # 19ος, 5η
                     if n:
@@ -267,7 +370,32 @@ class Greek(RuleG2P):
                     words = [_ORD["αβγ".index(end) + 1] + ("ου" if after.endswith("ου") else "ος" if after.endswith("ος") else "ο")]
                 out.append((t, span, words))
                 k += 1
-        return out
+        for k in range(1, len(out)):
+            t, span, words = out[k]
+            if out[k - 1][0] == "1" and words and words[0] in self.ONE:             # 1 km
+                one = ["έναν"] if words[0] == "βαθμοί" else ["μία"] if words[0] == "λίρες" else ["ένα"]
+                out[k - 1] = (*out[k - 1][:2], one)
+                out[k] = (t, span, [self.ONE[words[0]]] + words[1:])
+        paper = re.search(r"(?<!\w)[ABΑΒ]\d\d?(?!\w)", text)                      # A4, B2, but not A1GP
+        return codes(out, text, self.NAMES | self.FIRST if paper else self.NAMES, small="κμγσβτ", said=self.SAID, dot="τελεία",
+                     fraction=self.fraction, ordinal=lambda n: ordinal(n, "ο"))
+
+    NAMES = {"η": "ήτα", "ε": "έψιλον", "ι": "γιώτα", "ο": "όμικρον", "υ": "ύψιλον", "ω": "ωμέγα"}
+    FIRST = {"a": "άλφα", "b": "βήτα", "α": "άλφα"}
+    SAID = {"bmw": "μπε εμ βε", "new": "νιου"}
+    ONE = {"χιλιόμετρα": "χιλιόμετρο", "μέτρα": "μέτρο", "κιλά": "κιλό", "γραμμάρια": "γραμμάριο", "λίτρα": "λίτρο", "λεπτά": "λεπτό",
+           "δευτερόλεπτα": "δευτερόλεπτο", "εκατοστά": "εκατοστό", "χιλιοστά": "χιλιοστό", "μίλια": "μίλι", "βαθμοί": "βαθμός",
+           "λίρες": "λίρα", "δολάρια": "δολάριο", "τετραγωνικά": "τετραγωνικό"}
+
+    @staticmethod
+    def fraction(n: int, d: int, whole: bool) -> str | None:
+        part = {2: "δεύτερ", 3: "τρίτ", 4: "τέταρτ", 5: "πέμπτ", 6: "έκτ", 7: "έβδομ", 8: "όγδο", 9: "ένατ", 10: "δέκατ"}.get(d)
+        if not part or n > 9:
+            return None
+        if whole and d == 2:
+            return "και μισό"
+        count = (0, "ένα", "δύο", "τρία", "τέσσερα", "πέντε", "έξι", "επτά", "οκτώ", "εννέα")
+        return ("και " if whole else "") + f"{count[n]} {part}{'ο' if n == 1 else 'α'}"
 
     def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
         w = word.strip("'’")
@@ -294,10 +422,9 @@ class Greek(RuleG2P):
         elif s and w[-1] in "ςσ" and s[-1] == "s" and (a0 + a1 in ("μπ", "ντ", "γκ")):
             s[-1] = ("z", "s")
         elif s and w[-1] == "ν" and s[-1] == "n":
-            if a0 and a0 in "πψμβ":
-                s[-1] = ("m", "n")
-            elif a0 and a0 in "κξ" or a0 + a1 == "γκ":
-                s[-1] = ("ŋ", "n")
+            near = ("m" if a0 and a0 in "πψμβ" else "ŋ" if a0 and a0 in "κξ" or a0 + a1 == "γκ" else "")
+            if near:                                    # a small word leans on the next one: τον πατέρα
+                s[-1] = (near, "n") if w in _NU else ("n", near)
         # π τ κ after a small word in ν: voiced in running speech
         b = before.strip("'’")
         if b in _NU and L and s:

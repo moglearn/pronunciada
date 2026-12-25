@@ -12,6 +12,8 @@ from __future__ import annotations
 import functools
 import re
 
+from . import _count
+from . import _nl_names as names
 from ._rules import RuleG2P
 
 LONG = {"a": "aː", "e": "eː", "i": "I", "o": "oː", "u": "yː", "y": "I"}       # I: iː of one letter, often short
@@ -24,6 +26,15 @@ SOUND = re.compile(r"\((.)\)|ɛi|œy|ɑu|ɑ̃|.ː|.")
 
 # Words and parts that do not read by rule: spelled the way they are said, or in sounds after a "/".
 AS = """
+modern /moːdɛrn; moderne /moːdɛrnə; moderner /moːdɛrnər; zowel /zoːʋɛl; oftewel /ɔftəʋɛl; vrijwel /vrɛiʋɛl; evenwel /eːvənʋɛl; belangrijkst /bəlɑŋrɛikst; belangrijkste /bəlɑŋrɛikstə; maatschappij /maːtsxɑpɛi;
+maatschappijen /maːtsxɑpɛiən; veroordeling /vɛroːrdeːlɪŋ; veroordelingen /vɛroːrdeːlɪŋən; campagne /kɑmpɑnjə; campagnes /kɑmpɑnjəs; race /reːs; races /reːsəs; douane /duːaːnə; oppervlak /ɔpərvlɑk; oppervlakte /ɔpərvlɑktə; oppervlakken /ɔpərvlɑkən; gemakkelijk /ɣəmɑkələk;
+gemakkelijker /ɣəmɑkələkər; junior /jyːniːjɔr; etcetera /ɛtseːtəraː; veranda /vərɑndaː; jongeren /jɔŋərən; eigendom /ɛiɣəndɔm; eigendommen /ɛiɣəndɔmən; portugese /pɔrtyːɣeːsə; portugees /pɔrtyːɣeːs; eenheid /eːnhɛit; eenheden /eːnheːdən; erachter /ɛrɑxtər; dichterbij /dɪxtərbɛi;
+bovenste /boːvənstə; openen /oːpənən; investeringen /ɪnvɛsteːrɪŋən; investering /ɪnvɛsteːrɪŋ; eventuele /eːvɛntyːeːlə; eventueel /eːvɛntyːeːl; noordwestelijke /noːrdʋɛstələkə; zuidwestelijke /zœytʋɛstələkə;
+noordelijkste /noːrdələkstə; zuidelijkste /zœydələkstə; veiligheids /vɛiləxhɛits; hooggerechtshof /hoːɣərɛxtshɔf; gerechtshof /ɣərɛxtshɔf; speech /spiːtʃ; regime /reːʒiːm; privilege /priːviːleːʒə; marge /mɑrʒə;
+systemen /sɪsteːmən; middelen /mɪdələn; gestimuleerd /ɣəstiːmyːleːrt; gestimuleerde /ɣəstiːmyːleːrdə; bestrijdingsmiddelen /bəstrɛidɪŋsmɪdələn; transportsystemen /trɑnspɔrtsɪsteːmən; informele /ɪnfɔrmeːlə; informeel /ɪnfɔrmeːl; noordwesten /noːrdʋɛstən; noordwest /noːrdʋɛst; zuidwesten /zœytʋɛstən; zuidwest /zœytʋɛst; snowboarden /snoːbɔrdən; snowboard /snoːbɔrt;
+terechtkomt /tərɛxtkɔmt; terechtkomen /tərɛxtkoːmən; terechtkwam /tərɛxtkʋɑm; duel /dyːɛl; duels /dyːɛls; software /sɔftʋɛːr; kastelen /kɑsteːlən; buitenstaanders /bœytənstaːndərs; buitenstaander /bœytənstaːndər;
+middellandse /mɪdəlɑntsə; inch /ɪnʃ; consequent /kɔnsəkʋɛnt; consequente /kɔnsəkʋɛntə; frequent /freːkʋɛnt; frequente /freːkʋɛntə; geuit /ɣəœyt; evenals /eːvənɑls; verderop /vɛrdərɔp;
+georganiseerd /ɣəɔrɣaːniːzeːrt; georganiseerde /ɣəɔrɣaːniːzeːrdə;
 een /ən; één /eːn; 't /ət; 'n /ən; 'k /k; 's /s; s-hertogenbosch /sɛrtoːɣənbɔs; 's-hertogenbosch /sɛrtoːɣənbɔs; 'm /əm; 'r /ər; m'n /mən; z'n /zən; d'r /dər; zo'n /zoːn; het /hɛt; en /ɛn;
 er /ɛr; ik /ɪk; is /ɪs; u /yː; uw /yːw; nu /nyː; zijn /zɛin; mijn /mɛin; de /də; te /tə; je /jə; me /mə; we /ʋə; ze /zə; ge /ɣə;
 bijzonder biezonder; bijzondere biezondere; bijzonderheden biezonderheden; bijzonderheid biezonderheid; meneer /məneːr; mevrouw /məvrɑu;
@@ -226,7 +237,7 @@ def cut(w: str) -> tuple[str, ...]:
 
 
 ONSET = re.compile("(sch[r]?|s[ptk][rl]|s[ptkmnlfc]|[pbtdkgcfv][rlw]|v[rl]|w[r]|k[nw]|gn|kn|[tdz]w|th|ch|ph|q|sj|tj|str|spr|spl|[bcdfghjklmnprstvwxyz])?[aeiouyïëüö]")
-KEEPS = {f: re.compile(x) for f, x in (y.split("=", 1) for y in """ver=(ti[ckst]|sie|s?e?$|on|te[bx]|mont|sus|sail|nis|mi[cl]|ger|a|di$|meer|b[ae]|ven$|zen$|ve$|der|re|ren|rek|st$|f|g$)
+KEEPS = {f: re.compile(x) for f, x in (y.split("=", 1) for y in """ver=(ti[ckst]|sie|s?e?$|on(?!t)|te[bx]|mont|sus|sail|nis|mi[cl]|ger|a(?!nder|ntw|nker|rm|f|cht|deme)|di$|meer|b[ae]|ven$|zen$|ve$|der|re|ren|rek|st$|f|g$)
 ge=(n[ei][^kr]|ne|nu[^t]|nocid|noom|not$|o(?!or|efen|ogst|pend|pereer)|n$|ra[ln]|rm|sti|ll|nr|or|mini|mma|lat|lei?$|isha|ving|vel|st$|vers?$|ven|zel$|den$|rard|ber|tt|rald)
 be=(i|ke[nr]s?$|ta$|lg|ll|tty|iro|nin|ch|rl|rn|zi[gn]|vers?$|ndi|dr?e$|u|o(?!or|og|ef)|a(?!m|a[mn]|dem|ntw|ngst|cht)|e|ter|zems?$|nen$|ren$|ven$|de$|den$|ethov|th|v?er$|ca|sten?$|k$|d$|t$|s$|l$|n$)
 er=(?!([vkf]a|ken|voer|op$|in$|aan$|uit$|k))
@@ -438,12 +449,29 @@ def voice(parts: list[str]) -> list[str]:
     return keep
 
 
+AFTER_LETTERS = frozenset("s tje tjes er en".split())
+UNITS = {"km": "kilometer", "km2": "vierkante kilometer", "m2": "vierkante meter", "kg": "kilo", "cm": "centimeter", "mm": "millimeter", "m": "meter", "kilometer": "kilometer", "mijl": "mijl", "mbit": "megabit",
+         "mb": "megabyte", "mi": "mijl", "l": "liter"}
+PER = {"u": "per uur", "uur": "per uur", "h": "per uur", "s": "per seconde", "sec": "per seconde", "min": "per minuut"}
+# English sounds in the mouth of a Dutch speaker.
+ENGLISH_AS = {"ɹ": "r", "l̴": "l", "ɜ˞": "œr", "ə˞": "ər", "eɪ": "eː", "oʊ": "oː", "aɪ": "ɑj", "aʊ": "ɑu", "ɔɪ": "ɔj", "i": "iː", "u": "uː", "ʊ": "uː", "w": "ʋ", "θ": "t", "ð": "d", "æ": "ɛ",
+              "a": "ɑ", "o": "ɔ", "əa": "ɑ", "əo": "ɔ", "əi": "ɪ", "əu": "ʏ", "ʌ": "ʏ"}
+ORDINAL = {"een": "eerste", "één": "eerste", "twee": "tweede", "drie": "derde", "vier": "vierde", "vijf": "vijfde", "zes": "zesde", "zeven": "zevende", "acht": "achtste", "negen": "negende"}
+
+
+def ordinal(w: str) -> str:
+    """The ordinal of a number word: achttien, achttiende; vierentwintig, vierentwintigste."""
+    return ORDINAL.get(w) or w + ("ste" if re.search("(tig|honderd|duizend|joen|jard)$", w) else "de")
+
+
 class Dutch(RuleG2P):
     lang = "nl"
+    SIGN = {"&": "en", "=": "is", "+": "plus", "¥": "yen"}
+    UNIT = {"mi": "mijl", "mph": "mijl per uur", "USD": "dollar", "mi2": "vierkante mijl", "mm2": "vierkante millimeter", "cm2": "vierkante centimeter"}
     SHORT = {"mr": "meester", "prof": "professor", "drs": "doctorandus", "ir": "ingenieur", "ca": "circa", "blz": "bladzijde", "nl": "namelijk", "resp": "respectievelijk", "excl": "exclusief", "incl": "inclusief",
              "evt": "eventueel", "ong": "ongeveer", "min": "minuten", "sec": "seconden", "st": "sint", "tel": "telefoon", "d.w.z": "dat wil zeggen", "o.a": "onder andere", "m.b.t": "met betrekking tot",
              "i.p.v": "in plaats van", "t.o.v": "ten opzichte van", "n.a.v": "naar aanleiding van", "a.u.b": "alstublieft", "z.o.z": "zie ommezijde", "e.d": "en dergelijke", "v.chr": "voor christus",
-             "n.chr": "na christus", "t.e.m": "tot en met", "a.s": "aanstaande", "jl": "jongstleden", "m.a.w": "met andere woorden", "b.v": "bijvoorbeeld", "p.s": "p s", "i.v.m": "in verband met"}
+             "jr": "junior", "sr": "senior", "etc": "etcetera", "nr": "nummer", "n.chr": "na christus", "t.e.m": "tot en met", "a.s": "aanstaande", "jl": "jongstleden", "m.a.w": "met andere woorden", "b.v": "bijvoorbeeld", "p.s": "p s", "i.v.m": "in verband met"}
     WORDS = frozenset("nl min st tel ong ir ca".split())
     CLITIC = {"t": "'t", "n": "'n", "k": "'k", "m": "'m"}
 
@@ -465,9 +493,50 @@ class Dutch(RuleG2P):
                 if text[a:b].lower() in self.SHORT:
                     out[-k:] = [(text[a:b], (a, b), self.SHORT[text[a:b].lower()].split())]
                     break
+        out = names.rates(self._clock(self._ordinals(out, text), text), text, UNITS, PER, "bij", {"1/2": "een half", "1/3": "een derde", "1/4": "een kwart", "1/5": "een vijfde", "2/3": "twee derde", "3/4": "drie kwart"})
+        return names.marked(out, text, lambda w: w in AS or w in PARTS or w in FORMS, AFTER_LETTERS, frozenset(["een"]))
+
+    @staticmethod
+    def _ordinals(toks: list, text: str) -> list:
+        """18e and 20ste are ordinals: achttiende, twintigste; and Elizabeth II."""
+        out = []
+        for t, (a, b), ws in toks:
+            m = re.fullmatch("(e|de|ste)(-.+)?", t.lower())
+            if m and out and out[-1][0].isdigit() and out[-1][1][1] == a and out[-1][2]:
+                p, (c, _), said = out[-1]
+                out[-1] = (p + t, (c, b), said[:-1] + [ordinal(said[-1])] + [x for x in (m[2] or "").split("-") if x])
+                continue
+            n = names.roman(t) if out else 0
+            if n:
+                said = _count.count(n, "nl")[0].split()
+                ws = ["twee"] if out[-1][0].upper() in ("WO", "WERELDOORLOG") and n == 2 else ["de", *said[:-1], ordinal(said[-1])]
+            out.append((t, (a, b), ws))
+        return out
+
+    def _clock(self, toks: list, text: str) -> list:
+        """8.46 uur is said "acht uur zesenveertig", 11.00 lokale tijd "elf uur lokale tijd"."""
+        out, k = [], 0
+        while k < len(toks):
+            t, (a, b), ws = toks[k]
+            m = re.compile(r"([01]?\d|2[0-4])([.:])([0-5]\d)(?![\d:.,]*\d)( uur\b)?( ?(?:lokale|plaatselijke|utc|gmt|cet|est)\b)?", re.I).match(text, a) if t[:1].isdigit() else None
+            if m and text[a - 1:a] not in (":", ".", ",") and (m[2] == ":" or m[4] or m[5]):
+                end = m.end(4) if m[4] else m.end(3)
+                mins = self.number(str(int(m[3]))) if int(m[3]) else []
+                out += [(m[1], (a, m.end(1)), self.number(str(int(m[1])))), (text[m.start(3):end], (m.start(3), end), ["uur", *mins])]
+                while k < len(toks) and toks[k][1][0] < end:
+                    k += 1
+                continue
+            out.append((t, (a, b), ws))
+            k += 1
         return out
 
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
+        if word[-1:] == "~":                                # an English name
+            q = names.said(word[:-1], ENGLISH_AS)
+            return spell_ways(voice([re.sub("ɑ$", "aː", q)]), word, after)
+        if "=" in word:                                     # letters: "tv=s"
+            a, _, e = word.partition("=")
+            return spell_ways(voice([NAMES[c] for c in a] + ([{"s": "s", "tje": "tʃə", "tjes": "tʃəs", "er": "ər", "en": "ən"}[e]] if e else [])), word, after)
         w = word.replace("’", "'").replace("‘", "'")
         w = self.CLITIC.get(w, w)
         if w == "(honderd)":                                # left out in most years, said in "1550 euro"

@@ -9,6 +9,7 @@ from __future__ import annotations
 import functools
 import re
 
+from ._id_text import adapt, address, early, fractions, letters, named, nth, scaled, times
 from ._loan import LoanG2P
 
 # Native roots, é = full e, e = ə
@@ -141,7 +142,7 @@ infléksi influénza informal informén infrastruktur inhérén inséminasi ins�
 intégritas intéléktual intéligén intelijén intélijén inténs inténsif inténsitas interaksi interaktif interén intérior internal internasional internét
 intérprétasi interval intérvénsi intervénsi intérviu invénsi invéntaris invérsi invéstasi invéstigasi invéstor israél izét jéli jénderal jénius jép
 jét jézuit kabel kafé kaféin kaldéra kalender kalséum kaméra kamerun kanker kaptén karaktér karaktéristik karaté karier karir karnaval karnivora kasét
-kastél katédral katégori katéter kavaléri kémoterapi kénya kerosén kérub kilométer klém klién klorofém klub koéfisién koéksisténsi koléksi koléktif
+kastél katédral katégori katéter kavaléri kémoterapi kénya kerosén kérub kilométer méter périméter klém klién klorofém klub koéfisién koéksisténsi koléksi koléktif
 koléra koléstérol komédi koméntar komérsial komérsil komét komité kompénsasi kompetén kompéténsi kompétisi kompétitif kompléks kompléksitas komplemén
 komplét komponén komputer komuter konféksi kongrés konséksi konsékuénsi konsénsus konséntrasi konsép konsépsi konsér konservasi konsérvasi konsérvatif
 konsési konsumén kontéks kontémporér kontén konténer konter kontés konvéks konvéksi konvénsi konvénsional konvérgén konvérsi koordinasi koréa koréksi
@@ -253,6 +254,33 @@ class Malayic(LoanG2P):
     """What Indonesian and Malay share: finding the root of a word, its e, and the letters."""
     TABLE: dict[str, list[str]] = {}
     WHOLE: dict[str, list[str]] = {}
+    SCALE = frozenset("ratus ribu juta miliar milyar triliun bilion trilion million billion".split())
+    # short forms read as words, and names that the letters misread
+    NAMES = {"unesco": ["unesko"], "acta": ["akta"], "acma": ["akma"], "opec": ["opek"], "meti": ["meti"], "el": ["el"], "co": ["ko"], "com": ["kom"]}
+
+    def _tokens(self, text: str):
+        names = named(self.SPELL)
+        out = fractions(nth(early(super()._tokens(text), text, ["lewat"]), text, adapt(self.SOUND)), text, self.part)
+        out = address(times(letters(out, text, names), ["kali"]), text, ["titik"], "\0" + names["w"])
+        for k, (t, span, parts) in enumerate(out):
+            if t == "I" and k and out[k - 1][0].lower() == "dunia":             # Perang Dunia I
+                out[k] = (t, span, ["satu"])
+        return out
+
+    def part(self, n: int, m: int) -> list[str]:
+        """1/2 is setengah, 3/4 tiga perempat, 1/3 sepertiga (satu pertiga in Malay)."""
+        if m == 2:
+            return ["setengah"]
+        per = "per" + " ".join(self.number(str(m)))
+        return ["se" + per] if n == 1 and self.lang == "id" else [*self.number(str(n)), per]
+
+    def money(self, out: list) -> list:
+        return scaled(super().money(out), self.SCALE, frozenset(v for s, v in self.SIGN.items() if s in "$€£¥") | frozenset(self.MONEY.values()))
+
+    def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
+        if word[:1] == "\0":                                   # a letter, given in sounds
+            return word[1:]
+        return super().say(word, before, after)
 
     @functools.lru_cache(maxsize=20000)
     def root(self, word: str) -> tuple[list[str], str, str]:
@@ -318,7 +346,7 @@ class Malayic(LoanG2P):
     def known(self, word: str) -> bool:
         if "-" in word:
             return all(self.known(p) for p in word.split("-") if p)
-        if word in self.TABLE or word in self.WHOLE:
+        if word in self.TABLE or word in self.WHOLE or word in self.NAMES:
             return True
         if _VERB.match(word):
             return True
@@ -326,8 +354,8 @@ class Malayic(LoanG2P):
         return bool(a or z)
 
     def read(self, word: str, before: str, after: str) -> list[str]:
-        if word in self.WHOLE:
-            return self.WHOLE[word]
+        if word in self.WHOLE or word in self.NAMES:
+            return self.WHOLE.get(word) or self.NAMES[word]
         parts = [p for p in re.split("-+", word) if p]
         if len(parts) > 1:                                      # "anak-anak"
             parts = [self.read(p, "", "") for p in parts]
@@ -356,8 +384,9 @@ class Indonesian(Malayic):
     SPELL = "a be t͡ʃe de e ef ge ha i d͡ʒe ka el em en o pe ki er es te u fe we eks je zɛt"
     SHORT = {"yg": "yang", "dgn": "dengan", "utk": "untuk", "dll": "dan lain-lain", "dsb": "dan sebagainya", "dst": "dan seterusnya", "tsb": "tersebut",
              "dr": "dokter", "prof": "profesor", "ir": "insinyur", "jl": "jalan", "no": "nomor", "hlm": "halaman", "tdk": "tidak", "krn": "karena",
-             "sbg": "sebagai", "spt": "seperti", "tgl": "tanggal", "bpk": "bapak", "sdr": "saudara", "&": "dan"}
-    MONEY = {"rp": "rupiah", "us": "dolar", "rm": "ringgit"}
+             "sbg": "sebagai", "spt": "seperti", "tgl": "tanggal", "bpk": "bapak", "sdr": "saudara", "jt": "juta", "ttg": "tentang"}
+    SIGN = {"&": "dan", "+": "tambah", "=": "sama dengan", "¥": "yen", "£": "pon"}
+    MONEY = {"rp": "rupiah", "idr": "rupiah", "us": "dolar", "usd": "dolar", "aud": "dolar", "sgd": "dolar", "rm": "ringgit"}
     WORDS = frozenset({"no", "dr", "ir"})
     UNIT = {"km/jam": "kilometer per jam", "mg": "miligram", "ml": "mililiter", "l": "liter", "ha": "hektare", "mph": "mil per jam", "ft": "kaki"}
     WHOLE = {k: v.split(",") for k, v in (x.split("=") for x in WHOLE.split())}

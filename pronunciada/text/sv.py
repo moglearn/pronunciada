@@ -3,7 +3,8 @@
 A word is cut into its parts (compounds, particles, prefixes), and each part into a stem and its
 endings. The stem has the stress: on its only vowel, on the first one in native words, near the end
 in loans. The stressed vowel is long before one consonant and short before two; the others are short.
-Then r melts with a following t, d, n, s, l into one sound, also across parts and words. Last every
+Words that these rules read in another way than the NST lexicon are listed in data/lex/sv.tsv.gz
+(scripts/build_nordic_lexicon.py). Then r melts with a following t, d, n, s, l into one sound, also across parts and words. Last every
 sound gets the ways it is commonly said (WAYS_OF). Where the speech model writes a neighbouring
 symbol for a sound that is right, that symbol is one of the ways: ʃ for both sj- and tj-, yː for ʉː.
 """
@@ -12,6 +13,8 @@ from __future__ import annotations
 import functools
 import re
 
+from . import _eu_common as C
+from . import _nl_names as names
 from ._rules import RuleG2P
 
 LETTER = "aeiouyåäöéèêàáâãíìîïóòôõøúùûüýæəœëāēīōūıăėęąőű"
@@ -25,6 +28,14 @@ MELT = {"t": "ʈ", "d": "ɖ", "n": "ɳ", "s": "ʂ", "l": "ɭ"}
 
 # Words and stems that do not read by rule: spelled the way they are said, or in sounds after a "/".
 AS = """
+särskilt /sæːrɧɪlt; särskild /sæːrɧɪld; särskilda /sæːrɧɪlda; nära /næːra; utanför /ʉːtanfœːr; viss /vɪs; media /meːdɪ.a; medier /meːdɪ.Er; medierna /meːdɪ.Eɳa; mediet /meːdɪ.Et; års /oːrs; sågs /soːgs;
+tusentals /tʉːsEntɑːls; miljontals /mɪljuːntɑːls; hundratals /hɵndratɑːls; dussintals /dɵsɪntɑːls; tiotals /tiːʊtɑːls; tiotusentals /tiːʊtʉːsEntɑːls; ettusen /ɛtʉːsEn; cent /sɛnt; frankrike /fraŋkriːkE; frankrikes /fraŋkriːkEs; österrike /œstErriːkE;
+föräldrarna /fœrɛldraɳa; bolag /buːlɑːg; bostad /buːstɑːd; bostads /buːstɑːds; bostäder /buːstɛːdEr; mena /meːna; menar /meːnar; menade /meːnadE; menat /meːnat; menas /meːnas; ensam /ɛnsam; ensamma /ɛnsama; format /fɔrmɑːt; hårddisk /hoːɖɪsk;
+bakterie /bakteːrɪ.E; bakterier /bakteːrɪ.Er; bakterien /bakteːrɪ.En; privilegiet /prɪvɪleːgɪ.Et; privilegier /prɪvɪleːgɪ.Er; kanadensisk /kanadɛnsɪsk; kanadensiska /kanadɛnsɪska; huruvida /hʉːrɵviːda; tokyo /toːkɪ.ʊ; singapore /sɪŋapoːr; libyen /liːbɪ.En;
+tredimensionell /treːdɪmɛnɧʊnɛl; tredimensionella /treːdɪmɛnɧʊnɛla; tredimensionellt /treːdɪmɛnɧʊnɛlt; stereotyp /steːrɛ.ʊtyːp; medie /meːdɪ.E; doktor /dɔktʊr; show /ɧɔ͡ʊ; kontor /kɔntuːr; tideräkning /tiːdErɛːknɪŋ; x-ray /ɛksrɛ͡j; youtube /jʉːtjʉːb; iphone /a͡jfɔ͡ʊn; whatsapp /vɔtsap; www /veː.veː.veː; strikt /strɪkt; strikta /strɪkta; samling /samlɪŋ; samlingar /samlɪŋar; samlingen /samlɪŋEn; organism /ɔrganɪsm; organismen /ɔrganɪsmEn; klagomål /klɑːgʊmoːl;
+hushåll /hʉːshɔl; hushållet /hʉːshɔlEt; hushållen /hʉːshɔlEn; självhushåll /ɧɛlvhʉːshɔl; lägenhet /lɛːgEnheːt; lägenheten /lɛːgEnheːtEn; lägenheter /lɛːgEnheːtEr; nigeria /nɪgeːrɪa; katolik /katʊliːk; katoliker /katʊliːkEr;
+diagnos /dɪagnoːs; diagnosen /dɪagnoːsEn; diagnoser /dɪagnoːsEr; nuförtiden /nʉːfœʈiːdEn; frigör /friːjœːr; frigöra /friːjœːra; barca /barsa; ungerns /ɵŋEɳs; välskött /vɛːlɧœt; snowboard /snɔʊbɔːɖ; snowboardåkning /snɔʊbɔːɖoːknɪŋ;
+hushållskemikalier /hʉːshɔlsɕEmɪkɑːlɪEr; självhushållsjordbruk /ɧɛlvhʉːshɔlsjuːɖbrʉːk; lillebror /lɪlEbruːr; storebror /stuːrEbruːr; väsentlig /vɛsɛntlɪ(g); väsentligt /vɛsɛntlɪ(k)t; väsentliga /vɛsɛntlɪga;
 och /ɔ(k); att /a(t); i /iː; en /ɛn; ett /ɛt; av /ɑːv; är /æːr; på /poː; för /fœr; det /deː(t); de /dɔm; den /dɛn; dem /dɔm; till /tɪl; med /meː(d); har /hɑːr; kan /kan; om /ɔm; du /dʉː; inte /ɪntE; från /froːn; var /vɑːr; vart /vaʈ; sig /sɛ͡j; mig /mɛ͡j; dig /dɛ͡j;
 han /han; hon /hʊn; honom /hɔnɔm; henne /hɛnE; hennes /hɛnEs; hans /hans; man /man; men /mɛn; min /mɪn; din /dɪn; sin /sɪn; mitt /mɪt; ditt /dɪt; sitt /sɪt; mina miina; dina diina; sina siina; vi /viː; ni /niː; jag /jɑː(g); nu /nʉː; hur /hʉːr; vad /vɑː(d); sade /sa; sa /sɑː; säga /sɛja; säger /sɛjEr; sägs /sɛjs; sagt /sakt; lägga lägga; lägger lägger;
 som /sɔm; någon /noːɡɔn; något /noːɡɔt; några /noːɡra; någonsin /noːɡɔnsɪn; någonstans /noːɡɔnstans; någonting /noːɡɔntɪŋ; sådan /soːdan; sådana /soːdana; sådant /soːdant; också /ɔksɔ; mycket /mʏkE(t); gammal /gamal; dag /dɑː(g); idag /ɪdɑː(g); igår /ɪɡoːr; igen /ɪjɛn; igenom /ɪjeːnɔm; genom /jeːnɔm; hade /hadE; skulle /skɵlE; ska /skɑː; skall /ska(l); bli /bliː; blir /bliːr; blev /bleːv; blivit bliivit; 
@@ -38,10 +49,10 @@ enligt /eːnlɪ(k)t; möjlig /mœjlɪ(g); möjligt /mœjlɪ(k)t; möjliga /mœjl
 arbete /arbeːtE; arbeta /arbeːta; arbetar /arbeːtar; arbetare /arbeːtarE; arbets /arbeːts; arbet /arbeːt; huvud /hʉːvɵd; huvudet /hʉːvɵdEt; början börjann; medelhavet /meːdElhɑːvEt;
 restaurang /rɛstUraŋ; hotell /hUtɛl; hotellet /hUtɛlEt; station /staɧuːn; nation /natɧuːn; energi /ɛnærʃiː; energin /ɛnærʃiːn; regering /rEjeːrɪŋ; regeringen /rEjeːrɪŋEn; regeringens /rEjeːrɪŋEns; regeringar /rEjeːrɪŋar; regera /rEjeːra; religion /rElɪɡɪ|juːn; religioner /rElɪjuːnEr; region /rEɡɪuːn; ingenjör /ɪnɧEnjøːr; ingenjörer /ɪnɧEnjøːrEr; projekt /prʊɧɛkt; projektet /prʊɧɛktEt; objekt /ɔbjɛkt; objektiv /ɔbjEktiːv; journalist /ɧʊɳalɪst; journalister /ɧʊɳalɪstEr; garage /ɡarɑːɧ; genre /ɧaŋEr; geni /jEniː; general /jEnErɑːl; generation /jEnEraɧuːn; genererar /jEnEreːrar; generera /jEnEreːra; generell /jEnErɛl; generellt /jEnErɛlt; generellt /jEnErɛlt; giraff /ɧɪraf; bagage /baɡɑːɧ; passagerare /pasaɧeːrarE; miljö /mɪljøː; chaufför /ɧɔføːr; regissör /rEɧɪsøːr; 
 person /pæʂuːn; personer /pæʂuːnEr; personen /pæʂuːnEn; personal /pæʂʊnɑːl; personlig /pæʂuːnlɪ(g); personliga /pæʂuːnlɪɡa; telefon /tElEfoːn; zon /suːn; ton /tuːn; period /pɛrɪuːd; europa /EʊrUːpa; europeisk /EʊrUpeːɪsk; europeiska /EʊrUpeːɪska; president /prEsɪdɛnt; problem /prʊbleːm; problemet /prʊbleːmEt; problemen /prʊbleːmEn; system /sʏsteːm; systemet /sʏsteːmEt; program /prʊɡram; programmet /prʊɡramEt; exempel /ɛksɛmpEl; politik /pʊlɪtiːk; polis /pʊliːs; polisen /pʊliːsEn; politisk /pʊliːtɪsk; politiska /pʊliːtɪska; politiker /pʊliːtɪkEr; musik /mɵsiːk; kilometer /ɕɪlʊmeːtEr; kilo /ɕiːlʊ; meter /meːtEr; meters /meːtEʂ; centimeter /sɛntɪmeːtEr; millimeter /mɪlɪmeːtEr; procent /prʊsɛnt;
-japan /jɑːpan; kina /ɕiːna; kinesisk /ɕɪneːsɪsk; kinesiska /ɕɪneːsɪska; sverige /sværjE; sveriges /sværjEs; svensk /svɛnsk; amerika /ameːrɪka; amerikansk /amErɪkɑːnsk; amerikanska /amErɪkɑːnska; afrika /ɑːfrɪka; afrikansk /afrɪkɑːnsk; afrikanska /afrɪkɑːnska; asien /ɑːsɪEn; australien /aʊstrɑːlɪEn; italien /ɪtɑːlɪEn; frankrike /fraŋkrIkE; england /ɛŋland; engelsk /ɛŋElsk; engelska /ɛŋElska; tyskland /tʏskland; spanien /spanɪEn; turkiet /tɵrkiːEt; kanada /kanada; indien /ɪndɪEn; norge /nɔrjE; danmark /danmark; finland /fɪnland; stockholm /stɔkhɔlm; göteborg /jœtEbɔrj; paris /pariːs; london /lɔndɔn; berlin /bæɭiːn; mexiko /mɛksɪkʊ; australiensisk /aʊstralɪɛnsɪsk; australiensiska /aʊstralɪɛnsɪska; 
+japan /jɑːpan; kina /ɕiːna; kinesisk /ɕɪneːsɪsk; kinesiska /ɕɪneːsɪska; sverige /sværjE; sveriges /sværjEs; svensk /svɛnsk; amerika /ameːrɪka; amerikansk /amErɪkɑːnsk; amerikanska /amErɪkɑːnska; afrika /ɑːfrɪka; afrikansk /afrɪkɑːnsk; afrikanska /afrɪkɑːnska; asien /ɑːsɪEn; australien /aʊstrɑːlɪEn; italien /ɪtɑːlɪEn; frankrike /fraŋkriːkE; england /ɛŋland; engelsk /ɛŋElsk; engelska /ɛŋElska; tyskland /tʏskland; spanien /spanɪEn; turkiet /tɵrkiːEt; kanada /kanada; indien /ɪndɪEn; norge /nɔrjE; danmark /danmark; finland /fɪnland; stockholm /stɔkhɔlm; göteborg /jœtEbɔrj; paris /pariːs; london /lɔndɔn; berlin /bæɭiːn; mexiko /mɛksɪkʊ; australiensisk /aʊstralɪɛnsɪsk; australiensiska /aʊstralɪɛnsɪska; 
 januari /janʊɑːrɪ; februari /fEbrʊɑːrɪ; mars /maʂ; april /aprɪl; maj /maj; juni /jʉːnɪ; juli /jʉːlɪ; augusti /aʊɡɵstɪ; september /sɛptɛmbEr; oktober /ɔktuːbEr; november /nʊvɛmbEr; december /dEsɛmbEr; måndag /mɔndɑː(g); tisdag /tiːsdɑː(g); torsdag /tuːʂdɑː(g); fredag /freːdɑː(g); lördag /lœːɖɑː(g); söndag /sœndɑː(g);
 team /tiːm; teamet /tiːmEt; internet /ɪntænɛt; online /ɔnla͡jn; website /vɛbsa͡jt; show /ɧɔʊ; jobb /jɔb; design /dEsa͡jn; image /ɪmɪdʃ; the /dE; of /ɔv; and /ɛnd; new /njʉː; york /jɔrk; city /sɪtɪ; john /jɔn; george /jɔrj; radio /rɑːdɪʊ; video /viːdEʊ; foto /fuːtʊ; bio /biːʊ; studio /stʉːdɪʊ; historia /hɪstuːrɪa; historien /hɪstuːrɪEn; kille /kɪlE; kille /kɪlE; kex /kɛks; kö /køː; familj /famɪlj; familjer /famɪljEr; linje linje; terrass terrass; maskin /maɧiːn; maskiner /maɧiːnEr; 
-tidning tiidning; tidningen tiidningen; tidningar tiidningar; väl /vɛːl; väldigt /vɛldɪ(k)t; väldig /vɛldɪ(g); ganska ganska; kanske /kanɧE; alltid /altiːd; aldrig /aldrɪ(g); aldrig /aldrɪ(g); ytterligare ytterligare; dock /dɔk; trots /trɔts; vidare viidare; antingen antingen; eller eller; heller heller; samt samt; samma samma; även även; hela heela; helt /heːlt; hel /heːl; fint /fiːnt; lite liite; litet liitet; vit /viːt; vitt vitt; igenom /ɪjeːnɔm; omkring /ɔmkrɪŋ; dessutom /dɛsʉːtɔm; utom /ʉːtɔm; inom /ɪnɔm; förutom /fœrʉːtɔm; eftersom /ɛftEʂɔm; därför /dæː(r)fœr; varför /varfœr; varje varje; vilket vilket; vilken vilken; 
+tidning tiidning; tidningen tiidningen; tidningar tiidningar; väl /vɛːl; väldigt /vɛldɪ(k)t; väldig /vɛldɪ(g); ganska ganska; kanske /kanɧE; alltid /altiːd; aldrig /aldrɪ(g); aldrig /aldrɪ(g); ytterligare ytterligare; dock /dɔk; trots /trɔts; vidare viidare; antingen antingen; eller eller; heller heller; samt samt; samma samma; även /ɛːvEn; hela heela; helt /heːlt; hel /heːl; fint /fiːnt; lite liite; litet liitet; vit /viːt; vitt vitt; igenom /ɪjeːnɔm; omkring /ɔmkrɪŋ; dessutom /dɛsʉːtɔm; utom /ʉːtɔm; inom /ɪnɔm; förutom /fœrʉːtɔm; eftersom /ɛftEʂɔm; därför /dæː(r)fœr; varför /varfœr; varje varje; vilket vilket; vilken vilken; 
 cykel /sʏkEl; cyklar /sʏklar; cykla /sʏkla; åtminstone /ɔtmɪnstɔnE; framför /framfœr; jämfört /jɛmfœːʈ; sen /sɛn; ner /neːr; ned /neː(d); upp /ɵp; ut /ʉːt; över /øːvEr; under /ɵndEr; efter /ɛftEr; skola skoola; skol /skuːl; solen soolen; sol /suːl; stora stoora; stort /stuːʈ; väg /vɛːɡ; vägen /vɛːɡEn; vägar /vɛːɡar; varit vaarit; vara vaara; gemensam /jEmeːnsam; gemensamt /jEmeːnsamt; gemensamma /jEmeːnsama; självklart /ɧɛlvklɑːʈ;
 barn /bɑːɳ; gård /ɡoːɖ; hård /hoːɖ; bord /buːɖ; jord /juːɖ; nord /nuːɖ; nordlig /nuːɖlɪ(g); mord /muːɖ; norra norra; borde /buːɖE; bor /buːr; bo /buː; skog /skuːɡ; bok /buːk; bra /brɑː; glas /ɡlɑːs; ögon /øːɡɔn; öga ööga; öra /œːra; pojke /pɔjkE; pojk /pɔjk; flicka flicka; folk /fɔlk; konung konung; honung /hoːnɵŋ; träd /trɛː(d); trädgård /trɛ(d)ɡoːɖ; huvudstad /hʉːvɵ(d)stɑː(d); stad /stɑː(d); staden /stɑːdEn; god /ɡuː(d); goda gooda; gott /ɡɔt; röd /røːd; bröd /brøː(d); blad /blɑːd; ved /veːd; tid /tiːd; tiden /tiːdEn; sida siida; 
 sken /ɧeːn; skina /ɧiːna; själv /ɧɛlv; själva /ɧɛlva; stjäla /ɧɛːla; hjälp /jɛlp; hjälpa /jɛlpa; hjälper /jɛlpEr; ljus /jʉːs; djup /jʉːp; djur /jʉːr; hjul /jʉːl; skjuta /ɧʉːta; människ /mɛnɪɧ; människo /mɛnɪɧU; läsa lääsa; språk /sproːk; ledde ledde; dött dött; död /døːd; döda dööda; sätt sätt; nöt nööt; 
@@ -50,10 +61,10 @@ universitet /ɵnɪvæʂɪteːt; universitetet /ɵnɪvæʂɪteːtEt; situation /s
 senare /seːnarE; senast /seːnast; senaste /seːnastE; sent /seːnt; sena seena; helst /hɛlst; kunskap /kɵnskɑːp; högre /høːgrE; förrän /fœrɛn; månad /moːnad; månaden /moːnadEn; månader /moːnadEr; månaderna /moːnadEɳa; hawaii /hava͡jɪ; taiwan /ta͡jwan; modern /mʊdæːɳ; moderna /mʊdæːɳa; modernt /mʊdæːɳt; romersk /rʊmEʂk; romerska /rʊmEʂka; romerskt /rʊmEʂkt;
 son /soːn; män /mɛn; mäns /mɛns; männen männen; bön /bøːn; medborgare /meːdbɔrjarE; medborgar /meːdbɔrjar; borgare /bɔrjarE; ansikte ansikte; ansvar /ansvɑːr; anledning /anleːdnɪŋ; paus /pa͡ʊs; tema teema; bo /buː; tro /truː; ro /ruː; två /tvoː; tre /treː; fyra fyyra; fy /fyː; sex /sɛks; nej /nɛ͡j; hej /hɛ͡j; ja /jɑː; ju /jʉː; så /soː; då /doː; nå /noː; stå /stoː; slå /sloː; må /moː; ha /hɑː; ta /tɑː; tar /tɑːr; tog /tuːg; dra /drɑː; drar /drɑːr; drog /druːg; se /seː; ser /seːr; sett sett; ske /ɧeː; sker /ɧeːr; skedde /ɧɛdE; skett /ɧɛt; le /leː; be /beː; ber /beːr; bad /bɑːd; dö /døː; dör /dœːr; tå /toː; ko /kuː; sko /skuː; skor /skuːr; ske /ɧeː;
 bred /breːd; stopp /stɔp; plan /plɑːn; planen /plɑːnEn; roman /rʊmɑːn; organ /ɔrgɑːn; tal /tɑːl; hot /huːt; mod /muːd; kust /kɵst; brist /brɪst; präst /prɛst; lista lista; äta ääta; åt /oːt; 
-peter /peːtEr; martin /maʈɪn; cupen /kɵpEn; rugby /rɵgbɪ; rock /rɔk; team /tiːm; hockey /hɔkɪ; whisky /vɪskɪ; mail /mɛ͡jl; e-post /eːpɔst; by /byː; byn /byːn; star /stɑːr; park /park; central /sɛntrɑːl; schweiz /ɧvɛ͡jts; österrike /œstErIkE; danska danska; norska /nɔʂka; norsk /nɔʂk; ryssland rysland; polen poolen; spanska spanska; spansk /spansk; kinas /ɕiːnas; indisk /ɪndɪsk; indiska /ɪndɪska;beteende /beːteːEndE; beteendet /beːteːEndEt; beteenden /beːteːEndEn; religiös /rElɪɧøːs; religiösa /rElɪɧøːsa; religiöst /rElɪɧøːst; emellertid /EmɛlEʈiːd; skeptisk /skɛptɪsk; skelett /skElɛt; exemplar /ɛksEmplɑːr; minska minska; minskar minskar; minskade minskade; minskat minskat; populär /pʊpɵlæːr; uppkomst /ɵpkɔmst; ankomst /ankɔmst; inkomst /ɪnkɔmst; hårdrock /hoːɖrɔk; mission /mɪɧuːn; mormor /mʊrmʊr; morbror /mʊrbrʊr; morfar /mʊrfar; farmor /farmʊr; farbror /farbrʊr; banan /banɑːn; bananer /banɑːnEr; glass /glas; choklad /ɧʊklɑːd; handske /hanskE; handskar /hanskar; orange /ʊranɧ; tjej /ɕɛ͡j; tjejer /ɕɛ͡jEr; jeans /djiːns;
-skymning /ɧʏmnɪŋ; köpman /ɕøːpman; vistas viistas; sova soova; erik /eːrɪk; karin /kɑːrɪn; kerstin /ɕæʂʈɪn; johan /juːan; johannes /jʊhanEs; maria /mariːa; sven /svɛn; gustav /gɵstav; astrid /astrɪd; ingrid /ɪŋrɪd; örebro /œːrEbruː; linköping /lɪnɕøːpɪŋ; umeå /ʉːmEoː; tänder /tɛndEr; vad /vɑː(d); vems /vɛms; vem /vɛm; hel /heːl; veta /veːta; vet /veːt; ifall /ɪfal; kärlek /ɕæːɭEk; huvudsaklig /hʉːvɵ(t)sɑːklɪ(g); huvudsakligen /hʉːvɵ(t)sɑːklɪgEn; hemmet hemmet;mɪɧuːn; missionen /mɪɧuːnEn; passion /paɧuːn; pension /paŋɧuːn; sjuk /ɧʉːk; sjuka /ɧʉːka; sjukt /ɧʉːkt; sjukdom /ɧʉːkdʊm; mästare mästare; slut /slʉːt; gjut /jʉːt; gjuta /jʉːta; mån /moːn; fortsatte /fʊʈsatE; fortsatt /fʊʈsat; fortsätter /fʊʈsɛtEr; storlek /stuːɭeːk; storleken /stuːɭeːkEn; allmän /almɛn; allmänna /almɛna; allmänhet /almɛnheːt; huvud /hʉːvɵ(d); huvuds /hʉːvɵ(t)s; föra /fœːra; förs /fœʂ; fört /fœːʈ; förde /fœːɖE; förd /fœːɖ; fördes /fœːɖEs; förare /fœːrarE; föring /fœːrɪŋ; förts /fœːʈs; fordon /fuːɖɔn; just /jɵst; justera /jɵsteːra; takt /takt; kredit /krEdiːt; profit /prUfiːt; polsk /poːlsk; polska /poːlska;
+peter /peːtEr; martin /maʈɪn; cupen /kɵpEn; rugby /rɵgbɪ; rock /rɔk; team /tiːm; hockey /hɔkɪ; whisky /vɪskɪ; mail /mɛ͡jl; e-post /eːpɔst; by /byː; byn /byːn; star /stɑːr; park /park; central /sɛntrɑːl; schweiz /ɧvɛ͡jts; österrike /œstErriːkE; danska danska; norska /nɔʂka; norsk /nɔʂk; ryssland rysland; polen poolen; spanska spanska; spansk /spansk; kinas /ɕiːnas; indisk /ɪndɪsk; indiska /ɪndɪska;beteende /bEteː.EndE; beteendet /bEteː.EndEt; beteenden /bEteː.EndEn; religiös /rElɪɧøːs; religiösa /rElɪɧøːsa; religiöst /rElɪɧøːst; emellertid /EmɛlEʈiːd; skeptisk /skɛptɪsk; skelett /skElɛt; exemplar /ɛksEmplɑːr; minska minska; minskar minskar; minskade minskade; minskat minskat; populär /pʊpɵlæːr; uppkomst /ɵpkɔmst; ankomst /ankɔmst; inkomst /ɪnkɔmst; hårdrock /hoːɖrɔk; mission /mɪɧuːn; mormor /mʊrmʊr; morbror /mʊrbrʊr; morfar /mʊrfar; farmor /farmʊr; farbror /farbrʊr; banan /banɑːn; bananer /banɑːnEr; glass /glas; choklad /ɧʊklɑːd; handske /hanskE; handskar /hanskar; orange /ʊranɧ; tjej /ɕɛ͡j; tjejer /ɕɛ͡jEr; jeans /djiːns;
+skymning /ɧʏmnɪŋ; köpman /ɕøːpman; vistas viistas; sova soova; erik /eːrɪk; karin /kɑːrɪn; kerstin /ɕæʂʈɪn; johan /juːan; johannes /jʊhanEs; maria /mariːa; sven /svɛn; gustav /gɵstav; astrid /astrɪd; ingrid /ɪŋrɪd; örebro /œːrEbruː; linköping /lɪnɕøːpɪŋ; umeå /ʉːmEoː; tänder /tɛndEr; vad /vɑː(d); vems /vɛms; vem /vɛm; hel /heːl; veta /veːta; vet /veːt; ifall /ɪfal; kärlek /ɕæːɭEk; huvudsaklig /hʉːvɵ(t)sɑːklɪ(g); huvudsakligen /hʉːvɵ(t)sɑːklɪgEn; hemmet hemmet;mɪɧuːn; missionen /mɪɧuːnEn; passion /paɧuːn; pension /paŋɧuːn; sjuk /ɧʉːk; sjuka /ɧʉːka; sjukt /ɧʉːkt; sjukdom /ɧʉːkdʊm; mästare mästare; slut /slʉːt; gjut /jʉːt; gjuta /jʉːta; mån /moːn; fortsatte /fʊʈsatE; fortsatt /fʊʈsat; fortsätter /fʊʈsɛtEr; storlek /stuːɭeːk; storleken /stuːɭeːkEn; allmän /almɛn; allmänna /almɛna; allmänhet /almɛnheːt; huvud /hʉːvɵ(d); huvuds /hʉːvɵ(t)s; föra /fœːra; förs /fœʂ; fört /fœːʈ; förde /fœːɖE; förd /fœːɖ; fördes /fœːɖEs; förare /fœːrarE; föring /fœːrɪŋ; förts /fœːʈs; fordon /fuːɖuːn; just /jɵst; justera /jɵsteːra; takt /takt; kredit /krEdiːt; profit /prUfiːt; polsk /poːlsk; polska /poːlska;
 offentlig /ɔfɛntlɪ(g); offentliga /ɔfɛntlɪga; offentligt /ɔfɛntlɪ(k)t; tekniker /tɛknɪkEr; maning /mɑːnɪŋ; orkan /ɔrkɑːn; titan /tɪtɑːn; fortfarande /fʊʈfɑːrandE; farande /fɑːrandE; egypten /EjʏptEn; egyptisk /Ejʏptɪsk; egyptiska /Ejʏptɪska; levt /leːft; skridsko /skrɪskʊ; skridskor /skrɪskʊr; skridskorna /skrɪskʊɳa; domare /dʊmarE; dussin /dɵsɪn; dussintals /dɵsɪntɑːls; förenta /fœreːnta;
-allting /altɪŋ; ingenting /ɪŋEntɪŋ; ingen /ɪŋEn; inget /ɪŋEt; inga /ɪŋa; valde /vɑːldE; vald /vɑːld; valda /vɑːlda; ägde /ɛːgdE; sålde sålde; såld såld; höll höll; hål /hoːl; sist /sɪst; helig /heːlɪ(g); livet /liːvEt; livets /liːvEts; liv /liːv; levde /leːvdE; styrd /stʏɖ; styrde /stʏɖE; hoppa hoppa; drygt /drʏkt; tryggt /trʏkt; lågt /loːkt; vågrätt /voːgrɛt; kemisk /ɕeːmɪsk; kemiska /ɕeːmɪska; atom /atoːm; atomer /atoːmEr; ström /strœm; dröm /drœm; söm /sœm; tom /tʊm; fartyg /fɑːʈyːg; art /ɑːʈ; arter /ɑːʈEr; start /staʈ; kung /kɵŋ; tung /tɵŋ; ung /ɵŋ; tunga /tɵŋa;
+allting /altɪŋ; ingenting /ɪŋEntɪŋ; ingen /ɪŋEn; inget /ɪŋEt; inga /ɪŋa; valde /vɑːldE; vald /vɑːld; valda /vɑːlda; ägde /ɛːgdE; sålde sålde; såld såld; höll höll; hål /hoːl; sist /sɪst; helig /heːlɪ(g); livet /liːvEt; livets /liːvEts; liv /liːv; levde /leːvdE; styrd /stʏɖ; styrde /stʏɖE; hoppa hoppa; drygt /drʏkt; tryggt /trʏkt; lågt /loːkt; vågrätt /voːgrɛt; kemisk /ɕeːmɪsk; kemiska /ɕeːmɪska; atom /atoːm; atomer /atoːmEr; ström /strœm; dröm /drœm; söm /sœm; tom /tʊm; fartyg /fɑːʈyːg; art /ɑːʈ; arter /ɑːʈEr; start /stɑːʈ; kung /kɵŋ; tung /tɵŋ; ung /ɵŋ; tunga /tɵŋa;
 hästar hästar; stormakt /stuːrmakt; storm /stɔrm; stormar /stɔrmar; form /fɔrm; norm /nɔrm; kort /kɔʈ; sport /spɔʈ; port /pʊʈ; korn /kuːɳ; horn /huːɳ; torn /tuːɳ; björn /bjœːɳ; hörn /hœːɳ; stjärt /ɧæʈ; ört /œʈ; värt /væːʈ; värd /væːɖ; färd /fæːɖ; svärd /svæːɖ; härd /hæːɖ; herde /heːɖE; vård /voːɖ; vårda /voːɖa; gärde /jæːɖE; börda /bœːɖa; börd /bœːɖ; mörda /mœːɖa; jorden /juːɖEn; ordna /oːɖna; ordning /oːɖnɪŋ; svart /svaʈ; hjärta /jæʈa; smärta /smæʈa; fart /fɑːʈ; karta /kɑːʈa; parti /paʈiː; artikel /aʈɪkEl; konsert /kɔnsæːr; expert /ɛkspæʈ; kvart /kvaʈ; kvarter /kvaʈeːr; 
 kungen /kɵŋEn; drottning drottning; vetenskap /veːtEnskɑːp; vetenskaplig /veːtEnskɑːplɪ(g); vetenskapliga /veːtEnskɑːplɪga; vetenskapligt /veːtEnskɑːplɪ(k)t; egenskap /eːgEnskɑːp; landskap /landskɑːp; ledarskap /leːdarskɑːp; mästerskap /mɛstEʂkɑːp; vänskap /vɛnskɑːp; budskap /bʉːdskɑːp;
 varandra /varandra; varandras /varandras; alldeles aldeeles; aldeles /aldeːlEs; faktiskt faktiskt; absolut /apsUlʉːt; direkt /dɪrɛkt; privat /prɪvɑːt; precis /prEsiːs; relativt /rɛlatiːft; relativ /rɛlatiːv; negativ /neːgatiːv; negativa /neːgatiːva; positiv /puːsɪtiːv; positiva /puːsɪtiːva; positivt /puːsɪtiːft; alternativ /altæɳatiːv; massiv /masiːv; aktiv /aktiːv; effektiv /ɛfEktiːv; motiv /mʊtiːv; motivet /mʊtiːvEt; olja /ɔlja; oljan /ɔljan; borgmästare /bɔrjmɛstarE; följa följa; berg /bærj; berget /bærjEt; bergen /bærjEn; älg /ɛlj; färg /færj; arg /arj; torg /tɔrj; korg /kɔrj; helg /hɛlj; talg /talj; sorg /sɔrj; borg /bɔrj; svalg /svalj; älskar älskar; älska älska; 
@@ -130,7 +141,7 @@ användning användar användnings upplevelse uppfattning uppvärmning utgåva u
 motorcykel nykomling ordförande ordföranden presskonferens produktions rådgivar tidskrift tätort ursprung ursprungs världskrig ögonblick översättning översvämning övervakning övning sammanhang samhälle samhälls medeltid mästerskap nyår underhållning
 framsteg framgång deltagar föräldrar besättning befolkning behandling bearbetning beroende berättelse förlossning förvaltning förkämp försäljning försäkring förslag förbud försvar förening förfarande förhållande förmögenhet förfrågan omröstning inspelning
 familjehem nätverk supermarknad skidåkning strömbrytar""".split())
-STEMS = frozenset(STEMS.split()) | COMPOUND | frozenset(k for k in AS if len(k) > 3)
+STEMS = frozenset(STEMS.split()) | frozenset("åk hår tår våt våg båt råd tål hål stål vår lås skid krydd".split()) | COMPOUND | frozenset(k for k in AS if len(k) > 3)
 STEMS = frozenset(s for s in STEMS if not s.endswith(("are", "arar")) and s not in ("slaget", "offentlig", "handlingar", "utan")) | {"änd", "takt"}
 STEMS |= {s[:-1] for s in STEMS if s[-1] in "ae" and len(s) > 4}
 # particles and first parts that carry the stress; what may not follow, because the word only looks as if it began with one
@@ -233,6 +244,8 @@ def stress_of(stem: str, nuc: list[int], ending: str) -> int:
         return max(0, n - 2) if n > 2 or ending in ("isk", "iska") else 0
     if re.search("i(um|a|en|o|us)$", stem) and n > 2:
         return n - 3
+    if last == "or" and n > 1 and not ending and not re.search("(dek|maj|ten|ad|kol|br|m)or$", stem):       # skidor, vågor
+        return n - 2
     if re.search("[ts]or$|(i|e)?u[ms]$|[iae]s$", stem) and last in ("or", "um", "us", "is", "as", "es", "ium") and ending not in ("er", "erna", "isk"):
         return max(0, n - 2)
     if last in ("o", "u", "a"):
@@ -278,6 +291,8 @@ def letters(s: str, stressed: int, ending: str) -> str:
                 x = WEAKER[c]
                 if c == "o":
                     x = "ɔ" if len(run) > 1 or run in ("ng",) else "U"
+                if c == "å" and len(run) < 2:              # åsikt, föregående, medgång: å is not weakened
+                    x = "oː"
                 if c in "eä" and run[:1] == "r" and len(run) > 1 and not (c == "e" and end):
                     x = "æ"
                 out.append(x); i += 1
@@ -338,7 +353,7 @@ ONE = {"c": "k", "q": "k", "w": "v", "x": "ks", "z": "s"}
 def read(p: str) -> str:
     """One part in broad sounds."""
     p = p.translate(FLAT)
-    if p[-1:] == "s" and len(p) > 3 and p not in AS and (p[:-1] in STEMS or p[:-1] in AS):
+    if p[-1:] == "s" and p[-2:] != "ss" and len(p) > 3 and p not in AS and (p[:-1] in STEMS or p[:-1] in AS):
         return join(read(p[:-1]), "s")
     if p in AS:
         return AS[p][1:] if AS[p][0] == "/" else spelled(AS[p])
@@ -502,12 +517,23 @@ femton=femtonde sexton=sextonde sjutton=sjuttonde arton=artonde nitton=nittonde 
 MONTH = frozenset("januari februari mars april maj juni juli augusti september oktober november december".split())
 
 
+AFTER_LETTERS = frozenset("s n en et er ar ns ens".split())
+UNITS = {"km": "kilometer", "km2": "kvadratkilometer", "m2": "kvadratmeter", "kg": "kilo", "cm": "centimeter", "mm": "millimeter", "m": "meter", "kilometer": "kilometer", "mbit": "megabit", "mb": "megabyte",
+         "miles": "miles", "mi": "miles", "l": "liter"}
+PER = {"h": "i timmen", "tim": "i timmen", "timme": "i timmen", "t": "i timmen", "s": "i sekunden", "sek": "i sekunden", "min": "i minuten"}
+# English sounds in the mouth of a Swede.
+ENGLISH_AS = {"ɹ": "r", "l̴": "l", "ɜ˞": "œːr", "ə˞": "Er", "eɪ": "ɛ͡j", "oʊ": "ɔ͡ʊ", "aɪ": "a͡j", "aʊ": "a͡ʊ", "ɔɪ": "ɔ͡j", "tʃ": "tɕ", "dʒ": "dj", "i": "iː", "u": "uː", "w": "v", "z": "s", "ʃ": "ɧ", "ʒ": "ɧ", "θ": "t",
+              "ð": "d", "a": "ɑː", "o": "ɔ", "əa": "a", "əo": "ɔ", "əi": "ɪ", "əu": "ɵ", "ə": "E", "ʌ": "ɵ"}
+
+
 class Swedish(RuleG2P):
     lang = "sv"
     SHORT = {"t.ex": "till exempel", "bl.a": "bland annat", "dvs": "det vill säga", "d.v.s": "det vill säga", "m.m": "med mera", "m.fl": "med flera", "o.s.v": "och så vidare", "ca": "cirka", "st": "stycken", "kr": "kronor", "min": "minuter",
              "sek": "sekunder", "tim": "timmar", "fr.o.m": "från och med", "t.o.m": "till och med", "p.g.a": "på grund av", "pga": "på grund av", "s.k": "så kallade", "f.d": "före detta", "e.kr": "efter kristus", "f.kr": "före kristus",
-             "nr": "nummer", "resp": "respektive", "inkl": "inklusive", "exkl": "exklusive", "tel": "telefon", "prof": "professor", "milj": "miljoner", "mdr": "miljarder", "o.d": "och dylikt", "enl": "enligt", "jfr": "jämför", "obs": "observera", "km/h": "kilometer i timmen", "m/s": "meter per sekund"}
+             "nr": "nummer", "resp": "respektive", "inkl": "inklusive", "exkl": "exklusive", "tel": "telefon", "prof": "professor", "milj": "miljoner", "mdr": "miljarder", "o.d": "och dylikt", "enl": "enligt", "jfr": "jämför", "obs": "observera", "f.v.t": "före vår tideräkning", "fvt": "före vår tideräkning", "osv": "och så vidare", "e.v.t": "efter vår tideräkning", "km/h": "kilometer i timmen", "m/s": "meter per sekund"}
     WORDS = frozenset("st min".split())
+    SIGN = {"&": "och", "=": "är", "+": "plus", "¥": "yen"}
+    UNIT = {"mi": "miles", "mph": "miles i timmen", "USD": "dollar"}
 
     def number(self, digits: str) -> list[str] | None:
         if re.fullmatch("1[1-9][0-9][0-9]", digits):        # 1998: nitton hundra nittio åtta
@@ -537,9 +563,46 @@ class Swedish(RuleG2P):
                 if text[a:b].lower() in self.SHORT:
                     out[-k:] = [(text[a:b], (a, b), self.SHORT[text[a:b].lower()].split())]
                     break
-        return out
+        for k, (t, span, ws) in enumerate(out):
+            n = names.roman(t)
+            if k and n and ws:                                         # Elizabeth II
+                n = super().number(str(n))
+                out[k] = (t, span, ["den", *n[:-1], ORDINAL[n[-1]]] if n[-1] in ORDINAL else ws)
+        out = names.rates(out, text, UNITS, PER, "gånger", {"1/2": "en halv", "1/3": "en tredjedels", "1/4": "en fjärdedels", "1/5": "en femtedels", "2/3": "två tredjedelar", "3/4": "tre fjärdedelar"})
+        return names.marked(out, text, lambda w: w in AS or known(w) is not None, AFTER_LETTERS, frozenset())
+
+    @functools.cached_property
+    def _lex(self):
+        return C.load_lexicon("sv.tsv.gz")[0]
+
+    def _listed(self, s: str) -> str | None:
+        """The word list's reading of a word or of the genitive of a listed word."""
+        if s in AS:
+            return None
+        r = self._lex.get(s)
+        if not r and len(s) > 4 and s[-1] == "s" and s[:-1] not in AS:
+            r = self._lex.get(s[:-1])
+            r = r and r + "s"
+        return r
+
+    def _parts(self, s: str) -> list[str]:
+        """The parts of a word in sounds."""
+        r = self._listed(s)
+        if r:
+            return [r]
+        parts = cut(s)
+        return [PLAIN[p] if p in PLAIN and k + 1 < len(parts) else self._listed(p) or read(p) for k, p in enumerate(parts)]
+
+    def plain(self, s: str) -> list[str]:
+        """The reading of a word on its own, for the build of the word list."""
+        return ["".join(melt(self._parts(s)))]
 
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
+        if word[-1:] == "~":                                # an English name
+            return spell_ways(melt([names.said(word[:-1], ENGLISH_AS)]), word, before, after)
+        if "=" in word:                                     # letters: "tv=n"
+            a, _, e = word.partition("=")
+            return spell_ways(melt(["veː" if a == "bmw" and c == "w" else NAMES.get(c) or LONG[c] for c in a] + ([ENDINGS[e]] if e else [])), word, before, after)
         w = word.replace("’", "").replace("'", "")
         if w[:1] == "-" and w[1:] in ENDINGS:               # the ending of USA:s
             return spell_ways(sounds(ENDINGS[w[1:]]), w, before, after)
@@ -548,8 +611,7 @@ class Swedish(RuleG2P):
             if h not in AS and (h in SPELLED or not re.search(f"[{LETTER}]", h)):
                 q += [NAMES.get(c, "") for c in h]
             else:
-                parts = cut(h.replace("ß", "ss").translate(FLAT))
-                q += [PLAIN[p] if p in PLAIN and k + 1 < len(parts) else read(p) for k, p in enumerate(parts)]
+                q += self._parts(h.replace("ß", "ss").translate(FLAT))
         return spell_ways(melt([x for x in q if x]), w, before, after)
 
 

@@ -36,12 +36,12 @@ class Malay(Malayic):
     decimal_comma = False
     TABLE = {**_table(ROOTS, LOANS), **_table(OWN)}
     SPELL = "e bi si di i ɛf d͡ʒi et͡ʃ a͡j d͡ʒe ke ɛl ɛm ɛn o pi kju ar ɛs ti ju vi dabəlju ɛks wa͡j zɛt"
-    MONEY = {"rm": "ringgit", "us": "dolar"}
+    MONEY = {"rm": "ringgit", "myr": "ringgit", "us": "dolar", "usd": "dolar", "aud": "dolar"}
     COUNT = ("0 (kosong|sifar);1 satu;2 dua;3 tiga;4 empat;5 lima;6 enam;7 tujuh;8 lapan;9 sembilan;10 sepuluh;11 sebelas;12 dua belas;13 tiga belas;"
              "14 empat belas;15 lima belas;16 enam belas;17 tujuh belas;18 lapan belas;19 sembilan belas;20 < puluh;100 seratus;200 < ratus;"
              "1000 seribu;2000 < ribu;1000000 < juta;1000000000 < bilion")
     POINT = "perpuluhan"
-    SIGN = {"%": "peratus", "°": "darjah", "°C": "darjah selsius", "°F": "darjah fahrenhait", "$": "dolar", "€": "euro", "£": "paun", "&": "dan", "+": "tambah", "=": "sama dengan"}
+    SIGN = {"%": "peratus", "°": "darjah", "°C": "darjah selsius", "°F": "darjah fahrenhait", "$": "dolar", "€": "euro", "£": "paun", "¥": "yen", "&": "dan", "+": "tambah", "=": "sama dengan"}
     UNIT = {"km": "kilometer", "m": "meter", "cm": "sentimeter", "mm": "milimeter", "kg": "kilogram", "g": "gram", "mg": "miligram", "l": "liter", "ml": "mililiter",
             "km2": "kilometer persegi", "ha": "hektar", "kaki": "kaki"}
     SHORT = {"dr": "doktor", "en": "encik", "pn": "puan", "sdn": "sendirian", "bhd": "berhad", "dll": "dan lain-lain", "dsb": "dan sebagainya", "spt": "seperti", "yg": "yang", "dgn": "dengan", "utk": "untuk", "no": "nombor", "prof": "profesor", "jln": "jalan"}
@@ -60,6 +60,8 @@ class Malay(Malayic):
     def number(self, digits: str) -> list[str] | None:
         if re.fullmatch(r"\d+\.00", digits):                    # a full hour: "12.00"
             digits = digits[:-3]
+        if re.fullmatch(r"[1-9]\d?\.000", digits):                # 9.000, as Indonesian writes nine thousand
+            digits = digits.replace(".", "")
         return super().number(digits)
 
     def _tokens(self, text: str):

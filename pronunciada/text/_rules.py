@@ -56,6 +56,9 @@ _CLOCK_BEFORE = frozenset("kl klo klockan klokka klokken kello pukul jam godz go
 _CLOCK_AFTER = frozenset("uur hod hodin hodín óra órakor gmt utc h sati часа часов година години годині годин බජේ बजे wib wita cet est pst".split())
 
 
+_BIG = re.compile(r"mi[lłr]|m[lr][nd]|mi[ao]$|bi[lł]|tri|juta$|мил|міл|мл[нр]|мрд|мід|бил|біл|трил|εκατομ|δισεκ|triệu|tỷ$|tỉ$|מילי|مليو|مليا")
+
+
 def shouted(text: str) -> bool:
     """The whole text is in capitals, so that capitals do not mark a short form ("USA" alone does)."""
     letters = [c for c in text if c.isalpha()]
@@ -127,6 +130,7 @@ class RuleG2P(G2P):
     UNIT: dict[str, str] = {}       # "km", "kg" ... -> words, read so only after a number
     SHORT: dict[str, str] = {}      # short forms -> words, without the final dot
     WORDS: frozenset[str] = frozenset()     # short forms that are also words: read as short only before a dot
+    PARTS: dict[str, str] = {}      # "1/2", "3/4" ... -> words
     WAYS = 4                        # pronunciations kept per word
     HOURS = True                    # 11:00 is said without its zeros by the shared rule
     UNIT_HYPHEN = True              # "5-km": a unit may follow a hyphen (else what follows is an ending: 2-га)
@@ -173,13 +177,18 @@ class RuleG2P(G2P):
         split = lambda s: [p for p in re.split(r"[\s-]+", s.lower()) if p]
         while k < len(toks):
             t, span, kind = toks[k]
-            if kind == "num":
+            part = text[span[0]:toks[k + 1][1][1]] if kind == "num" and k + 1 < len(toks) else ""
+            if part in self.PARTS and text[span[0] - 1:span[0]] != "/" and text[toks[k + 1][1][1]:][:1] != "/":
+                out.append((part, (span[0], toks[k + 1][1][1]), split(self.PARTS[part])))
+                k += 1
+            elif kind == "num":
                 try:
                     ws = self.number(t)
                 except ValueError:                              # not a number after all ("1.234,567.8")
                     ws = None
                 out.append((t, span, [p for w in ws for p in split(w)] if ws else None))
                 if k + 1 < len(toks) and toks[k + 1][2] == "word" and toks[k + 1][0] in self.UNIT \
+                        and "," not in text[span[1]:toks[k + 1][1][0]] \
                         and (self.UNIT_HYPHEN or text[span[1]:span[1] + 1] not in "-–‑" or span[1] == len(text)):
                     k += 1
                     t, span = toks[k][:2]
@@ -198,7 +207,12 @@ class RuleG2P(G2P):
                         and not (k and toks[k - 1][2] == "num"):                # "5 € 3 %": the euro is the 5's
                     n = self.number(toks[k + 1][0])             # "$5" is said "five dollars"
                     k += 1
-                    out.append((toks[k][0], (span[0], toks[k][1][1]), [p for w in n or () for p in split(w)] + ws if n else None))
+                    big = toks[k + 1] if k + 1 < len(toks) and _BIG.match(toks[k + 1][0].lower()) and text[toks[k][1][1]:toks[k + 1][1][0]].isspace() else None
+                    said = [p for w in n or () for p in split(w)]
+                    out.append((toks[k][0], (span[0], toks[k][1][1]), said + (ws if not big else []) if n else None))
+                    if big:                                     # "$2 million": two million dollars
+                        k += 1
+                        out.append((big[0], big[1], split(self.SHORT.get(big[0].lower(), big[0])) + ws))
                 else:
                     out.append((t, span, ws or None))
             elif t.lower() in self.SHORT and (text[span[1]:span[1] + 1] == "." or t.lower() not in self.WORDS):
@@ -254,7 +268,7 @@ class RuleG2P(G2P):
                 own = LETTERS.get(self.lang, "a b c d e f g h i j k l m n o p q r s t u v w x y z").split()
                 parts = [own[ord(c) - 65] for c in t]
             if parts:
-                items.append((t, span, parts))
+                items.append((t if t.strip() else shown[span[0]:span[1]], span, parts))
             else:
                 warnings.append(f"no_pron:{t}")
         words = []

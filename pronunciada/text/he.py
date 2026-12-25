@@ -306,6 +306,7 @@ def _sounds(v: str) -> list[Slot]:
 
 
 _NAMES = dict(zip("abcdefghijklmnopqrstuvwxyz", "ey bi si di i ef ji eC ay jey key el em en o pi kyu ar es ti yu vi dabelyu eks vay zi".split()))
+_BRAND = {"new": "nyu", "york": "york", "youtube": "yutub", "tom": "tom"}
 _LATIN = (("sch|sh", "$"), ("tch|ch", "C"), ("th", "t"), ("ph", "f"), ("ck|q|c(?![eiy])", "k"), ("c", "s"), ("x", "ks"), ("oo|ou", "u"), ("ee|ea", "i"), ("w", "v"),
           ("(?<![aeou])y(?![aeiou])", "i"), ("(?<=[^aeiou])e$", ""), (r"([^aeiou])\1", r"\1"))
 _ENGLISH = {"ɹ": "r", "l̴": "l", "ɜ˞": "er", "ə˞": "er", "æ": "e", "ʌ": "a", "ə": "e", "ɛ": "e", "ɔ": "o", "ɑ": "a", "ɪ": "i", "ʊ": "u", "eɪ": "ey", "oʊ": "o", "ɔɪ": "oy", "aɪ": "ay",
@@ -319,6 +320,8 @@ def _foreign(word: str) -> list[str]:
         v = "".join(_foreign(x)[0] for x in parts)
         return [v] if v else []
     word = parts[0]
+    if word in _BRAND:
+        return [_BRAND[word]]
     sounds = L.english(word)
     v = "".join(_ENGLISH.get(x, x) for x in sounds or ())
     if v and all(c in _IPA for c in v):
@@ -333,6 +336,7 @@ class Hebrew(RuleG2P):
     decimal_comma = False
     POINT = "נקודה"
     SIGN = {"%": "אחוזים", "°": "מעלות", "°C": "מעלות צלזיוס", "°F": "מעלות פרנהייט", "$": "דולר", "€": "אירו", "£": "פאונד", "₪": "שקלים", "&": "ו", "+": "פלוס", "=": "שווה"}
+    PARTS = {"1/2": "חצי", "1/3": "שליש", "2/3": "שני שליש", "1/4": "רבע", "3/4": "שלושה רבעים"}
     UNIT = {"מ'": "מטר", "מ": "מטר", "קמ": "קילומטר", "קג": "קילוגרם", "ג'": "גרם", "קמש": "קילומטר לשעה",
             "km": "קילומטר", "m": "מטר", "cm": "סנטימטר", "mm": "מילימטר", "kg": "קילוגרם", "g": "גרם"}
 

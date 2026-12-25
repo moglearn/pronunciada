@@ -10,6 +10,9 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from ._hi_latin import hindi, spelled
+from ._id_text import address, early, fractions, nth, scaled, times
+from ._loan import plain
 from ._rules import RuleG2P
 from .ipa import VOWELS
 
@@ -42,7 +45,7 @@ PARTS = [(re.compile(a), b) for a, b in (
     ("^सह(?=य|म|क|भ|प)", "सह|"), ("^जन(?=स|ग|म)(?!म$)", "जन|"), ("^(लोक|जल|सब)(?=[क-ह]्|त|व|य)", r"\1|"), ("^राजम", "राज|म"),
     ("^जानवर", "जान|वर"), ("^एक(?=म|त|र)", "एक|"), ("^गैर(?=.)", "गैर|"), ("^विशेषत", "विशेष|त"), ("^सरकार", "सर|कार"), ("^मनप", "मन|प"),
     ("^बल(?=पूर|वृ)", "बल|"), ("^सम(?=कक|तल|रू)", "सम|"), ("^अमरी", "अम|री"), ("^बहुम", "बहु|म"), ("^महाव", "महा|व"), ("^दरअ", "दर|अ"),
-    ("^अनुभव(?=ह)", "अनुभव|"), ("^क्रमश", "क्रम+श"), ("माननी", "मान+नी"), ("एक्स(?=प)", "एक्स|"), ("ंग(?=स्ट|टन)", "ंग|"),
+    ("(?<=.)वहन", "+वहन"), ("^अर्थ(?=व्य)", "अर्थ|"), ("^अनुभव(?=ह)", "अनुभव|"), ("^क्रमश", "क्रम+श"), ("माननी", "मान+नी"), ("एक्स(?=प)", "एक्स|"), ("ंग(?=स्ट|टन)", "ंग|"),
 )]
 # abbreviations written with the names of Latin letters: एमआरआई, यूएसए
 SPELLED = re.compile("(?:डब्ल्यू|एक्स|क्यू|जेड|वाई|एच|एफ|एल|एम|एन|एस|आई|आर|बी|सी|डी|जी|जे|के|ओ|पी|टी|यू|वी|ए|ई){3,}")
@@ -54,7 +57,7 @@ BORROWED = """
 दरवाज़ ज़्यादा नज़र नज़दीक मज़ा मज़े कमज़ोर ज़िम्मे ज़हर इज़्ज़त काग़ज़ मज़दूर ताज़ा ताज़ी जहाज़ ग़ज़ल परहेज़ कब्ज़ मरीज़ मेज़ नमाज़ ज़माने ज़माना
 साइज़ म्यूज़ि टेलीविज़न न्यूज़ सीज़न डिज़ाइन रिज़र्व प्रेज़ ज़ोन वीज़ा ब्राज़ील रिलीज़ सीरीज़ डीज़ल गैज़ेट ज़ाहिर ज़ख़्म ज़रिए ज़रिये ज़बर ज़बान
 आज़ाद ज़ीरो विज़िट मैगज़ीन मुआवज़ा औज़ार ज़ब्त ज़िद वज़न ओज़ोन एरिज़ोना वेनेज़ुएला क्विज़ क्रूज़ रूज़वेल्ट ज़ेब्रा इज़ाफ़ा राज़ी जज़ीरा
-ख़बर ख़त्म ख़ुद ख़ास ख़ून ख़तर ख़राब ख़र्च ख़ुश आख़िर तारीख़ ख़रीद ख़याल ख़्याल ख़ाली बुख़ार शख़्स सख़्त ग़लत ग़रीब ग़ायब क़ानून क़रीब क़दम तरीक़ा
+ख़बर ख़त्म ख़ुद ख़ास ख़ून ख़तर ख़राब ख़र्च ख़ुश आख़िर तारीख़ ख़रीद ख़याल ख़्याल ख़ाली बुख़ार शख़्स सख़्त ग़लत ग़रीब ग़ायब ख़िलाफ़ ख़ूबसूरत क़ानून क़रीब क़दम तरीक़ा
 """.split()
 NATIVE_PH = re.compile("फिर|फल|फूल|फैल|फंस|फँस|फेंक|फेफड़|फट|फाड़|फोड़|फीक|फुट$|फसल")      # words that have the native pʰ
 _soft = {b.replace(DOT, ""): b for b in BORROWED}
@@ -71,10 +74,6 @@ WORDS = {
 # letters of the alphabet as they are named in Hindi, for abbreviations in Latin letters
 LETTER = dict(zip("abcdefghijklmnopqrstuvwxyz", (
     "eː biː siː ɖiː iː ɛf dʒiː eːtʃ aːiː dʒeː keː ɛl ɛm ɛn oː piː kjuː aːr ɛs ʈiː juː ʋiː ɖəbljuː ɛks ʋaːiː zɛɖ").split()))
-LATIN = (("sh", "ʃ"), ("ch", "tʃ"), ("th", "t̪ʰ"), ("ph", "f"), ("ck", "k"), ("ee", "iː"), ("oo", "uː"), ("ou", "aːʊ"), ("ai", "eː"), ("ay", "eː"),
-         ("er", "ər"), ("qu", "kʋ"), ("a", "ɛː"), ("b", "b"), ("c", "k"), ("d", "ɖ"), ("e", "ɛ"), ("f", "f"), ("g", "g"), ("h", "ɦ"), ("i", "ɪ"),
-         ("j", "dʒ"), ("k", "k"), ("l", "l"), ("m", "m"), ("n", "n"), ("o", "ɔː"), ("p", "p"), ("q", "k"), ("r", "r"), ("s", "s"), ("t", "ʈ"),
-         ("u", "ə"), ("v", "ʋ"), ("w", "ʋ"), ("x", "ks"), ("y", "iː"), ("z", "z"))
 
 UNITS = ("एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस "
          "छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस "
@@ -250,12 +249,13 @@ class HindiG2P(RuleG2P):
     decimal_comma = False
     COUNT = "0 शून्य;" + "".join(f"={k} {w};" for k, w in enumerate(UNITS, 1)) + \
         "1 एक;100 (एक सौ|सौ);200 < सौ;1000 (एक हज़ार|हज़ार);2000 < हज़ार;100000 < लाख;10000000 < करोड़;1000000000 < अरब"
-    POINT = "दशमलव"
+    POINT = "पॉइंट"
     SIGN = {"%": "प्रतिशत", "°": "डिग्री", "°C": "डिग्री सेल्सियस", "°F": "डिग्री फ़ारेनहाइट", "$": "डॉलर", "€": "यूरो", "£": "पाउंड",
             "₹": "रुपये", "¥": "येन", "&": "और", "+": "प्लस", "=": "बराबर"}
     UNIT = {"km": "किलोमीटर", "किमी": "किलोमीटर", "m": "मीटर", "मी": "मीटर", "cm": "सेंटीमीटर", "सेमी": "सेंटीमीटर", "mm": "मिलीमीटर",
             "मिमी": "मिलीमीटर", "kg": "किलोग्राम", "किग्रा": "किलोग्राम", "g": "ग्राम", "ग्रा": "ग्राम", "l": "लीटर", "ली": "लीटर", "h": "घंटे",
-            "km2": "वर्ग किलोमीटर", "m2": "वर्ग मीटर"}
+            "km2": "वर्ग किलोमीटर", "m2": "वर्ग मीटर", "mph": "मील प्रति घंटा", "GHz": "गीगाहर्ट्ज़", "MHz": "मेगाहर्ट्ज़"}
+    SCALE = frozenset("हज़ार हजार लाख मिलियन करोड़ बिलियन अरब ट्रिलियन खरब million billion trillion".split())
     SHORT = {"डॉ": "डॉक्टर", "डा": "डॉक्टर", "किमी": "किलोमीटर", "किग्रा": "किलोग्राम", "सेमी": "सेंटीमीटर", "मिमी": "मिलीमीटर",
              "रु": "रुपये", "रू": "रुपये", "प्रो": "प्रोफ़ेसर", "पं": "पंडित"}
     WORDS = frozenset(("रु", "रू", "पं"))
@@ -263,10 +263,21 @@ class HindiG2P(RuleG2P):
     def number(self, digits):
         if re.search("[^0-9०-९.,\\s]", digits):                 # ², ①
             return None
-        s = digits.replace(",", "")
+        s = re.sub(r"^(\d+),(\d\d?)$", r"\1.\2", digits).replace(",", "")         # 1,5 is one and a half
+        if s == "100":                                          # a hundred alone is सौ, not एक सौ
+            return ["सौ"]
+        whole, dot, rest = s.partition(".")
+        if dot and rest.isdigit():                              # digit by digit after the point
+            return super().number(whole) + [self.POINT] + [w for d in rest for w in super(HindiG2P, self).number(d)]
         if len(s) == 4 and s.isdigit() and 1100 <= int(s) <= 1999 and (digits == s or not int(s) % 100):    # a year; 1,500
             return super().number(str(int(s) // 100)) + ["सौ"] + (super().number(str(int(s) % 100)) if int(s) % 100 else [])
         return super().number(s)
+
+    def part(self, n: int, m: int) -> list[str]:
+        """1/2 is आधा, 3/4 तीन चौथाई, 2/5 दो बटा पाँच."""
+        if m == 2:
+            return ["आधा"]
+        return self.number(str(n)) + ({3: ["तिहाई"], 4: ["चौथाई"]}.get(m) or ["बटा", *self.number(str(m))])
 
     def _tokens(self, text):
         keep, k = [], 0                                         # 1,00,000 and कि.मी. without their inner marks
@@ -278,10 +289,21 @@ class HindiG2P(RuleG2P):
         for t, (a, b), parts in super()._tokens("".join(text[i] for i in keep)):
             a, b = keep[a], keep[b - 1] + 1
             t = text[a:b]
-            if t.isascii() and t.isalpha() and t.isupper() and len(t) < 6:
-                parts = ["\0" + c for c in t.lower()]           # GPS, letter by letter
-            out.append((t, (a, b), [q for p in parts for q in re.split("[-‐‑]", p) if q] if parts else parts))
-        return out
+            if t == "C" and out and out[-1][0] == "°":          # "30 ° C"
+                parts = ["सेल्सियस"]
+            elif parts == [t.lower()] and "a" <= parts[0][0] <= "ɏ":        # a name in Latin letters, or GPS letter by letter
+                bits = re.findall("[a-zà-ɏ\u0300-\u036f]+(?:['’]s(?![a-z]))?", t, re.I)
+                parts = [q for w in bits for q in (["\0" + c for c in re.sub("['’]", "", plain(w.lower()))] if spelled(w) or len(w) == 1 else ["\1" + hindi(w)])]
+            out.append((t, (a, b), [q for p in parts for q in ([p] if p[0] in "\0\1" else re.split("[-‐‑]", p)) if q] if parts else parts))
+        for k in range(len(out) - 2, 0, -1):                    # 8:30 बजे is साढ़े आठ, half past eight
+            (h, r, a), (t, s, _) = out[k - 1], out[k]
+            if t == "30" and re.fullmatch(r"0?[1-9]|1[0-2]", h) and text[r[1]:s[0]] == ":" and out[k + 1][0] == "बजे":
+                out[k - 1:k + 1] = [(text[r[0]:s[1]], (r[0], s[1]), {1: ["डेढ़"], 2: ["ढाई"]}.get(int(h), ["साढ़े", *a]))]
+            elif h in ("1.5", "2.5") and re.match("घंट|घण्ट|साल|महीन|दिन", t):          # one and a half hours
+                out[k - 1] = (h, r, ["डेढ़" if h == "1.5" else "ढाई"])
+        out = fractions(early(out, text, ["बजकर"], ["मिनट"], "बजे"), text, self.part)
+        out = address(nth(out, text, lambda w: "\1" + hindi(w)), text, ["डॉट"])
+        return scaled(times(out, ["गुणा"]), self.SCALE, frozenset(self.SIGN[c] for c in "$€£¥₹"))
 
     def say(self, word, before="", after=""):
         ways = self.ways(word)
@@ -289,20 +311,16 @@ class HindiG2P(RuleG2P):
 
     def ways(self, word):
         if word[0] == "\0":
-            return LETTER[word[1]]
+            return LETTER.get(word[1], "")
+        if word[0] == "\1":
+            return word[1:]
         if word in LETTER:
             return LETTER[word]
         word = unicodedata.normalize("NFKC", word).replace("ऩ", "न").replace("ऱ", "र").replace("ऴ", "ळ")
         if word in WORDS:
             return WORDS[word]
-        latin = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", word))
-        if latin.isascii():
-            word = latin
-            out, i = "", 0
-            while i < len(word):
-                a, b = next(((a, b) for a, b in LATIN if word.startswith(a, i)), (word[i], ""))
-                out, i = out + b, i + len(a)
-            return out
+        if word[0] < "ऀ":
+            return hindi(word)
         spelled = _SOFT.sub(lambda m: _soft[m.group()], word)
         if not NATIVE_PH.search(spelled):
             spelled = re.sub("फ(?!़)", "फ़", spelled)

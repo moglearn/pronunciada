@@ -10,6 +10,8 @@ from __future__ import annotations
 import functools
 import re
 
+from ._bg_codes import codes
+from ._loan import roman
 from ._respelled import respelled
 from ._rules import RuleG2P, shouted
 from .ipa import VOWELS
@@ -47,7 +49,7 @@ SOUND = {
 NAMES = {
     "alonso": "alonszó", "anderson": "enderszon", "angeles": "andzselesz", "arias": "áriász", "boston": "boszton",
     "chambers": "csémbersz", "charles": "csárlsz", "chicago": "csikágó", "chile": "csíle", "disney": "diznej", "facebook": "fészbuk",
-    "francisco": "franciszkó", "george": "dzsordzs", "google": "gúgel", "jack": "dzsek", "james": "dzsémsz",
+    "francisco": "franciszkó", "george": "dzsordzs", "google": "gúgel", "iphone": "ájfon", "jack": "dzsek", "james": "dzsémsz",
     "jerry": "dzseri", "jobs": "dzsobsz", "joe": "dzsó", "john": "dzson", "jon": "dzson", "jones": "dzsónsz",
     "las": "lasz", "los": "losz", "louis": "luisz", "michael": "májkl", "microsoft": "májkroszoft", "new": "nyú",
     "nelson": "nelszon", "online": "onlájn", "peter": "píter", "san": "szan", "santa": "szanta", "service": "szörvisz", "services": "szörviszisz",
@@ -66,7 +68,7 @@ LETTER = dict(zip("aábcdeéfghiíjklmnoóöőpqrstuúüűvwxyz",
                   "a á bé cé dé e é ef gé há i í jé ká el em en o ó ö ő pé kú er es té u ú ü ű vé duplavé iksz ipszilon zé".split()))
 SPELL = {"usa": "usa", "eu": "eu", "gps": "dzsí pí esz", "bbc": "bí bí szí", "cnn": "szí en en", "nba": "en bí éj",
          "fbi": "ef bí áj", "cia": "szí áj éj", "nato": "nátó", "nasa": "nasza", "ansa": "ansza", "unesco": "uneszkó",
-         "usaf": "jú esz éj ef", "mr": "miszter", "mrs": "misziz"}
+         "usaf": "jú esz éj ef", "mr": "miszter", "mrs": "misziz", "hiv": "hiv", "abc": "ábécé"}
 UNITS = {"km/h": "kilométer per óra", "km/s": "kilométer per másodperc", "m/s": "méter per másodperc",
          "km²": "négyzet kilométer", "km2": "négyzet kilométer", "m²": "négyzet méter", "m2": "négyzet méter",
          "cm²": "négyzet centiméter", "cm2": "négyzet centiméter", "km³": "köb kilométer", "km3": "köb kilométer",
@@ -78,7 +80,7 @@ ORDINAL = {
     "hetven": "hetvenedik", "nyolcvan": "nyolcvanadik", "kilencven": "kilencvenedik", "száz": "századik", "ezer": "ezredik",
     "millió": "milliomodik", "milliárd": "milliárdodik",
 }
-WITH_S = {"három": "hárma", "négy": "négye", "hét": "hete", "ezer": "ezre", "tíz": "tíze", "húsz": "húsza"}    # 3-as, 1000-es
+WITH_S = {"kettő": "kette", "három": "hárma", "négy": "négye", "hét": "hete", "ezer": "ezre", "tíz": "tíze", "húsz": "húsza"}    # 3-as, 1000-es
 MONTH = "január február március április május június július augusztus szeptember október november december".split()
 
 
@@ -179,6 +181,8 @@ class Hungarian(RuleG2P):
 
     # ------------------------------------------------------------------ text
     def number(self, digits: str) -> list[str] | None:
+        if re.fullmatch(r"[1-9]\d{0,2},\d00", digits):                 # 100,000 with the English comma
+            digits = digits.replace(",", "")
         if re.fullmatch(r"([01]?\d|2[0-4])\.[0-5]\d", digits):          # 11.30 is a time
             h, m = digits.split(".")
             return super().number(h) + (super().number(m) if m != "00" else [])
@@ -186,9 +190,9 @@ class Hungarian(RuleG2P):
         for i, w in enumerate(out[:-1]):
             if w == "kettő" and out[i + 1] != "egész":
                 out[i] = "két"
-        m = re.fullmatch(r"[^,]*,(\d{1,3})", digits)
+        m = re.fullmatch(r"[^,]*,(\d{1,3})|\d+\.\d", digits)
         if m:                                                           # 3,5: három egész öt tized
-            out.append(("tized", "század", "ezred")[len(m.group(1)) - 1])
+            out.append(("tized", "század", "ezred")[len(m.group(1) or "5") - 1])
         return out
 
     def _tokens(self, text):
@@ -202,12 +206,19 @@ class Hungarian(RuleG2P):
             t, span, parts = toks[k]
             raw, rest = text[slice(*span)], text[span[1]:]
             if raw[0].isalpha() and parts == [t.lower()]:
-                one = {"I": "első", "V": "ötödik", "X": "tizedik"}.get(raw) if re.match(r"\. \w", rest) else None
-                parts = [one] if one else parts if respelled("hu", t.lower()) else [
+                one = {"I": "első", "V": "ötödik", "X": "tizedik"}.get(raw)
+                before = out[-1][0].lower() if out else ""
+                if re.fullmatch("[XVI]+", raw) and re.match(r"apoll[oó]$", before):
+                    one = " ".join(self.number(str(roman(raw))))
+                elif not (re.match(r"\. \w", rest) or re.match(r"\.,? ", rest) and re.search(r"\b[IVX]+\. \w", rest[:40])):
+                    one = None
+                parts = one.split() if one else parts if respelled("hu", t.lower()) else [
                     q for p in re.split("[-‐‑–]", raw) if p for q in ([p.lower()] if shout else spelled(p))]
             elif raw[0].isdigit() and parts and "," in raw and re.match(r" (?:millió|milliárd|billió|ezer)", rest):
                 parts = [p for p in parts if p not in ("tized", "század", "ezred")]             # 2,3 milliárd
             elif raw[0].isdigit() and parts and "," not in raw:
+                if parts[-1] == "tized" and rest.startswith("."):                                   # 1.1. ábra
+                    parts = parts[:-1]
                 end = re.match(r"-(j?e|a|j?[áé]n|[ae]i|i|j?[áé][a-zöő]+)\b", rest)
                 if end and int(re.sub(r"\D", "", raw)) < 1000 or re.match(r"-?ik\b", rest):        # 5-én, 3-a
                     o = {"egy": "első", "kettő": "második"}.get(parts[0] if len(parts) == 1 else "") or ordinal(parts[-1])
@@ -226,16 +237,31 @@ class Hungarian(RuleG2P):
                         parts = parts[:-1] + [o + ("a" if re.search("[ao]dik$", o) else "e")]
                     else:                                                                           # 19. század
                         parts = ["első"] if parts == ["egy"] else ["második"] if parts == ["kettő"] else parts[:-1] + [ordinal(parts[-1])]
+                elif re.match(r"\.,? (?:és |vagy |illetve )?\d{1,2}\. ?[a-záéíóöőúüű]", rest) and len(raw) < 3:       # 1., 2. és 3. hely
+                    parts = ["első"] if parts == ["egy"] else ["második"] if parts == ["kettő"] else parts[:-1] + [ordinal(parts[-1])]
                 elif re.match(r"-[aeoö]s", rest) and parts[-1] in WITH_S:                           # 3-as, 1000-es
                     n = toks[k + 1]
                     parts = parts[:-1] + [WITH_S[parts[-1]] + n[0].lower()[1:]]
                     span, k = (span[0], n[1][1]), k + 1
                     t = text[slice(*span)]
-                elif parts[-1] == "kettő" and re.match(r" [a-záéíóöőúüű]", rest):                   # 2 ember
+                elif parts[-1] == "kettő" and re.match(r" (?!(?:és|a|az|között|óta|után|előtt|vagy|illetve|is|volt|de|ha|sem|meg|körül|felé|"
+                                                       r"múlva|közül|ellen|százalék\w*)\b)[a-záéíóöőúüű]", rest) and not (
+                        re.fullmatch(r"(?:1\d|20)\d\d", raw) and re.match(r" (?:nyar|tav|ősz|tel|elej|vég|köz|júl|jún|jan|feb|már|ápr|máj|aug|szep|okt|"
+                                                                         r"nov|dec)", rest)):                # 2 ember, but 2012 nyarán
                     parts = parts[:-1] + ["két"]
             out.append((t, span, parts))
             k += 1
-        return sorted(out + [(t, s, UNITS[t].split()) for t, s in units], key=lambda z: z[1])
+        out = sorted(out + [(t, s, UNITS[t].split()) for t, s in units], key=lambda z: z[1])
+        return codes(out, text, LETTER | {"www": "vé"}, small="s", said={"x-ray": "eksz réj"}, dot="pont", fraction=self.fraction, lone=True,
+                     ordinal=lambda n: ["első"] if n == 1 else ["második"] if n == 2 else (w := self.number(str(n)))[:-1] + [ordinal(w[-1])])
+
+    @staticmethod
+    def fraction(n: int, d: int, whole: bool) -> str | None:
+        part = {3: "harmad", 4: "negyed", 5: "ötöd", 6: "hatod", 7: "heted", 8: "nyolcad", 9: "kilenced", 10: "tized"}.get(d)
+        if d == 2 or not part or n > 9:
+            return ("és fél" if whole else "fél") if d == 2 else None
+        count = (0, "egy", "két", "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc")
+        return ("és " if whole else "") + f"{count[n]} {part}"
 
     # ------------------------------------------------------------------ sounds
 
@@ -300,7 +326,7 @@ def spelled(raw: str) -> list[str]:
             tens, one = ["", "tizen", "huszon"][v // 10], ["", *list(ORDINAL)[1:3], *list(ORDINAL)[4:11]][v % 10]
             return ["második"] if v == 2 else [tens + ordinal(one)] if one else [("tizedik", "huszadik")[v // 10 - 1]]
         if len(raw) <= 3 and not re.fullmatch(f"[^{VOWEL}]?[{VOWEL}][^{VOWEL}][{VOWEL}]", low) or not re.search(f"[{VOWEL}]", low) \
-                or re.search(f"^(?!st|sp|sk)[^{VOWEL}]{{3}}|[^{VOWEL}]{{4}}", low):
+                or re.search(f"^(?!st|sp|sk)[^{VOWEL}]{{3}}|[^{VOWEL}]{{4}}|^[^{VOWEL}]?[{VOWEL}][^{VOWEL}]{{3}}(?<!sz)(?<!cs)(?<!gy)$", low):
             return [LETTER.get(c, c) for c in low]
     return [low]
 

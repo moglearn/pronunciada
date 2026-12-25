@@ -13,6 +13,7 @@ import unicodedata
 
 from . import _ar_words as T
 from . import _eu_common as C
+from . import _loan as L
 from ._rules import RuleG2P
 from .generic import _syllables, word_from_ipa
 
@@ -574,8 +575,21 @@ _NAMES = dict(zip("abcdefghijklmnopqrstuvwxyz", "'ay bI sI dI 'I 'if jI 'it$ 'Ay
 _LATIN = dict(zip("abcdefghijklmnopqrstuvwxyz", "a b k d i f G h i j k l m n o b k r s t u V w ks i z".split()))
 
 
+# English words written in Latin letters, as they are said among Arabic ones
+_BRAND = {"google": "GUGil", "facebook": "fIsbUk", "youtube": "yUtyUb", "twitter": "twItar", "iphone": "'AyfUn", "whatsapp": "wAts'Ab", "netflix": "nitfliks",
+          "tom": "tUm"}
+_ENGLISH = {"ɹ": "r", "l̴": "l", "ɜ˞": "Ir", "ə˞": "ar", "æ": "A", "ʌ": "a", "ə": "a", "ɛ": "i", "ɔ": "U", "ɑ": "U", "ɪ": "i", "ʊ": "u", "eɪ": "I", "oʊ": "U", "ɔɪ": "Uy",
+            "aɪ": "Ay", "aʊ": "Aw", "i": "I", "u": "U", "p": "b", "tʃ": "t$", "dʒ": "j", "θ": "v", "ð": "*", "ʃ": "$", "ʒ": "J", "ŋ": "nG", "ɡ": "G", "ɾ": "t", "v": "V", "j": "y"}
+
+
 def _latin(word: str) -> list[str]:
-    """A word in Latin letters: a short one letter by letter with their English names, a longer one as it is written."""
+    """A word in Latin letters: an English one with the nearest Arabic sounds, a short one that is none letter by letter with
+    the English names, a longer one as it is written."""
+    low = word.lower()
+    said = L.english(low) or () if len(low) > 2 else ()
+    own = _BRAND.get(low) or len(said) <= len(low) and "".join("A" if x == "ɑ" and "o" not in low else _ENGLISH.get(x, x) for x in said)     # not "usb", listed by its letters
+    if own and all(c in _IPA or c in _V for c in own):
+        return ["'" * (own[0] in _V) + own]
     w = [c for c in unicodedata.normalize("NFD", word.lower()) if c in _NAMES]
     if not w:
         return []
@@ -727,6 +741,7 @@ class Arabic(RuleG2P):
     SIGN = {"%": "بالمئة", "°": "درجة", "°C": "درجة مئوية", "°F": "درجة فهرنهايت", "$": "دولار", "€": "يورو", "£": "جنيه", "₪": "شيكل", "&": "و", "+": "زائد", "=": "يساوي"}
     UNIT = {"كم": "كيلومتر", "م": "متر", "سم": "سنتيمتر", "مم": "مليمتر", "ملم": "مليمتر", "كغ": "كيلوغرام", "كغم": "كيلوغرام", "كجم": "كيلوغرام", "غ": "غرام", "جم": "غرام",
             "ل": "لتر", "س": "ساعة", "km": "كيلومتر", "m": "متر", "cm": "سنتيمتر", "mm": "مليمتر", "kg": "كيلوغرام", "g": "غرام", "l": "لتر", "هـ": "هجرية"}
+    PARTS = {"1/2": "نصف", "1/3": "ثلث", "2/3": "ثلثان", "1/4": "ربع", "3/4": "ثلاثة أرباع"}
     SHORT = {"د": "دكتور", "أ.د": "أستاذ دكتور", "إلخ": "إلى آخره", "الخ": "إلى آخره", "ق.م": "قبل الميلاد", "ص.ب": "صندوق بريد"}
     WORDS = frozenset({"د"})
 

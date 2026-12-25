@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import re
 
+from ._id_text import address, fractions, letters, named, scaled
 from ._loan import LoanG2P, english
 
 # whole words: short forms and words whose usual sound is not what the letters say
 WHOLE = {k: v.split(",") for k, v in (x.split("=") for x in """
 ng=naŋ,nəŋ mga=maŋa,məŋa ay=a͡j,e at=at,a may=ma͡j,me kay=ka͡j,ke mayroon=ma͡jroon,meron mayroong=ma͡jrooŋ,meroŋ
-iyon=ijon,jon iyan=ijan,jan iyong=ijoŋ,joŋ iyo=ijo,jo kaysa=ka͡jsa,kesa mobile=moba͡jl,mobil,mobel ebay=ibe͡j,iba͡j
+iyon=ijon,jon iyan=ijan,jan iyong=ijoŋ,joŋ iyo=ijo,jo kaysa=ka͡jsa,kesa mobile=moba͡jl,mobil,mobel ebay=ibe͡j,iba͡j st=se͡jnt co=ko com=kom google=gugel new=nju mr=misteɾ mrs=misis jr=dʒunjoɾ
 """.split())}
 # English words that the letters do not give away
 ENGLISH = frozenset("""
@@ -55,6 +56,23 @@ def _english(n: int, year: bool = False) -> str:
         if n >= base:
             return _english(n // base) + word + (_english(n % base) if n % base else "")
     return ""
+
+
+def _spanish(n: int) -> str:
+    """The minutes of the hour: 46 -> kuwarenta'y sais."""
+    if n < 21:
+        return _ES[n]
+    ten = {2: "bejnti", 3: "tɾejnta", 4: "kwaɾenta", 5: "siŋkwenta"}[n // 10]
+    return ten + ("" if n % 10 == 0 else ("" if n < 30 else "j") + _ES[n % 10])
+
+
+def _ordinal(n: int) -> str:
+    """19 -> "na͡jntint", as in 19th."""
+    last = n % 10 if n > 20 else n
+    odd = {1: "feɾst", 2: "sekond", 3: "teɾd", 5: "fift", 9: "na͡jnt", 12: "twelft"}
+    if last in odd:
+        return (_EN[n - last] if n > 20 else "") + odd[last]
+    return _english(n)[:-1] + "iet" if n > 19 and last == 0 else _english(n) + "t"
 
 
 _VOWEL = "aeiou"
@@ -97,12 +115,13 @@ class Filipino(LoanG2P):
     decimal_comma = False
     SOUND = {"ɛ": "e", "ʒ": "ʃ", "ɔ": "o", "r": "ɾ"}
     POINT = "punto"
-    SIGN = {"%": "porsiyento", "°": "digri", "°C": "digri selsiyus", "°F": "digri parenhayt", "$": "dolyar", "€": "yuro", "£": "libra", "₱": "piso", "&": "at", "+": "at", "=": "ay"}
+    SIGN = {"%": "porsiyento", "°": "digri", "°C": "digri selsiyus", "°F": "digri parenhayt", "$": "dolyar", "€": "yuro", "£": "libra", "¥": "yen", "₱": "piso", "&": "at", "+": "at", "=": "ay"}
     UNIT = {"km": "kilometro", "m": "metro", "cm": "sentimetro", "mm": "milimetro", "kg": "kilo", "g": "gramo", "mg": "miligramo", "l": "litro", "ml": "mililitro",
-            "km2": "kilometro kuwadrado", "ha": "ektarya", "mph": "milya bawat oras", "kph": "kilometro bawat oras", "ft": "piye"}
+            "km2": "kilometro kuwadrado", "ha": "ektarya", "mph": "milya bawat oras", "kph": "kilometro bawat oras", "ft": "piye", "mi": "milya"}
+    SCALE = frozenset("daan libo milyon bilyon trilyon million billion trillion".split())
     SHORT = {"atbp": "at iba pa", "g": "ginoong", "gng": "ginang", "bb": "binibini", "dr": "doktor", "dra": "doktora", "hal": "halimbawa", "blg": "bilang", "p": "piso"}
     WORDS = frozenset({"g", "p", "hal", "dr"})
-    MONEY = {"php": "piso", "us": "dolyar"}
+    MONEY = {"php": "piso", "us": "dolyar", "usd": "dolyar", "aud": "dolyar"}
     WAYS = 6
     FOREIGN = re.compile(r"[cfjqvxz]|(bb|dd|ll|mm|nn|pp|rr|ss|tt|ee)|ck|[stpw]h|gh|[^aeiou]y$|oo[kmldt]|[aeou]y?[^aeiouyng]e$|[^aeiouynwr][bdgkptmnls]$|[lr][bdgkptmnls]$|nd$|nt$|nk$|ea[a-z]|ou[a-z]|^(?:wr|kn)")
     RESPELL = ((r"ck|qu(?=[ei])|q", "k"), (r"sch|sh", "sh"), (r"tch|ch", "ts"), (r"ph", "f"), (r"th(?!ala)", "t"), (r"c(?=[eiy])", "s"), (r"c", "k"), (r"ll(?=[aeiou])", "ly"),
@@ -116,24 +135,76 @@ class Filipino(LoanG2P):
             digits = digits[:-3]
         if re.fullmatch(r"\d{1,3}(\.\d{3}){2,}", digits):         # 1.000.000, the other sign
             digits = digits.replace(".", "")
+        digits = re.sub(r"^(\d+),(\d\d?)$", r"\1.\2", digits)               # 1,5
         whole, dot, rest = digits.replace(",", "").replace(" ", "").partition(".")
         if not whole.isdigit() or len(whole) > 12:
             return [_UNITS[int(d)] for d in digits if d.isdigit()]
         return _count(int(whole)) + (["punto"] + [_UNITS[int(d)] for d in rest if d.isdigit()] if dot else [])
 
     def _tokens(self, text: str):
-        out = super()._tokens(text)
+        out = fractions(self.clock(super()._tokens(text), text), text, self.part)
+        out = address(letters(out, text, named(), self.SOUND), text, ["\0dot"], "\0dabolju")
+        for k, (t, span, parts) in enumerate(out):
+            if t == "I" and k and out[k - 1][0] == "Pandaigdig":           # Digmaang Pandaigdig I
+                out[k] = (t, span, ["isa"])
         for k in range(1, len(out)):                # "5 km", "5%": the number takes the linker
             t, span, parts = out[k - 1]
             if t[-1:].isdigit() and parts and (out[k][0] in self.UNIT or out[k][0] in self.SIGN and out[k][0] not in "&+="):
                 out[k - 1] = (t, span, _link(parts))
         return [self.both(out, k) for k in range(len(out))]
 
+    @staticmethod
+    def part(n: int, m: int) -> list[str]:
+        """1/2 is kalahati, 3/4 tatlong kapat, 2/3 dalawang katlo."""
+        if m == 2:
+            return ["kalahati"]
+        return [*_link(_count(n)), {3: "katlo", 4: "kapat"}.get(m) or "ka" + _count(m)[0]]
+
+    @staticmethod
+    def clock(out: list, text: str) -> list:
+        """The hour after "alas" is Spanish: alas-10 "alas-diyes", alas 8:46 "alas-otso kuwarenta'y sais". "ika-2" is ikalawa,
+        "19th" and "a.m." are English."""
+        new, k = [], 0
+        while k < len(out):
+            t, span, parts = out[k]
+            low, prev = t.lower(), new[-1] if new else ("", (0, 0), None)
+            gap = text[prev[1][1]:span[0]]
+            near = prev[0].lower().rstrip("-")
+            digit = t.isdigit() and len(t) < 3
+            if digit and near in ("alas", "ala") and gap in (" ", "-") and 0 < int(t) < 13:
+                parts = ["/" + _ES[int(t)]]
+                m = re.match(r":([0-5]\d)(?!\d)", text[span[1]:])
+                new.append((t, span, ["\0" + _ES[int(t)]]))
+                if m and k + 1 < len(out) and out[k + 1][0] == m[1]:
+                    k += 1
+                    if int(m[1]):
+                        new.append((m[1], out[k][1], ["\0" + _spanish(int(m[1]))]))
+                k += 1
+                continue
+            if digit and near == "ika" and gap in ("", "-") and 0 < int(t) < 4:
+                new[-1] = (text[prev[1][0]:span[1]], (prev[1][0], span[1]), ["ika" + {1: "isa", 2: "lawa", 3: "tlo"}[int(t)]])
+                k += 1
+                continue
+            if low in ("st", "nd", "rd", "th") and prev[0].isdigit() and not gap and len(prev[0]) < 3:
+                new[-1] = (prev[0] + t, (prev[1][0], span[1]), ["\0" + _ordinal(int(prev[0]))])
+                k += 1
+                continue
+            if low in ("a", "p") and k + 1 < len(out) and out[k + 1][0].lower() == "m" and text[span[1]:out[k + 1][1][0]] == "." and prev[0][-1:].isdigit():
+                k += 1
+                new.append((text[span[0]:out[k][1][1]], (span[0], out[k][1][1]), ["\0" + ("e͡jem" if low == "a" else "piem")]))
+                k += 1
+                continue
+            new.append((t, span, parts))
+            k += 1
+        return new
+
     def both(self, out: list, k: int):
         """The token with its number as one word that holds every way to say it: "=limang daan=/fa͡jvhandɾed"."""
         t, span, parts = out[k]
         after = out[k + 1][0] if k + 1 < len(out) else ""
-        if parts and t in _EN_UNIT and k and out[k - 1][0][-1:].isdigit():
+        if parts and t == "km" and " ".join(parts) == self.UNIT["kph"]:             # 80 km/h
+            return t, span, ["=/" + _EN_UNIT["kph"].replace(" ", "") + "=" + self.UNIT["kph"]]
+        if parts and t in _EN_UNIT and " ".join(parts) == self.UNIT.get(t, self.SIGN.get(t)) and k and out[k - 1][0][-1:].isdigit():
             return t, span, ["=/" + _EN_UNIT[t].replace(" ", "") + "=" + " ".join(parts)]
         m = re.fullmatch(r"(\d{1,3}(?:,\d{3})+|\d{1,9})(?:\.(\d+))?", t)
         if not parts or not m or len(parts) > 1 and parts[-1] in self.SIGN.values():
@@ -164,10 +235,13 @@ class Filipino(LoanG2P):
         return [w[0] for w in out] + [x for w in out for x in w[1:]]
 
     def money(self, out: list) -> list:
-        out = super().money(out)
-        return [(t, sp, _link(p[:-1]) + p[-1:] if p and len(p) > 1 and any(c.isdigit() for c in t) and p[-1] in ("dolyar", "yuro", "libra", "piso") else p) for t, sp, p in out]
+        coins = frozenset(("dolyar", "yuro", "libra", "piso", "yen"))
+        out = scaled(super().money(out), self.SCALE, coins, _link)
+        return [(t, sp, _link(p[:-1]) + p[-1:] if p and len(p) > 1 and any(c.isdigit() for c in t) and p[-1] in coins else p) for t, sp, p in out]
 
     def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
+        if word[:1] == "\0":                                   # given in sounds
+            return word[1:]
         word = word.replace("ñ", "ny").replace("Ñ", "NY" if word.isupper() else "Ny")       # before accents are dropped
         low = word.lower()
         if low[:1] == "=":

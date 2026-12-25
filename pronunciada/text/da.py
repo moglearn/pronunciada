@@ -118,7 +118,7 @@ karaktererne=kɑʁɑkteːɐnə krystaller=kʁystalɐ krystal=kʁystal normalt=n�
 nationalt=naɕonæːlt internationalt=entɐnaɕonæːlt web=wɛb world=wɔːld wide=wɑjd air=ɛːɐ school=skuːl law=lɔː card=kɑːd live=lɑjv time=tɑjm game=ɡɛjm
 play=plɛj team=tiːm online=ʌnlɑjn show=ɕɔw charles=tɕɑːls john=djʌn james=djɛjms michael=mikæːl george=djɒːdj david=dæːvid peter=peːtɐ
 canada=kanada kenya=kɛnja alonso=alʌnso alessandro=alɛsandʁo washington=wʌɕeŋtʌn hawaii=hawɑj miami=mɑjami harvard=hɑːvɑd westjet=wɛstdjɛt
-microsoft=mɑjkʁosʌft google=ɡuːɡəl boston=bʌstʌn bush=buɕ obama=obæːma clinton=klentʌn trump=tʁɔmp royal=ʁoːjæːl navy=nɛjvi air=ɛːɐ force=fɔːs
+microsoft=mɑjkʁosʌft youtube=juːtjuːb iphone=ɑjfʌwn facebook=fɛjsbuɡ usb=uːɛsbeː (a)=æː google=ɡuːɡəl boston=bʌstʌn bush=buɕ obama=obæːma clinton=klentʌn trump=tʁɔmp royal=ʁoːjæːl navy=nɛjvi air=ɛːɐ force=fɔːs
 university=junivœːsiti corporation=kɒpoʁɛjɕən association=asosiɛjɕən state=stɛjt states=stɛjts united=junɑjtəd security=sekjuːʁiti blue=bluː black=blak
 white=wɑjt enhver=enveɐ|envɛɐ ethvert=etvɛɐt enhvert=envɛɐt nævne=nɛwnə nævner=nɛwnɐ nævnt=nɛwnt nævnte=nɛwntə stævne=stɛwnə evne=ɛwnə evner=ɛwnɐ
 evnen=ɛwnən revne=ʁɑwnə hævn=hɛwn nem=nɛm|nem nemt=nɛmt|nemt nemme=nɛmə|nemə tror=tʁoɐ talere=tæːlɐ taler=tæːlɐ rovdyr=ʁɒwdyɐ dyr=dyɐ|dyːɐ
@@ -319,6 +319,8 @@ class Danish(RuleG2P):
              "hhv": "henholdsvis", "jf": "jævnfør", "mv": "med videre", "mm": "med mere", "mfl": "med flere", "skt": "sankt", "eks": "eksempel",
              "inkl": "inklusive", "ekskl": "eksklusive", "ift": "i forhold til", "ifm": "i forbindelse med", "vedr": "vedrørende", "tlf": "telefon", "stk": "styk"}
 
+    PARTS = {"1/2": "en halv", "1/3": "en tredjedel", "2/3": "to tredjedele", "1/4": "en fjerdedel", "3/4": "tre fjerdedele"}
+
     def number(self, digits: str) -> list[str] | None:
         n = super().number
         if re.fullmatch(r"1[1-9]\d\d", digits):                       # 1997: nitten hundrede syv og halvfems
@@ -338,6 +340,8 @@ class Danish(RuleG2P):
         for t, span, ps in super()._tokens(text):
             if t.isdigit() and len(t) < 3 and re.match(r"\. ?[a-zæøå]", text[span[1]:]):      # den 8. juli
                 ps = self._ordinal(int(t)) or ps
+            elif t == "A" and re.match(r"-?\d", text[span[1]:]):               # A4: the letter, not ampere
+                ps = ["(a)"]
             out.append((t, span, ps))
         return out
 
@@ -716,6 +720,8 @@ class Danish(RuleG2P):
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
         if word in _IN_NUMBERS:
             return _IN_NUMBERS[word]
+        if word in WORDS and word[0] == "(":
+            return list(WORDS[word])
         s = re.sub(r"[^a-zæøå]", "", word.translate(_FOLD))
         s = _PAIR.get((s, after), _PAIR.get((before, s, ""), s))
         if not s:

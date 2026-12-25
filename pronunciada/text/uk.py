@@ -16,7 +16,9 @@ import re
 import unicodedata
 
 from . import _count
-from ._rules import RuleG2P
+from ._pl_counted import codes
+from ._rules import RuleG2P, shouted
+from ._uk_counted import counting
 
 CONSONANTS = {"б": "b", "в": "v", "г": "ɦ", "ґ": "g", "д": "d", "ж": "ʒ", "з": "z", "й": "j", "к": "k", "л": "l", "м": "m",
               "н": "n", "п": "p", "р": "r", "с": "s", "т": "t", "ф": "f", "х": "x", "ц": "ts", "ч": "tʃ", "ш": "ʃ",
@@ -185,6 +187,9 @@ def sounds(plain_symbols: str, table: dict[str, list[str]]) -> list[str]:
 ROMAN = re.compile("(?=[XVI]{2,}$|[XV]$)X{0,3}(IX|IV|V?I{0,3})$")
 
 
+CYRILLIC_ROMAN = str.maketrans("ІХ", "IX")
+
+
 class SlavicG2P(RuleG2P):
     """Ordinal numbers, Roman numbers and abbreviations that are spelled out."""
     LETTERS: dict[str, str] = {}            # letter -> its name
@@ -199,6 +204,7 @@ class SlavicG2P(RuleG2P):
     AGREE_NEXT: tuple[tuple[str, str], ...] = ()    # the same with the next word after it (два милиона, две хиляди)
     PER: dict[str, str] = {}                # a unit after "/" -> words
     UNIT_HYPHEN = False
+    SPACED: frozenset[str] = frozenset()    # endings that are also taken after a hyphen with spaces around it ("16 - ти")
 
     def counted(self, n: int, ending: str) -> list[str] | None:
         """The words of "3-х" or "5-ти": a cardinal whose ending is written after the hyphen. None: an ordinal."""
@@ -240,7 +246,7 @@ class SlavicG2P(RuleG2P):
             if parts and t.isdigit() and len(t) < 7 or roman:
                 n = sum({"X": 10, "V": 5, "I": 1}[c] for c in t) - 2 * ("IX" in t or "IV" in t) if roman else int(t)
                 end = None
-                if gap in ("-", "–", "‑") and nxt[0].lower() in self.ENDING:
+                if (gap in ("-", "–", "‑") or gap.strip() in ("-", "–", "‑") and nxt[0] in self.SPACED) and nxt[0].lower() in self.ENDING:
                     counted = self.counted(n, nxt[0].lower())
                     end, b, k = self.ENDING[nxt[0].lower()], nxt[1][1], k + 1
                     if counted:
@@ -274,7 +280,8 @@ class UkrainianG2P(SlavicG2P):
             "л": "літрів", "т": "тонн", "га": "гектарів", "год": "годин", "хв": "хвилин", "с": "секунд", "ст": "століття",
             "мг": "міліграмів", "мл": "мілілітрів"}
     PER = {"год": "на годину", "с": "на секунду", "хв": "на хвилину"}
-    AGREE = ((r"\bдва (тисяч)", r"дві \1"), (r"\bодин тисяч(і|а)?\b", "одна тисяча"), (r"(?<!\S)(дві|три|чотири) тисяч\b", r"\1 тисячі"))
+    AGREE = ((r"\bдва (тисяч)", r"дві \1"), (r"\bодин тисяч(і|а)?\b", "одна тисяча"), (r"(?<!\S)(дві|три|чотири) тисяч\b", r"\1 тисячі"),
+             (r"^тисяча мільйони$", "мільярд"), (r"(?<!\bдва)(?<!\bтри)(?<!чотири) мільйони\b", " мільйонів"))
     SHORT = {"р": "року", "рр": "років", "ст": "століття", "т": "так", "д": "далі", "п": "подібне", "зв": "званий",
              "н": "нашої", "е": "ери", "тис": "тисяч", "млн": "мільйонів", "млрд": "мільярдів", "грн": "гривень",
              "вул": "вулиця", "ім": "імені", "напр": "наприклад", "див": "дивись", "проф": "професор", "св": "святий",
@@ -282,7 +289,7 @@ class UkrainianG2P(SlavicG2P):
     WORDS = frozenset(SHORT) - {"рр", "тис", "млн", "млрд", "грн", "км", "год"}
     LETTERS = LETTERS
     CENTURY, KING = "столітт|століть", "ий"
-    AS_WORD = frozenset({"нато", "снід", "зіл", "неп", "дот"})
+    AS_WORD = frozenset({"нато", "снід", "віл", "зіл", "неп", "дот"})
     ORDINAL = dict(p.split("=") for p in (
         "один=перш два=друг дві=друг три=трет чотири=четверт п'ять=п'ят шість=шост сім=сьом вісім=восьм дев'ять=дев'ят "
         "десять=десят одинадцять=одинадцят дванадцять=дванадцят тринадцять=тринадцят чотирнадцять=чотирнадцят "
@@ -293,7 +300,30 @@ class UkrainianG2P(SlavicG2P):
     ENDING = {"й": "ий", "ий": "ий", "го": "ого", "ого": "ого", "му": "ому", "ому": "ому", "ті": "і", "і": "і", "х": "их", "их": "их",
               "ї": "ої", "ої": "ої", "а": "а", "та": "а", "у": "у", "ту": "у", "е": "е", "те": "е", "м": "им", "им": "им", "ми": "ими",
               "ша": "а", "ше": "е", "га": "а", "ге": "е", "ма": "а", "ме": "е", "я": "а", "є": "е", "ти": "ий"}
-    SIGN = {"₴": "гривень"}
+    SIGN = {"₴": "гривень", "+": "плюс", "=": "дорівнює", "&": "і", "×": "на"}
+
+    def number(self, digits: str) -> list[str] | None:
+        """3,980 is a thousand here too: three figures after the comma are hardly ever a part."""
+        if re.fullmatch(r"1[.,]5", digits):
+            return ["півтора"]
+        return super().number(digits.replace(",", "") if re.fullmatch(r"[1-9]\d{0,2},\d{3}", digits) else digits)
+
+    def _tokens(self, text: str):
+        """The shared reading, then queens, spelled abbreviations and the forms of numbers."""
+        shown = re.sub(r"\b[ІХVXI]{2,}\b", lambda m: m[0].translate(CYRILLIC_ROMAN), text)        # ІІ in Cyrillic letters
+        out, shout = [], shouted(shown)
+        for k, (t, span, parts) in enumerate(super()._tokens(shown)):
+            queen = out and ROMAN.match(t) and re.search(r"(?:ет|ин|рі|ті)(а|и|і|я|ї)$", out[-1][0])       # Єлизавети II
+            if queen and t in self.ROMANS and parts and parts[-1].endswith(("ий", "ій")):
+                parts = self.ordinal(self.ROMANS[t], "а" if queen[1] in "ая" else "ій" if queen[1] == "і" else "ої")
+            elif parts and re.fullmatch("[A-Z]{2,4}", t) and not (shout or ROMAN.match(t) or t.lower() in self.AS_NAME):         # USB
+                parts = ["бе", "ем", "ве"] if t == "BMW" else list(t.lower())
+            out.append((t, span, parts))
+        return codes(counting(out, shown, self), shown, {c: c for c in LATIN_LETTERS}, "крапка", "ве ве ве")
+
+    ROMANS = {r: n for n, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split(), 1)}
+    SPACED = frozenset("ти го ого му ому х их й ий ої ма ме ша ше".split())
+    AS_NAME = frozenset("nato nasa opec aids ram".split())
 
     def counted(self, n: int, ending: str) -> list[str] | None:
         """3-х: трьох, 54-х: п'ятдесяти чотирьох, 5-ти: п'яти (but 90-х: дев'яностих)."""

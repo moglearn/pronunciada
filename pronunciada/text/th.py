@@ -9,10 +9,13 @@ from __future__ import annotations
 
 import functools
 import re
-import unicodedata
 from typing import NamedTuple
 
+from ._hi_latin import spelled
+from ._id_text import address, fractions, nth, scaled, times
+from ._loan import plain
 from ._rules import RuleG2P
+from ._th_latin import thai
 from ._th_words import WORDS as _LIST
 
 # consonant -> (sound that opens a syllable, sound that closes one, class: Mid, High or Low)
@@ -300,10 +303,6 @@ def tones(text: str) -> list[tuple[str, str]]:
 # letters by name, for abbreviations and names in Latin letters
 LETTER = dict(zip("abcdefghijklmnopqrstuvwxyz", (
     "เอ บี ซี ดี อี เอฟ จี เอช ไอ เจ เค แอล เอ็ม เอ็น โอ พี คิว อาร์ เอส ที ยู วี ดับเบิลยู เอ็กซ์ วาย แซด").split()))
-LATIN = (("sh", "t͡ɕʰ"), ("ch", "t͡ɕʰ"), ("th", "t"), ("ph", "f"), ("ck", "k"), ("ee", "iː"), ("oo", "uː"), ("ou", "aw"), ("ai", "eː"),
-         ("ay", "eː"), ("er", "ɤː"), ("qu", "kʰw"), ("a", "aː"), ("b", "b"), ("c", "k"), ("d", "d"), ("e", "e"), ("f", "f"), ("g", "k"),
-         ("h", "h"), ("i", "i"), ("j", "t͡ɕ"), ("k", "k"), ("l", "l"), ("m", "m"), ("n", "n"), ("o", "ɔː"), ("p", "p"), ("q", "k"), ("r", "r"),
-         ("s", "s"), ("t", "t"), ("u", "a"), ("v", "w"), ("w", "w"), ("x", "k̚s"), ("y", "iː"), ("z", "s"))
 
 
 # How else the speech model writes a sound. "=": the same sound in a broader notation. "~": a neighbour it writes even for
@@ -329,8 +328,10 @@ class ThaiG2P(RuleG2P):
         return w
 
     decimal_comma = False
+    SIGN = {"&": "และ", "+": "บวก", "=": "เท่ากับ", "¥": "เยน", "£": "ปอนด์", "°C": "องศา เซลเซียส", "°F": "องศา ฟาเรนไฮต์"}
+    SCALE = frozenset("ร้อย พัน หมื่น แสน ล้าน พันล้าน million billion".split())
     SHORT = {"กม": "กิโลเมตร", "ซม": "เซนติเมตร", "มม": "มิลลิเมตร", "กก": "กิโลกรัม"}
-    DOTTED = {"ค.ศ.": "คริสต์ศักราช", "พ.ศ.": "พุทธศักราช", "ดร.": "ด็อกเตอร์", "น.": "นาฬิกา", "ก.ม.": "กิโลเมตร", "กม.": "กิโลเมตร", "ซม.": "เซนติเมตร",
+    DOTTED = {"ค.ศ.": "คอ สอ", "พ.ศ.": "พอ สอ", "ดร.": "ด็อกเตอร์", "น.": "นาฬิกา", "ก.ม.": "กิโลเมตร", "กม.": "กิโลเมตร", "ซม.": "เซนติเมตร",
               "ม.": "เมตร", "กก.": "กิโลกรัม", "ก.": "กรัม", "ชม.": "ชั่วโมง", "ตร.": "ตาราง", "นพ.": "นายแพทย์", "ส.ส.": "สอสอ", "รร.": "โรงเรียน", "จ.": "จังหวัด",
               "อ.": "อำเภอ", "ต.": "ตำบล", "ถ.": "ถนน", "พ.ร.บ.": "พระราชบัญญัติ", "กทม.": "กรุงเทพมหานคร",
               **{a: b for a, b in zip("ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(),
@@ -339,23 +340,50 @@ class ThaiG2P(RuleG2P):
                          "|".join(re.escape(a) for a in sorted(DOTTED, key=len, reverse=True) if a.count(".") == 1) + ")")
 
     def number(self, digits):
-        return super().number(digits) if re.fullmatch(r"[0-9๐-๙.,\s]+", digits) else None
+        if not re.fullmatch(r"[0-9๐-๙.,\s]+", digits):
+            return None
+        whole, dot, rest = digits.partition(".")
+        if dot and rest.isdigit():                              # digit by digit after the point
+            return super().number(whole) + [self.POINT] + [w for d in rest for w in super(ThaiG2P, self).number(d)]
+        return super().number(digits)
 
     def _tokens(self, text):
         out, at = [], 0
         for m in self._dotted.finditer(text):                   # ค.ศ., 5 กม.
             out += self._plain(text, at, m.start())
-            out.append((m.group(), m.span(), [self.DOTTED[m.group()]]))
+            clock = re.fullmatch(r"([01]?\d|2[0-4])\.([0-5]\d)", out[-1][0]) if m.group() == "น." and out else None
+            if clock:                                           # 8.46 น.: the minutes are one number, not digit by digit
+                out[-1] = (*out[-1][:2], super().number(out[-1][0]))
+            per = ["ต่อ"] if text[m.start() - 1:m.start()] == "/" else []               # กม./ชม.
+            out.append((m.group(), m.span(), per + self.DOTTED[m.group()].split()))
             at = m.end()
-        return out + self._plain(text, at, len(text))
+        out = self.clock(out + self._plain(text, at, len(text)), text)
+        out = fractions(out, text, lambda n, m: ["เศษ", *self.number(str(n)), "ส่วน", *self.number(str(m))])
+        out = address(nth(out, text, lambda w: "\1" + thai(w)), text, ["ดอต"])
+        return scaled(times(out, ["คูณ"]), self.SCALE, frozenset(self.SIGN[c] for c in "$€£¥"))
+
+    def clock(self, out, text):
+        """10:30 is ten นาฬิกา thirty นาที; a น. after it is not said again."""
+        k = 0
+        while k + 1 < len(out):
+            (h, s, a), (m, r, b) = out[k], out[k + 1]
+            if a and b and re.fullmatch(r"[01]?\d|2[0-4]", h) and re.fullmatch(r"[0-5]\d", m) and text[s[1]:r[0]] == ":" \
+                    and text[s[0] - 1:s[0]] != ":" and text[r[1]:r[1] + 1] != ":":
+                out[k], out[k + 1] = (h, s, a + ["นาฬิกา"]), (m, r, b + ["นาที"])
+                if k + 2 < len(out) and out[k + 2][0] == "น.":
+                    out[k + 1] = (text[r[0]:out[k + 2][1][1]], (r[0], out[k + 2][1][1]), out[k + 1][2])
+                    del out[k + 2]
+            k += 1
+        return out
 
     def _plain(self, text, start, stop):
         out = []
         # the text around is kept, so that places in it stay the same
         for t, (a, b), parts in super()._tokens(" " * start + text[start:stop]) if start < stop else ():
             if parts is None or not ("ก" <= t[0] <= "๛") or t in self.SHORT or parts != [t.lower()]:
-                if t.isascii() and t.isalpha() and t.isupper() and len(t) < 6:
-                    parts = [LETTER[c] for c in t.lower()]
+                if parts == [t.lower()] and "a" <= parts[0][0] <= "ɏ":      # a name in Latin letters, or GPS letter by letter
+                    parts = [q for w in re.findall("[a-zà-ɏ\u0300-\u036f]+(?:['’]s(?![a-z]))?", t, re.I)
+                             for q in ([LETTER.get(c, "") for c in plain(w.lower())] if spelled(w) or len(w) == 1 else ["\1" + thai(w)]) if q]
                 out.append((t, (a, b), parts))
                 continue
             for m in re.finditer("ๆ|[^ๆฯ]+", t):
@@ -383,12 +411,7 @@ class ThaiG2P(RuleG2P):
         elif "ก" <= word[0] <= "๛":
             ys = [y.ipa for _, _, w in divide(word) for y in w]
         else:
-            out, i = "", 0
-            word = re.sub("[^a-z']", "", unicodedata.normalize("NFD", word))
-            while i < len(word):
-                a, b = next(((a, b) for a, b in LATIN if word.startswith(a, i)), (word[i], ""))
-                out, i = out + b, i + len(a)
-            return out
+            return word.lstrip("\1").replace("|", "") if word[0] == "\1" else thai(word).replace("|", "")
         return self.ways(ys)
 
     @staticmethod
