@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs: install Pronunciada and score a recording · Pronunciada</title>
-<meta name="description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers 30 languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
+<meta name="description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers 35 languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
 <meta property="og:title" content="Docs: install Pronunciada and score a recording · Pronunciada">
-<meta property="og:description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers 30 languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
+<meta property="og:description" content="Install Pronunciada with pip and score a recording in three lines of Python. It covers 35 languages and also runs from the command line, as a local HTTP server and in an Azure-compatible mode.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pronunciada.dev/docs/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-52mb.jpg">
@@ -366,16 +366,16 @@ table.dt{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px;li
 
 result = pronunciada.score("clip.wav", "It was a beautiful day for a float", lang="en")
 
-result.prob                <span class="c"># 0.67, the sentence</span>
-result.words[7].prob       <span class="c"># 0.41, the word "float"</span>
-result.words[7].phones     <span class="c"># f 0.94, l 0.64, oʊ 0.65, t 0.80</span></pre>
+result.prob                <span class="c"># 0.73, the sentence</span>
+result.words[7].prob       <span class="c"># 0.44, the word "float"</span>
+result.words[7].phones     <span class="c"># f 0.95, l 0.73, oʊ 0.64, t 0.90</span></pre>
 <p>You give it a recording and the text the speaker was reading. It returns the probability, from 0 to 1, that a human rater would accept each sound, each word and the sentence. The numbers above come from the first recording on the <a href="../samples/">samples page</a>.</p>
 
 <h2>Languages</h2>
 <p>These ten have their own dictionaries and models.</p>
 <div class="tw"><table class="dt"><thead><tr><th>Language</th><th>Code</th><th>Install</th><th>Extra checks</th></tr></thead><tbody><tr><td>English</td><td><code>en</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Mandarin</td><td><code>zh</code></td><td><code>pronunciada[zh]</code></td><td>Tone, aspiration, per-character scores</td></tr><tr><td>Japanese</td><td><code>ja</code></td><td><code>pronunciada[ja]</code></td><td>Vowel and consonant length</td></tr><tr><td>Spanish</td><td><code>es</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>French</td><td><code>fr</code></td><td><code>pronunciada</code></td><td>—</td></tr><tr><td>German</td><td><code>de</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Italian</td><td><code>it</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Brazilian Portuguese</td><td><code>pt</code></td><td><code>pronunciada</code></td><td>Word stress</td></tr><tr><td>Russian</td><td><code>ru</code></td><td><code>pronunciada</code></td><td>Word stress, palatalization</td></tr><tr><td>Korean</td><td><code>ko</code></td><td><code>pronunciada</code></td><td>Aspirated and tense consonants</td></tr></tbody></table></div>
 <p><code>pip install "pronunciada[all]"</code> installs every language. The Japanese extra adds about 300 MB of dictionaries.</p>
-<p>20 more languages are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. They are scored without tone, stress or length checks and were tested on native speakers only. Their codes are in the <a href="https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md#extended">language guide</a>.</p>
+<p>25 more languages are read by spelling rules: Arabic, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Filipino, Finnish, Greek, Hebrew, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Romanian, Slovak, Swahili, Swedish, Thai, Turkish, Ukrainian and Vietnamese. They are scored without tone, stress or length checks and were tested on native speakers only. Their codes are in the <a href="https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md#extended">language guide</a>.</p>
 
 <h2>More than one recording</h2>
 <p>Create a <code>Scorer</code> once and reuse it, so the model is loaded once.</p>

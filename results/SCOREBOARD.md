@@ -13,23 +13,23 @@ Every comparison with an Azure column above, 84 in total, each classified by its
 | coaching | 4 | 4 | 0 | 0 | 0 | 0 |
 | OMPAL | 6 | 6 | 0 | 0 | 0 | 0 |
 | tone swaps | 3 | 2 | 1 | 0 | 0 | 0 |
-| swap benchmark | 50 | 44 | 6 | 0 | 0 | 0 |
+| swap benchmark | 50 | 43 | 6 | 0 | 1 | 0 |
 | cv-real test A | 11 | 3 | 4 | 0 | 4 | 0 |
 | cv-real test B | 2 | 2 | 0 | 0 | 0 | 0 |
-| **all** | 84 | 67 | 12 | 0 | 5 | 0 |
+| **all** | 84 | 66 | 12 | 0 | 6 | 0 |
 
 By language:
 
 | lang | n | ahead (significant) | ahead (not significant) | level | behind (not significant) | behind (significant) |
 |---|---|---|---|---|---|---|
-| en | 19 | 16 | 2 | 0 | 1 | 0 |
+| en | 19 | 16 | 1 | 0 | 2 | 0 |
 | zh | 16 | 10 | 6 | 0 | 0 | 0 |
 | ja | 6 | 4 | 1 | 0 | 1 | 0 |
 | es | 6 | 6 | 0 | 0 | 0 | 0 |
 | fr | 6 | 5 | 1 | 0 | 0 | 0 |
 | de | 7 | 6 | 1 | 0 | 0 | 0 |
 | it | 6 | 5 | 1 | 0 | 0 | 0 |
-| pt | 6 | 5 | 0 | 0 | 1 | 0 |
+| pt | 6 | 4 | 1 | 0 | 1 | 0 |
 | ru | 6 | 5 | 0 | 0 | 1 | 0 |
 | ko | 6 | 5 | 0 | 0 | 1 | 0 |
 
@@ -215,16 +215,16 @@ Word level: AUC of Pronunciada's score per character (since 28 November 2026 `Sy
 
 | lang | far AUC | near AUC | near hit@5 % | far right word | native FA (< 0.6) |
 |---|---|---|---|---|---|
-| en | 0.997 / 0.994 **ahead** (0.002) | 0.991 / 0.963 **ahead** (0.002) | 0.980 / 0.793 **ahead** (0.002) | 0.953 / 0.898 **ahead** (0.02) | 0.019 / 0.022 ahead, n.s. (0.42) |
-| zh | 0.994 / 0.989 ahead, n.s. (0.27) | 0.989 / 0.966 **ahead** (0.002) | 0.967 / 0.896 **ahead** (0.02) | 0.907 / 0.899 ahead, n.s. (0.77) | 0.030 / 0.036 ahead, n.s. (0.15) |
-| ja | 0.998 / 0.979 **ahead** (0.002) | 0.978 / 0.919 **ahead** (0.002) | 0.907 / 0.680 **ahead** (0.002) | 0.973 / 0.875 **ahead** (0.002) | 0.018 / 0.020 ahead, n.s. (0.42) |
-| es | 0.999 / 0.993 **ahead** (0.002) | 0.998 / 0.942 **ahead** (0.002) | 1.000 / 0.679 **ahead** (0.002) | 0.987 / 0.910 **ahead** (0.002) | 0.010 / 0.018 **ahead** (0.002) |
-| fr | 0.999 / 0.986 **ahead** (0.002) | 0.996 / 0.937 **ahead** (0.002) | 0.987 / 0.647 **ahead** (0.002) | 0.987 / 0.823 **ahead** (0.002) | 0.017 / 0.020 ahead, n.s. (0.26) |
-| de | 0.999 / 0.982 **ahead** (0.002) | 0.986 / 0.887 **ahead** (0.002) | 0.960 / 0.517 **ahead** (0.002) | 0.993 / 0.921 **ahead** (0.002) | 0.014 / 0.049 **ahead** (0.002) |
-| it | 1.000 / 0.990 **ahead** (0.002) | 0.995 / 0.970 **ahead** (0.002) | 0.980 / 0.913 **ahead** (0.008) | 1.000 / 0.929 **ahead** (0.002) | 0.013 / 0.037 **ahead** (0.002) |
-| pt | 0.999 / 0.991 **ahead** (0.002) | 0.983 / 0.938 **ahead** (0.002) | 0.927 / 0.724 **ahead** (0.002) | 0.980 / 0.906 **ahead** (0.006) | 0.013 / 0.020 **ahead** (0.01) |
-| ru | 0.998 / 0.982 **ahead** (0.002) | 0.951 / 0.909 **ahead** (0.002) | 0.813 / 0.342 **ahead** (0.002) | 0.987 / 0.761 **ahead** (0.002) | 0.015 / 0.054 **ahead** (0.002) |
-| ko | 0.997 / 0.995 **ahead** (0.01) | 0.975 / 0.937 **ahead** (0.002) | 0.887 / 0.708 **ahead** (0.002) | 0.993 / 0.973 **ahead** (0.04) | 0.018 / 0.045 **ahead** (0.002) |
+| en | 0.997 / 0.994 **ahead** (0.002) | 0.991 / 0.963 **ahead** (0.002) | 0.980 / 0.793 **ahead** (0.002) | 0.953 / 0.898 **ahead** (0.02) | 0.024 / 0.022 behind, n.s. (0.59) |
+| zh | 0.994 / 0.989 ahead, n.s. (0.27) | 0.989 / 0.966 **ahead** (0.002) | 0.967 / 0.896 **ahead** (0.02) | 0.907 / 0.899 ahead, n.s. (0.77) | 0.035 / 0.036 ahead, n.s. (0.76) |
+| ja | 0.998 / 0.979 **ahead** (0.002) | 0.978 / 0.919 **ahead** (0.002) | 0.907 / 0.680 **ahead** (0.002) | 0.973 / 0.875 **ahead** (0.002) | 0.019 / 0.020 ahead, n.s. (0.74) |
+| es | 0.999 / 0.993 **ahead** (0.002) | 0.998 / 0.942 **ahead** (0.002) | 1.000 / 0.679 **ahead** (0.002) | 0.987 / 0.910 **ahead** (0.002) | 0.012 / 0.018 **ahead** (0.008) |
+| fr | 0.999 / 0.986 **ahead** (0.002) | 0.996 / 0.937 **ahead** (0.002) | 0.987 / 0.647 **ahead** (0.002) | 0.987 / 0.823 **ahead** (0.002) | 0.018 / 0.020 ahead, n.s. (0.40) |
+| de | 0.999 / 0.982 **ahead** (0.002) | 0.986 / 0.887 **ahead** (0.002) | 0.960 / 0.517 **ahead** (0.002) | 0.993 / 0.921 **ahead** (0.002) | 0.018 / 0.049 **ahead** (0.002) |
+| it | 1.000 / 0.990 **ahead** (0.002) | 0.995 / 0.970 **ahead** (0.002) | 0.980 / 0.913 **ahead** (0.008) | 1.000 / 0.929 **ahead** (0.002) | 0.015 / 0.037 **ahead** (0.002) |
+| pt | 0.999 / 0.991 **ahead** (0.002) | 0.983 / 0.938 **ahead** (0.002) | 0.927 / 0.724 **ahead** (0.002) | 0.980 / 0.906 **ahead** (0.006) | 0.015 / 0.020 ahead, n.s. (0.10) |
+| ru | 0.998 / 0.982 **ahead** (0.002) | 0.951 / 0.909 **ahead** (0.002) | 0.813 / 0.342 **ahead** (0.002) | 0.987 / 0.761 **ahead** (0.002) | 0.020 / 0.054 **ahead** (0.002) |
+| ko | 0.997 / 0.995 **ahead** (0.01) | 0.975 / 0.937 **ahead** (0.002) | 0.887 / 0.708 **ahead** (0.002) | 0.993 / 0.973 **ahead** (0.04) | 0.020 / 0.045 **ahead** (0.002) |
 
 ### cv-real: real Common Voice recordings judged by volunteers (test half)
 
@@ -252,16 +252,16 @@ Share of native sounds / words / sentences accepted (probability ≥ 0.5), and d
 
 | lang | sounds accepted | words accepted | sentences accepted | planted sound errors, AUC | planted word errors, AUC |
 |---|---|---|---|---|---|
-| en | 99.4 % | 98.3 % | 99.2 % | 0.983 | 0.985 |
-| zh | 99.7 % | 97.7 % | 99.8 % | 0.989 | 0.984 |
-| ja | 99.4 % | 98.0 % | 99.0 % | 0.973 | 0.980 |
-| es | 99.7 % | 99.3 % | 99.8 % | 0.994 | 0.995 |
-| fr | 99.4 % | 98.6 % | 99.5 % | 0.990 | 0.986 |
-| de | 99.6 % | 98.1 % | 99.5 % | 0.976 | 0.980 |
-| it | 99.9 % | 99.3 % | 99.8 % | 0.992 | 0.985 |
-| pt | 99.8 % | 98.8 % | 99.0 % | 0.984 | 0.982 |
-| ru | 98.8 % | 98.9 % | 99.2 % | 0.976 | 0.975 |
-| ko | 99.2 % | 98.1 % | 98.2 % | 0.973 | 0.968 |
+| en | 99.4 % | 98.1 % | 99.2 % | 0.983 | 0.985 |
+| zh | 99.7 % | 97.3 % | 99.8 % | 0.989 | 0.984 |
+| ja | 99.4 % | 97.8 % | 99.0 % | 0.973 | 0.980 |
+| es | 99.7 % | 99.2 % | 99.8 % | 0.994 | 0.995 |
+| fr | 99.4 % | 98.5 % | 99.5 % | 0.990 | 0.986 |
+| de | 99.6 % | 98.0 % | 99.5 % | 0.976 | 0.981 |
+| it | 99.9 % | 99.1 % | 99.8 % | 0.992 | 0.985 |
+| pt | 99.8 % | 98.6 % | 99.0 % | 0.984 | 0.982 |
+| ru | 98.8 % | 98.6 % | 99.2 % | 0.976 | 0.975 |
+| ko | 99.2 % | 97.9 % | 98.2 % | 0.973 | 0.968 |
 
 ### Specific sound contrasts (contrast audit, FLEURS test; no Azure column)
 
@@ -316,7 +316,7 @@ One sound of the prompt is changed to its partner in a contrast (e.g. plain → 
 | es | tap_trill | tap → trill | 120 | 94 % | 88 % | seen |
 | es | voicing | voiced → voiceless | 120 | 100 % | 99 % | seen |
 | es | voicing | voiceless → voiced | 120 | 100 % | 98 % | seen |
-| es | m_n | m → n | 120 | 99 % | 98 % | seen |
+| es | m_n | m → n | 120 | 99 % | 97 % | seen |
 | es | m_n | n → m | 120 | 100 % | 100 % | seen |
 | fr | nasal | nasal → oral | 120 | 93 % | 95 % | seen |
 | fr | nasal | oral → nasal | 120 | 99 % | 96 % | seen |
@@ -402,7 +402,7 @@ Shipped runtime (`PhoneResult.length_prob`, `WordResult.prob`), 400 test clips. 
 | single consonant → doubled | 537 | 99 % | 93 % |
 | all | 2122 | 98 % | 68 % |
 
-Native word acceptance at strictness 0.5 on these clips: 98.0 %.
+Native word acceptance at strictness 0.5 on these clips: 97.8 %.
 
 ### Coaching tips on native speakers (FLEURS test; no Azure column)
 
@@ -410,18 +410,18 @@ Share of 250 native test clips per language that get at least one pronunciation 
 
 | lang | clips with a pronunciation tip, before → after | tips per clip, before → after |
 |---|---|---|
-| en | 90 % → 20 % | 1.80 → 0.22 |
+| en | 90 % → 23 % | 1.80 → 0.24 |
 | zh | 10 % → 8 % | 0.12 → 0.10 |
-| ja | 67 % → 18 % | 1.07 → 0.20 |
-| es | 74 % → 11 % | 1.36 → 0.13 |
-| fr | 89 % → 22 % | 2.01 → 0.26 |
-| de | 46 % → 8 % | 0.69 → 0.10 |
-| it | 72 % → 9 % | 1.31 → 0.11 |
-| pt | 42 % → 10 % | 0.61 → 0.11 |
-| ru | 93 % → 16 % | 2.20 → 0.20 |
-| ko | 56 % → 12 % | 0.85 → 0.14 |
+| ja | 67 % → 19 % | 1.07 → 0.22 |
+| es | 74 % → 13 % | 1.36 → 0.14 |
+| fr | 89 % → 23 % | 2.01 → 0.28 |
+| de | 46 % → 9 % | 0.69 → 0.10 |
+| it | 72 % → 10 % | 1.31 → 0.12 |
+| pt | 42 % → 12 % | 0.61 → 0.14 |
+| ru | 93 % → 17 % | 2.20 → 0.21 |
+| ko | 56 % → 13 % | 0.85 → 0.15 |
 
-Learners, before → after: English (speechocean762 test) utterances with an expert-marked wrong sound that get a pronunciation tip 64 % → 24 %, tips right 66 % → 79 %, clean utterances with a tip 22 % → 3 %; Mandarin (OMPAL test) 23 % → 22 %, 68 % → 72 %, 2 % → 1 %.
+Learners, before → after: English (speechocean762 test) utterances with an expert-marked wrong sound that get a pronunciation tip 64 % → 27 %, tips right 66 % → 78 %, clean utterances with a tip 22 % → 4 %; Mandarin (OMPAL test) 23 % → 22 %, 68 % → 69 %, 2 % → 2 %.
 
 ## Speed, size, and what runs where
 
@@ -430,16 +430,16 @@ Longer clips next to Azure (not a controlled comparison: different clip sets of 
 
 | lang | Pronunciada median (median audio) | Azure median (mean audio) |
 |---|---|---|
-| en | 348 ms (9.4 s) | 2.34 s (9.4 s) |
-| zh | 304 ms (10.7 s) | 1.82 s (10.6 s) |
-| ja | 367 ms (12.4 s) | 2.22 s (12.0 s) |
-| es | 333 ms (11.6 s) | 1.94 s (11.6 s) |
-| fr | 287 ms (10.2 s) | 2.18 s (10.4 s) |
-| de | 384 ms (11.4 s) | 2.49 s (12.0 s) |
-| it | 401 ms (13.9 s) | 2.95 s (13.3 s) |
-| pt | 394 ms (12.1 s) | 2.17 s (12.2 s) |
-| ru | 316 ms (11.1 s) | 2.25 s (10.9 s) |
-| ko | 348 ms (12.3 s) | 1.82 s (11.7 s) |
+| en | 391 ms (9.4 s) | 2.34 s (9.4 s) |
+| zh | 343 ms (10.7 s) | 1.82 s (10.6 s) |
+| ja | 388 ms (12.4 s) | 2.22 s (12.0 s) |
+| es | 374 ms (11.6 s) | 1.94 s (11.6 s) |
+| fr | 304 ms (10.2 s) | 2.18 s (10.4 s) |
+| de | 407 ms (11.4 s) | 2.49 s (12.0 s) |
+| it | 431 ms (13.9 s) | 2.95 s (13.3 s) |
+| pt | 430 ms (12.1 s) | 2.17 s (12.2 s) |
+| ru | 320 ms (11.1 s) | 2.25 s (10.9 s) |
+| ko | 363 ms (12.3 s) | 1.82 s (11.7 s) |
 
 What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first model download, no audio leaves the device). Shipped package data ≈ 47 MB (word-check models ≈ 13 MB; second network ≈ 4 MB; pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). There is no packaged phone library; the C++ core was timed in a test app on an iPhone (docs/CPP_PHONE_MEASUREMENT.md).
 

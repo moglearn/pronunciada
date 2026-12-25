@@ -5,7 +5,7 @@
 Every number on the page is read from results/tables/learner_benchmark_*.json (written by
 `python -m bench.learnerbench.report`) and results/tables/learner_benchmark_cost/, so the page
 cannot drift from the published tables. The page borrows the home page's stylesheet, header and
-footer. Outputs: site/benchmarks/index.html, docs/assets/benchmark-accuracy-size-150.png, docs/assets/benchmark-cost-150.png.
+footer. Outputs: site/benchmarks/index.html, docs/assets/benchmark-accuracy-size-160.png, docs/assets/benchmark-cost-160.png.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ TABLES = ROOT / "results/tables"
 RES = json.loads((TABLES / "learner_benchmark_results.json").read_text(encoding="utf-8"))
 SAMPLE = json.loads((TABLES / "learner_benchmark_sample.json").read_text(encoding="utf-8"))
 TPS = json.loads((TABLES / "learner_benchmark_sample_toneperfect.json").read_text(encoding="utf-8"))
-COST_DIRS = ("2026-12-24", "2026-12-23", "quiet", "rerun")            # newest pass first
+COST_DIRS = ("2026-12-25", "2026-12-24", "2026-12-23", "quiet", "rerun")            # newest pass first
 GITHUB = "https://github.com/moglearn/pronunciada"
 FULL_TABLES = f"{GITHUB}/blob/main/results/learner_benchmark.md"
 RUN_DATE = "December 24, 2026"
@@ -146,8 +146,8 @@ def size_text() -> str:
     rivals = [s for s in (OP, OPD, AZ, LX) if any(val(r, s) is not None for r in (snd, wrd, acc))]
     lead = [lab for lab, r in (("sounds", snd), ("words", wrd), ("sentence accuracy", acc))
             if all(sig(r, s) in (None, "ahead") for s in rivals + [ZIPA])]
-    out = [f"<p>Pronunciada loads {mb(size_mb(MAIN))} of files, of which its speech model is 52 MB, and {mb(size_mb(FULL))} with the full model (version 1.1.7). "
-           f"OpenPronounce loads {mb(size_mb(OPD))} with its distilled English model and {mb(size_mb(OP))} in default mode.</p>"]
+    out = [f"<p>Pronunciada takes {mb(size_mb(MAIN))} on disk with all 35 languages, of which its speech model is 52 MB, and {mb(size_mb(FULL))} with the full model (version 1.1.7). It loads only the languages in use. "
+           f"OpenPronounce takes {mb(size_mb(OPD))} with its distilled English model and {mb(size_mb(OP))} in default mode.</p>"]
     para = []
     if lead:
         what = ", ".join(lead[:-1]) + (" and " if len(lead) > 1 else "") + lead[-1]
@@ -556,7 +556,7 @@ def ondevice_text() -> str:
             f"{cost(OP, 1)['p50_s'] / cost(MAIN, 1)['p50_s']:.0f} times faster. Against the distilled model it is {size_mb(OPD) / size_mb(MAIN):.1f} times smaller "
             f"and {cost(OPD, 1)['p50_s'] / cost(MAIN, 1)['p50_s']:.1f} times faster. OpenPronounce has no Mandarin, so the score here covers the {len(RES["combined_shared_openpronounce"]["languages"])} languages "
             "both systems support, and the distilled model covers English only.</p>"
-            f"<p class=\"note\">Model files are every file a system loads to score English. Peak memory is in the chart below. Time is the median over "
+            f"<p class=\"note\">Model files are every file a system needs on disk; for Pronunciada that covers all 35 languages. Peak memory is in the chart below. Time is the median over "
             f"{one['n_clips']} speechocean762 recordings of {one['mean_clip_seconds']:.1f} seconds on average, on one CPU thread of an {one['machine']}, and includes audio decoding. "
             "ZIPA alone uses the full model's file and was not timed separately.</p>")
 
@@ -814,7 +814,7 @@ def pages() -> None:
 {LIMITS}
 
 <h2>Method</h2>
-<p>The Pronunciada version is 1.5.0 with its default 52 MB model. The column "Pronunciada 1.1.7 full model" is the 260 MB model it was compressed from, scored on 29 November 2026 with version 1.1.7 and not scored again, so it lacks the second scoring network of 1.5.0 (<a href=\"{GITHUB}/blob/main/results/small_model_2026-11-29.md\">how the small model was made and checked</a>). Every other Pronunciada figure on this page was computed on 24 December 2026 with the released code and model file, except the three L3HK rows, which were scored on 23 December with an earlier file of the same model. The second network was chosen on recordings outside these tests (<a href=\"{GITHUB}/blob/main/results/judge.md\">how it was made and checked</a>). Against version 1.4 eleven comparisons became significant wins, and two that had been are now level (<a href=\"{GITHUB}/blob/main/results/learner_benchmark.md#added-on-23-december-2026-version-150\">before and after</a>). OpenPronounce is version 1.1.0, the latest release on the day of the runs, in default mode and with its distilled English phone model. The <a href="{FULL_TABLES}">full tables</a> also have OpenPronounce 0.4.0, the release that was current when Pronunciada 1.0 came out. Azure Pronunciation Assessment was called through its REST API in region westus in November 2026. Lingolix was called through its API with model 2026-11. TonePerfect was called through version 2 of its API with fallback off from 24 to 26 November 2026 (UTC). Chivox was called through its speech evaluation API with the sentence engines for English and Mandarin, on 23 and 30 November 2026. ZIPA alone is zipa-small-crctc-500k with the standard goodness-of-pronunciation score.</p>
+<p>The Pronunciada version is 1.6.0 with its default 52 MB model. The column "Pronunciada 1.1.7 full model" is the 260 MB model it was compressed from, scored on 29 November 2026 with version 1.1.7 and not scored again, so it lacks the second scoring network of 1.5.0 (<a href=\"{GITHUB}/blob/main/results/small_model_2026-11-29.md\">how the small model was made and checked</a>). Every other Pronunciada figure on this page was computed on 24 December 2026 with the released code and model file, except the three L3HK rows, which were scored on 23 December with an earlier file of the same model. The second network was chosen on recordings outside these tests (<a href=\"{GITHUB}/blob/main/results/judge.md\">how it was made and checked</a>). Against version 1.4 eleven comparisons became significant wins, and two that had been are now level (<a href=\"{GITHUB}/blob/main/results/learner_benchmark.md#added-on-23-december-2026-version-150\">before and after</a>). OpenPronounce is version 1.1.0, the latest release on the day of the runs, in default mode and with its distilled English phone model. The <a href="{FULL_TABLES}">full tables</a> also have OpenPronounce 0.4.0, the release that was current when Pronunciada 1.0 came out. Azure Pronunciation Assessment was called through its REST API in region westus in November 2026. Lingolix was called through its API with model 2026-11. TonePerfect was called through version 2 of its API with fallback off from 24 to 26 November 2026 (UTC). Chivox was called through its speech evaluation API with the sentence engines for English and Mandarin, on 23 and 30 November 2026. ZIPA alone is zipa-small-crctc-500k with the standard goodness-of-pronunciation score.</p>
 <p>Changes since the page of November 25. Two Spanish tests and one test each for German and French were added (SPLLOC2 and L3HK), and later the same day a French and an Italian test in which natives and learners read the same dialogue (L2FOC). Their design, and the Pronunciada version to be scored, were <a href="{GITHUB}/blob/main/results/prereg_2026-11-28.md">written down</a> before any system was run on them, and every test was then run once. Pronunciada has new English sound, word and sentence scores. In German, Spanish, French and Italian its sentence total now loses up to one point when a recording sounds clearly non-native. The model behind that was trained on Common Voice speakers who state a native or a non-native accent, none of whom is in a test on this page. For German it also adds silence around a recording with short margins. On L2-ARCTIC and EpaDB, Pronunciada's sounds are now ranked by its sound score, as for every other system. They used to be ranked by its acceptance probability, which gives {num(val(l2, prob))} and {num(val(ep, prob))} on this run. Late on November 28 Pronunciada gained a score for each Mandarin character, fitted on OMPAL learners outside the test. The change and the rule for the one run on the test speakers were <a href="{GITHUB}/blob/main/results/prereg_2026-11-28.md">written down</a> first. The earlier result was already known and was the reason for the work. On November 29 the same was done for English sounds. Four sounds in five are scored exactly 2 by the experts, so their rank order turns on whether a sound is below 2, and Pronunciada's reported sound score now reads a model for that question (amendment 9 of the same file, and the English recordings were scored once after it). Before that, the rank-order row for sounds stood at {num(RANK_BEFORE)}, which was significantly behind OpenPronounce's distilled model.</p>
 <p>Every interval and every difference comes from {RES['n_boot']:,} resamples of speakers, with the systems compared on the same resamples. A difference is called significant at p &lt; 0.05, without correction for the number of comparisons. Disk, memory and time were measured on an {one['machine']} with no GPU.</p>
 <p>The <a href="{FULL_TABLES}">full tables</a> on GitHub have every row with its interval, the rank-correlation versions of the tests, the construction of the German set and the commands to reproduce the page.</p>""")
@@ -830,7 +830,7 @@ def github_charts() -> None:
             ".rk-r.own .ch-track i{background:#fff}.rk-r b{color:rgba(255,255,255,.5)}.rk-r.own b{color:#fff}"
             ".sp-row.own .ch-track i{background:#fff}.ch-row b,.sp-row b{color:rgba(255,255,255,.5)}.ch-row.own b,.sp-row.own b{color:#fff}")
     head = f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}{css}{EXTRA_CSS}{dark}</style></head><body>"
-    for body, name in ((chart_size(), "benchmark-accuracy-size-150.png"), (chart_cost(), "benchmark-cost-150.png")):
+    for body, name in ((chart_size(), "benchmark-accuracy-size-160.png"), (chart_cost(), "benchmark-cost-160.png")):
         html_ = head + body + "</body></html>"
         render(html_, ROOT / "docs/assets" / name, 920, height_of(html_, 920))
 
@@ -838,4 +838,4 @@ def github_charts() -> None:
 if __name__ == "__main__":
     pages()
     github_charts()
-    print("wrote site/benchmarks/ (four pages), docs/assets/benchmark-accuracy-size-150.png and benchmark-cost-150.png")
+    print("wrote site/benchmarks/ (four pages), docs/assets/benchmark-accuracy-size-160.png and benchmark-cost-160.png")

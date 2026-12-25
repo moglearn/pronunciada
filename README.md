@@ -27,9 +27,9 @@
 https://github.com/user-attachments/assets/4ee4bb96-5a3f-40f0-aa7a-69de84f8182f
 
 <picture>
-  <source media="(max-width: 558px), (min-width: 768px) and (max-width: 832px)" srcset="docs/assets/readme-metrics-128-compact.jpg">
-  <source media="(max-width: 1160px)" srcset="docs/assets/readme-metrics-128-medium.jpg">
-  <img src="docs/assets/readme-metrics-128.jpg" width="100%" alt="128 significant wins and no significant losses on learner speech. First for sentence accuracy among the systems we tested on speechocean762 and OMPAL. 77 times real time on an Apple M3 Pro CPU.">
+  <source media="(max-width: 558px), (min-width: 768px) and (max-width: 832px)" srcset="docs/assets/readme-metrics-80x-compact.jpg">
+  <source media="(max-width: 1160px)" srcset="docs/assets/readme-metrics-80x-medium.jpg">
+  <img src="docs/assets/readme-metrics-80x.jpg" width="100%" alt="128 significant wins and no significant losses on learner speech. First for sentence accuracy among the systems we tested on speechocean762 and OMPAL. 80 times real time on an Apple M3 Pro CPU.">
 </picture>
 
 ## Accuracy
@@ -52,7 +52,7 @@ We ranked seven systems in English and four in Mandarin by how closely their sen
 | EpaDB | 1/4 | **0.754** vs 0.741 |
 
 - **Sentence accuracy** measures agreement with human ratings (Pearson correlation). We tested 2,500 English recordings on speechocean762 and 663 Mandarin recordings on OMPAL. TonePerfect returned 2,496 English scores, so we compared it on those recordings.
-- **Sound errors** use ROC AUC on L2-ARCTIC and EpaDB. This measures how well each system separates correct sounds from mistakes. The figures are for Pronunciada's 0–1 [`score`](docs/SCORES.md). Its pass-or-fail `prob` ranks sounds less well here (0.712 and 0.721), behind OpenPronounce.
+- **Sound errors** use ROC AUC on L2-ARCTIC and EpaDB. This measures how well each system separates correct sounds from mistakes. The figures are for Pronunciada's 0–1 [`score`](docs/SCORES.md). Its pass-or-fail `prob` ranks sounds less well here (0.713 and 0.722), behind OpenPronounce.
 
 Pronunciada was trained on other recordings from speechocean762 and OMPAL, so it has seen their raters and prompts. The commercial systems were used as they are.
 
@@ -70,7 +70,7 @@ The [overall score](results/learner_benchmark.md#overall-multilingual-score-as-p
 | System | Languages | Pronunciada | Other system |
 | --- | ---: | ---: | ---: |
 | OpenPronounce | 5 | **0.850** | 0.674 |
-| OpenPronounce distilled | 1 | **0.852** | 0.828 |
+| OpenPronounce distilled | 1 | **0.853** | 0.828 |
 | Azure | 3 | **0.807** | 0.681 |
 | TonePerfect | 3 | **0.807** | 0.693 |
 | Chivox | 2 | **0.822** | 0.676 |
@@ -85,29 +85,29 @@ We left three tests on the L3HK learner recordings out of this score after seein
 <details>
 <summary>Ten languages against Azure</summary>
 
-In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.799 to Azure's 0.835, p = 0.052).
+In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English, Spanish and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.800 to Azure's 0.835, p = 0.054).
 
 <picture>
-  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-62-compact.png">
-  <img src="docs/assets/chart-azure-62-3.png" width="100%" alt="Against Azure, Pronunciada won 62 of 84 comparisons, 22 showed no significant difference and none were losses. English 16 of 19, Mandarin 8 of 16, German 6 of 7. Spanish, French, Italian and Russian each had 5 wins out of 6, and Japanese, Portuguese and Korean 4 out of 6.">
+  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-66-compact.png">
+  <img src="docs/assets/chart-azure-66-3.png" width="100%" alt="Against Azure, Pronunciada won 66 of 84 comparisons, 18 showed no significant difference and none were losses. English 16 of 19, Mandarin 10 of 16, German 6 of 7, Spanish 6 of 6. French, Italian, Russian and Korean each had 5 wins out of 6, and Japanese and Portuguese 4 out of 6.">
 </picture>
 
 </details>
 
 ### Size and speed
 
-Median time per sentence was **43 ms** on an [Apple M3 Pro](results/speed_2026-12-24.md). An earlier version took **84 ms** on an [iPhone 17 Pro Max](docs/CPP_PHONE_MEASUREMENT.md#an-iphone-measured-5-december-2026). On the same laptop CPU, Pronunciada ran **17× as fast** as OpenPronounce and loaded **96% less data**.
+Median time per sentence was **42 ms** on an [Apple M3 Pro](results/speed_2026-12-25.md). An earlier version took **84 ms** on an [iPhone 17 Pro Max](docs/CPP_PHONE_MEASUREMENT.md#an-iphone-measured-5-december-2026). On the same laptop CPU, Pronunciada ran **17× as fast** as OpenPronounce and takes **95% less disk space**.
 
 <details>
 <summary>CPU timing, memory and disk use</summary>
 
-| System | Files loaded | Peak memory | Median time |
+| System | Files on disk | Peak memory | Median time |
 | --- | ---: | ---: | ---: |
-| **Pronunciada** | **99 MB** | **0.39 GB** | **43 ms** |
+| **Pronunciada** | **129 MB** | **0.38 GB** | **42 ms** |
 | OpenPronounce distilled | 396 MB | 1.43 GB | 129 ms |
 | OpenPronounce | 2,603 MB | 3.77 GB | 725 ms |
 
-We timed 200 English recordings averaging 3.4 seconds with the model already loaded. The laptop used six CPU threads and the phone used four. Files include the [speech model](results/small_model_2026-11-29.md), dictionaries and scoring models.
+We timed 200 English recordings averaging 3.4 seconds with the model already loaded. The laptop used six CPU threads and the phone used four. Files include the [speech model](results/small_model_2026-11-29.md), dictionaries and scoring models. For Pronunciada that is all 35 languages, and each program loads only the ones it uses.
 
 </details>
 
@@ -156,9 +156,9 @@ Reuse the same `Scorer` across recordings. [`prob`](docs/SCORES.md) estimates th
 
 ![How it works. Audio goes to the ZIPA speech model, which is frozen, then through Pronunciada's adapter, lattice scoring and calibration to the scores. The text goes through a lexicon into the lattice scoring, and prosody heads read from ZIPA into the calibration.](docs/assets/pipeline-line-3.jpg)
 
-Dictionaries and [language rules](pronunciada/text/) tell the [aligner](pronunciada/align.py) which variations to allow. In the example above, *was* can have a full or reduced vowel, but *float* needs the /l/. [Calibration](docs/SCORES.md) combines sound evidence with cues like stress and tone to estimate what a human rater would accept. A [second network](results/judge.md) (3.9 MB) looks at the recording around each sound again, and the two estimates are averaged.
+Dictionaries and [language rules](pronunciada/text/) tell the [aligner](pronunciada/align.py) which variations to allow. In the example above, *was* can have a full or reduced vowel, but *float* needs the /l/. [Calibration](docs/SCORES.md) combines sound evidence with cues like stress and tone to estimate what a human rater would accept. A [second network](results/judge.md) (2 to 8 MB, depending on the language) looks at the recording around each sound again, and the two estimates are averaged.
 
-On our [six-language benchmark](results/learner_benchmark.md#overall-multilingual-score-as-published-six-languages-without-l3hk), Pronunciada ranked **83.9%** of recording pairs correctly on average, compared with **62.1%** for ZIPA alone.
+On our [six-language benchmark](results/learner_benchmark.md#overall-multilingual-score-as-published-six-languages-without-l3hk), Pronunciada ranked **84.0%** of recording pairs correctly on average, compared with **62.1%** for ZIPA alone.
 
 ## Languages
 
@@ -219,7 +219,7 @@ For playback, use `word.clip_start` and `word.clip_end`. [Timing guide](docs/TIM
 
 - Scoring needs a transcript. For unscripted speech, transcribe the recording first.
 - Learner benchmarks cover six languages. For Japanese, Korean, Portuguese and Russian, we use altered prompts and recordings rated by volunteers. The 20 languages read by spelling rules were tested on native speakers only.
-- Russian is the weakest of the ten languages with their own models. In the altered-prompt test, one in three words with a changed sound still scored above 0.6. [Table](results/languages.md)
+- Russian is the weakest of the ten languages with their own models. In the altered-prompt test, one in four words with a changed sound still scored above 0.6. [Table](results/languages.md)
 - Italian double consonants and Portuguese nasal vowels remain difficult. Japanese pitch accent is not scored. [Sound-by-sound tests](results/contrast_audit.md)
 
 ## About

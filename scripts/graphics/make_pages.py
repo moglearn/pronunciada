@@ -69,9 +69,9 @@ def notes(name: str, d: dict) -> tuple[str, str]:
     if name == "en-learner-1":
         assert marked == [{"word": "FLOAT", "said": "<DEL>", "expected": "L"}] and low["text"] == "float"
         weakest = min(low["phones"], key=lambda p: p["prob"])
-        assert weakest["ipa"] == "l"
+        assert weakest["ipa"] == "oʊ" and weakest["prob"] >= 0.5 and low["prob"] < 0.5
         return ("The /l/ in “float” was left out.",
-                f"“float” is the lowest word at {num(low['prob'])}. Its sounds scored {sounds}, so the /l/ is the lowest.")
+                f"“float” is the lowest word at {num(low['prob'])}. Its sounds scored {sounds}. Each one passes and the vowel next to the missing /l/ is the lowest, so here the word score finds the mistake and the sound scores do not.")
     if name == "en-learner-2":
         assert marked == [{"word": "REGISTER", "said": "IH", "expected": "EH"}] and low["text"] == "register"
         weakest = min(low["phones"], key=lambda p: p["prob"])

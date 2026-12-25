@@ -4,8 +4,8 @@
  "n_clips": 400,
  "n_native_judged_sounds": 27458,
  "sound_threshold_5": 0.6748852446979461,
- "word_threshold_5": 0.8904153982853783,
- "native_word_accept_0.5": 0.9797682709447415,
+ "word_threshold_5": 0.8693235926681334,
+ "native_word_accept_0.5": 0.9779857397504457,
  "sound": {
   "gemination:A>B": {
    "n": 255,

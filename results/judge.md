@@ -22,7 +22,9 @@ and slightly wrong words caught at the 0.5 line from 79.8 to 83.2 %.
 The 0.5 line for words was then set again. On rated learners of English the new network had passed more bad words than 1.5.0
 (35 % of the worst-rated ones against 33 %), because it flagged fewer words of every kind. The line now stands where as many right
 words of native speakers fall under it as in 1.5.0, 101 of about 8,000 (1.31 %), and 84.1 % of the slightly wrong ones are caught.
-Only the word scores moved. Sounds, tones and sentence grades did not.
+Only the word scores moved. Sounds, tones and sentence grades did not. All tests were then run again on the finished version. One
+row of the comparison with Azure changed: right words flagged in Portuguese, 1.3 to 1.5 % against Azure's 2.0 %, is no longer a
+significant difference, which makes 66 of 84 where it had been 67.
 
 The first version of it was better at words and worse at sentence grades. On the learner tests the Speech Accent Archive
 fell from 0.864 to 0.849 (p 0.03), and Mandarin sentence accuracy on OMPAL from 0.696 to 0.682 (p 0.002). The sentence output had
@@ -40,10 +42,10 @@ The benchmark of [azure_swap.md](azure_swap.md), 4,650 scored texts, averages ov
 | a similar sound: right word named | 79.5 % | 84.8 % | 88.2 % | 59.2 % |
 | a similar sound: caught at 5 % false alarms | 89.0 % | 92.3 % | 94.1 % | 69.0 % |
 | another word: right word named | 94.7 % | 96.7 % | 97.6 % | 88.9 % |
-| native words flagged | 2.4 % | 1.9 % | 1.7 % | 3.2 % |
+| native words flagged | 2.4 % | 1.9 % | 1.9 % | 3.2 % |
 | Mandarin tones, area under the curve | 0.833 | 0.888 | 0.896 | 0.846 |
 
-[SCOREBOARD.md](SCOREBOARD.md) has every comparison with Azure: 67 of 84 are significantly better (62 in 1.5.0), 17 show no
+[SCOREBOARD.md](SCOREBOARD.md) has every comparison with Azure: 66 of 84 are significantly better (62 in 1.5.0), 18 show no
 significant difference and none are worse. Azure's answers are the ones from November 2026.
 
 ## Learners rated by people

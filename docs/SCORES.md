@@ -22,14 +22,14 @@ sentence as a whole was acceptable: a long sentence with one wrong word often st
 wrong word is marked.
 
 The word's `prob` comes from its own model, which reads more than the sounds. Most of the time the two
-levels agree. On the speechocean762 test set (15,967 words), 1.9 % of the words fail while every one of
-their sounds passes, and 0.7 % pass with a sound that fails. When they disagree, show the word as
+levels agree. On the speechocean762 test set (15,738 words that were said), 1.9 % of the words fail while every one of
+their sounds passes, and 0.2 % pass with a sound that fails. When they disagree, show the word as
 marked and point at its lowest sound.
 
 ## A grade for the learner: `score`
 
 `score` is the number to print next to a word or a sound. It is trained on the experts' ratings and
-reads like them: on the same test set the experts gave 88 % of the words a 10, and 80 % of the words
+reads like them: on the same test set the experts gave 88 % of the words a 10, and 81 % of the words
 get a `score` of 0.95 or more.
 
 ## The sentence ratings: `scores`

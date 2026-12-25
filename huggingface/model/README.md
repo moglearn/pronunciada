@@ -38,7 +38,7 @@ Open source · 35 languages · runs on the device
 
 Pronunciada listens to someone read a sentence and scores each sound, each word and the whole sentence. In 163 comparisons with Azure and four other systems on recordings of real learners, it was significantly better in 128 and significantly worse in none.
 
-![Key figures: 128 significant wins and no significant loss against five other systems, 35 languages, a 52 MB model, 77 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-128-35.jpg)
+![Key figures: 128 significant wins and no significant loss against five other systems, 35 languages, a 52 MB model, 80 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-128-35.jpg)
 
 ## What is in this repository
 
@@ -88,24 +88,24 @@ Taken together, Pronunciada's overall score is significantly higher than every o
 | Compared with | Languages | Pronunciada | Other system |
 | --- | ---: | ---: | ---: |
 | OpenPronounce | 5 | **0.850** | 0.674 |
-| OpenPronounce distilled | 1 | **0.852** | 0.828 |
+| OpenPronounce distilled | 1 | **0.853** | 0.828 |
 | Azure | 3 | **0.807** | 0.681 |
 | Lingolix | 2 | **0.815** | 0.682 |
 | TonePerfect | 3 | **0.807** | 0.693 |
 | Chivox | 2 | **0.822** | 0.676 |
 
-Recordings of learners graded by experts are public for only a few languages. To cover the ten languages that have their own models, Pronunciada was also compared with Azure, the cloud service most language-learning apps use, on 84 public tests with the same recordings and text given to both. Pronunciada is significantly better on 62 of them and Azure on none. On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.799 to Azure's 0.835, p = 0.052).
+Recordings of learners graded by experts are public for only a few languages. To cover the ten languages that have their own models, Pronunciada was also compared with Azure, the cloud service most language-learning apps use, on 84 public tests with the same recordings and text given to both. Pronunciada is significantly better on 66 of them and Azure on none. On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in English, Spanish and French and no other difference was significant. Japanese was the closest to a loss (AUC 0.800 to Azure's 0.835, p = 0.054).
 
 <details>
 <summary>The 84 tests against Azure, language by language</summary>
 
 <br>
 
-![Head-to-head comparisons with Azure by language. Significantly ahead, no significant difference, significantly behind: English 16, 3, 0. Mandarin 8, 8, 0. Japanese 4, 2, 0. Spanish 5, 1, 0. French 5, 1, 0. German 6, 1, 0. Italian 5, 1, 0. Portuguese 4, 2, 0. Russian 5, 1, 0. Korean 4, 2, 0.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/chart-azure-62-3.png)
+![Head-to-head comparisons with Azure by language. Significantly ahead, no significant difference, significantly behind: English 16, 3, 0. Mandarin 10, 6, 0. Japanese 4, 2, 0. Spanish 6, 0, 0. French 5, 1, 0. German 6, 1, 0. Italian 5, 1, 0. Portuguese 4, 2, 0. Russian 5, 1, 0. Korean 5, 1, 0.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/chart-azure-66-3.png)
 
 <br>
 
-One of those tests runs the same way in all ten. A native recording is scored against a text in which one word was replaced by a word one sound away, and the system has to notice the mismatch. Pronunciada notices it more often than Azure in every language, from 0.933 against 0.909 in Russian to 0.998 against 0.942 in Spanish, and every difference is significant.
+One of those tests runs the same way in all ten. A native recording is scored against a text in which one word was replaced by a word one sound away, and the system has to notice the mismatch. Pronunciada notices it more often than Azure in every language, from 0.951 against 0.909 in Russian to 0.998 against 0.942 in Spanish, and every difference is significant.
 
 </details>
 
@@ -117,13 +117,13 @@ Pronunciada runs on the device. No server is involved and the recording never le
 
 | | Size on disk | Memory | Time per sentence |
 | --- | ---: | ---: | ---: |
-| **Pronunciada** | **99 MB** | **0.39 GB** | **43 ms** |
+| **Pronunciada** | **129 MB** | **0.38 GB** | **42 ms** |
 | OpenPronounce distilled | 396 MB | 1.43 GB | 129 ms |
 | OpenPronounce | 2,603 MB | 3.77 GB | 725 ms |
 
-Size on disk is everything a system loads. For Pronunciada that is the 52 MB speech model and what Pronunciada adds around it. Times are for the first 200 speechocean762 test sentences, 3.4 seconds long on average, on an Apple M3 Pro with six CPU threads.
+Size on disk is everything a system needs. For Pronunciada that is the 52 MB speech model and 77 MB around it for all 35 languages. Only the languages in use are loaded. Times are for the first 200 speechocean762 test sentences, 3.4 seconds long on average, on an Apple M3 Pro with six CPU threads.
 
-- With one CPU thread the same sentences take 75 ms.
+- With one CPU thread the same sentences take 73 ms.
 - In an app on an iPhone 17 Pro Max an earlier version took 84 ms per sentence, 39 times faster than real time ([how it was measured](https://github.com/moglearn/pronunciada/blob/main/docs/CPP_PHONE_MEASUREMENT.md)).
 - An 11-second recording took half a second in a phone's browser.
 - A request to Azure for a nine-second sentence took 2.34 seconds. Pronunciada scored a sentence of that length in 0.24 seconds on one CPU thread.

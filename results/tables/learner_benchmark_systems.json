@@ -2,9 +2,9 @@
  "scope": "Complete pronunciation-assessment systems: a packaged system (library, app or API) that takes a recording and the text that was read and returns scores at sound, word and sentence level.",
  "systems": {
   "pronunciada-q4": {
-   "label": "Pronunciada 1.5.0, default 52 MB model",
+   "label": "Pronunciada 1.6.0, default 52 MB model",
    "category": "open, purpose-built",
-   "version": "1.5.0; the backbone is model.q4-fast.onnx (ZIPA-small with 4- and 8-bit weights, results/small_model_2026-11-29.md, rewritten to run faster, results/speed_2026-12-24.md)",
+   "version": "1.6.0; the backbone is model.q4-fast.onnx (ZIPA-small with 4- and 8-bit weights, results/small_model_2026-11-29.md, rewritten to run faster, results/speed_2026-12-24.md)",
    "licence_code": "Apache-2.0",
    "licence_weights": "ZIPA-small backbone (modified copy, 4- and 8-bit weights) CC BY 4.0; Pronunciada's own heads Apache-2.0",
    "languages_of_suite": {

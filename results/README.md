@@ -19,7 +19,7 @@ Common Voice rows (English, French, German) are no longer significantly ahead of
 against Azure is 52 of 84 (55 before). For 1.5.0 every benchmark was scored again on 24 December
 2026 with the default 52 MB model, and the tally against Azure is 62 of 84
 ([judge.md](judge.md), [learner_benchmark.md](learner_benchmark.md)). For 1.6.0 they were scored again on 25 December
-2026: 67 of 84 against Azure, and the learner counts are the same as in 1.5.0. The numbers for 1.0.2 are
+2026: 66 of 84 against Azure, and the learner counts are the same as in 1.5.0. The numbers for 1.0.2 are
 the scoreboard at tag `v1.0.2` (frozen run of 2026-11-17, after the license-clean refit:
 [licence_refit.md](licence_refit.md)).
 
