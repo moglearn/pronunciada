@@ -10,7 +10,7 @@ how much Pronunciada knows about the language around it.
 | IPA | any language | you write the pronunciation in IPA | the universal models, nothing fitted to the language | as good as your transcription; not checked per language |
 
 `result.tier` says which one produced a result: `"core"`, `"extended"` or `"ipa"`. `pronunciada langs` and
-`pronunciada.languages.languages()` list every code with its tier.
+`languages()` from `pronunciada.languages` list every code with its tier.
 
 The API is the same in all of them:
 

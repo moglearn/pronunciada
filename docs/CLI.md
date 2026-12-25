@@ -117,7 +117,7 @@ ipa   any language, written in IPA  ipa        -                      ready
 `tier` is `core` for the ten languages with their own dictionary and calibration, `extended` for the 25 read by spelling rules, and `ipa` for `--lang ipa`, where the text is the pronunciation written in IPA ([LANGUAGES.md](LANGUAGES.md)).
 
 `status` says `missing <module>` when the extra is not installed; `--json` gives the same as
-a list of objects (also `pronunciada.languages.languages()`).
+a list of objects (in Python: `from pronunciada.languages import languages`, then `languages()`).
 
 ## From Python
 
