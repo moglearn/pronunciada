@@ -17,8 +17,8 @@ VOW = "aăâeiîou"
 _ASIDE = {"ş": "ș", "ţ": "ț", "â": "î", "ã": "ă", "ǎ": "ă"}
 _FOREIGN = {"ö": "ø", "ü": "y", "ő": "ø", "ű": "y", "ø": "ø", "œ": "ø", "ä": "e", "æ": "e", "å": "o", "ñ": "ɲ", "ß": "s", "ł": "l", "đ": "d",
             "ı": "i", "č": CH, "ć": CH, "š": "ʃ", "ž": "ʒ", "ç": "s"}
-_PLAIN = {"b": "b", "d": "d", "f": "f", "h": "h", "j": "ʒ", "k": "k", "l": "l", "m": "m", "n": "n", "p": "p", "r": "r", "s": "s", "ș": "ʃ",
-          "t": "t", "ț": TS, "v": "v", "w": "w", "z": "z", "a": "a", "ă": "ə", "e": ("e", "ɛ"), "i": "i", "î": ("ɨ", "ə"), "o": "o", "u": "u"}
+_PLAIN = {"b": "b", "d": "d", "f": "f", "h": ("h", "x"), "j": "ʒ", "k": "k", "l": "l", "m": "m", "n": "n", "p": "p", "r": "r", "s": "s",
+          "ș": "ʃ", "t": "t", "ț": TS, "v": "v", "w": "w", "z": "z", "a": "a", "ă": "ə", "e": "e", "i": "i", "î": ("ɨ", "ə"), "o": "o", "u": "u"}
 
 # personal pronouns and forms of "a fi": the e is said [je]
 _JE = {"e", "el", "ea", "ei", "ele", "eu", "este", "ești", "eram", "erai", "era", "erați", "erau"}
@@ -27,23 +27,28 @@ _AUX = {"a", "va", "vor", "voi", "vei", "vom", "veți", "ar", "aș", "ați", "pu
 # small words and loans in which a final i after a consonant is a whole vowel
 _FULL_I = {"și", "zi", "fi", "ști", "li", "ni", "mi", "ți", "vi", "ci", "schi", "taxi", "safari", "kiwi", "colibri", "bi", "tri", "di",
            "gri", "hippi", "delhi", "gandhi", "nazi", "wi", "fiji", "alibi", "mini", "midi", "tsunami", "sushi", "helsinki", "nagasaki",
-           "hawaii", "israeli", "pakistani", "miami", "mississippi", "sentinelli", "bikini", "wiki", "maori", "nairobi"}
+           "hawaii", "israeli", "pakistani", "miami", "mississippi", "sentinelli", "bikini", "wiki", "maori", "nairobi", "anti", "semi",
+           "multi"}
 # ea, oa in two syllables: stems borrowed from the learned languages, and prefixes before a
 _E_A = re.compile(r"^(ne|re|pre)a(?=[bcdfglmnprsșțtvz])(?!u$|m$|ta|și)|^(ne|re)al|^i?reali|^surreal|ideal|teatr|^crea(?=[tțrzm])|^(re|pro)crea|ocean|"
                   r"^asean|european|linear|nuclear|cereal|cruce?ad|boreal|^beat|laureat|areal|^israel|^leandr|delineat|^aleat|coreean|roșeaț|"
                   r"^realiz|^reacț|^reactiv|^reactor|^creatur|^mediteranean|^caraibean|^jean|^neapol|panaceal|^sean")
 _EA_DOWN = re.compile(r"^(neam|neagr|neag|neat|reav|reaz|rea$|reaua|preaj|prea|crea[șn]g|creasc|creșt|creadă|creap)")
-_O_A = re.compile(r"^coa(?=[lgcbuxd])(?!d[ăa]|c[eă]|j)|^coali|^coaut|croați|^boa$|^proact|^oaxac|^goa$|^autoap|^bioa|^microa|^samoa")
+_O_A = re.compile(r"^coa(?=[lgcbuxd])(?!d[ăa]|c[eă]|j)|^coali|^coaut|croați|^boa$|^proact|^oaxac|^goa$|^autoap|^bioa|^microa|^samoa|aminoa")
 _A_I = re.compile(r"^aici|străin|naiv|laic|mozaic|arhaic|haiti|ucrain|judaic|^main$|algebraic|egoist|prozaic|^sinai|maia|kuwait|bahrain|voin|"
-                  r"coincid|heroin|cocain|stoic|^croit|protein|cofein|reint|preist|neint|neîn|deit|ateis|^veni|^rein|^neim")
+                  r"coincid|heroin|cocain|stoic|^croit|protein|cofein|reint|preist|neint|neîn|deit|teis|deism|[ao]ism|^veni|^rein|^neim|"
+                  # verbs in -ăi and -oi: trăit, îndoire
+                  r"[ăo]i(t[ăe]?|t(ul|ului|ele|elor)|ți|re|rea|rii|rile|nd|m)$")
 _A_U = re.compile(r"^aur|^auz|^aud|^taur|scaun|^cau?t|(res|ins)taur|centaur|tezaur|^laur|balaur|plaur|dinozaur|adăug|^căut|^cătaut|^faun|"
-                  r"^lăut|^băut|^văzut|flaut")
+                  r"^lăut|^băut|^văzut|flaut|^adaug|gaur|găur|fraud|faună|daun|dăun|păun|lăun|năunt|răut|ăuș|inaugur|"
+                  # noun and article: râul, platouri
+                  r"[aăîo]u(l|lui|ri|rile|rilor)$")
 _GLIDE_IE = re.compile(r"[pbfmv]i[ae](?!$|i$|i[lr]|bil)")
 # spellings that mark an English word or name; its sounds are taken from the English word list
-_ENGLISH = re.compile(r"[kwy]|sh|th|ph|ee|oo|ck|ght|tion$")
+_ENGLISH = re.compile(r"[wy]|ke[ds]?$|[nrl]ks?$|sh|th|ph|ee|oo|ck|ght|tion$")
 _AS_SAID = {"æ": "e", "ʌ": "a", "ɜ˞": "ər", "ə˞": "ər"}
 _SPELL = {"tva", "ue", "cia", "fbi", "adn", "arn", "gps", "bbc", "tv", "cd", "dvd", "pc", "cna", "usa", "uk", "ioc", "aol", "ct", "rmn",
-          "irm", "nhk", "nsa", "epa", "fia"}
+          "irm", "nhk", "nsa", "epa", "fia", "usgs", "urss"}
 _NOT_NOUN = {"este", "care", "unde", "despre", "spre", "foarte", "peste", "aproape", "mare", "face"}
 _FEMININE_I = {"luni", "săptămâni", "ori", "țări", "părți", "cărți", "nopți", "seri", "dimineți", "femei", "familii", "muchii", "serii", "limbi",
                "școli", "victorii", "versiuni", "secțiuni", "regiuni", "națiuni", "misiuni", "uncii"}
@@ -56,6 +61,8 @@ EXCEPT = {
     "sunt": ["sunt", "sɨnt"], "cincizeci": "t͡ʃin(t͡ʃ)zet͡ʃ(i)", "cincisprezece": "t͡ʃin(t͡ʃ)sprezet͡ʃe",
     "două": "dow(ə)", "h": ["peorə", "laorə"], "george": "d͡ʒord͡ʒe",
     "câțiva": "kɨt͡s(i)va", "vreo": "vreo", "new": "nju", "york": "jork", "washington": "waʃiŋton", "john": "d͡ʒon", "the": "ðə",
+    "hawaii": "hawaj(i)", "delhi": "deli", "paraguay": "paragwaj", "uruguay": "urugwaj", "rwanda": "ruanda", "utah": "juta",
+    "charlotte": "ʃarlot", "yahoo": "jahu", "supermarket": "supermarket",
     "euro": ["euro", "ewro"], "site": "sajt", "online": "onlajn", "weekend": "wikend", "show": "ʃow", "computer": "kompjuter",
 }
 
@@ -146,7 +153,7 @@ def _vowel(w, i, out, at, vowel, full_i) -> int:
             out += ["e", "j", "a"]
             return i + 3
         if d == "a" and (_EA_DOWN.search(w) or not any(m.start() <= i < m.end() + 1 for m in _E_A.finditer(w))):
-            out += ["j" if after_v else ("e", "ɛ"), "a"]
+            out += ["j" if after_v else "e", "a"]
             return _tail(w, i + 2, out, at, vowel)
         out.append(_PLAIN[c])
         return _tail(w, i + 1, out, at, vowel)
@@ -159,7 +166,10 @@ def _vowel(w, i, out, at, vowel, full_i) -> int:
     if c == "i":
         if i == n - 1:
             if after_v:
-                out.append("j" if at(i - 1) != "i" else ("j", ""))
+                if out[-1:] == ["j"]:
+                    out.append("(i)")                       # ideii, văii
+                else:
+                    out.append("j" if at(i - 1) != "i" else ("j", ""))
             elif full_i or first or re.search(r"[bcdfghkmpstvzșț][lr]i$", w):
                 out.append("i")
             elif out:
@@ -201,7 +211,8 @@ class Romanian(RuleG2P):
     lang = "ro"
     SIGN = {"°C": "grade celsius", "°F": "grade fahrenheit", "£": "lire", "+": "plus", "=": "egal", "&": "și"}
     UNIT = {"km2": "kilometri pătrați", "m2": "metri pătrați", "g": "grame", "l": "litri", "min": "minute", "s": "secunde", "ha": "hectare",
-            "mph": "mile pe oră"}
+            "mph": "mile pe oră", "Hz": "herți", "kHz": "kiloherți", "MHz": "megaherți", "GHz": "gigaherți", "W": "vați", "kW": "kilovați",
+            "MW": "megavați", "V": "volți"}
     SHORT = {"dvs": "dumneavoastră", "dv": "dumneavoastră", "str": "strada", "sf": "sfântul", "dnul": "domnul", "prof": "profesor", "ing": "inginer",
              "dlui": "domnului", "dnei": "doamnei", "d-l": "domnul", "d-na": "doamna", "d-lui": "domnului", "d-nei": "doamnei", "km": "kilometri",
              "kg": "kilograme", "cm": "centimetri", "mm": "milimetri"}
@@ -242,13 +253,6 @@ class Romanian(RuleG2P):
             out.append((t, span, words))
         return out
 
-    def _word(self, parts, shown, span, before, after, dropped):
-        w = super()._word(parts, shown, span, before, after, dropped)
-        for p in w.phones if w else ():
-            if p.ipa == "e":
-                p.add_alt("ɛ", 0.0)                             # one sound, two symbols
-        return w
-
     def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
         w = _letters(word)
         if word in EXCEPT and (word != "h" or before == "kilometri"):
@@ -269,8 +273,8 @@ class Romanian(RuleG2P):
         if _ENGLISH.search(w) and not re.search(r"^kilo|ia$|stan(ul|ului|e[zn]\w*)?$", w):
             e = adapted(w, _AS_SAID)
             if e:
-                # the e of the language; the vowel of "bank" is also read as it is written
-                return [e.replace("ɛ", "e"), e] + [e.replace("ɛ", "a")] * ("æ" in english(w))
+                # the e of the language is one; the vowel of "bank" is also read as it is written
+                return [e.replace("ɛ", "e")] + [e.replace("ɛ", "a")] * ("æ" in english(w))
         parts = [p for p in w.split("-") if p]
         if len(parts) > 1:
             # a short pronoun leans on the word beside it and is read as one with it (mi-a, dându-l, i-au)
@@ -288,10 +292,24 @@ class Romanian(RuleG2P):
             if p in _JE:
                 s = ["j", "a"] if p == "ea" else ["(j)"] + s
             out += s
-        r = ways(out)
-        if after[:1] in ("p", "b", "m") and w in ("în", "din", "prin", "un"):
-            r = [r[0], r[0][:-1] + "m"]
-        return r
+        return ways(_joined(out, w, before, after))
+
+
+def _joined(out: list, w: str, before: str, after: str) -> list:
+    """What connected speech does at the two ends of a word."""
+    first, more = after[:1], len(out) > 1
+    soft = first == "c" and after[1:2] in ("e", "i", "h")
+    if before and before[-1] in "aăeiou" and out[0] == ("ɨ", "ə"):
+        out[0] = ("(ɨ)", "(ə)")                             # că în, să înceapă: also written că-n, să-nceapă
+    if out[-1] == "ə" and more and first == "a":
+        out[-1] = "(ə)"                                     # că a, să aibă: c-a, s-aibă
+    if len(out) > 2 and out[-1] in ("t", "d", "p") and out[-2] in ("n", "s", "m") and first and first not in VOW:
+        out[-1] = f"({out[-1]})"                            # când merge, este prezent la, timp de
+    if more and out[-1] in ("a", "u", "t", "d", "k", "l", "m", "n", "r", "s") and first == w[-1] and not soft:
+        out[-1] = f"({out[-1]})"                            # fost tradus, la aceste: one sound for two
+    if first in ("p", "b", "m") and w in ("în", "din", "prin", "un"):
+        out[-1] = ("n", "m")
+    return out
 
 
 def feminine(noun: str) -> bool:
