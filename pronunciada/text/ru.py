@@ -18,6 +18,8 @@ import unicodedata
 
 from . import _eu_common as C
 from ._eu_base import EuG2P
+from ._ru_counted import cardinal, counting, roman
+from ._ru_latin import LETTER, NAMES, respelled, russian_letters
 
 VOWELS = "аеёиоуыэюя"
 SOFT_V = "еёиюя"
@@ -36,6 +38,11 @@ CLITICS = {"в", "во", "к", "ко", "с", "со", "без", "до", "из", "
            "при", "про", "у", "за", "не", "ни", "же", "ли", "бы", "и", "а", "но", "да", "что", "как", "из-за",
            "для", "или", "то", "ведь", "уж", "чтобы", "через", "перед", "между", "как", "так"}
 PROCLITIC_NO_VOWEL = {"в", "к", "с"}
+
+
+# short forms said letter by letter although they hold a vowel; the others with one are words (НАТО, ООН, СМИ)
+SPELLED = frozenset("сша оаэ ес ии ип аэс эвм егэ ооо".split())
+SITE = re.compile(r"(?<![\w.])(?:www\.[\w-]+(?:\.[\w-]+)*|[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|info|edu|gov|io|ru|рф))(?!\w)")
 
 
 SOFT_LIGHT = re.compile(r"(?:л[её]|мя)г[кч]")
@@ -300,21 +307,25 @@ class Russian(EuG2P):
     use_lts = False
     decimal_comma = True
     thousand_space = True
-    ordinals = "-?(?:й|го|му|м|я|е|х|ми|ю|ое|ая|ой)"
+    ordinals = "[-–‐‑](?:ый|ий|ой|ей|й|ого|его|го|ому|ему|му|ым|им|ом|ем|м|ая|ья|я|ое|ее|ые|ие|е|ых|их|х|ыми|ими|ми|мя|ую|ю|ти|ью|и)|" \
+               "й|го|му|я|е|х|ми|ю|ое|ая|ой"
     num_lang = "ru"
     stress_name = "ru_stress"
     letters = {"а": "а", "б": "бэ", "в": "вэ", "г": "гэ", "д": "дэ", "е": "е", "ж": "жэ", "з": "зэ", "и": "и",
                "к": "ка", "л": "эль", "м": "эм", "н": "эн", "о": "о", "п": "пэ", "р": "эр", "с": "эс",
-               "т": "тэ", "у": "у", "ф": "эф", "х": "ха", "ц": "цэ", "ч": "чэ", "ш": "ша", "э": "э", "ю": "ю",
+               "т": "тэ", "у": "у", "ф": "эф", "х": "ха", "ц": "цэ", "ч": "чэ", "ш": "ша", "щ": "ща", "э": "э", "ю": "ю",
                "я": "я"}
-    symbols = {"%": "процентов", "&": "и", "$": "долларов", "€": "евро", "+": "плюс", "=": "равно",
-               "№": "номер", "°": "градусов"}
+    symbols = {"%": "процентов", "&": "и", "$": "долларов", "€": "евро", "£": "фунтов", "+": "плюс", "=": "равно",
+               "№": "номер", "@": "собака", "°": "градусов"}
     abbrev = {"т.е": "то есть", "т.д": "так далее", "т.п": "тому подобное", "г": "год", "гг": "годы",
               "км": "километров", "кг": "килограммов", "см": "сантиметров", "млн": "миллионов",
-              "млрд": "миллиардов", "тыс": "тысяч", "др": "другие", "ул": "улица"}
+              "млрд": "миллиардов", "тыс": "тысяч", "др": "другие", "ул": "улица",
+              "т.к": "так как", "н.э": "нашей эры", "напр": "например", "кв": "квадратных"}
     after_km = {"ч": "в час"}
     times = "на"
     units = {"м": "метров", "л": "литров", "мм": "миллиметров"}
+    scales = frozenset("тысяча тысячи тысяч миллион миллиона миллионов миллиард миллиарда миллиардов тыс млн млрд".split())
+    degrees = {"c": "це\u0301льсия", "с": "це\u0301льсия", "f": "фаренге\u0301йта"}
     onsets = frozenset()  # filled from the stress lexicon header
 
     def __init__(self):
@@ -356,8 +367,86 @@ class Russian(EuG2P):
         self._resp: dict[str, str] = {}               # word -> spelling with ё restored (extra lexicon)
         self.measured_targets = MEASURED_TARGETS
 
+    def expand_token(self, tok, warnings):
+        t = tok.text
+        if tok.kind == "num" and not tok.ordinal:
+            digits = re.sub(rf"[{C.GAP}]", "", t)
+            if digits.isdigit() and 1000 <= int(digits) < 2000:
+                return cardinal(int(digits))                    # тысяча девятьсот, without "одна"
+        if tok.kind == "word" and re.search("[A-Za-z]", t):
+            out = []
+            for part in [t] if t.lower() in NAMES else re.split("[-‐‑]", t):
+                own = russian_letters(part) if re.search("[А-Яа-яёЁ]", part) else None
+                said = own or (respelled(part) if part.isascii() or not re.search("[А-Яа-яёЁ]", part) else None)
+                if not said:
+                    return None
+                out += [self.normalise_word(x).replace("'", ACUTE) for x in said.split()]
+            return out
+        return super().expand_token(tok, warnings)
+
+    def spelled(self, t: str) -> list[str] | None:
+        """США, ВВП, ТВ: the names of the letters; None: read as a word (НАТО)."""
+        low = t.lower()
+        if not (re.fullmatch("[А-ЯЁ]{2,5}", t) and (low in SPELLED or not set(low) & set(VOWELS))):
+            return None
+        return {"сша": ["сэ", "шэ", "а" + ACUTE], "фбр": ["фэ", "бэ", "эр"]}.get(low) or [
+            self.letters[c] + (ACUTE if c in "аеиоуэюя" else "") for c in low if c in self.letters]
+
     def in_context(self, toks, text):
         out = super().in_context(toks, text)
+        shout = text.isupper() and any(len(t.text) > 5 for t in toks)
+        for i, t in enumerate(toks):
+            if t.text == "&" and 0 < i < len(toks) - 1 and re.search("[A-Za-z]", toks[i - 1].text + toks[i + 1].text):
+                out[i] = ("say", "энд")
+            if t.kind != "word" or out.get(i, ("",))[0] == "drop":
+                continue
+            low, (a, b) = t.text.lower().rstrip("."), t.span
+            nxt = toks[i + 1].text if i + 1 < len(toks) else ""
+            if not shout and not roman(t.text) and re.fullmatch(r"[А-ЯЁ]{2,5}(?:-[а-яё]+)?", t.text):
+                head, _, tail = t.text.partition("-")
+                said = self.spelled(head)
+                if said:
+                    out[i] = ("say", " ".join(said + ([tail] if tail else [])))
+            elif len(low) == 1 and t.text[0].isupper() and "а" <= low <= "я" and low in self.letters:
+                initial = t.text.endswith(".") and re.match(r"\s?[А-ЯЁ]", text[b:])
+                if initial or re.match(r"[-–]?\d", text[b:]) or low not in "вкс" + VOWELS and i:     # А. С. Пушкин, Т-34, план Б
+                    out[i] = ("say", self.letters[low] + (ACUTE if low in VOWELS else ""))
+            elif re.fullmatch("[IVX]{2,}", t.text) and roman(t.text) and i not in out:
+                out[i] = ("say", "")                                                            # counting() reads it or nobody
+            elif re.fullmatch(r"[A-Za-z]\.?", t.text):
+                figure = re.match(r"[-–]?\d", text[b:]) or text[a - 1:a].isdigit()
+                if low == "c" and re.match(" [а-яё]{3,}", text[b:]) and not re.match(" (?:или|для)\\b", text[b:]) and t.text == "c":
+                    out[i] = ("say", "с")                                                       # a Latin c typed for с
+                elif figure and low in LETTER:
+                    out[i] = ("say", LETTER[low].replace("'", ACUTE))
+            elif t.text == "CO" and re.match(r"2(?!\d)", text[b:]):
+                out[i] = ("say", "цэ о\u0301")
+            elif low == "г" and re.match(r"\.?\s?[А-ЯЁ]", text[b - t.text.endswith("."):]) and not (i and toks[i - 1].kind == "num"):
+                led = toks[i - 1].text.lower() if i else ""                                      # в г. Москве
+                out[i] = ("say", "городе" if led in ("в", "во") else "города" if led in ("из", "до", "от", "около", "у") else "город")
+            elif re.fullmatch("(?:nd|st|rd|th)", t.text) and text[a - 1:a].isdigit():
+                out[i] = ("say", "")
+            elif low == "см" and not (i and toks[i - 1].kind == "num"):
+                out[i] = ("say", "смотри'".replace("'", ACUTE))                                  # см. рисунок
+            elif low == "кв" and not (i and toks[i - 1].kind == "num"):
+                out[i] = ("say", "квартира")
+        for i, t in enumerate(toks):                            # a foreign phrase is read whole or not at all
+            k = i
+            while k < len(toks) and re.fullmatch("[a-z]+", toks[k].text) and (k == i or text[toks[k - 1].span[1]:toks[k].span[0]] == " "):
+                k += 1
+            if k > i + 1 and any(self.expand_token(x, []) is None for x in toks[i:k]):
+                out.update((j, ("say", "")) for j in range(i, k))
+        for m in SITE.finditer(text):                           # www.google.com: the dots are said
+            for i, t in enumerate(toks):
+                a, b = t.span
+                if t.kind == "word" and m.start() <= a and b <= m.end():
+                    said = "вэ вэ вэ" if t.text.lower() == "www" else " ".join(self.expand_token(t, []) or self.expand_token(
+                        C.Tok(t.text.capitalize(), t.span, "word"), []) or [])
+                    if said and a > m.start() and text[a - 1] == ".":
+                        t.span, t.text, said = (a - 1, b), text[a - 1:b], "точка " + said
+                    if said:
+                        out[i] = ("say", said)
+        counting(toks, text, out)
         for i, t in enumerate(toks):                    # 10 г is grams, 1990 г. a year
             if t.text.lower().rstrip(".") == "г" and i and toks[i - 1].kind == "num" \
                     and not text[toks[i - 1].span[1]:t.span[0]].strip(C.GAP) \
@@ -383,6 +472,9 @@ class Russian(EuG2P):
         return clean, idx
 
     def lookup(self, w):
+        if w[:1] == "_":                                # the number inside двадцатиоднолетний: no stress
+            self._src[w] = "clitic"
+            return [rules(w[1:], -1, True)]
         w2, marked = self._strip_accent(w)
         v = self.stress.get(w2)
         v = EXC_WORD.get(w2, v)

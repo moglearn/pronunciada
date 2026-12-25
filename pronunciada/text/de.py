@@ -10,6 +10,7 @@ import os
 import re
 
 from . import _eu_common as C
+from ._de_counted import counting
 from ._eu_base import EuG2P
 
 # Round 19 text handling (hyphen pieces, English readings of unknown words); 0 = round-18 front-end
@@ -55,6 +56,14 @@ LEX_FIX = {
     "mails": ["m eː1 l s"], "china": ["ç iː1 n a", "k iː1 n a"], "chile": ["ç iː1 l ə", "tʃ iː1 l ə"],
 }
 
+# names and web words the word list lacks or spells out by letter: said much as in English
+NAMES = {k: v.split("|") for k, v in {
+    "youtube": "j uː1 t j uː p", "netflix": "n ɛ1 t f l ɪ k s", "whatsapp": "v ɔ1 t s ɛ p", "jerry": "dʒ ɛ1 ʀ i", "x-ray": "ɛ1 k s ʀ ɛɪ",
+    "#new": "n j uː1", "york": "j ɔ1 ʀ k", "tiktok": "t ɪ1 k t ɔ k", "spotify": "s p ɔ1 t ɪ f aɪ", "linkedin": "l ɪ1 ŋ k t ɪ n",
+    "paypal": "p ɛɪ1 p ɛ l", "ipad": "aɪ1 p ɛ t", "ipod": "aɪ1 p ɔ t", "macbook": "m ɛ1 k b ʊ k", "gmail": "dʒ iː1 m ɛɪ l", "wifi": "v aɪ1 f aɪ",
+    "github": "g ɪ1 t h a p", "mp": "ɛ2 m p eː1",
+    "#at": "ɛ1 t", "#1st": "f œ1 ʀ s t", "#2nd": "s ɛ1 k ə n t", "#3rd": "s œ1 ʀ t"}.items()}
+
 FINAL_E = True
 LETTER_PRON = {"#aa": "ɑː1", "#ee": "eː1", "#ii": "iː1", "#oo": "oː1", "#uu": "uː1", "#be": "b eː1", "#ce": "ts eː1", "#de": "d eː1", "#ef": "ɛ1 f", "#ge": "g eː1", "#ha": "h ɑː1",
                "#jot": "j ɔ1 t", "#ka": "k ɑː1", "#el": "ɛ1 l", "#em": "ɛ1 m", "#en": "ɛ1 n", "#pe": "p eː1",
@@ -79,16 +88,18 @@ class German(EuG2P):
                "s": "#es", "t": "#te", "u": "#uu", "v": "#vau", "w": "#we", "x": "#ix", "y": "#ypsilon", "z": "#zet",
                "ä": "#ä", "ö": "#ö", "ü": "#ü"}
     symbols = {"%": "prozent", "&": "und", "$": "dollar", "€": "euro", "£": "pfund", "+": "plus", "=": "gleich",
-               "@": "at", "°": "grad", "§": "paragraf"}
+               "@": "#at", "°": "grad", "§": "paragraf"}
     abbrev = {"z.b": "zum beispiel", "d.h": "das heißt", "u.a": "unter anderem", "usw": "und so weiter",
               "bzw": "beziehungsweise", "ca": "circa", "dr": "doktor", "nr": "nummer", "km": "kilometer",
               "kg": "kilogramm", "cm": "zentimeter", "mio": "millionen", "mrd": "milliarden", "st": "sankt",
               "prof": "professor", "hr": "herr", "fr": "frau", "evtl": "eventuell", "ggf": "gegebenenfalls",
-              "chr": "christus"}
+              "chr": "christus", "jh": "jahrhundert", "inkl": "inklusive", "vgl": "vergleiche", "tel": "telefon"}
     after_num = {"h": "uhr"}
     units = {"km": "kilometer", "kg": "kilogramm", "cm": "zentimeter", "mm": "millimeter", "m": "meter",
              "g": "gramm", "l": "liter",
-             "km²": "quadratkilometer", "m²": "quadratmeter"}
+             "km²": "quadratkilometer", "m²": "quadratmeter", "cm²": "quadratzentimeter", "mg": "milligramm", "ml": "milliliter",
+             "ha": "hektar", "t": "tonnen", "gb": "gigabyte", "mb": "megabyte", "tb": "terabyte", "kwh": "kilowattstunden", "ghz": "gigahertz",
+             "mhz": "megahertz", "std": "stunden", "min": "minuten", "s": "sekunden", "sek": "sekunden"}
     one = {"1": "ein"}
     cents = "{}"
     scales = frozenset({"tausend", "million", "millionen", "milliarde", "milliarden"})
@@ -103,7 +114,7 @@ class German(EuG2P):
         "dreizehnte", "vierzehnte", "fünfzehnte", "sechzehnte", "siebzehnte", "achtzehnte"))
     # a day or century with a full stop is an ordinal: am 3. Oktober, das 19. Jahrhundert
     after_ordinal = frozenset({"januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober",
-                               "november", "dezember", "jahrhundert", "jahrhunderts", "weltkrieg", "geburtstag", "platz"})
+                               "november", "dezember", "jahrhundert", "jh", "jh.", "jahrhunderts", "weltkrieg", "geburtstag", "platz"})
     optional_words = {"ein": "hundert tausend"}
 
     def in_context(self, toks, text):
@@ -116,6 +127,10 @@ class German(EuG2P):
                 if said:
                     bare = i > 0 and toks[i - 1].text.lower() in ("der", "das", "die")
                     out[i] = ("say", said[0] + ("" if bare else "n"))
+        for i in range(len(toks) - 1):
+            if toks[i].text == "New" and toks[i + 1].text.startswith("York"):
+                out[i] = ("say", "#new")
+        counting(toks, text, out)
         return out
 
     def rewrite(self, phones, word):
@@ -155,6 +170,8 @@ class German(EuG2P):
     def lookup(self, w):
         if w in LETTER_PRON:
             return [LETTER_PRON[w].split()]
+        if w in NAMES:
+            return [x.split() for x in NAMES[w]]
         if w in LEX_FIX:
             return [x.split() for x in LEX_FIX[w]]
         if w in FUNC_PRON:
@@ -175,7 +192,7 @@ class German(EuG2P):
         # round 19: a hyphenated word whose pieces are not all in the lexicon is read piece by
         # piece (each piece: lexicon, compound split or letter rules) instead of sending the
         # whole string, hyphen included, through the letter rules ("kivu-see" -> kivu + see)
-        if TEXT_R19 and "-" in norm and self.lookup_compound(norm) is None:
+        if TEXT_R19 and "-" in norm and norm not in NAMES and self.lookup_compound(norm) is None:
             parts = [p for p in norm.split("-") if p]
             if len(parts) > 1:
                 out, oov = [], False
@@ -205,7 +222,7 @@ class German(EuG2P):
         if not TEXT_R19 or len(items) != 1:
             return None
         hows = [self._cache(p)[2] for p in [items[0]]]
-        if not any(h in ("rules", "split", "pieces") for h in hows):
+        if items[0] not in NAMES and not any(h in ("rules", "split", "pieces") for h in hows):
             return None
         en = self._english()
         norm = en.normalise_word(tok_text.strip(".,;:!?\"'„“”»«()"))

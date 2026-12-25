@@ -8,6 +8,7 @@ from __future__ import annotations
 import unicodedata
 
 from . import _eu_common as C
+from ._en_codes import codes
 from ._eu_base import EuG2P
 
 LETTERS = {
@@ -104,10 +105,13 @@ class English(EuG2P):
     units = {"km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters", "m": "meters", "g": "grams", "l": "liters",
              "km²": "square kilometers", "m²": "square meters", "cm²": "square centimeters", "mm²": "square millimeters",
              "ft": "feet", "mi": "miles", "mph": "miles per hour",
-             "lb": "pounds", "lbs": "pounds", "oz": "ounces"}
+             "lb": "pounds", "lbs": "pounds", "oz": "ounces", "yd": "yards", "ml": "milliliters", "mg": "milligrams",
+             "gb": "gigabytes", "mb": "megabytes", "tb": "terabytes", "ghz": "gigahertz", "mhz": "megahertz", "kwh": "kilowatt hours",
+             "min": "minutes", "mins": "minutes", "sec": "seconds", "secs": "seconds", "hr": "hours", "hrs": "hours"}
     one = {"1": "one", "kilometers": "kilometer", "kilograms": "kilogram", "centimeters": "centimeter",
            "millimeters": "millimeter", "meters": "meter", "grams": "gram", "liters": "liter", "feet": "foot", "miles": "mile", "pounds": "pound",
-           "ounces": "ounce", "dollars": "dollar", "euros": "euro"}
+           "ounces": "ounce", "yards": "yard", "milliliters": "milliliter", "milligrams": "milligram", "gigabytes": "gigabyte",
+           "megabytes": "megabyte", "terabytes": "terabyte", "minutes": "minute", "seconds": "second", "hours": "hour", "dollars": "dollar", "euros": "euro"}
     cents = "and {} cents"
     degrees = {"c": "celsius", "f": "fahrenheit"}
     own = {"covid": "k oʊ1 v ɪ2 d", "résumé": "ɹ ɛ1 z ə0 m eɪ2"}
@@ -140,6 +144,7 @@ class English(EuG2P):
                 out[i] = ("say", self.abbrev[w])
             elif i > 0 and toks[i - 1].text[:1].isupper() and toks[i - 1].text.lower() not in FUNCTION:
                 out[i] = ("say", {"st": "street", "dr": "drive"}[w])              # Main St., Rodeo Dr
+        codes(toks, text, out)
         return out
 
     def rewrite(self, phones, word):

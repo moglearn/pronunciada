@@ -7,15 +7,17 @@ else final) - reliable for native words; monosyllabic function words get stress 
 """
 from __future__ import annotations
 
+import re
 
 from . import _eu_common as C
-from ._eu_base import EuG2P
+from ._es_fr_it_pt import CodeG2P
 
 STRONG = set("aeoáéíóú")
 VOW = set("aeiouáéíóúü")
 ACC = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u"}
 # capitals said as a word, not letter by letter
-ACRONYMS = {"covid", "nasa", "fifa", "uefa", "opep", "onu", "otan", "unesco", "unicef", "ovni", "sida", "oea"}
+ACRONYMS = {"covid", "nasa", "fifa", "uefa", "opep", "onu", "otan", "unesco", "unicef", "ovni", "sida", "oea",
+            "pin", "sim", "iva", "led", "latam", "vip", "rom"}
 FUNC = {"el", "la", "lo", "los", "las", "un", "de", "del", "en", "y", "e", "o", "u", "a", "al", "que",
         "se", "su", "sus", "mi", "mis", "tu", "tus", "me", "te", "le", "les", "nos", "por", "con",
         "sin", "ni", "si", "pues", "tan"}
@@ -27,7 +29,21 @@ EXCEPT = {
     "wifi": "w a1 i f i", "jazz": "dʒ a1 s", "rock": "r o1 k", "hockey": "x o1 k i",
     "google": "g u1 g e l", "facebook": "f e1 i s b u k", "iphone": "a1 i f o n", "email": "i m e1 i l",
     "e-mail": "i m e1 i l", "online": "o n l a1 i n", "youtube": "j u t u1 b", "software": "s o1 f t w e ɾ",
+    "wi-fi": "w a1 i f i", "new": "n j u1", "twitter": "t w i1 t e ɾ", "linkedin": "l i n k e1 d i n", "skype": "s k ai1 p",
+    "bluetooth": "b l u t u1 t", "spotify": "s p o1 t i f ai", "uber": "u1 b e ɾ", "airbnb": "e ɾ b i e n b i1",
+    "gmail": "j i m ei1 l", "zoom": "s u1 m", "ipad": "ai1 p a d", "website": "w e1 b s ai t", "smartphone": "s m a1 ɾ t f o n",
+    "streaming": "s t ɾ i1 m i n", "selfie": "s e1 l f i", "laptop": "l a1 p t o p", "chatgpt": "tʃ a t x e p e t e1",
+    "apple": "a1 p e l", "ok": "o k ei1", "x-ray": "e1 k i s rei", "k-pop": "k ei1 p o p", "t-shirt": "t i1 ʃ e ɾ t",
+    "hertz": "e1 ɾ t s", "megahertz": "m e g a e1 ɾ t s", "gigahertz": "x i g a e1 ɾ t s",
 }
+# counted things, in the singular: 1 onza, 1/2 taza, 21 días
+FEMININE = frozenset("""onza libra hora persona vez semana milla taza cucharada cucharadita pulgada tonelada página noche docena pinta copa
+    yarda hectárea milésima botella mujer niña chica casa ciudad pregunta respuesta palabra vuelta manzana cebolla pizca porción ración
+    tarde mañana parte clase calle escuela empresa muerte víctima temporada medalla isla""".split())
+MASCULINE = frozenset("""litro kilo día año mes minuto segundo dólar euro vaso gramo metro kilómetro centímetro milímetro kilogramo
+    mililitro miligramo galón punto gol siglo paso país hombre niño libro partido problema programa sistema mapa tema planeta idioma
+    acre pie peso centavo pepino limón plátano diente huevo paquete""".split())
+_NOT_COUNTED = frozenset("las ellas mas tras unas apenas mientras gracias los unos ellos menos pues nos".split())
 
 
 def _letters_to_segments(w: str):
@@ -152,7 +168,7 @@ def rules(w: str) -> list[str]:
 VOICED_STOP_WEAK = {"b": "β", "d": "ð", "g": "ɣ"}
 
 
-class Spanish(EuG2P):
+class Spanish(CodeG2P):
     lang = "es"
     lex_name = ""          # pronunciation by rules; word list only for OOV detection
     use_lts = False
@@ -189,6 +205,29 @@ class Spanish(EuG2P):
     )
     roman = {"siglo": _century}
     regnal = _century
+    own = EXCEPT
+    plural_letter = "s"
+    minus, point, number, page, versus, per_second = "menos", "punto", "número", "página", "versus", "por segundo"
+    fractions = {2: ("un medio", "medios"), 3: ("un tercio", "tercios"), 4: ("un cuarto", "cuartos"), 5: ("un quinto", "quintos"),
+                 6: ("un sexto", "sextos"), 7: ("un séptimo", "séptimos"), 8: ("un octavo", "octavos"), 9: ("un noveno", "novenos"),
+                 10: ("un décimo", "décimos")}
+    half, and_half, of, link = ("medio", "media"), ("y medio", "y media"), "de", "y"
+    of_forms = ("del",)
+    day_words = frozenset(("el", "del", "al", "día"))
+    masculine, feminine = MASCULINE, FEMININE
+    more_units = {"min": "minutos", "s": "segundos", "seg": "segundos", "ml": "mililitros", "mL": "mililitros", "mg": "miligramos",
+                  "W": "vatios", "kW": "kilovatios", "V": "voltios", "Hz": "hertz", "MHz": "megahertz", "GHz": "gigahertz",
+                  "cm²": "centímetros cuadrados", "mm²": "milímetros cuadrados", "m³": "metros cúbicos", "cm³": "centímetros cúbicos",
+                  "km³": "kilómetros cúbicos"}
+    singular = {"minutos": "minuto", "segundos": "segundo", "mililitros": "mililitro", "miligramos": "miligramo", "vatios": "vatio",
+                "kilovatios": "kilovatio", "voltios": "voltio", "cúbicos": "cúbico", "grados": "grado", "libras": "libra",
+                "millas": "milla", "horas": "hora"}
+    square, cube = "cuadrados", "cúbicos"
+    compass = {"N": "norte", "S": "sur", "E": "este", "O": "oeste", "W": "oeste"}
+    century, century_links = ("siglo", "siglos"), frozenset(("y", "e", "o", "u", "al", "a", "el", "del"))
+    before_next = {("p", "ej"): ("por", "ejemplo")}
+    dotted = ("er", "ra", "ro", "do", "da")
+    hour_words = frozenset(("la", "las"))
     onsets = frozenset(
         [tuple(x.split()) for x in ("p ɾ", "p l", "b ɾ", "b l", "t ɾ", "d ɾ", "k ɾ", "k l", "g ɾ", "g l",
                                      "f ɾ", "f l", "t l", "p r", "b r", "t r", "d r", "k r", "g r", "f r")]
@@ -227,8 +266,38 @@ class Spanish(EuG2P):
     def fix_stress(self, phones, word=""):
         return phones
 
+    def agree(self, words, noun, unit, thousands=False):
+        if "coma" in words or "punto" in words or not words:
+            return words
+        one = noun in FEMININE or noun in MASCULINE
+        single = noun[:-2] if noun[:-2] in FEMININE or noun[:-2] in MASCULINE else noun[:-1] if noun.endswith("s") else noun
+        fem = noun not in _NOT_COUNTED and single not in MASCULINE and (single in FEMININE or noun == "veces" or len(noun) > 3 and noun.endswith(
+            ("as", "ciones", "siones", "dades")))
+        masc = noun not in _NOT_COUNTED and not fem and (single in MASCULINE or unit or len(noun) > 3 and noun.endswith(("os", "ores")))
+        if words == ["uno"] and not (one or unit):
+            return words
+        out = list(words)
+        if fem:
+            out = [re.sub("(cient|quinient)os$", r"\1as", x) for x in out]
+        if thousands:
+            out[-1] = {"veintiuno": "veintiún", "uno": "un"}.get(out[-1], out[-1])
+        elif fem:
+            out[-1] = re.sub("uno$", "una", out[-1])
+        elif masc:
+            out[-1] = {"veintiuno": "veintiún", "uno": "un"}.get(out[-1], out[-1])
+        return out
+
+    def hour(self, words):
+        return words[:-1] + [re.sub("uno$", "una", words[-1])]
+
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)
+        if "uve" in items and self.normalise_word(tok.text) != "uve":        # v is "uve" or "ve", w "doble uve" or "doble ve"
+            at = 0
+            for it in items:
+                if it == "uve":
+                    w.phones[at].add_alt("", C.P_COMMON)
+                at += len(self._cache(it)[0][0])
         if len(items) == 1 and len(w.syls) == 1 and items[0] in FUNC:
             w.syls = [(a, b, 0) for a, b, _ in w.syls]
         return w

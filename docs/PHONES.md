@@ -187,14 +187,14 @@ Front-end: pronunciada/text/es.py (rules(): orthographic rules; Spanish.rewrite;
 
 Inventory (40): a ai au aua b d e ei eu f g i ia ie ieu ii io iou iu j k l m n o oi oio ou oui p r s t tʃ u w x ɲ ɾ ʎ
 
-Marks: stress [0, 1]; tone none; length none; tense none; phones with alternatives 14, of which may be dropped 3.
+Marks: stress [0, 1]; tone none; length none; tense none; phones with alternatives 13, of which may be dropped 2.
 
 Example: Tengo 31 años y vivo en Madrid.
 
 | word | phones | alternatives |
 |---|---|---|
 | Tengo | t (e) n /s1 . g (o) /s0 | 0 |
-| 31 | t r (ei) n /s1 . t (a) /s0 . (i) /s1 . (u) /s1 . n (o) /s0 | 1 |
+| 31 | t r (ei) n /s1 . t (a) /s0 . (i) /s1 . (u) n /s1 | 1 |
 | años | (a) /s1 . ɲ (o) s /s0 | 0 |
 | y | (i) /s0 | 0 |
 | vivo | b (i) /s1 . b (o) /s0 | 0 |

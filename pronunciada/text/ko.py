@@ -10,7 +10,9 @@ import re
 import unicodedata
 
 from ..types import Reference
+from . import _zh_ja_ko_latin as SIGN
 from ._cjk_common import Ph, Syl, Wd, assemble, is_latin, nfkc_digit
+from ._ko_latin import readings as latin_readings
 from .base import G2P
 
 from ..hangul import L, T, V, decompose  # noqa: E402,F401  (Hangul arithmetic shared with scoring)
@@ -172,8 +174,51 @@ def _respell(word: str, sy: list[list[str]]) -> None:
 
 
 # units after a number
-_UNIT_NAMES = {"km": "킬로미터", "kg": "킬로그램", "cm": "센티미터", "mm": "밀리미터", "m": "미터", "g": "그램", "°C": "도"}
-_UNIT = re.compile("(?:km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
+_UNIT_NAMES = {"km": "킬로미터", "kg": "킬로그램", "cm": "센티미터", "mm": "밀리미터", "m": "미터", "g": "그램", "°C": "도", "℃": "도", "°F": "도", "°": "도",
+               "mg": "밀리그램", "ml": "밀리리터", "mL": "밀리리터", "L": "리터", "ha": "헥타르", "GB": "기가바이트", "MB": "메가바이트", "TB": "테라바이트",
+               "GHz": "기가헤르츠", "MHz": "메가헤르츠", "kHz": "킬로헤르츠", "Hz": "헤르츠", "kW": "킬로와트", "W": "와트", "V": "볼트",
+               "$": "달러", "＄": "달러", "€": "유로", "£": "파운드", "¥": "엔", "￥": "엔", "₩": "원", "￦": "원"}
+_UNIT_NAMES |= {u + s: n + _UNIT_NAMES[u] for u in ("km", "m", "cm", "mm") for s, n in (("²", "제곱"), ("2", "제곱"), ("³", "세제곱"), ("3", "세제곱"))}
+_UNIT = re.compile("(?:" + "|".join(re.escape(u) for u in sorted(_UNIT_NAMES, key=len, reverse=True)) + ")(?![A-Za-z0-9²³/／])")
+_COUNTED = re.compile(" ?(?:[%일년월분초회도원세권]|주(?!년)|개월|달러|유로|미터|킬로|센티|마일|피트|퍼센트|(?:km|kg|cm|mm|m|g|℃|°C)(?![A-Za-z0-9²³/／]))")
+_CLOCK = re.compile(r"(?<![\d:.])([01]?\d|2[0-4]):([0-5]\d)(?![\d:.])")
+_PLAIN = re.compile("[^0-9A-Za-z\uff10-\uff5a]*")          # neither digits nor Latin letters
+
+
+def _signs(text: str) -> dict[int, tuple[int, str, str]]:
+    """start -> (end, Hangul, how it joins) for numbers written with signs: 1/2 이분의 일, $100 백 달러, -5 마이너스 오.
+    "in": part of the word; "after": closes the word before it; "own": a word of its own."""
+    out: dict[int, tuple[int, str, str]] = {}
+    for m in _CLOCK.finditer(text):
+        h, mm = int(m[1]), int(m[2])
+        out[m.start()] = m.start(2) if mm else m.end(), (_native_int(h) if 0 < h <= 12 else _sino_int(h)) + "시", "after" if mm else "in"
+        if mm:
+            out[m.start(2)] = m.end(), _sino_int(mm) + ("" if text[m.end():].startswith("분") else "분"), "in"
+    for m in SIGN.GROUPED.finditer(text):
+        out[m.start()] = m.end(), number_reading(re.sub("[ .]", "", m[0]), text[m.end():m.end() + 8]), "in"
+    for m in SIGN.fractions(text):
+        more = "과" if re.search(r"\d $", text[:m.start()]) else ""
+        out[m.start()] = m.end(), f"{more}{_sino_int(int(m[2]))}분의{_sino_int(int(m[1]))}", "in"
+    for m in SIGN.RATIO.finditer(text):
+        if m.start() not in out:
+            out[m.start()] = m.end(), f"{_sino_int(int(m[1]))}대{_sino_int(int(m[2]))}", "in"
+    for m in SIGN.MONEY.finditer(text):
+        many = re.match("[십백천]?[만억조]?", text[m.end():])[0]
+        out[m.start()] = m.end() + len(many), number_reading(m[2]) + many + _UNIT_NAMES[m[1]], "in"
+    for m in SIGN.MINUS.finditer(text):
+        cold = re.match(" ?(?:°C|℃)", text[m.end():])
+        out[m.start()] = m.start(1), "영하" if cold else "마이너스", "in"
+    for m in SIGN.RANGE.finditer(text):
+        native = _counter_reading(int(m[3]), text[m.end():]) if m[3].isdigit() else None
+        if SIGN.is_range(m) and not native and (m[2] in "~～〜" or _COUNTED.match(text, m.end())):
+            out[m.end(1)] = m.start(3), "에서", "after"
+    for pat, said, join in ((SIGN.LESS, "빼기", "own"), (SIGN.PLUS, "더하기", "own"), (SIGN.EQUALS, "는", "after")):
+        for m in pat.finditer(text):
+            letter = said == "더하기" and not text[m.start() - 1].isdigit()                 # UTC+9
+            out[m.start()] = m.end(), "플러스" if letter else said, "in" if letter else join
+    if "=" in text or "＝" in text:
+        out |= {m.start(): (m.end(), "곱하기", "own") for m in SIGN.TIMES.finditer(text)}
+    return out
 
 
 class KoG2P(G2P):
@@ -197,6 +242,12 @@ class KoG2P(G2P):
         cur_phrase: list = []
         cur_word: list = []
         wstart = None
+        foreign = False                      # the word being read has Latin letters: it stands as a phrase of its own
+        edits = {}
+        if not _PLAIN.fullmatch(text):
+            edits = _signs(text)
+            taken = [(a, e[0]) for a, e in edits.items()] + [m.span() for m in _UNIT.finditer(text) if re.search(r"\d\s?$", text[:m.start()])]
+            edits |= {a: (b, said, "latin") for a, b, said in latin_readings(text) if not any(x < b and a < y for x, y in taken)}
         i, n = 0, len(text)
 
         def end_word(pos):
@@ -214,8 +265,23 @@ class KoG2P(G2P):
 
         while i < n:
             ch = text[i]
-            d = decompose(ch)
-            if d is not None:
+            if i in edits:
+                to, said, join = edits[i]
+                if join == "latin":
+                    if wstart is None:
+                        end_phrase(i)
+                    foreign = True
+                elif join == "own":
+                    end_word(i)
+                elif join == "after" and said == "는" and cur_word and cur_word[-1][1][2]:
+                    said = "은"
+                if wstart is None:
+                    wstart = i + len(text[i:to]) - len(text[i:to].lstrip())
+                cur_word += [(c, decompose(c)) for c in said]
+                if join in ("own", "after"):
+                    end_word(i + len(text[i:to].rstrip()))
+                i = to
+            elif (d := decompose(ch)) is not None:
                 if wstart is None:
                     wstart = i
                 cur_word.append((ch, d))
@@ -246,12 +312,16 @@ class KoG2P(G2P):
                 end_phrase(i)
                 i = j
             elif ch.isspace():
+                if foreign:
+                    end_phrase(i)
+                    foreign = False
                 end_word(i)
                 i += 1
             else:
                 cat = unicodedata.category(ch)
                 if cat[0] in "PS":
                     end_phrase(i)
+                    foreign = False
                 elif 0x3131 <= ord(ch) <= 0x318E or 0x1100 <= ord(ch) <= 0x11FF:
                     warnings.append(f"skipped isolated jamo: {ch}")
                 elif cat[0] not in "ZC":
@@ -375,6 +445,8 @@ class KoG2P(G2P):
                                    last_of_word=si == len(blocks) - 1)
                 if nins and si > 0 and raw[0] == "ㅇ" and raw[1] in NINS_VOWELS and blocks[si - 1][1][2]:
                     _n_insertion_alt(blocks[si - 1][1][2], phones)
+                if orig == "의" and "/" in wd.text:             # 1/2: 이분의 일
+                    phones[-1].alt("e", -0.5)
                 if orig == "육" and si and raw[0] == "ㅇ" and l in "ㄴㄹ":
                     phones[0].alt("", -0.3)            # 십육 is also said [시뷱]: b for m n
                     coda = wd.syls[-1].phones[-1]

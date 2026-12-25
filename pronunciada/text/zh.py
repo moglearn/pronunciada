@@ -19,7 +19,9 @@ from ..reading.zh import (FINALS, INITIALS, PARTICLES, after_sandhi_alts, build_
 from ..reading.zh import ERHUA_NOT as _ERHUA_NOT  # noqa: F401
 from ..reading.zh import REDUP_SANDHI as _REDUP_SANDHI  # noqa: F401
 from ..types import Reference
+from . import _zh_ja_ko_latin as SIGN
 from ._cjk_common import Wd, assemble, data_lines, is_han, is_latin, nfkc_digit
+from ._zh_latin import readings as latin_readings
 from .base import G2P
 
 # --------------------------------------------------------------------------- numbers
@@ -53,14 +55,19 @@ def _int_reading(n: int) -> str:
 
 
 # what follows a 2 that is said 两
-_TWO = re.compile("点(?!\\d)|小时|公里|公斤|公分|公尺|分钟|秒|天|周|星期|个|倍|吨|斤|元|块|美元|美分|欧元|英里|英尺|英镑|米|千米|厘米|平方|立方|磅|升|种|"
+_TWO = re.compile("点(?!\\d)|小时|公里|公斤|公分|公尺|分钟|秒|天|周|星期|个|倍|吨|斤|元|块|美元|美分|欧元|英里|英尺|英镑|米|千米|厘米|平方|立方|磅|升|毫升|毫克|公顷|种|"
                   "年(?!级|代|月)|岁|届|支|瓶|杯|碗|盒|包|袋|盘|件|条|张|本|只|头|匹|位|名|人|家|座|所|栋|层(?!楼)|步|句|页|场|次|遍|回|部|辆|艘|架|台|套|"
                   "双|对|组|队|片|颗|棵|朵|根|把")
 _LENGTH = re.compile("年(?:前(?!后)|来|间|的历史|历史|以上|以前|之久)")          # 1000年前: a length of time, not a year
 _DATED = re.compile(r"(?:(?:公元|元)前?|[于在自从到至])\s*$")
 # units after a number
-_UNIT_NAMES = {"km": "公里", "kg": "公斤", "cm": "厘米", "mm": "毫米", "m": "米", "g": "克", "°C": "摄氏度"}
-_UNIT = re.compile("(?:km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
+_UNIT_NAMES = {"km": "公里", "kg": "公斤", "cm": "厘米", "mm": "毫米", "m": "米", "g": "克", "°C": "摄氏度", "℃": "摄氏度", "°F": "华氏度", "°": "度",
+               "mg": "毫克", "ml": "毫升", "mL": "毫升", "L": "升", "ha": "公顷", "kW": "千瓦", "W": "瓦", "V": "伏", "Hz": "赫兹", "MHz": "兆赫",
+               "m/s": "米每秒", "km/h": "公里每小时", "$": "美元", "＄": "美元", "€": "欧元", "£": "英镑", "¥": "元", "￥": "元", "₩": "韩元"}
+_UNIT_NAMES |= {u + s: n + name for u, name in (("km", "公里"), ("m", "米"), ("cm", "厘米"), ("mm", "毫米"))
+                for s, n in (("²", "平方"), ("2", "平方"), ("³", "立方"), ("3", "立方"))}
+_UNIT = re.compile("(?:" + "|".join(re.escape(u) for u in sorted(_UNIT_NAMES, key=len, reverse=True)) + ")(?![A-Za-z0-9²³/／])")
+_PLAIN = re.compile("[^0-9A-Za-z\uff10-\uff5a]*")          # neither digits nor Latin letters
 _CLOCK = re.compile(r"([01]?\d|2[0-4])[:：]([0-5]\d)(?![\d:：.])")
 
 
@@ -110,6 +117,28 @@ def number_reading(tok: str, nxt: str, prev: str, after: str = "", before: str =
     if pct:
         s = "百分之" + s
     return s
+
+
+def _signs(text: str) -> dict[int, tuple[int, str]]:
+    """start -> (end, reading) for numbers written with signs, in simplified text: 1/2 二分之一, $100 一百美元, -5 负五."""
+    out: dict[int, tuple[int, str]] = {}
+    for m in SIGN.GROUPED.finditer(text):
+        out[m.start()] = m.end(), number_reading(re.sub("[ .]", "", m[0]), text[m.end():].lstrip()[:1], "", text[m.end():m.end() + 12])
+    for m in SIGN.fractions(text):
+        out[m.start()] = m.end(), ("又" if re.search(r"\d $", text[:m.start()]) else "") + _tens(int(m[2])) + "分之" + _tens(int(m[1]))
+    for m in SIGN.RATIO.finditer(text):
+        if not _CLOCK.match(text, m.start()):
+            out[m.start()] = m.end(), _tens(int(m[1])) + "比" + _tens(int(m[2]))
+    for m in SIGN.MONEY.finditer(text):
+        many = re.match("[十百千]?[万亿]?", text[m.end():])[0]
+        out[m.start()] = m.end() + len(many), ("两" if m[2] == "2" else number_reading(m[2], "", "")) + many + _UNIT_NAMES[m[1]]
+    for m in SIGN.MINUS.finditer(text):
+        cold = re.match(" ?(?:°C|℃)", text[m.end():])
+        pct = text[m.end():m.end() + 1] in ("%", "％")
+        out[m.start()] = m.end() + pct, ("零下" if cold else "负") + number_reading(m[1] + "%" * pct, "", "")
+    for pat, said in ((SIGN.LESS, "减"), (SIGN.PLUS, "加"), (SIGN.EQUALS, "等于"), (SIGN.TIMES, "乘")):
+        out |= {m.start(1): (m.end(1), said) for m in pat.finditer(text)}
+    return out
 
 
 # --------------------------------------------------------------------------- tone tables
@@ -255,19 +284,32 @@ class ZhG2P(G2P):
             phrases, trad = self._scan(text, warnings)
             words: list[Wd] = []
             for ph in phrases:
-                words.extend(self._phrase(ph, text, trad, warnings))
+                if ph[0][0] == "latin":
+                    a, b = ph[0][2]
+                    words.append(Wd(text=text[a:b], span=(a, b), syls=ph[0][1]))
+                else:
+                    words.extend(self._phrase(ph, text, trad, warnings))
         return assemble("zh", text, words, warnings)
 
     def _scan(self, text: str, warnings: list[str]):
         """Split into phrases (between punctuation); each phrase is a list of segments:
-        ('han', simplified, [(orig_start, orig_end, shown_char)]) or ('num', simplified, span)."""
-        trad = self.to_simplified(text) != text
+        ('han', simplified, [(orig_start, orig_end, shown_char)]) or ('num', simplified, span);
+        a Latin word that is read is a phrase [('latin', syllables, span)]."""
+        simple = self.to_simplified(text)
+        trad = simple != text
+        signs, latin = {}, {}
+        if not _PLAIN.fullmatch(text):
+            signs = _signs(simple)
+            latin = {a: (b, syls) for a, b, syls in latin_readings(text)}
         phrases: list[list] = []
         cur: list = []
         i, n = 0, len(text)
         while i < n:
             ch = text[i]
-            if is_han(ch):
+            if i in signs:
+                cur.append(("num", signs[i][1], (i, signs[i][0])))
+                i = signs[i][0]
+            elif is_han(ch):
                 j = i
                 while j < n and is_han(text[j]):
                     j += 1
@@ -311,12 +353,20 @@ class ZhG2P(G2P):
                 else:
                     after, before = self.to_simplified(text[j:j + 12]), self.to_simplified(text[max(0, i - 4):i])
                     if u := _UNIT.match(text, jn):
-                        after = _UNIT_NAMES[u[0].replace("℃", "°C")]
-                    cur.append(("num", number_reading(tok, nxt, prev, after, before), (i, j)))
+                        after = _UNIT_NAMES[u[0]]
+                    said = number_reading(tok, nxt, prev, after, before)
+                    if len(tok) > 2 and tok.isdigit() and "1" not in tok and phrases and phrases[-1][0][0] == "latin" and phrases[-1][0][2][1] == i:
+                        said = "".join(_DIG[int(c)] for c in tok)               # A320: one by one (a 1 is said yī or yāo)
+                    cur.append(("num", said, (i, j)))
                 i = j
             elif cur and cur[-1][0] == "num" and (u := _UNIT.match(text, i)) and not text[cur[-1][2][1]:i].strip():
-                cur.append(("num", _UNIT_NAMES[u[0].replace("℃", "°C")], u.span()))     # 5 kg: 五公斤
+                cur.append(("num", _UNIT_NAMES[u[0]], u.span()))     # 5 kg: 五公斤
                 i = u.end()
+            elif i in latin:                                      # a phrase of its own: the tones around it stay
+                phrases += [cur] if cur else []
+                cur = []
+                phrases.append([("latin", latin[i][1], (i, latin[i][0]))])
+                i = latin[i][0]
             elif is_latin(ch):
                 j = i
                 while j < n and (is_latin(text[j]) or text[j] in "'-"):

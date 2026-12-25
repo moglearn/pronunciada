@@ -580,8 +580,8 @@
     "tone_values": [],
     "length_values": [],
     "tense_values": [],
-    "phones_with_alternatives": 14,
-    "phones_droppable": 3
+    "phones_with_alternatives": 13,
+    "phones_droppable": 2
    },
    "frontend": "pronunciada/text/es.py (rules(): orthographic rules; Spanish.rewrite; round-20 glide alternatives when es_glide is on); shared EU pipeline _eu_base.py, _eu_common.py",
    "examples": [
@@ -595,7 +595,7 @@
       },
       {
        "text": "31",
-       "phones": "t r (ei) n /s1 . t (a) /s0 . (i) /s1 . (u) /s1 . n (o) /s0",
+       "phones": "t r (ei) n /s1 . t (a) /s0 . (i) /s1 . (u) n /s1",
        "alternatives": 1
       },
       {

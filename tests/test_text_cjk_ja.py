@@ -53,8 +53,10 @@ def test_ja_numbers_latin():
     r = ja("3人")
     assert [s.text for s in r.syllables] == ["サ", "ン", "ニ", "ン"]
     assert r.words[0].text == "3"
-    r = ja("ABCです")
-    assert any("ABC" in w for w in r.warnings) and [s.text for s in r.syllables] == ["デ", "ス"]
+    r = ja("Zounglaです")
+    assert any("Zoungla" in w for w in r.warnings) and [s.text for s in r.syllables] == ["デ", "ス"]
+    r = ja("DVDです")
+    assert r.words[0].text == "DVD" and not r.warnings
 
 
 def test_ja_speed():

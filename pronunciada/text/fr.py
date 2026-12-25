@@ -9,7 +9,8 @@ from __future__ import annotations
 import re
 
 from . import _eu_common as C
-from ._eu_base import EuG2P
+from ._es_fr_it_pt import CodeG2P
+from ._eu_base import roman_value
 
 ELIDED = {"l": "l", "d": "d", "j": "ʒ", "m": "m", "t": "t", "s": "s", "n": "n", "c": "s", "ç": "s",
           "qu": "k", "jusqu": "ʒ y s k", "lorsqu": "l ɔ ʁ s k", "puisqu": "p ɥ i s k", "quoiqu": "k w a k",
@@ -37,12 +38,13 @@ H_ASPIRE = {"haut", "haute", "hauts", "hautes", "héros", "hibou", "hache", "hai
 LETTER_PRON = {"#a": "a", "#bé": "b e", "#cé": "s e", "#dé": "d e", "#e": "ə", "#effe": "ɛ f", "#gé": "ʒ e",
                "#ache": "a ʃ", "#i": "i", "#ji": "ʒ i", "#ka": "k a", "#elle": "ɛ l", "#emme": "ɛ m", "#enne": "ɛ n",
                "#o": "o", "#pé": "p e", "#qu": "k y", "#erre": "ɛ ʁ", "#esse": "ɛ s", "#té": "t e", "#u": "y",
-               "#vé": "v e", "#double": "d u b l", "#ixe": "i k s", "#grec": "g ʁ ɛ k", "#zède": "z ɛ d"}
+               "#vé": "v e", "#double": "d u b l", "#ixe": "i k s", "#grec": "g ʁ ɛ k", "#zède": "z ɛ d",
+               "#plus": "p l y s"}
 CLITIC_SCHWA = {"le", "de", "ce", "je", "me", "te", "se", "ne", "que"}
 VOWEL_LETTERS = set("aeiouyéèêëàâîïôûùœæ")
 
 
-class French(EuG2P):
+class French(CodeG2P):
     lang = "fr"
     lex_name = "fr"
     default_stress = None
@@ -54,7 +56,7 @@ class French(EuG2P):
                "i": "#i", "j": "#ji", "k": "#ka", "l": "#elle", "m": "#emme", "n": "#enne", "o": "#o", "p": "#pé",
                "q": "#qu", "r": "#erre", "s": "#esse", "t": "#té", "u": "#u", "v": "#vé", "w": "#double #vé",
                "x": "#ixe", "y": "#i #grec", "z": "#zède"}
-    symbols = {"%": "pour cent", "&": "et", "$": "dollars", "€": "euros", "£": "livres", "+": "plus", "=": "égale",
+    symbols = {"%": "pour cent", "&": "et", "$": "dollars", "€": "euros", "£": "livres", "+": "#plus", "=": "égale",
                "@": "arobase", "°": "degrés"}
     abbrev = {"m": "monsieur", "mme": "madame", "mlle": "mademoiselle", "dr": "docteur", "st": "saint",
               "ste": "sainte", "etc": "et cetera", "km": "kilomètres", "kg": "kilogrammes", "cm": "centimètres",
@@ -62,19 +64,72 @@ class French(EuG2P):
     after_num = {"h": "heures"}
     units = {"km": "kilomètres", "kg": "kilogrammes", "cm": "centimètres", "mm": "millimètres", "m": "mètres",
              "g": "grammes", "l": "litres",
-             "km²": "kilomètres carrés", "m²": "mètres carrés"}
+             "km²": "kilomètres carrés", "m²": "mètres carrés", "mph": "miles par heure"}
     cents = "{}"
     scales = frozenset({"mille", "million", "millions", "milliard", "milliards"})
     amount_of = "de"
     degrees = {"c": "celsius", "f": "fahrenheit"}
     own = {"covid": "k ɔ v i d", "sœurs": "s œ ʁ", "suffit": "s y f i", "suffisent": "s y f i z", "hongrie": "ɔ̃ g ʁ i",
            "hongrois": "ɔ̃ g ʁ w a", "hongroise": "ɔ̃ g ʁ w a z", "fasse": "f a s", "fasses": "f a s", "fassent": "f a s",
-           "kong": "k ɔ̃ g", "messieurs": "m e s j ø", "eurent": "y ʁ", "jean": "ʒ ɑ̃", "ier": "p ʁ ə m j e", "xve": "k ɛ̃ z j ɛ m"}
+           "kong": "k ɔ̃ g", "messieurs": "m e s j ø", "eurent": "y ʁ", "jean": "ʒ ɑ̃", "ier": "p ʁ ə m j e", "xve": "k ɛ̃ z j ɛ m",
+           "google": "g u g œ l", "iphone": "a j f ɔ n", "ipad": "a j p a d", "facebook": "f ɛ j s b u k", "whatsapp": "w a t s a p",
+           "netflix": "n ɛ t f l i k s", "twitter": "t w i t œ ʁ", "linkedin": "l i n k ɛ d i n", "skype": "s k a j p",
+           "bluetooth": "b l u t u s", "windows": "w i n d o z", "amazon": "a m a z ɔ n", "uber": "y b ɛ ʁ", "airbnb": "ɛ ʁ b i ɛ n b i",
+           "gmail": "dʒ i m ɛ l", "new": "n j u", "email": "i m ɛ l", "e-mail": "i m ɛ l", "online": "ɔ n l a j n", "website": "w ɛ b s a j t",
+           "selfie": "s ɛ l f i", "android": "ɑ̃ d ʁ ɔ i d", "tesla": "t ɛ s l a", "chatgpt": "tʃ a t ʒ e p e t e", "com": "k ɔ m", "org": "ɔ ʁ g",
+           "x-ray": "i k s ʁ ɛ", "d-day": "d i d ɛ", "sim": "s i m", "led": "l ɛ d", "latam": "l a t a m", "versus": "v ɛ ʁ s y s",
+           "megahertz": "m e g a ɛ ʁ t s", "gigahertz": "ʒ i g a ɛ ʁ t s"}
     after_km = {"h": "heure"}
     times = "fois"
     regnal = ("premier", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize",
               "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt", "vingt et un", "vingt-deux",
               "vingt-trois")
+    elided = tuple(ELIDED)
+    spelled = frozenset(("EU", "US", "USA"))
+    before_word = {("av", "j"): "avant", ("apr", "j"): "après"}
+    minus, point, number, page, versus, per_second = "moins", "point", "numéro", "page", "versus", "par seconde"
+    fractions = {2: ("un demi", "demis"), 3: ("un tiers", "tiers"), 4: ("un quart", "quarts"), 5: ("un cinquième", "cinquièmes"),
+                 6: ("un sixième", "sixièmes"), 7: ("un septième", "septièmes"), 8: ("un huitième", "huitièmes"),
+                 9: ("un neuvième", "neuvièmes"), 10: ("un dixième", "dixièmes")}
+    half, and_half, of, link = ("un demi", "un demi"), ("et demi", "et demi"), "de", "et"
+    of_forms = ("du", "des")
+    day_words = frozenset(("le", "du", "au"))
+    masculine = frozenset("litre verre kilo gramme mètre kilomètre tasse cuillère cuillerée livre pouce mile page journée finale bouteille".split())
+    more_units = {"min": "minutes", "s": "secondes", "ml": "millilitres", "mL": "millilitres", "mg": "milligrammes", "W": "watts",
+                  "kW": "kilowatts", "V": "volts", "Hz": "hertz", "MHz": "megahertz", "GHz": "gigahertz", "po": "pouces",
+                  "cm²": "centimètres carrés", "mm²": "millimètres carrés", "m³": "mètres cubes", "cm³": "centimètres cubes",
+                  "km³": "kilomètres cubes"}
+    square, cube = "carrés", "cubes"
+    dotted_degree = False
+    compass = {"N": "nord", "S": "sud", "E": "est", "O": "ouest", "W": "ouest"}
+    before_next = {("p", "ex"): ("par", "exemple")}
+
+    def in_context(self, toks, text):
+        out = super().in_context(toks, text)
+        for i, t in enumerate(toks):
+            prev = self.normalise_word(toks[i - 1].text.rstrip(".")) if i else ""
+            if t.text == "J." and prev in ("av", "avant", "apr", "après") and i + 1 < len(toks) and toks[i + 1].text == "C.":
+                out[i], out[i + 1] = ("say", "jésus"), ("say", "christ")
+            elif t.kind == "num" and t.num == "1" and t.ordinal in ("re", "ère"):
+                out[i] = ("say", "première")
+            elif t.text == "2nd":
+                out[i] = ("say", "second")
+            elif t.text in ("nde", "de") and i and toks[i - 1].text == "2" and toks[i - 1].span[1] == t.span[0]:
+                a, b = toks[i - 1].span[0], t.span[1]
+                toks[i - 1] = C.Tok(text[a:b], (a, b), "num")
+                out[i - 1], out[i] = ("say", "seconde"), ("drop", "")
+        return out
+
+    def nth(self, value):
+        return " ".join(self.expand_token(C.Tok(f"{value}e", (0, 0), "num", "e", str(value)), []) or [])
+
+    def _roman(self, toks, text, low, i, out):
+        m = re.fullmatch("([IVX]+)(er|re|e|ème|es|èmes)", toks[i].text)           # au XVIIIe siècle
+        n = roman_value(m[1]) if m else 0
+        if not n:
+            return super()._roman(toks, text, low, i, out)
+        out[i] = ("say", "première" if m[2] == "re" else "premier" if n == 1 else self.nth(n))
+        return True
 
     def expand_token(self, tok, warnings):
         items = super().expand_token(tok, warnings)
@@ -125,6 +180,15 @@ class French(EuG2P):
         if items == ["est"]:
             ph[1].add_alt("", C.P_COMMON)
             ph[2].add_alt("", C.P_COMMON)
+        w.info["figure"] = tok.kind == "num"
+        if tok.kind == "num" and "un" in items[:-1]:                     # 1,5 and 1 000 000: "un" as in the lone word
+            at = 0
+            for it in items[:-1]:
+                if it == "un":
+                    ph[at].add_alt("œ̃", C.P_COMMON)
+                    ph[at].add_alt("ɛ̃", C.P_COMMON)
+                    ph[at + 1].add_alt("", C.P_COMMON)
+                at += sum(len(self._cache(x)[0][0]) for x in it.split() if self._cache(x)[0])
         last_it = items[-1] if items else ""
         if (last_it == "un" or last_it.endswith(("-un", "'un"))) \
                 and n >= 2 and ph[-2].ipa == "y" and ph[-1].ipa == "n":
@@ -169,7 +233,7 @@ class French(EuG2P):
         for i in range(len(words) - 1):
             w, nx = words[i], words[i + 1]
             latent = w.info.get("latent")
-            if not latent:
+            if not latent or w.info.get("figure") and nx.info.get("figure"):         # 2:1 has no liaison
                 continue
             first_item = (nx.info.get("items") or [""])[0]
             if first_item in H_ASPIRE or not first_item:

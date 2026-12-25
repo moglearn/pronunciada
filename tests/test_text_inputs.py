@@ -78,10 +78,12 @@ def test_strictness_is_clamped_or_refused():
 
 
 def test_words_in_another_script_are_skipped_with_a_warning():
-    """A Latin-script name in a Russian sentence is not scored; the reference says so (as ja / ko / zh do)."""
+    """Names and letters in Latin script are read in a Russian sentence; what cannot be read is skipped, and the reference says so."""
     from pronunciada.text import get_g2p
 
-    ref = get_g2p("ru")("У меня NASA книг")
-    assert [w.text for w in ref.words] == ["У", "меня", "книг"] and "skipped:NASA" in ref.warnings
+    ref = get_g2p("ru")("У меня iPhone и DVD")
+    assert [w.text for w in ref.words] == ["У", "меня", "iPhone", "и", "DVD"] and not ref.warnings
+    ref = get_g2p("ru")("У меня 東京 книг")
+    assert [w.text for w in ref.words] == ["У", "меня", "книг"]
     assert list(get_g2p("ru")("Привет, мир!").warnings) == []
     assert list(get_g2p("en")("Hello world, it's fine.").warnings) == []

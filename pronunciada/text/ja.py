@@ -21,8 +21,10 @@ from ..reading.ja import (CONS, SPLIT, VOICELESS, VOW, build_words, kana_moras, 
                           kana_ph_fallback)
 from ..reading.ja import SMALL as _SMALL  # noqa: F401
 from ..types import Reference
+from . import _zh_ja_ko_latin as SIGN
 from ._cjk_common import Wd, assemble, is_latin
 from ._ja_context import fix_readings
+from ._ja_latin import readings as latin_readings
 from .base import G2P
 
 _LAB = re.compile(r"\^(.+?)-(.+?)\+(.+?)=")
@@ -108,9 +110,18 @@ def import_pyopenjtalk():
 
 # Units after a number, and how many of their moras are always said: キロ(メートル).
 _UNITS = {"km": ("キロメートル", 2), "kg": ("キログラム", 2), "cm": ("センチメートル", 3), "mm": ("ミリメートル", 2), "m": ("メートル", 4),
-          "g": ("グラム", 3), "°C": ("度", 2), "℃": ("度", 2)}
+          "g": ("グラム", 3), "°C": ("度", 2), "℃": ("度", 2), "°": ("度", 2), "mg": ("ミリグラム", 9), "ml": ("ミリリットル", 9),
+          "mL": ("ミリリットル", 9), "L": ("リットル", 9), "ha": ("ヘクタール", 9), "GB": ("ギガバイト", 9), "MB": ("メガバイト", 9),
+          "TB": ("テラバイト", 9), "GHz": ("ギガヘルツ", 9), "MHz": ("メガヘルツ", 9), "kHz": ("キロヘルツ", 9), "Hz": ("ヘルツ", 9),
+          "kW": ("キロワット", 9), "W": ("ワット", 9), "V": ("ボルト", 9)}
+for _s in "²2":
+    _UNITS |= {"km" + _s: ("平方キロメートル", 4), "m" + _s: ("平方メートル", 9), "cm" + _s: ("平方センチメートル", 9), "mm" + _s: ("平方ミリメートル", 9)}
+_UNITS |= {"°F": ("度", 2), "m³": ("立方メートル", 9), "m3": ("立方メートル", 9), "cm³": ("立方センチメートル", 9)}
 _WRITTEN = re.compile(r"(?<![\d０-９:：])(?P<h>[01]?\d|2[0-4])[:：](?P<m>[0-5]\d)(?![\d０-９:：])"
-                      r"|(?<=[\d０-９])(?P<gap>[ \u3000]?)(?P<unit>km|kg|cm|mm|m|g|°C|℃)(?![A-Za-z0-9²³/／])")
+                      r"|(?<=[\d０-９])(?P<gap>[ \u3000]?)(?P<unit>" + "|".join(sorted(_UNITS, key=len, reverse=True))
+                      + r")(?![A-Za-z0-9²³/／])")
+_MONEY = {"$": "ドル", "＄": "ドル", "€": "ユーロ", "£": "ポンド", "¥": "円", "￥": "円", "₩": "ウォン"}
+_COUNTED = re.compile(" ?(?:[%％]|km|kg|cm|mm|m|g|[日人回年時分秒円個本枚台度週歳倍]|か月|ヶ月|カ月|ドル|ユーロ|メートル|キロ|センチ|マイル|フィート|パーセント)")
 
 
 # Spelling from before 1946, which texts out of copyright still have, put in today's: 思つた -> 思った, 言ふ -> 言う,
@@ -127,15 +138,37 @@ _OLD = [(re.compile(f"(?<={_KANJI})(?<![一二三四五六七八九十幾])つ(?
         (re.compile("([ぁ-ん])ゝ"), r"\1\1"), (re.compile("([ァ-ヶ])ヽ"), r"\1\1")]
 
 
+_PLAIN = re.compile("[^0-9A-Za-z\uff10-\uff5a]*")          # neither digits nor Latin letters
+
+
 def _modern(text: str) -> str:
     for pat, new in _OLD:
         text = pat.sub(new, text)
     return text
 
 
+def _signs(text: str) -> list[tuple[int, int, str]]:
+    """(start, end, words) of the numbers written with signs: 1/2 -> 2分の1, $100 -> 100ドル, -5 -> マイナス5."""
+    out = [(*m.span(), re.sub("[ .]", "", m[0])) for m in SIGN.GROUPED.finditer(text)]
+    for m in SIGN.fractions(text):
+        out.append((*m.span(), ("と" if re.search(r"\d $", text[:m.start()]) else "") + f"{m[2]}分の{m[1]}"))
+    out += [(*m.span(), f"{m[1]}対{m[2]}") for m in SIGN.RATIO.finditer(text) if not _WRITTEN.match(text, m.start())]
+    for m in SIGN.MONEY.finditer(text):
+        many = re.match("[十百千]?[万億兆]?", text[m.end():])[0]
+        out.append((m.start(), m.end() + len(many), m[2] + many + _MONEY[m[1]]))
+    out += [(*m.span(1), _MONEY[m[1]]) for m in SIGN.MONEY_AFTER.finditer(text)]
+    out += [(*m.span(), "マイナス" + m[1]) for m in SIGN.MINUS.finditer(text)]
+    for pat, said in ((SIGN.LESS, "ひく"), (SIGN.EQUALS, "は"), (SIGN.TIMES, "かける")):
+        out += [(*m.span(1), said) for m in pat.finditer(text)]
+    out += [(*m.span(1), "プラス") for m in SIGN.PLUS.finditer(text) if not text[m.start() - 1].isdigit()]
+    out += [(*m.span(2), "から") for m in SIGN.RANGE.finditer(text)
+            if SIGN.is_range(m) and (m[2] in "~～〜" or _COUNTED.match(text, m.end()))]
+    return out
+
+
 def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
-    """Clock times and units as words (9:30 -> 9時30分, 5 km -> 5キロメートル), with the place in the written
-    text where each character starts and ends."""
+    """Clock times, units, signs and Latin letters as words (9:30 -> 9時30分, 5 km -> 5キロメートル, USB -> ユーエスビー),
+    with the place in the written text where each character starts and ends."""
     out, start, end, i = [], [], [], 0
 
     def put(s: str, a: int, b: int, whole: bool = False):
@@ -144,9 +177,16 @@ def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
             start.append(a if whole else a + k)
             end.append(b if whole else a + k + 1)
 
-    for m in _WRITTEN.finditer(text):
-        put(text[i:m.start()], i, m.start())
-        if m["unit"]:
+    edits: list = [(*m.span(), m) for m in _WRITTEN.finditer(text)]
+    if not _PLAIN.fullmatch(text):
+        for new in (_signs(text), latin_readings(text)):
+            edits += [x for x in new if not any(a < x[1] and x[0] < b for a, b, _ in edits)]
+        edits.sort(key=lambda x: x[0])
+    for a, b, m in edits:
+        put(text[i:a], i, a)
+        if isinstance(m, str):
+            put(m, a, b, True)
+        elif m["unit"]:
             put(m["gap"], *m.span("gap"))
             put(_UNITS[m["unit"]][0], *m.span("unit"), True)
         else:
@@ -154,7 +194,7 @@ def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
             put("時", m.end("h"), m.start("m"), True)
             if int(m["m"]):
                 put(m["m"].lstrip("0") + "分", *m.span("m"), True)
-        i = m.end()
+        i = b
     put(text[i:], i, len(text))
     return "".join(out), start, end
 
@@ -212,7 +252,7 @@ class JaG2P(G2P):
 
     @staticmethod
     def _segments(text: str, warnings: list[str]):
-        """Cut out Latin-letter runs (skipped with a warning); yield (offset, chunk)."""
+        """Cut out the Latin-letter runs that nothing reads (skipped with a warning); yield (offset, chunk)."""
         i, n, start = 0, len(text), 0
         while i < n:
             if is_latin(text[i]):
@@ -273,6 +313,7 @@ class JaG2P(G2P):
         all_spans = self._spans([x["string"] for x in njd], seg, off)
         spans = [(start[a], end[b - 1]) if b > a else (start[a] if a < len(start) else len(text),) * 2
                  for a, b in (all_spans[t] for t in wl_at)]
+        spans = [(a, a + len(text[a:b].rstrip()) or b) for a, b in spans]          # "5 km": the word is "5"
         # --- build mora records over the whole segment
         recs: list[dict] = []
         k = 0

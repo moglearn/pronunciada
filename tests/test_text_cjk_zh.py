@@ -32,8 +32,10 @@ ZH_SENTS = [
 def test_zh_validate(text):
     ref = zh(text)
     ref.validate()
-    assert ref.syllables and all(s.tone in (1, 2, 3, 4, 5) for s in ref.syllables)
-    assert all(s.tone_lexical in (1, 2, 3, 4, 5) for s in ref.syllables)
+    latin = {i for w in ref.words if w.text.isascii() and w.text.isalpha() for i in range(*w.phones)}      # letters have no tone
+    han = [s for s in ref.syllables if s.phones[0] not in latin]
+    assert han and all(s.tone in (1, 2, 3, 4, 5) for s in han)
+    assert all(s.tone_lexical in (1, 2, 3, 4, 5) for s in han)
 
 
 def test_zh_zipa_conventions():
@@ -107,8 +109,10 @@ def test_zh_erhua_numbers_latin():
     assert [s.text for s in zh("3.5%").syllables] == list("百分之三点五")
     assert [s.text for s in zh("2个").syllables] == ["两", "个"]
     assert "".join(s.text for s in zh("1,400").syllables) == "一千四百"
+    r = zh("我喜欢Zoungla")                         # a name nobody can place is skipped, letters are said
+    assert len(r.syllables) == 3 and any("Zoungla" in w for w in r.warnings)
     r = zh("我喜欢ABC")
-    assert len(r.syllables) == 3 and any("ABC" in w for w in r.warnings)
+    assert r.words[-1].text == "ABC" and not r.warnings and all(s.tone is None for s in r.syllables[3:])
 
 
 def test_zh_alternatives():

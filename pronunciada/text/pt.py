@@ -13,7 +13,7 @@ import re
 import unicodedata
 
 from . import _eu_common as C
-from ._eu_base import EuG2P
+from ._es_fr_it_pt import CodeG2P
 
 V_ACUTE = {"á": "a", "é": "ɛ", "í": "i", "ó": "ɔ", "ú": "u", "à": "a"}
 V_CIRC = {"â": "a", "ê": "e", "ô": "o"}
@@ -115,7 +115,26 @@ X_S = re.compile(r"próxim|proxim|máxim|maxim|auxíli|auxili|troux|sintax")
 OWN = {"ex": "e s", "e-mail": "i m ej1 l", "e-mails": "i m ej1 l s", "email": "i m ej1 l", "covid": "k o1 v i dʒ i", "fifa": "f i1 f a", "nasa": "n a1 z a", "unesco": "u n ɛ1 s k o", "unicef": "u n i s ɛ1 f i",
        "câmara": "k a1 m a ɾ a", "câmaras": "k a1 m a ɾ a s", "câmera": "k a1 m e ɾ a", "câmeras": "k a1 m e ɾ a s",
        "site": "s aj1 tʃ i", "sites": "s aj1 tʃ i s", "show": "ʃ o1 w", "shows": "ʃ o1 w s",
-       "smartphone": "s m a r t f o1 n i", "smartphones": "s m a r t f o1 n i s"}
+       "smartphone": "s m a r t f o1 n i", "smartphones": "s m a r t f o1 n i s",
+       # names and web words said as in English
+       "google": "g u1 g o l", "youtube": "j u t u1 b i", "iphone": "a j f o1 n i", "ipad": "a j p ɛ1 dʒ i", "facebook": "f ej s b u1 k i",
+       "whatsapp": "w a t s a1 p i", "instagram": "i n s t a g ɾ a1 n", "twitter": "t w i1 t e r", "skype": "s k aj1 p i", "zoom": "z u1 n",
+       "wi-fi": "w aj f aj1", "wifi": "w aj f aj1", "bluetooth": "b l u t u1 f i", "apple": "ɛ1 p o l", "spotify": "s p o tʃ i f aj1",
+       "uber": "u1 b e r", "airbnb": "ɛ r b i e n b i1", "gmail": "ʒ i m ej1 l", "new": "n i u1", "york": "j ɔ1 r k i", "online": "o n l aj1 n i",
+       "website": "w ɛ b s aj1 tʃ i", "software": "s ɔ f t w ɛ1 r", "streaming": "s t ɾ i1 m i n", "selfie": "s ɛ1 l f i",
+       "android": "a n d ɾ ɔj1 dʒ i", "chatgpt": "ʃ a tʃ i ʒ e p e t e1", "ok": "o k ej1", "t-shirt": "t i ʃ ɛ1 r tʃ i", "x-ray": "ʃ i s r ej1",
+       "k-pop": "k ej p ɔ1 p i", "d-day": "dʒ i d ej1", "u-boot": "u b u1 tʃ i",
+       # short forms said as a word
+       "pib": "p i1 b i", "ong": "o1 n g i", "ongs": "o1 n g i s", "ue": "u ɛ1", "aids": "aj1 dʒ i s", "latam": "l a t a1 n", "vip": "v i1 p i", "rom": "ɾ o1 n",
+       # the letters f, l, r, s
+       "éfe": "ɛ1 f i", "éle": "ɛ1 l i", "érre": "ɛ1 ʁ i", "ésse": "ɛ1 s i",
+       "megahertz": "m ɛ g a ɛ1 r t s", "gigahertz": "ʒ i g a ɛ1 r t s"}
+FEMININE = frozenset("""onça libra hora pessoa vez semana milha xícara colher polegada tonelada página noite dúzia garrafa mulher menina casa cidade
+    pergunta resposta palavra maçã cebola pitada porção tarde manhã parte escola empresa morte vítima temporada medalha ilha jarda""".split())
+MASCULINE = frozenset("""litro quilo dia ano mês minuto segundo dólar euro real copo grama metro quilômetro centímetro milímetro mililitro
+    miligrama galão ponto gol século passo país homem menino livro jogo problema programa sistema mapa tema planeta idioma acre pé
+    centavo limão dente ovo pacote atleta""".split())
+_NOT_COUNTED = frozenset("das nas mas elas umas duas apenas las suas".split())
 
 
 def rules(w: str, open_vowel: str | None = None) -> list[str]:
@@ -276,7 +295,7 @@ WEAK = {
 }
 
 
-class Portuguese(EuG2P):
+class Portuguese(CodeG2P):
     lang = "pt"
     measured_nasal = True          # round 16 (adopted): see the nasal coda in build_word
     lex_name = ""
@@ -285,9 +304,9 @@ class Portuguese(EuG2P):
     thousand_space = True
     ordinals = "º|ª|°|o|a"
     num_lang = "pt_BR"
-    letters = {"a": "á", "b": "bê", "c": "cê", "d": "dê", "e": "é", "f": "efe", "g": "gê", "h": "agá",
-               "i": "i", "j": "jota", "k": "cá", "l": "ele", "m": "eme", "n": "ene", "o": "ó", "p": "pê",
-               "q": "quê", "r": "erre", "s": "esse", "t": "tê", "u": "u", "v": "vê", "w": "dáblio",
+    letters = {"a": "á", "b": "bê", "c": "cê", "d": "dê", "e": "é", "f": "éfe", "g": "gê", "h": "agá",
+               "i": "i", "j": "jota", "k": "cá", "l": "éle", "m": "eme", "n": "ene", "o": "ó", "p": "pê",
+               "q": "quê", "r": "érre", "s": "ésse", "t": "tê", "u": "u", "v": "vê", "w": "dáblio",
                "x": "xis", "y": "ípsilon", "z": "zê"}
     symbols = {"%": "por cento", "&": "e", "$": "dólares", "€": "euros", "£": "libras", "R$": "reais", "+": "mais", "=": "igual",
                "@": "arroba", "°": "graus"}
@@ -297,7 +316,7 @@ class Portuguese(EuG2P):
     after_num = {"h": "horas"}
     units = {"km": "quilômetros", "kg": "quilos", "cm": "centímetros", "mm": "milímetros", "m": "metros",
              "g": "gramas", "l": "litros",
-             "km²": "quilômetros quadrados", "m²": "metros quadrados"}
+             "km²": "quilômetros quadrados", "m²": "metros quadrados", "mph": "milhas por hora"}
     one = {"1": "um", "quilômetros": "quilômetro", "quilos": "quilo", "centímetros": "centímetro",
            "milímetros": "milímetro", "metros": "metro", "gramas": "grama", "litros": "litro", "quadrados": "quadrado", "dólares": "dólar",
            "euros": "euro", "reais": "real"}
@@ -314,6 +333,29 @@ class Portuguese(EuG2P):
     )
     roman = {"século": _century}
     regnal = _century
+    own = OWN
+    spelled = frozenset(("USA",))
+    plural_letter = "s"
+    minus, point, number, page, versus, per_second = "menos", "ponto", "número", "página", "versus", "por segundo"
+    fractions = {2: ("um meio", "meios"), 3: ("um terço", "terços"), 4: ("um quarto", "quartos"), 5: ("um quinto", "quintos"),
+                 6: ("um sexto", "sextos"), 7: ("um sétimo", "sétimos"), 8: ("um oitavo", "oitavos"), 9: ("um nono", "nonos"),
+                 10: ("um décimo", "décimos")}
+    half, and_half, of, link = ("meio", "meia"), ("e meio", "e meia"), "de", "e"
+    of_forms = ("da", "do", "das", "dos")
+    day_words = frozenset(("dia", "em", "no", "do", "ao"))
+    masculine, feminine = MASCULINE, FEMININE
+    more_units = {"min": "minutos", "s": "segundos", "seg": "segundos", "ml": "mililitros", "mL": "mililitros", "mg": "miligramas",
+                  "W": "watts", "kW": "quilowatts", "V": "volts", "Hz": "hertz", "MHz": "megahertz", "GHz": "gigahertz",
+                  "cm²": "centímetros quadrados", "mm²": "milímetros quadrados", "m³": "metros cúbicos", "cm³": "centímetros cúbicos",
+                  "km³": "quilômetros cúbicos"}
+    singular = {"minutos": "minuto", "segundos": "segundo", "mililitros": "mililitro", "miligramas": "miligrama", "watts": "watt",
+                "quilowatts": "quilowatt", "volts": "volt", "cúbicos": "cúbico", "graus": "grau", "libras": "libra", "milhas": "milha",
+                "horas": "hora"}
+    square, cube = "quadrados", "cúbicos"
+    compass = {"N": "norte", "S": "sul", "E": "leste", "L": "leste", "O": "oeste", "W": "oeste"}
+    century, century_links = ("século", "séculos"), frozenset(("e", "ou", "ao", "a", "o", "do"))
+    before_next = {("p", "ex"): ("por", "exemplo")}
+    hour_words = frozenset(("às", "as", "das", "à"))
     onsets = frozenset(tuple(x.split()) for x in (
         "p ɾ", "p l", "b ɾ", "b l", "t ɾ", "d ɾ", "k ɾ", "k l", "g ɾ", "g l", "f ɾ", "f l", "v ɾ", "t l"))
 
@@ -325,6 +367,8 @@ class Portuguese(EuG2P):
                 k, _, v = line.rstrip("\n").partition("\t")
                 if k and k[0] != "#":
                     self.known[k] = v
+        for w in ("duzentas", "trezentas", "quatrocentas", "quinhentas", "seiscentas", "setecentas", "oitocentas", "novecentas"):
+            self.known.setdefault(w, "")
 
     def lookup(self, w):
         if w in WEAK:
@@ -362,6 +406,23 @@ class Portuguese(EuG2P):
 
     def fix_stress(self, phones, word=""):
         return phones
+
+    def agree(self, words, noun, unit, thousands=False):
+        if "vírgula" in words or words[-1] in ("milhões", "milhão"):
+            return words
+        single = noun[:-2] if noun[:-2] in FEMININE or noun[:-2] in MASCULINE else noun[:-1] if noun.endswith("s") else noun
+        fem = noun not in _NOT_COUNTED and single not in MASCULINE and (single in FEMININE or noun == "vezes" or len(noun) > 3 and noun.endswith(
+            ("as", "ções", "sões", "dades")))
+        if not fem or words == ["um"] and noun not in FEMININE and not unit:
+            return words
+        out = [re.sub("(cent|zent|hent)os$", r"\1as", x) for x in words]
+        if out[-1] == "mil" and out[-2:-1] == ["dois"]:                      # 2.000 pessoas
+            out[-2] = "duas"
+        out[-1] = {"um": "uma", "dois": "duas"}.get(out[-1], out[-1])
+        return out
+
+    def hour(self, words):
+        return words[:-1] + [{"um": "uma", "dois": "duas"}.get(words[-1], words[-1])]
 
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)

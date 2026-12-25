@@ -7,7 +7,7 @@ words (~90 % on words of known stress). OOV: learned letter-context table + the 
 from __future__ import annotations
 
 from . import _eu_common as C
-from ._eu_base import EuG2P
+from ._es_fr_it_pt import CodeG2P
 
 # elided clitics (written with an apostrophe) -> phones
 ELIDED = {
@@ -97,10 +97,22 @@ OWN = {
     "sfuggì": "s f u d dʒ i1", "iniziò": "i n i ts j ɔ1", "iniziava": "i n i ts j a1 v a", "iniziavano": "i n i ts j a1 v a n o",
     "inizierà": "i n i ts j e r a1", "cambiò": "k a m b j ɔ1", "inviò": "i n v i ɔ1", "avviò": "a v v i ɔ1",
     "ampliò": "a m p l i ɔ1", "rocce": "r ɔ1 t tʃ e", "azienda": "a dz j ɛ1 n d a", "aziende": "a dz j ɛ1 n d e",
+    # names and web words said as in English
+    "youtube": "j u t u1 b", "iphone": "a1 j f o n", "facebook": "f e1 j s b u k", "whatsapp": "w a t s a1 p", "skype": "s k a1 j p",
+    "zoom": "dz u1 m", "wi-fi": "w a1 j f a j", "spotify": "s p o1 t i f a j", "airbnb": "ɛ r b i ɛ n b i1", "gmail": "dʒ i m e1 j l",
+    "email": "i m e1 j l", "e-mail": "i m e1 j l", "new": "n j u1", "online": "o n l a1 j n", "website": "w ɛ1 b s a j t",
+    "streaming": "s t r i1 m i n g", "chatgpt": "tʃ a t dʒ i p i t i1", "ok": "o k ɛ1 j", "dj": "d i dʒ ɛ1 j", "fbi": "ɛ f f e b i a1 j",
+    "x-ray": "i k s r e1 j", "k-pop": "k e j p ɔ1 p", "t-shirt": "t i ʃ ɛ1 r t", "d-day": "d i d e1 j",
+    "sim": "s i1 m", "pin": "p i1 n", "vip": "v i1 p", "latam": "l a1 t a m", "rom": "r ɔ1 m", "chilowatt": "k i1 l o v a t", "versus": "v ɛ1 r s u s",
+    "megahertz": "m e g a ɛ1 r ts", "gigahertz": "dʒ i g a ɛ1 r ts",
 }
+FEMININE = frozenset("""ora libbra persona volta settimana tazza cucchiaiata pagina notte dozzina pinta oncia tonnellata bottiglia donna giornata
+    mela cipolla città partita parola domanda finale iarda""".split())
+MASCULINE = frozenset("""litro chilo giorno anno mese minuto secondo euro bicchiere grammo metro chilometro centimetro millimetro chilogrammo
+    millilitro milligrammo gallone punto gol secolo passo paese uomo bambino libro cucchiaio cucchiaino pollice miglio limone pezzo""".split())
 
 
-class Italian(EuG2P):
+class Italian(CodeG2P):
     lang = "it"
     measured_mid = False           # round 16: see the open / close mid vowels in build_word
     lex_name = "it"
@@ -115,14 +127,14 @@ class Italian(EuG2P):
     symbols = {"%": "per cento", "&": "e", "$": "dollari", "€": "euro", "£": "sterline", "+": "più", "=": "uguale",
                "@": "chiocciola", "°": "gradi"}
     abbrev = {"sig": "signor", "sigg": "signori", "sig.ra": "signora", "dott": "dottor", "prof": "professor",
-              "ecc": "eccetera", "km": "chilometri", "kg": "chilogrammi", "cm": "centimetri",
+              "ecc": "eccetera", "etc": "eccetera", "km": "chilometri", "kg": "chilogrammi", "cm": "centimetri",
               "n": "numero", "pag": "pagina", "st": "san", "s": "san", "usa": "u esse a",
               "a.c": "avanti cristo", "d.c": "dopo cristo"}
     abbrev_num = frozenset({"n"})
     abbrev_caps = frozenset({"usa"})
     units = {"km": "chilometri", "kg": "chilogrammi", "cm": "centimetri", "mm": "millimetri", "m": "metri",
              "g": "grammi", "l": "litri",
-             "km²": "chilometri quadrati", "m²": "metri quadrati"}
+             "km²": "chilometri quadrati", "m²": "metri quadrati", "mph": "miglia all'ora"}
     one = {"1": "un", "chilometri": "chilometro", "chilogrammi": "chilogrammo", "centimetri": "centimetro",
            "millimetri": "millimetro", "metri": "metro", "grammi": "grammo", "litri": "litro", "quadrati": "quadrato", "dollari": "dollaro"}
     cents = "e {}"
@@ -140,6 +152,35 @@ class Italian(EuG2P):
     )
     roman = {"secolo": _century, "tipo": ("uno", "due", "tre", "quattro", "cinque")}
     regnal = _century
+    elided = tuple(ELIDED)
+    www = "vu vu vu"
+    minus, point, number, page, versus, per_second = "meno", "punto", "numero", "pagina", "versus", "al secondo"
+    fractions = {2: ("un mezzo", "mezzi"), 3: ("un terzo", "terzi"), 4: ("un quarto", "quarti"), 5: ("un quinto", "quinti"),
+                 6: ("un sesto", "sesti"), 7: ("un settimo", "settimi"), 8: ("un ottavo", "ottavi"), 9: ("un nono", "noni"),
+                 10: ("un decimo", "decimi")}
+    half, and_half, of, link = ("mezzo", "mezza"), ("e mezzo", "e mezza"), "di", "e"
+    of_forms = ("del", "della", "dei", "delle", "dello", "degli")
+    day_words = frozenset(("il", "del", "al", "dal", "nel"))
+    masculine, feminine = MASCULINE, FEMININE
+    more_units = {"min": "minuti", "s": "secondi", "sec": "secondi", "ml": "millilitri", "mL": "millilitri", "mg": "milligrammi",
+                  "W": "watt", "kW": "chilowatt", "V": "volt", "Hz": "hertz", "MHz": "megahertz", "GHz": "gigahertz",
+                  "cm²": "centimetri quadrati", "mm²": "millimetri quadrati", "m³": "metri cubi", "cm³": "centimetri cubi",
+                  "km³": "chilometri cubi"}
+    singular = {"minuti": "minuto", "secondi": "secondo", "millilitri": "millilitro", "milligrammi": "milligrammo", "cubi": "cubo",
+                "gradi": "grado", "sterline": "sterlina", "miglia": "miglio"}
+    square, cube = "quadrati", "cubi"
+    compass = {"N": "nord", "S": "sud", "E": "est", "O": "ovest", "W": "ovest"}
+    century, century_links = ("secolo", "secoli"), frozenset(("e", "ed", "o", "al", "il", "del", "dal", "l"))
+    before_next = {("p", "es"): ("per", "esempio"), ("ad", "es"): ("ad", "esempio")}
+    hour_words = frozenset(("alle", "dalle", "le"))
+
+    def agree(self, words, noun, unit, thousands=False):
+        if words == ["uno"] and not thousands:
+            return ["una"] if noun in FEMININE or noun == "sterlina" else ["un"] if unit or noun in MASCULINE else words
+        return words
+
+    def hour(self, words):
+        return ["una"] if words == ["uno"] else words
 
     def expand_token(self, tok, warnings):
         items = super().expand_token(tok, warnings)
