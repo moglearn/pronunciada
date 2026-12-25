@@ -141,7 +141,7 @@ one-character recordings: 119 within the tolerance, one tone probability off by 
 
 ### 23 December: the second scoring network and 25 more languages
 
-The C++ core has what version 1.5.0 of the package has:
+The C++ core has what version 1.6.0 of the package has:
 
 - **The second scoring network** (`results/judge.md`; `pronunciation-judge.{h,cc}`, bundle entries `judge/*`). It is a
   2.2 to 7.6 MB ONNX file inside each language file and reads the speech model's rows, the pitch and the loudness. The rows
