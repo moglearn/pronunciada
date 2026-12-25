@@ -25,6 +25,11 @@ ru_stress_fix.tsv.gz     stress corrections for 1 444 word forms of        CC BY
                          context on the same sentence text (#6, #23)
 ru_vowels.json           Russian vowel-reduction targets measured on       Apache-2.0 (project);
                          native FLEURS-ru audio with the acoustic model    data: FLEURS CC BY 4.0
+da.tsv.gz                NST lexicon for Danish (Språkbanken, resource      CC0
+                         sbr-26), sounds rewritten
+he.tsv.gz                vowels given to web text (FineWeb-2, ODC-BY 1.0)  CC BY 4.0, attribution:
+he_lts.tsv.gz            by Dicta's DictaBERT-large-char-menaked           Dicta, dicta.org.il
+                         (CC BY 4.0), turned into sounds
 
 Also treated as CC BY-SA 4.0 (owner decision, conservative): the output adapters
 pronunciada/data/adapters/it.npz, pt.npz and ru.npz, which were trained (CTC, FLEURS train audio)
