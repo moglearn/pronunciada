@@ -9,7 +9,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from ._loan import adapted
+from . import _nl_names as names
+from ._loan import english
 from ._rules import RuleG2P
 
 TS, DZ, CH, DJ = "t͡s", "d͡z", "t͡ʃ", "d͡ʒ"
@@ -32,7 +33,7 @@ EXCEPT = {
     "gairebé": "gajɾəbe", "dues": "duəs", "tots": "tot͡s", "molts": ["mols", "mɔls"], "molt": ["mol", "mɔl"], "vint": "bin", "cinc": "siŋ", "sis": "sis",
     "setmana": "səmanə", "setmanes": "səmanəs", "sang": "saŋ", "fang": "faŋ", "blanc": "blaŋ",
     "banc": "baŋ", "york": "jɔɾk", "new": "nju", "washington": "waʃiŋton", "john": "d͡ʒon", "web": "wɛb", "hores": "ɔɾəs",
-    "hora": "ɔɾə", "poder": "pudɛ", "altre": "altɾə", "john's": "d͡ʒons", "geòrgia": "ʒəɔɾʒiə", "internet": "intəɾnɛt",
+    "hora": "ɔɾə", "poder": "pudɛ", "altre": "altɾə", "john's": "d͡ʒons", "geòrgia": "ʒəɔɾʒiə", "internet": "intəɾnɛt", "microsoft": "mikɾosɔft", "whatsapp": "wat͡sap", "netflix": "nɛtfliks", "email": "imejl", "iphone": "ajfon", "facebook": "fejsbuk", "google": "gugəl",
     "ambdós": "əmdos", "los": "los", "h": "ak", "the": "də", "of": "of", "and": "ən", "hockey": "xɔkej", "online": "onlajn",
 }
 _NAMES = {"a": "a", "b": "be", "c": "se", "d": "de", "e": "e", "f": "efə", "g": "ʒe", "h": "ak", "i": "i", "j": "ʒɔtə", "k": "ka", "l": "elə",
@@ -81,6 +82,12 @@ _R_MAY = re.compile(r"^(color|calor|valor|honor|clar|segur|dur|.*erior|major|men
 
 
 _RS_SAID = re.compile(r"^(.*vers|.*curs|vers|dimars|mars|fers|pers|fars|cors|mars)$")      # the r belongs to the stem
+
+
+# nouns in -ament have one stress; adverbs keep that of the adjective too (clarament)
+_NOUN_MENT = re.compile("(allotj|desenvolup|(re)?comport|entren|comand|pens|(de|a)part|(ac)?amp|c(on)?amp|desnon|tract|funcion|enverin|ajorn|estavell|llanç|enfoc|començ|vess|emplaç|(re)?assent|est|alleuj|bomb|avort|pag|ensenya?|"
+                        "(sobre)?escalf|abon|process|finanç|ajunt|enregistr|esfondr|aparc|abandon|desplaç|enterr|fil|(sub)?ministr|desembarc|equip|parl|test|medic|orn|temper|agrup|arm|aïll|allarg|apropi?|assessor|augment|"
+                        "casa?|fon|firm|jur|lig|sagr|repart|nomen|llig|acab|aliment|tanc|plantej|trasll?ad|tranc|trenc|raon|sent)ament$")
 
 
 def _letters(word: str) -> str:
@@ -147,7 +154,7 @@ def sounds(w: str, clitic: bool = False) -> list:
     nuc, glide = _nuclei(w)
     main = -1 if clitic else _stressed(w, nuc)
     second = -1
-    if w.endswith("ment") and len(nuc) > 2 and w[-5:-4] in ("a", "l", "r", "t") and not clitic:
+    if w.endswith("ment") and len(nuc) > 2 and w[-5:-4] in ("a", "l", "r", "t") and not clitic and not _NOUN_MENT.match(w):
         stem = w[:-4]
         sn = [k for k in nuc if k < len(stem)]
         second = _stressed(stem, sn)
@@ -383,7 +390,20 @@ def ways(sound: list, most: int = 4) -> list[str]:
 
 # spellings that mark an English word or name; its sounds are taken from the English word list
 _FOREIGN = re.compile(r"[kwy](?<!ny)|sh|th|ph|ee|oo|ck|ght|tion$")
-_ENGLISH = {"ɹ": "ɾ", "æ": "a", "ɜ˞": "ɛɾ", "ə˞": "əɾ"}
+_KNOWN = frozenset("pakistan alaska kenya kuwait kurdistan kosovo afganistan tokyo kyoto osaka karate katrina kandahar pradesh kerala karabakh botswana lufthansa irkutsk soyuz kiryat tobruk phnom hitoshi whatsapp".split())       # but these are read as Catalan
+# English sounds in the mouth of a Catalan speaker.
+_ENGLISH = {"ɹ": "ɾ", "l̴": "l", "æ": "a", "ɜ˞": "ɛɾ", "ə˞": "əɾ", "eɪ": "ej", "oʊ": "ow", "aɪ": "aj", "aʊ": "aw", "ɔɪ": "ɔj", "tʃ": CH, "dʒ": DJ, "ɪ": "i", "ʊ": "u", "θ": "t", "ð": "d",
+            "a": "a", "o": "ɔ", "əa": "ə", "əo": "o", "əi": "i", "əu": "a", "ʌ": "a"}
+_LETTERS_AFTER = frozenset("s".split())
+_AS_WORD = frozenset("coi mor pib onu otan opep".split())
+_UNITS = {"km": "quilòmetres", "km2": "quilòmetres quadrats", "m2": "metres quadrats", "kg": "quilos", "cm": "centímetres", "mm": "mil·límetres", "m": "metres", "quilòmetres": "quilòmetres", "milles": "milles",
+          "mbit": "megabits", "mb": "megabytes", "mi": "milles", "l": "litres"}
+_PER = {"h": "per hora", "hora": "per hora", "s": "per segon", "seg": "per segon", "min": "per minut"}
+# plural nouns in -es that are masculine; the others in -es, -cions and -tats are feminine
+_MASCULINE = re.compile("""(.*(?:metres|litres|grames|emes|omes|bres|gles|cles|bles|ples|istes|centres|dies|mestres)|pares|homes|joves|altres|diferents|mapes|cotxes|viatges|passatgers|"""
+                        """missatges|personatges|pobles|obrers|cables|tipus|graus|gols|noms|trens|punts|anys|arbres|exemples|idiomes|dies|poetes|atletes|planetes|cometes|ponts|segles|ordres|xiclets|monjos|km|metges|ous|peixos|cossos|grossos|pisos|casos|països|congressos|vasos|discos)$""")
+_FEMININE = re.compile(".*(?:es|cions|sions|tats|tuds|mans|naus|flors)$")
+_LAST = {"u": "un", "un": "un", "una": "un", "dos": "dos", "dues": "dos", "cinc": "cinqu", "nou": "nov", "deu": "des"}
 _ORDINAL = "primer segon tercer quart cinquè sisè setè vuitè novè desè".split()
 _ROMAN_AFTER = {"segle", "segles", "capítol", "jaume", "lluís", "felip", "carles", "enric", "alfons", "ferran", "joan", "pius", "benet", "pau", "pere",
                 "guerra", "ramon", "elisabet", "isabel", "jordi", "eduard"}
@@ -391,38 +411,74 @@ _ROMAN_AFTER = {"segle", "segles", "capítol", "jaume", "lluís", "felip", "carl
 
 class Catalan(RuleG2P):
     lang = "ca"
-    SIGN = {"°C": "graus celsius", "°F": "graus fahrenheit", "£": "lliures", "+": "més", "=": "igual", "&": "i"}
-    UNIT = {"mm": "mil·límetres", "g": "grams", "l": "litres", "min": "minuts", "s": "segons", "ha": "hectàrees", "mph": "milles per hora"}
+    SIGN = {"°C": "graus celsius", "°F": "graus fahrenheit", "£": "lliures", "+": "més", "=": "igual", "&": "i", "¥": "iens"}
+    UNIT = {"mm": "mil·límetres", "g": "grams", "l": "litres", "min": "minuts", "s": "segons", "mph": "milles per hora", "mi": "milles", "mi2": "milles quadrades", "mm2": "mil·límetres quadrats", "USD": "dòlars"}
     SHORT = {"núm": "número", "pàg": "pàgina", "av": "avinguda", "st": "sant", "sta": "santa", "dra": "doctora", "aprox": "aproximadament",
-             "km": "quilòmetres", "kg": "quilos", "cm": "centímetres", "mm": "mil·límetres"}
+             "etc": "etcètera"}
 
     def _tokens(self, text):
         """Roman numerals: ordinals up to ten (Felip II, segle V), plain numbers above (segle XIX)."""
         out = super()._tokens(text)
-        for k in range(len(out) - 1, 0, -1):                    # 1r, 2n, 7a: ordinals
-            t, span, _ = out[k - 1]
-            end = out[k][0].lower()
-            if t.isdigit() and 0 < int(t) <= 10 and len(t) < 3 and out[k][1][0] == span[1] and end in ("r", "n", "t", "è", "a"):
+        for k in range(len(out) - 1, 0, -1):                    # 1r, 2n, 7a, 37è, 190a: ordinals
+            t, span, said = out[k - 1]
+            end = out[k][0]
+            if t.isdigit() and int(t) and said and out[k][1][0] == span[1] and end in ("r", "n", "t", "è", "é", "a"):
                 n = int(t) - 1
-                said = "primera segona tercera quarta cinquena sisena setena vuitena novena desena".split()[n] if end == "a" \
-                    else _ORDINAL[n]
-                out[k - 1:k + 1] = [(text[span[0]:out[k][1][1]], (span[0], out[k][1][1]), [said])]
+                if n < 10:
+                    said = ["primera segona tercera quarta cinquena sisena setena vuitena novena desena".split()[n] if end == "a" else _ORDINAL[n]]
+                else:
+                    said = said[:-1] + [_LAST.get(said[-1], re.sub("[ae]$", "", said[-1])) + ("ena" if end == "a" else "è")]
+                out[k - 1:k + 1] = [(text[span[0]:out[k][1][1]], (span[0], out[k][1][1]), said)]
+        for k in range(len(out) - 1, -1, -1):                   # 500 aC, a.C.: abans de Crist
+            m = re.compile(r"([ad])\.? ?C(?![\w'’])\.?").match(text, out[k][1][0])
+            if m and k and out[k - 1][0][-1:].isdigit():
+                n = sum(1 for x in out[k:] if x[1][0] < m.end())
+                out[k:k + n] = [(m[0], m.span(), ["abans" if m[1] == "a" else "després", "de", "crist"])]
+        for k in range(1, len(out)):
+            t, (a, b), _ = out[k]
+            if t == "ha" and out[k - 1][0][-1:].isdigit() and re.match(r"\s*([.;:)]|de\b|$)", text[b:]) and text[out[k - 1][1][1]:a].isspace():
+                out[k] = (t, (a, b), ["hectàrees"])
+        out = [(t, x, self._feminine(ws, out[k + 1][2] if k + 1 < len(out) and text[x[1]:out[k + 1][1][0]].isspace() else None, out[k - 1][0].lower() if k else "")
+                if t[-1:].isdigit() and ws else ws) for k, (t, x, ws) in enumerate(out)]
         for k, (t, span, words) in enumerate(out):
             v = roman(t.lower()) if words and t.isupper() else 0
             if v and (len(t) > 1 and t.lower() not in ("xi", "vi") or k and out[k - 1][0].lower() in _ROMAN_AFTER):
-                out[k] = (t, span, [_ORDINAL[v - 1]] if v <= 10 else self.number(str(v)))
+                woman = k and out[k - 1][0].lower() in ("isabel", "elisabet", "elisabeth", "elizabeth", "caterina", "margarida")
+                out[k] = (t, span, [("segona" if v == 2 else "primera") if woman and v < 3 else _ORDINAL[v - 1]] if v <= 10 else self.number(str(v)))
+        out = names.rates(out, text, _UNITS, _PER, "per", {"1/2": "mig", "1/3": "un terç", "1/4": "un quart", "1/5": "un cinquè", "2/3": "dos terços", "3/4": "tres quarts"})
+        out = names.marked(out, text, lambda w: w in EXCEPT or w in _KNOWN, _LETTERS_AFTER, _AS_WORD)
+        for k, (t, (a, b), _) in enumerate(out):                 # A4, H5N1, vitamina A, segle X: the name of the letter
+            if len(t) == 1 and "A" <= t <= "Z" and (re.match(r"[-‐‑]?\d", text[b:]) or text[a - 1:a].isdigit() and not text[b:b + 1].isalpha()
+                                                      or re.search(r"\w $", text[:a]) and re.match(r"[ .,;:)]|$", text[b:]) and out[k][2] == [t.lower()]):
+                out[k] = (t, (a, b), [t.lower() + "="])
         return out
 
+    @staticmethod
+    def _feminine(ws: list[str], after: list[str] | None, before: str) -> list[str]:
+        """dues hores, dues-centes persones, dues mil dones; la una, les dues."""
+        noun = after[0] if after else ""
+        if before in ("la", "les") and (not noun or not noun.endswith("s")) and len(ws) < 4 \
+                or len(noun) > 3 and _FEMININE.fullmatch(noun) and not _MASCULINE.fullmatch(noun) and not (set(ws) & {"milió", "milions"}):
+            return [{"un": "una", "u": "una", "dos": "dues", "cents": "centes"}.get(w, w) for w in ws]
+        return ws
+
     def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
+        before = before[:-1] if before[-1:] == "~" else "a" if before[-1:] == "=" else before
+        if word[-1:] == "~":                                    # an English name
+            return re.sub("^ɾ", "r", names.said(word[:-1], _ENGLISH))
+        if "=" in word:                                         # letters: "gps="
+            a, _, e = word.partition("=")
+            return ".".join(_NAMES[c] for c in a) + e
+        if word == "e-mail" or word == "e-mails":
+            word = word.replace("-", "")
         w = _letters(word)
         if w == "h" and before == "quilòmetres":
             return "pəɾɔɾə"
         if w in _SPELL or len(w) > 1 and not any(c in VOW or c == "y" for c in w):
             return "".join(_NAMES.get(c, "") for c in w)
         if _FOREIGN.search(w) and not w.startswith("kilo"):
-            e = adapted(w, _ENGLISH)
-            if e:
-                return e
+            if w not in _KNOWN and english(w):
+                return re.sub("^ɾ", "r", names.said(w, _ENGLISH))
         nxt = _begins(after)
         if len(w) == 1 and w not in VOW:
             return w if w in "ldsmnt" and nxt == "V" else _NAMES.get(w, "")
@@ -438,7 +494,7 @@ class Catalan(RuleG2P):
             tail = re.search(r"'(n|m|ls?|ns|s|t)$", p)
             p, extra = (p[:tail.start()], tail[1]) if tail else (p, "")
             follow = nxt if last else _begins(parts[k + 1])
-            if p == "vint" and not last and parts[k + 1] == "i":
+            if p == "vint" and (parts[k + 1] == "i" if not last else after == "i"):
                 s = ["b", "i", "n", "t"]                            # vint-i-cinc: the t is said
             elif p in EXCEPT:
                 e = EXCEPT[p]

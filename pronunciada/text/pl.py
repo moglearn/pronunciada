@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import re
 
+from . import _count
 from . import _eu_common as C
+from ._pl_counted import FORMS, amount, codes, counted
 from ._rules import RuleG2P, shouted
 
 VOICE = {"p": "b", "t": "d", "k": "g", "f": "v", "s": "z", "ʂ": "ʐ", "ɕ": "ʑ", "ts": "dz", "tʂ": "dʐ", "tɕ": "dʑ", "x": "x",
@@ -71,7 +73,7 @@ nations nejszyns;nature nejczer;netflix netfliks;new nju;news njus;nicholas niko
 oakland okland;office ofis;oiapoque ojapok;oneworld łanłorld;onion onion;online onlajn;open ołpen;outsourcing ałtsorsink;
 ovechkin owieczkin;oyapock ojapok;peeling pilink;pennsylvania pensylwania;peter piter;peugeot peżo;phnom pnom;
 picchu pikczu;pierre pier;pittsburg picburg;podcast podkast;pittsburgh picburg;potter poter;power pałer;price prajs;prix pri;pryce prajs;
-puerto płerto;quebec kebek;queen kłin;raymond rejmond;reagan regan;reed rid;reid rid;renault reno;research riserdż;
+puerto płerto;quebec kebek;queen kłin;raymond rejmond;ray rej;reagan regan;reed rid;reid rid;renault reno;research riserdż;
 reuters rojters;rock rok;roe roł;romney romnej;roy roj;running ranink;ryan rajan;saarinen sarinen;saint sejnt;
 schumacher szumacher;science sajens;scooter skuter;scotland skotland;scott skot;sean szon;seattle sijatl;service serwis;
 sexy seksi;shakespeare szekspir;shannessy szanesy;shark szark;show szoł;simon sajmon;simpson simpson;site sajt;
@@ -83,7 +85,9 @@ vancouver wankuwer;versailles wersal;virginia wirdżinia;wade łejd;wales łejls
 washington łoszynkton;watson łotson;webster łebster;weekend łikend;wembley łemblej;west łest;western łestern;
 whatsapp łotsap;whiskey łiski;whisky łiski;white łajt;whitehall łajthol;wi łi;wi-fi łifi;wikinews łikinjus;will łil;
 william łiljam;williams łiljams;wilson łilson;windows łindows;winfrey łinfrej;wise łajz;world łorld;wright rajt;
-yahoo jahu;yard jard;york jork;young jang;youtube jutub;zachary zakary;zmapp zetmap;zoom zum;zuckerberg zakerberg""".split(";"))
+yahoo jahu;yard jard;york jork;young jang;youtube jutub;albuquerque albukerke;capuzzo kapuco;casas kasas;chaco czako;cuerden kłerden;colbert kolbert;
+curtis kertis;dominicana dominikana;fonesca foneska;greely grili;guinness gines;inc ink;joseon dżoson;lemieux lemie;
+piccolo pikolo;skyteam skajtim;st sejnt;tours turs;xinhua sinhua;xiaoping siaoping;cadwalder kadwalder;corp korp;zachary zakary;zmapp zetmap;zoom zum;zuckerberg zakerberg""".split(";"))
 ENDINGS = ("'owie", "'ego", "'emu", "'owi", "'ach", "'ami", "'em", "'om", "'ów", "'a", "'u", "'y", "'e", "'i", "'s",
            "owi", "ami", "ach", "em", "om", "ów", "ie", "a", "u", "y", "e", "i", "s")
 MUTE_E = frozenset(("google", "apple", "iphone", "youtube", "blake", "smartphone"))
@@ -105,7 +109,7 @@ NAME_OF = {"a": "a", "b": "be", "c": "ce", "d": "de", "e": "e", "f": "ef", "g": 
            "y": "igrek", "z": "zet", "ś": "eś", "ż": "żet", "ź": "ziet", "ć": "cie", "ó": "u"}
 SPELLED = {"gps": "dżi pi es", "usa": "u es a", "dna": "de en a", "suv": "suf", "dvd": "di wi di", "pbs": "pi bi es", "fbi": "ef bi aj", "cia": "si aj ej",
            "qvc": "kju wi si", "utc": "u te ce",
-           "nba": "en bi ej", "bbc": "bi bi si", "cnn": "si en en", "aol": "a o el", "ufo": "ufo", "hiv": "hif", "ip": "aj pi", "vip": "wip", "tv": "te fał",
+           "usgs": "u es gie es", "ucla": "u ce el a", "usaf": "u es a ef", "nba": "en bi ej", "bbc": "bi bi si", "cnn": "si en en", "aol": "a o el", "ufo": "ufo", "hiv": "hif", "ip": "aj pi", "vip": "wip", "tv": "te fał",
            "ms": "em es", "pc": "pe ce", "ue": "u e", "eu": "e u", "ai": "ej aj", "rem": "rem"}
 
 ORD_UNIT = {1: "pierwsz", 2: "drug", 3: "trzec", 4: "czwart", 5: "piąt", 6: "szóst", 7: "siódm", 8: "ósm", 9: "dziewiąt", 10: "dziesiąt",
@@ -119,16 +123,22 @@ OBLIQUE = {1: "jednego", 2: "dwóch", 3: "trzech", 4: "czterech", 5: "pięciu", 
            80: "osiemdziesięciu", 90: "dziewięćdziesięciu", 100: "stu", 200: "dwustu", 300: "trzystu", 400: "czterystu", 500: "pięciuset",
            600: "sześciuset", 700: "siedmiuset", 800: "ośmiuset", 900: "dziewięciuset"} | {n: ORD_UNIT[n] + "u" for n in range(11, 20)}
 TAKES_OBLIQUE = frozenset("""z ze od do dla przy bez około ok poniżej powyżej spośród wśród ostatnich pierwszych tych poziomie wynikiem wysokości
-                          szerokości długości głębokości odległości powierzchni prędkości wadze temperaturze liczbie""".split())
+                          szerokości długości głębokości odległości powierzchni prędkości wadze temperaturze liczbie ciągu przeciągu okolicach""".split())
 # numbers inside a compound adjective: 64-letni, 360-kilometrowy, XVII-wieczny
 JOINED = {1: "jedno", 2: "dwu", 3: "trzy", 4: "cztero", 100: "stu", 200: "dwustu", 300: "trzystu", 400: "czterystu", 500: "pięćset", 600: "sześćset",
           700: "siedemset", 800: "osiemset", 900: "dziewięćset", 1000: "tysiąc"} \
     | {n: w[:-1] + "o" for n, w in OBLIQUE.items() if 4 < n < 100}
 FEMININE = frozenset("""osoby godziny minuty sekundy doby noce dekady mile stopy uncje tony kobiety dziewczyny strony grupy drużyny bramki asysty książki
-                     części rzeczy próby rundy sztuki kopie wersje stacje litery szkoły wyspy firmy partie sesje kategorie linie""".split())
+                     części rzeczy próby rundy sztuki kopie wersje stacje litery szkoły wyspy firmy partie sesje kategorie linie
+                     h t s min sek godz""".split())
+HALF_FEMININE = FEMININE | frozenset("mili uncji".split())                 # 1,5 godziny: półtorej
+PERSONS = re.compile(r"^(?:ludzi|mężczyzn|członków|uczestników|zawodników|robotników|przeciwników|pracowników|mieszkańców|strażaków|widzów|więźniów|świadków|turystów|"
+                     r"gości|chłopców|uczniów|\w+(?:kanów|jczyków|jantów|udentów|cjentów|ydentów|owców|żerów|ierzy|karzy))$")
 MONTHS = frozenset("stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split())
 OF_ORDINAL = MONTHS | frozenset("roku r wieku w stulecia".split())
 ROMAN = {"i": 1, "v": 5, "x": 10}
+LOCATIVE = frozenset("w we na po o przy".split())
+FEMININE_LOCATIVE = re.compile(r"(?:rundzie|minucie|godzinie|połowie|kolejce|lidze|części|dekadzie|klasie|kategorii|edycji|serii|pozycji|dywizji|rocznicy)$")
 
 # prepositions: said as one with the next word, so their last sound keeps its voice before a vowel or m n l r j ł
 PROCLITIC = frozenset("w z od nad pod przed przez bez ob spod znad sprzed poprzez".split())
@@ -282,6 +292,8 @@ def respell(word: str) -> list[str]:
             return [b + w[len(a):] for b in by]
     w = re.sub(r"(?<=[aeou])y|^y(?=[aeou])", "j", w)
     w = re.sub(r"gu(?=[ie])", "g", w)                           # Guinness
+    w = re.sub(r"(?<![jś])sc(?=[ou]|a(?!l))|cc(?=[aou])", lambda m: "sk" if m[0] == "sc" else "k", w)       # overscan, but miejsca, scalić
+    w = re.sub(r"(?<=[aeiou])ct(?!w)", "kt", w)                 # Erectus, but rolnictwo
     if w.endswith("ah"):                                        # Utah, Savannah: the h is often silent
         return [w, w[:-1]]
     doubled = re.search(r"([bdfglmprst])\1", w) and not re.match(r"(?:nie|po)?(?:od|nad|pod|przed)d|roz+", w)
@@ -343,14 +355,24 @@ class PolishG2P(RuleG2P):
             "ɕ": "sʲ", "ʑ": "zʲ", "tɕ": "tsʲ", "dʑ": "dzʲ", "ɲ": "nʲ"}
     SHORT = {"tzn": "to znaczy", "tzw": "tak zwany", "itp": "i tym podobne", "godz": "godzina", "ok": "około", "ds": "do spraw", "r": "roku",
              "w": "wieku", "tys": "tysięcy", "mln": "milionów", "mld": "miliardów", "ul": "ulica", "św": "święty", "prof": "profesor", "inż": "inżynier",
-             "mgr": "magister", "im": "imienia", "al": "aleja", "ang": "angielski", "łac": "łaciński", "wg": "według", "jr": "junior", "m": "między", "in": "innymi",
+             "mgr": "magister", "l": "lat", "im": "imienia", "al": "aleja", "ang": "angielski", "łac": "łaciński", "wg": "według", "jr": "junior", "m": "między", "in": "innymi",
              "min": "minut", "sek": "sekund", "tel": "telefon", "zł": "złotych", "gr": "groszy", "str": "strona", "zob": "zobacz", "por": "porównaj", "ww": "wyżej wymieniony", "tj": "to jest"}
-    WORDS = frozenset(("ok", "w", "r", "m", "in", "im", "al", "min", "por", "str", "ang", "tel", "gr", "ds"))
+    WORDS = frozenset(("ok", "w", "r", "m", "l", "in", "im", "al", "min", "por", "str", "ang", "tel", "gr", "ds"))
     UNIT = {"g": "gramów", "l": "litrów", "ha": "hektarów", "t": "ton", "s": "sekund", "min": "minut", "zł": "złotych", "gr": "groszy", "ml": "mililitrów",
-            "km/h": "kilometrów na godzinę", "tys": "tysięcy", "mln": "milionów", "mld": "miliardów", "W": "watów", "V": "woltów", "MB": "megabajtów", "GB": "gigabajtów"}
+            "mm2": "milimetrów kwadratowych", "cm2": "centymetrów kwadratowych", "m3": "metrów sześciennych", "cm3": "centymetrów sześciennych",
+            "h": "godzin", "godz": "godzin", "sek": "sekund", "mph": "mil na godzinę", "Mb": "megabitów", "tys": "tysięcy", "mln": "milionów", "mld": "miliardów", "W": "watów", "V": "woltów", "MB": "megabajtów", "GB": "gigabajtów"}
     SIGN = {"£": "funtów", "¥": "jenów", "&": "i", "+": "plus", "=": "równa się", "°C": "stopni celsjusza", "°F": "stopni fahrenheita"}
 
+    COUNT = _count.COUNT["pl"] + ";1000000000 miliard;2000000000 < miliardy;5000000000 < miliardów"
     HOURS = False                   # _figure
+
+    def number(self, digits: str) -> list[str] | None:
+        """22 500: dwadzieścia dwa tysiące pięćset; 2,5: dwa i pół."""
+        m = re.fullmatch(r"(\d{1,3}),5", digits)
+        if m and int(m[1]) > 1:
+            return self.number(m[1]) + ["i", "pół"]
+        w = super().number(digits)
+        return re.sub(r"\b(dwa|trzy|cztery) (tysi|mili)(?:ęcy|(on|ard)ów)\b", lambda m: f"{m[1]} {m[2]}" + (m[3] + "y" if m[3] else "ące"), " ".join(w)).split() if w else w
 
     def _tokens(self, text):
         toks = super()._tokens(text)
@@ -358,16 +380,37 @@ class PolishG2P(RuleG2P):
         out = []
         for k, (t, span, parts) in enumerate(toks):
             after = toks[k + 1][0].lower() if k + 1 < len(toks) else ""
-            nominal = re.sub(r"\D", "", t) if t[:1].isdigit() else str(_roman(t.lower())) if re.fullmatch(r"X{0,3}(?:I[VX]|VI{0,3}|I{2,3}|X)|X{1,3}I{0,3}", t) else ""
+            back, behind = (toks[k - 1][0], text[toks[k - 1][1][1]:span[0]]) if k else ("", "")
+            ahead = text[span[1]:toks[k + 1][1][0]] if k + 1 < len(toks) else ""
+            said = out[-1][2] or [] if out else []
+            nominal = re.sub(r"\D", "", t) if t[:1].isdigit() else str(_roman(t.lower())) if re.fullmatch(r"X{0,3}(?:I[VX]|VI{0,3}|I{2,3}|X)|X{1,3}I{0,3}|I", t) else ""
+            if len(t) == 1 and t in "IVX" and not (after in OF_ORDINAL and ahead == " " or after.startswith("wojn") or t != "I" and back[:1].isupper() and behind == " "):
+                nominal = ""                                    # a letter, or "i" at the start
             if nominal and (t[0] in "IVX" or (len(nominal) < 5 and nominal == t and after in OF_ORDINAL and not (after == "w" and text[toks[k + 1][1][1]:][:1] != "."))):
                 parts = self.ordinal(int(nominal), "a" if after == "wojna" else "ej" if after in ("wojny", "wojnie") else "ą" if after == "wojną"
-                                     else "ym" if after in ("roku", "wieku", "stulecia") and k and toks[k - 1][0].lower() in ("w", "we", "po")
+                                     else "ym" if after in ("roku", "r", "wieku", "w") and k and toks[k - 1][0].lower() in ("w", "we", "po")
                                      else "ego" if after in OF_ORDINAL else "y") or parts
-            elif t in ("h", "godz") and k and text[toks[k - 1][1][1]:span[0]] == "/":
-                parts = ["na", "godzinę"]
+            elif t in ("h", "godz", "s", "sek") and behind == "/":
+                parts = ["na", "godzinę" if t[0] in "hg" else "sekundę"]
+            elif parts and back[:1].isdecimal() and (t in self.UNIT or t in self.SIGN or t in self.SHORT) and parts[0] in FORMS["pl"]:
+                how = amount(back, "pl")                        # after "od 2" and the like the word is as for many
+                parts = counted(parts, 2 if said == ["jednego"] else 3 if how < 2 and said[-1:] and said[-1] in OBLIQUE.values() else how, "pl")
+            elif t in ("w", "W", "r", "l") and parts != [t.lower()] and not (back[:1].isdecimal() or t != "l" and back.isupper() and t.islower()):
+                parts = [t.lower()]                             # George W. Bush
+            elif t.lower() == "św" and after:
+                parts = ["świętej" if after[-1] in "yi" else "świętego" if after[-1] == "a" and after not in ("anna", "barbara", "maria", "teresa", "katarzyna", "jadwiga")
+                         else "święta" if after[-1] == "a" else "święty"]
             elif t == "godz" and k and toks[k - 1][0].lower() in ("o", "po"):
                 parts = ["godzinie"]
-            elif parts and t[0].isdecimal() and re.fullmatch(r"\d+|\d{1,3}(?:[ .\u00a0\u202f]\d{3})+", t):
+            elif parts and t in ("1,5", "1.5"):
+                parts = ["półtorej" if after in HALF_FEMININE else "półtora"]
+            elif parts and t.isdigit() and ahead == "/" and after.isdigit() and int(t) < int(after) < 11 and behind != "/":     # 1/5
+                parts = {1: ["jedna"], 2: ["dwie"]}.get(int(t), parts)
+            elif parts and t.isdigit() and behind == "/" and back.isdigit() and int(back) < int(t) < 11 and ahead != "/":
+                parts = self.ordinal(int(t), "a" if back == "1" else "e" if back in "234" else "ych")
+            elif parts and t.isdigit() and int(t) < 1000 and re.match(r"\.(?:,| [^\W\d_A-ZĆŁŚŹŻ]| \d+\. [a-z])", text[span[1]:]) and back.lower() not in ("lata", "latach", "lat"):
+                parts = self.ordinal(int(t), self._ending(toks, k)) or parts
+            elif parts and text[span[0]].isdecimal() and re.fullmatch(r"\d+|\d{1,3}(?:[ .\u00a0\u202f]\d{3})+", t):
                 parts = self._figure(text, toks, k)
                 if not parts:
                     continue
@@ -382,7 +425,28 @@ class PolishG2P(RuleG2P):
             elif t == "p" and [x[0] for x in toks[k:k + 3]] == ["p", "n", "e"]:
                 parts = ["przed"]
             out.append((t, span, parts))
-        return out
+        return codes(out, text, NAME_OF, "kropka", "wu wu wu")
+
+    def _ending(self, toks, k) -> str:
+        """The ending of an ordinal written with a dot (1. i 3. pułku), from the noun after it and the preposition before."""
+        i, j = k - 1, k + 1
+        while j < len(toks) and (toks[j][0].isdigit() or toks[j][0] in ("i", "oraz", "lub", "a")):
+            j += 1
+        while i >= 0 and (toks[i][0].isdigit() or toks[i][0] in ("i", "oraz", "lub", "a")):
+            i -= 1
+        noun, prep = toks[j][0].lower() if j < len(toks) else "", toks[i][0].lower() if i >= 0 else ""
+        if prep in ("miejscu", "numerem"):
+            return "ym"
+        for tail, end in (("ej", "ej"), ("ego", "ego"), ("ym", "ym"), ("im", "ym"), ("em", "ym"), ("ych", "ych"), ("ich", "ych"), ("ą", "ą"), ("ę", "ą")):
+            if noun.endswith(tail):
+                return end
+        if prep in LOCATIVE and noun[-1:] in ("e", "u", "i", "y") and not (prep in ("na", "po", "o") and noun.endswith("miejsce")):
+            return "ej" if FEMININE_LOCATIVE.search(noun) else "ym"
+        if noun[-1:] in ("y", "i"):
+            return "ej"
+        if noun[-1:] == "u" or noun[-1:] == "a" and prep in TAKES_OBLIQUE:
+            return "ego"
+        return {"a": "a", "e": "e", "o": "e"}.get(noun[-1:], "y")
 
     def _figure(self, text, toks, k) -> list[str] | None:
         """A number in figures, in the form its place in the sentence asks for (None: not said, the 00 of 10:00)."""
@@ -400,16 +464,21 @@ class PolishG2P(RuleG2P):
         if text[b:b + 1] == "-" and text[b + 1:b + 2].islower() and 0 < n < 1001 \
                 and len(after) > 3 and not re.match(r"s?t(?:ego|emu|ych|ymi)$|[cm]iu", after):
             return [_joined(n)]
-        if before in ("lata", "latach") and text[b:b + 1] == "." and n in ORD_UNIT and 9 < n < 100:
+        if before in ("lata", "latach", "lat") and text[b:b + 1] == "." and n in ORD_UNIT and 9 < n < 100:
             return [ORD_UNIT[n] + ("e" if before == "lata" else "ych")]
         if before == "roku" and 1000 < n < 2100:
             return self.ordinal(n, "ym" if k > 1 and toks[k - 2][0].lower() in ("w", "we") else "ego") or parts
+        if n < 1000 and PERSONS.search(after):                  # dwustu Amerykanów, osiemdziesięciu policjantów
+            return _oblique(n)
+        if before == "wynikiem" and text[b:b + 2].strip()[:1] == "%":
+            return parts
         few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)
         of = after.endswith("ów")
         if before in ("z", "ze") and n in (2, 3, 4) and after.endswith("mi"):
             return [{2: "dwoma", 3: "trzema", 4: "czterema"}[n]]
         year = 1099 < n < 2100 and not of
-        if n and (before in TAKES_OBLIQUE and text[b:b + 1] != ":" and not year or few and of
+        if n and (before == "wieku" and after in ("lat", "miesięcy", "tygodni")
+                  or before in TAKES_OBLIQUE and text[b:b + 1] != ":" and not year or few and of
                   or before in ("w", "we", "po", "o") and after.endswith(("ach", "ech", "ych"))):
             return _oblique(n) or parts
         if n % 10 == 2 and few and after in FEMININE:
@@ -422,6 +491,8 @@ class PolishG2P(RuleG2P):
         """1976, "ego" -> tysiąc dziewięćset siedemdziesiątego szóstego: the last two figures take the ending."""
         if not 0 < n < 10000:
             return None
+        if n > 1000 and n % 100 == 0 and n % 1000:              # 1500
+            return self.number(str(n - n % 1000)) + self.ordinal(n % 1000, end)
         head, tail = (n // 100 * 100, n % 100) if n % 100 else (0, n)
         out = (self.number(str(head)) or []) if head else []
         if n >= 2000 and head == 2000:

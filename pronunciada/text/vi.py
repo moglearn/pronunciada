@@ -245,6 +245,7 @@ IN_NUMBERS = {"nghìn": "nghìn/ngàn", "linh": "linh/lẻ"}
 WORDS = {
     "internet": "intəːnɛt̚", "video": "viɗeo", "email": "imɛw", "web": "wɛp̚", "website": "wɛp̚saj", "wifi": "wajfaj", "blog": "ɓlɔk̚",
     "taxi": "taksi", "olympic": "olimpik̚", "tour": "tuə̯", "game": "ɣem", "tv": "tivi", "radio": "raɗio", "facebook": "fejɓuk̚", "photon": "fotoŋ",
+    "iphone": "ajfoŋ", "youtube": "jutup̚", "google": "ɣuɣo", "netflix": "nɛt̚flik̚", "whatsapp": "wɔt̚sɛp̚",
     "gas": "ɣa", "covid": "kovit̚", "opec": "opɛk̚",
 }
 # Foreign words and names, letter by letter with the nearest Vietnamese sounds. A syllable ends in a stop without release, in

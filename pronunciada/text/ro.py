@@ -47,7 +47,7 @@ _GLIDE_IE = re.compile(r"[pbfmv]i[ae](?!$|i$|i[lr]|bil)")
 # spellings that mark an English word or name; its sounds are taken from the English word list
 _ENGLISH = re.compile(r"[wy]|ke[ds]?$|[nrl]ks?$|sh|th|ph|ee|oo|ck|ght|tion$")
 _AS_SAID = {"æ": "e", "ʌ": "a", "ɜ˞": "ər", "ə˞": "ər"}
-_SPELL = {"tva", "ue", "cia", "fbi", "adn", "arn", "gps", "bbc", "tv", "cd", "dvd", "pc", "cna", "usa", "uk", "ioc", "aol", "ct", "rmn",
+_SPELL = {"usb", "tva", "ue", "cia", "fbi", "adn", "arn", "gps", "bbc", "tv", "cd", "dvd", "pc", "cna", "usa", "uk", "ioc", "aol", "ct", "rmn",
           "irm", "nhk", "nsa", "epa", "fia", "usgs", "urss"}
 _NOT_NOUN = {"este", "care", "unde", "despre", "spre", "foarte", "peste", "aproape", "mare", "face"}
 _FEMININE_I = {"luni", "săptămâni", "ori", "țări", "părți", "cărți", "nopți", "seri", "dimineți", "femei", "familii", "muchii", "serii", "limbi",
@@ -216,6 +216,8 @@ class Romanian(RuleG2P):
     SHORT = {"dvs": "dumneavoastră", "dv": "dumneavoastră", "str": "strada", "sf": "sfântul", "dnul": "domnul", "prof": "profesor", "ing": "inginer",
              "dlui": "domnului", "dnei": "doamnei", "d-l": "domnul", "d-na": "doamna", "d-lui": "domnului", "d-nei": "doamnei", "km": "kilometri",
              "kg": "kilograme", "cm": "centimetri", "mm": "milimetri"}
+
+    PARTS = {"1/2": "o jumătate", "1/3": "o treime", "2/3": "două treimi", "1/4": "un sfert", "3/4": "trei sferturi"}
 
     def ordinal(self, n: int, feminine: bool = False) -> list[str]:
         """al doilea, al nouăsprezecelea, a doua, a zecea"""

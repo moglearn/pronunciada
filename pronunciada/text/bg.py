@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import re
 
-from .uk import SlavicG2P, foreign, sounds
+from . import _count
+from ._bg_codes import codes
+from .uk import ROMAN, SlavicG2P, foreign, sounds
 
 CONSONANTS = {"б": "b", "в": "v", "г": "g", "д": "d", "ж": "ʒ", "з": "z", "й": "j", "к": "k", "л": "l", "м": "m", "н": "n",
               "п": "p", "р": "r", "с": "s", "т": "t", "ф": "f", "х": "x", "ц": "ts", "ч": "tʃ", "ш": "ʃ", "щ": "ʃ t"}
@@ -85,11 +87,15 @@ def voiced(s: str, word: str, after: str) -> str:
     return " ".join(p[:-1] + [both or p[-1]]) + " " if p else ""
 
 
+JOHN = "dʒ ɔ n "
+
+
 class BulgarianG2P(SlavicG2P):
     lang = "bg"
+    # figures are read with the short forms of speech (16: шестнайсет), numbers in words as they are written
     COUNT = ("0 нула;1 (едно|един|една);2 (две|два);3 три;4 четири;5 пет;6 шест;7 седем;8 осем;9 девет;10 десет;"
-             "11 единадесет;12 дванадесет;13 тринадесет;14 четиринадесет;15 петнадесет;16 шестнадесет;17 седемнадесет;"
-             "18 осемнадесет;19 деветнадесет;20 двадесет;30 тридесет;40 четиридесет;50 петдесет;60 шестдесет;70 седемдесет;"
+             "11 единайсет;12 дванайсет;13 тринайсет;14 четиринайсет;15 петнайсет;16 шестнайсет;17 седемнайсет;"
+             "18 осемнайсет;19 деветнайсет;20 двайсет;30 трийсет;40 четирийсет;50 петдесет;60 шейсет;70 седемдесет;"
              "80 осемдесет;90 деветдесет;100 сто;200 двеста;300 триста;400 < стотин;1000 хиляда;2000 < хиляди;"
              "1000000 един милион;2000000 < милиона;1000000000 един милиард;2000000000 < милиарда")
     POINT = "цяло и"
@@ -106,20 +112,36 @@ class BulgarianG2P(SlavicG2P):
              "км": "километра", "кв": "квадратни", "стр": "страница", "бр": "броя"}
     WORDS = frozenset(SHORT) - {"гг", "млн", "млрд", "лв", "км"}
     PER = {"ч": "в час", "с": "в секунда", "мин": "в минута"}
-    AGREE_NEXT = ((r"\bдве (?=\w+[ая]\b)", "два "), (r"\bедно (?=\w+[ая]\b)", "една "), (r"\bедно (?=\w+[бвгджзйклмнпрстфхцчш]\b)", "един "))
+    PEOPLE = r"(?=(?:души|мъже|приятели|братя|ученици|студенти|полицаи|войници|играчи|пътници)\b)"
+    # neuter plurals in -а, -я: две деца, but два града
+    NEUTER = (r"(?!(?:деца|места|села|писма|яйца|колела|крила|стъкла|дървета|лица|сърца|неща|числа|правила|нива|имена|времена|"
+              r"езера|тела|дела|\w+(?:чета|бета|тета|ства|ления|ания|ения|ития))\b)")
+    AGREE_NEXT = ((r"^две " + PEOPLE, "двама "), (r"^три " + PEOPLE, "трима "), (r"^четири " + PEOPLE, "четирима "),
+                  (r"^пет " + PEOPLE, "петима "), (r"^шест " + PEOPLE, "шестима "),
+                  (r"\bдве (?=" + NEUTER + r"\w+[ая]\b)", "два "), (r"(?<=и )едно (?=" + NEUTER + r"\w+[ая]\b|души|дни)", "един "),
+                  (r"\bедно (?=\w+[аяи]\b)", "една "), (r"\bедно (?=\w+[бвгджзйклмнпрстфхцчш]\b)", "един "))
     LETTERS = dict(zip("абвгдежзийклмнопрстуфхцчшщъьюя",
-                       "а бъ въ гъ дъ е жъ зъ и й къ лъ мъ нъ о пъ ръ съ тъ у фъ хъ цъ чъ шъ щъ ъ ь ю я".split()))
-    AS_WORD = frozenset({"сащ", "нато", "наса", "бан", "оон", "бас"})
+                       "а бе ве ге де е же зе и й ка ле ме не о пе ре се те у фе ха це че ше ще ъ ь ю я".split()))
+    AS_WORD = frozenset({"сащ", "нато", "наса", "бан", "оон", "бас", "хив", "спин", "мок", "рем", "дод"})
     ORDINAL = dict(p.split("=") for p in (
         "едно=първ две=втор три=трет четири=четвърт пет=пет шест=шест седем=седм осем=осм девет=девет десет=десет "
         "сто=стот хиляда=хиляд хиляди=хиляд").split()) | {
-            x + "десет": x + "десет" for x in "двa двa три четири пет шест седем осем девет".replace("a", "а").split()} | {
-            x + "надесет": x + "надесет" for x in "еди два три четири пет шест седем осем девет".split()}
+            x: x for x in "двайсет трийсет четирийсет петдесет шейсет седемдесет осемдесет деветдесет".split()} | {
+            x + "найсет": x + "найсет" for x in "еди два три четири пет шест седем осем девет".split()}
     ENDING = {"ти": "и", "ви": "и", "ри": "и", "ми": "и", "и": "и", "та": "а", "ва": "а", "ра": "а", "ма": "а", "а": "а", "то": "о",
-              "во": "о", "ро": "о", "мо": "о", "о": "о", "те": "ите", "ия": "ия", "ият": "ият", "ата": "ата", "ото": "ото"}
+              "во": "о", "ро": "о", "мо": "о", "о": "о", "те": "ите", "ия": "ия", "ият": "ият", "ите": "ите", "ата": "ата", "ото": "ото"}
     CENTURY, KING = "век", "и"
     FOLLOWING = (("година(та)?$", "а", 100), ("грама$", "а", 1000), ("век", "и", 1),
                  ("(януари|февруари|март|април|май|юни|юли|август|(септем|октом|ноем|декем)ври)$", "и", 1))
+
+    # short forms of several letters; the end of a sentence (Така е.) is none
+    DOTTED = [(re.compile(a), b.split()) for a, b in (
+        (r"\b[дД] - р\b", "доктор"), (r"\b[гГ] - н\b", "господин"), (r"\b[гГ] - жа\b", "госпожа"),
+        (r"[тТ]\. ?е\.", "то ест"), (r"т\. ?н(?:ат)?\.", "така нататък"), (r"пр\. ?н\. ?е\.", "преди новата ера"),
+        (r"(?<!пр\.)(?<!пр\. )н\. ?е\.", "новата ера"), (r"пр\. ?[хХ]р\.", "преди христа"), (r"сл\. ?[хХ]р\.", "след христа"),
+        (r"щ\. ?д\.", "щатски долара"), (r"з\. ?д\.", "западна дължина"), (r"и\. ?д\.", "източна дължина"),
+        (r"с\. ?ш\.", "северна ширина"), (r"ю\. ?ш\.", "южна ширина"), (r"т\. ?ч\.", "това число"))]
+    QUEENS = re.compile("елизабет|екатерина|виктория|мария|анна|изабела|маргарет|беатрикс|кристина")
 
     def agree(self, words: list[str]) -> list[str]:
         """"и" goes before the last word of each part: сто двадесет и пет хиляди и десет."""
@@ -136,12 +158,69 @@ class BulgarianG2P(SlavicG2P):
             out.insert(-1, "и")
         return " ".join(out).replace("цяло и и", "цяло и").split()
 
+    def counted(self, n: int, ending: str) -> list[str] | None:
+        """50-те: петдесетте, 3-ма: трима (but 7-ма: седма)."""
+        if ending == "ма" and 1 < n < 7:
+            return [("двама", "трима", "четирима", "петима", "шестима")[n - 2]]
+        if ending != "те":
+            return None
+        w = self.agree(_count.count(n, self.lang)[0].split())
+        return w[:-1] + [w[-1] + "те"]
+
     def _tokens(self, text: str):
-        out = super()._tokens(text)
-        for k, (t, (a, b), parts) in enumerate(out):            # г is a year with a dot or after a big number, else a gram
-            if parts == ["грама"] and k and (text[b:b + 1] == "." or len(out[k - 1][0]) == 4):
-                out[k] = (t, (a, b), ["година"])
-        return out
+        # "16 - ти век" is 16-ти; the spaces go behind, so that places in the text stay the same
+        plain_text = re.sub(r"(?<=\d)( ?)[-–]( ?)(%s|ма)\b" % "|".join(sorted(self.ENDING, key=len, reverse=True)),
+                            lambda m: "-" + m[3] + m[1] + m[2], text)
+        for rx, _ in self.DOTTED:                               # one word of the same length, found again below
+            plain_text = rx.sub(lambda m: "ъ" * len(m[0]), plain_text)
+        out = []
+        for t, (a, b), parts in super()._tokens(plain_text):
+            if t.strip("ъ") == "" and len(t) > 2:
+                parts = next((w for rx, w in self.DOTTED if rx.fullmatch(text[a:b])), parts)
+            elif parts == ["ера"] or parts == ["нашата"] or parts == ["век"] and not (out and out[-1][2] and out[-1][2][-1][-1] in "и"):
+                parts = [t.lower()]
+            elif t in ("х", "Х") and text[a - 1:a].strip().isdigit() and text[b:b + 1].isdigit():
+                parts = ["по"]                                  # 4х4
+            while b < len(text) and plain_text[b - 1:b] != text[b - 1:b] and text[b:b + 1].isalpha():
+                b += 1
+            out.append((text[a:b], (a, b), parts))
+        for k, (t, (a, b), parts) in enumerate(out):
+            before = out[k - 1] if k else ("", (0, 0), None)
+            after = (out[k + 1][2] or [""])[0] if k + 1 < len(out) else ""
+            if parts == ["грама"] and k and (text[b:b + 1] == "." or len(before[0]) == 4) and re.sub(r"\s", "", before[0]).isdigit():
+                n = int(re.sub(r"\s", "", before[0]))                              # г is a year with a dot or after a big number, else a gram
+                out[k] = (t, (a, b), ["години" if n < 120 else "година"])
+                if 119 < n < 1000:
+                    out[k - 1] = before[:2] + (self.ordinal(n, "а"),)
+            elif ROMAN.match(t) and parts and parts[-1][-1] == "и" and (
+                    after.startswith("световна") or self.QUEENS.match(before[0].lower())):
+                out[k] = (t, (a, b), parts[:-1] + [parts[-1][:-1] + "а"])       # Елизабет II
+            elif t in ("X", "V") and before[0].lower() == "аполо":
+                out[k] = (t, (a, b), ["десет" if t == "X" else "пет"])
+            elif parts and before[0] == "1" and parts[0] in self.ONE:           # 1 км
+                out[k - 1] = before[:2] + (["един"],)
+                out[k] = (t, (a, b), [self.ONE[parts[0]]] + parts[1:])
+        return codes(out, text, self.NAMES, small="вкс", said=self.SAID, dot="точка", fraction=self.fraction,
+                     ordinal=lambda n: self.ordinal(n, "и"))
+
+    # Latin letters by the names used in codes (А4, H5N1), and words with a reading of their own
+    NAMES = dict(zip("abcdefghijklmnopqrstuvwxyz", (
+        "а бе це де е еф ге ха и йот ка ел ем ен о пе ку ер ес те у ве ве хикс игрек зет").split())) | LETTERS
+    SAID = {"usb": "ю ес би", "bmw": "бе ем ве", "x-ray": "екс рей", "e-mail": "имейл", "email": "имейл"}
+    ONE = {"километра": "километър", "метра": "метър", "сантиметра": "сантиметър", "милиметра": "милиметър", "килограма": "килограм",
+           "грама": "грам", "литра": "литър", "часа": "час", "градуса": "градус", "процента": "процент", "долара": "долар", "лева": "лев",
+           "хектара": "хектар", "паунда": "паунд"}
+
+    @staticmethod
+    def fraction(n: int, d: int, whole: bool) -> str | None:
+        one = {2: "втора", 3: "трета", 4: "четвърт", 5: "пета", 6: "шеста", 8: "осма", 10: "десета"}.get(d)
+        count = (0, "една", "две", "три", "четири", "пет", "шест", "седем", "осем", "девет")
+        if not one or n > 9:
+            return None
+        if whole and d == 2:
+            return "и половина"
+        many = "четвърти" if d == 4 else one[:-1] + "и"
+        return ("и " if whole else "") + f"{count[n]} {one if n == 1 else many}"
 
     def inflect(self, stem: str, ending: str) -> str:
         return stem + ("н" if stem in ("стот", "хиляд") else "") + ending
@@ -149,7 +228,7 @@ class BulgarianG2P(SlavicG2P):
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
         w = word.replace("\u0301", "").replace("\u0300", "")
         if re.search("[a-z]", w):
-            s = [" ".join(FOREIGN.get(p, p) for p in x.split()) + " " for x in foreign(w)]
+            s = [" ".join(FOREIGN.get(p, p) for p in x.split()) + " " for x in ([JOHN] if w == "john" else foreign(w))]
         else:
             t = "".join(plain(p) for p in re.split("[-‐‑]", w))
             for rx, to in RULES:

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 
+from ._id_text import adapt, address, fractions, letters, named, nth
 from ._loan import LoanG2P
 
 _SOUNDS = (("ng'", "ŋ"), ("ng’", "ŋ"), ("ng", "ŋg"), ("ny", "ɲ"), ("nk", "ŋk"), ("ch", "t͡ʃ"), ("sh", "ʃ"), ("dh", "ð"), ("th", "θ"), ("gh", "ɣ"), ("kh", "x"),
@@ -24,17 +25,17 @@ maalum salaam salam takriban hususan rais bin binti kwamba inshallah alhamdulill
 
 
 # arobaini and arubaini are both in the dictionaries
-WAYS_OF = {"arobaini": ("arobaini", "arubaini"), "(na)": ("(na)",)}
+WAYS_OF = {"arobaini": ("arobaini", "arubaini"), "(na)": ("(na)",), "st": ("seint",), "co": ("ko",), "youtube": ("yutub",)}
 
 
 class Swahili(LoanG2P):
     lang = "sw"
     decimal_comma = False
     POINT = "nukta"
-    SIGN = {"%": "asilimia", "°": "digrii", "°C": "digrii selsiasi", "°F": "digrii farenhaiti", "$": "dola", "€": "yuro", "£": "pauni", "&": "na", "+": "jumlisha", "=": "sawa na"}
+    SIGN = {"%": "asilimia", "°": "digrii", "°C": "digrii selsiasi", "°F": "digrii farenhaiti", "$": "dola", "€": "yuro", "£": "pauni", "¥": "yeni", "&": "na", "+": "jumlisha", "=": "sawa na"}
     UNIT = {"km": "kilomita", "m": "mita", "cm": "sentimita", "mm": "milimita", "kg": "kilo", "g": "gramu", "mg": "miligramu", "l": "lita", "ml": "mililita",
             "km2": "kilomita za mraba", "ha": "hekta", "mph": "maili kwa saa", "ft": "futi"}
-    SHORT = {"bw": "bwana", "bi": "bibi", "dkt": "daktari", "dr": "daktari", "prof": "profesa", "mh": "mheshimiwa", "nk": "na kadhalika", "tsh": "shilingi", "ksh": "shilingi"}
+    SHORT = {"bw": "bwana", "bi": "bibi", "dkt": "daktari", "dr": "daktari", "prof": "profesa", "mh": "mheshimiwa", "dk": "daktari", "dak": "daktari", "nk": "na kadhalika", "tsh": "shilingi", "ksh": "shilingi"}
     WORDS = frozenset({"bi", "dr", "mh"})
     SOUND = {"r": "ɾ", "ɛ": "e", "ɔ": "o", "ʒ": "ʃ", "ə": "a"}
     FOREIGN = re.compile(r"[xq]|c(?!h)|([bcdfgklprstvz])\1|ph|ck|wh|oo[kmdnt]$|ee[kdmnptl]$|ea[mdkr]$|[^aeiou]$|[^aeioun]y[^aeiou]|^y[^aeiou]|[^aeiou]e$(?<=[bcgkst][lr]e)|[^aeiou]{5}")
@@ -54,20 +55,34 @@ class Swahili(LoanG2P):
         big = {"kumi", "ishirini", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini", "mia"}
         return ["(na)" if w == "na" and out[k + 1] in big else w for k, w in enumerate(out)]
 
+    def part(self, n: int, m: int) -> list[str]:
+        """1/2 is nusu, 3/4 robo tatu, 2/3 theluthi mbili, 2/5 mbili juu ya tano."""
+        many = [] if n == 1 and m == 4 else self.number(str(n))
+        return ["nusu"] if m == 2 else [{3: "theluthi", 4: "robo"}[m], *many] if m < 5 else [*many, "juu", "ya", *self.number(str(m))]
+
     def _tokens(self, text: str):
         """What is counted comes first: "5 km" is kilomita tano, "25%" asilimia ishirini na tano."""
         out = []
+        shown = text
         text = re.sub(r"\bn\.\s?k\.", lambda m: "nk".ljust(len(m.group())), text)          # "n.k.", the same length
-        for t, span, parts in super()._tokens(text):
+        text = re.sub(r"(?<=\d) ?K[Mmg]\b", lambda m: m.group().lower(), text)              # 160 Km/h
+        for t, span, parts in fractions(nth(super()._tokens(text), text, adapt(self.SOUND)), text, self.part):
             last = out[-1] if out else None
+            if re.fullmatch("I{1,3}|IV|VI{0,3}", t) and last and last[0].lower() in ("wa", "ya", "vya", "cha", "la", "za", "dunia"):
+                parts = {"moja": ["kwanza"], "mbili": ["pili"], "i": ["kwanza"]}.get(parts[-1] if parts else "", parts)     # Elizabeth wa II
             if last and last[2] and last[0][-1:].isdigit() and parts and (t in self.UNIT or t in self.SIGN and t not in "&+=") and text[last[1][1]:span[0]].strip() == "":
                 k = len(parts) - 2 if parts[-2:] == ["kwa", "saa"] else len(parts)      # "kilomita tisini kwa saa"
                 out[-1] = (last[0], (last[1][0], span[1]), parts[:k] + last[2] + parts[k:])
             else:
                 if parts and len(parts) > 1 and any(c.isdigit() for c in t) and parts[-1] in ("dola", "yuro", "pauni"):
                     parts = parts[-1:] + parts[:-1]
-                out.append((t, span, parts))
-        return out
+                out.append((shown[slice(*span)] if t[:1] == "k" else t, span, parts))
+        return address(letters(out, text, named(), self.SOUND), text, ["nukta"], "\0dabalju")
+
+    def say(self, word: str, before: str = "", after: str = "") -> str | list[str]:
+        if word[:1] == "\0":                                   # a letter, given in sounds
+            return word[1:]
+        return super().say(word, before, after)
 
     def read(self, word: str, before: str, after: str) -> list[str]:
         parts = [p for p in word.split("-") if p]

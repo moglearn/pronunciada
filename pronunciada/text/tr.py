@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from ._id_text import address, early, fractions, scaled, times
 from ._rules import RuleG2P, shouted
 from .ipa import VOWELS
 
@@ -30,12 +31,13 @@ FOREIGN = [("sch", "ş"), ("khr", "kr"), ("khl", "kl"), ("ck", "k"), ("qu", "kv"
            ("š", "ş"), ("ž", "j"), ("č", "ç"), ("ß", "s"), ("ø", "ö"), ("å", "o"), ("æ", "e"), ("ə", "e")]
 LETTER = dict(zip("abcçdefgğhıijklmnoöprsştuüvyzqwx",
                   "a be ce çe de e fe ge yumuşak-ge he ı i je ke le me ne o ö pe re se şe te u ü ve ye ze kü ve iks".split()))
-UNITS = {"km/h": "kilometre", "km/s": "kilometre", "km²": "kilometrekare", "km2": "kilometrekare", "m²": "metrekare",
+UNITS = {"km/h": "kilometre", "km/s": "kilometre", "m/s": "metre bölü saniye", "km²": "kilometrekare", "km2": "kilometrekare", "m²": "metrekare",
          "m2": "metrekare", "cm²": "santimetrekare", "cm2": "santimetrekare", "mm²": "milimetrekare", "mm2": "milimetrekare",
          "km³": "kilometreküp", "km3": "kilometreküp", "m³": "metreküp", "m3": "metreküp", "cm³": "santimetreküp",
          "cm3": "santimetreküp", "mm³": "milimetreküp", "mm3": "milimetreküp"}
 ENGLISH = {"gps": "ci pi es", "cd": "si di", "dvd": "di vi di", "tv": "te ve", "pc": "pi si", "usb": "u es bi",
-           "bbc": "bi bi si", "cnn": "si en en", "nba": "en bi ey", "fbi": "ef bi ay", "cia": "si ay ey", "it": "ay ti"}
+           "bbc": "bi bi si", "cnn": "si en en", "nba": "en bi ey", "fbi": "ef bi ay", "cia": "si ay ey", "it": "ay ti",
+           "ip": "ay pi", "mri": "em ar ay", "ceo": "si i o", "abc": "ey bi si", "ucla": "yu si el ey", "usa": "yu es ey"}
 # k, g and l said at the front of the mouth before a, u: written with ^ where it is written at all
 PALATAL = [("kâ", "kâ"), ("gâ", "gâ"), ("kû", "kû"), ("gû", "gû"),
            (r"\bkağıt|\bkağıd", "kâğıt"), (r"hikaye", "hikâye"), (r"mekan(?!ik|iz)", "mekân"), (r"imkan", "imkân"),
@@ -49,9 +51,9 @@ PALATAL = [("kâ", "kâ"), ("gâ", "gâ"), ("kû", "kû"), ("gû", "gû"),
 # spelling that says what the rules would miss
 WORDS = {
     "ağabey": "abi", "ağabeyi": "abiyi", "ağabeyim": "abim",
-    "new": "nü", "michael": "maykıl", "john": "con", "charles": "çarls", "james": "ceyms", "george": "corc", "paul": "pol",
+    "unesco": "unesko", "unicef": "unisef", "opec": "opek", "acma": "akma", "new": "nü", "michael": "maykıl", "john": "con", "charles": "çarls", "james": "ceyms", "george": "corc", "paul": "pol",
     "peter": "pitır", "steve": "stiv", "joe": "co", "mike": "mayk", "facebook": "feysbuk", "google": "gugıl",
-    "twitter": "tvitır", "youtube": "yutub", "online": "onlayn", "show": "şov", "apple": "epıl", "microsoft": "maykrosoft",
+    "twitter": "tvitır", "youtube": "yutub", "online": "onlayn", "show": "şov", "apple": "epıl", "whatsapp": "vatsap", "jerry": "ceri", "x-ray": "iksrey", "microsoft": "maykrosoft",
     "iphone": "ayfon", "wifi": "vayfay", "mail": "meyl", "email": "imeyl", "the": "dı",
     "chicago": "şikago", "cambridge": "kembriç", "harvard": "harvırd", "hollywood": "holivud", "disney": "dizni",
     "shakespeare": "şekspir", "smith": "simit", "loire": "luar",
@@ -70,18 +72,20 @@ HARD_C = [(r"c(?=t|c[aouı]|q|h[rl])|^c(?=[lr])|(?<=i)c$|^c(?=orr|ost|om|ol|on[^
 def lower(text: str) -> str:
     """Lower case the Turkish way: İ is i, I is ı (a foreign name begins with a plain I: Io, Inuit)."""
     text = unicodedata.normalize("NFC", text)
-    text = re.sub(r"\bI(?=[NncodmbaeuCODMB]|ll|t(?!ı)|slam|sr)", "i", text)
+    text = re.sub(r"\bI(?=[NncodmbaeuCODMB]|ll|l\b|t(?!ı)|slam|sr)", "i", text)
     return text.replace("İ", "i").replace("I", "ı").lower().replace("i\u0307", "i")
 
 
 class Turkish(RuleG2P):
     lang = "tr"
-    SIGN = {"%": "yüzde", "+": "artı", "=": "eşittir", "¥": "yen"}
+    SIGN = {"%": "yüzde", "+": "artı", "=": "eşittir", "¥": "yen", "&": "ve"}
+    SCALE = frozenset("bin milyon milyar trilyon bilyon".split())
     UNIT = {"TL": "lira", "l": "litre", "lt": "litre", "ml": "mililitre", "mg": "miligram",
             "sn": "saniye", "dk": "dakika", "sa": "saat", "GB": "gigabayt", "MB": "megabayt", "Hz": "hertz",
-            "GHz": "gigahertz", "MHz": "megahertz"}
+            "GHz": "gigahertz", "MHz": "megahertz", "mph": "mil"}
     SHORT = {"prof": "profesör", "vs": "vesaire", "örn": "örneğin", "bkz": "bakınız", "yy": "yüzyıl", "no": "numara",
-             "hz": "hazreti", "doç": "doçent", "av": "avukat", "sn": "sayın", "st": "sent", "mr": "mister", "mrs": "misis"}
+             "hz": "hazreti", "doç": "doçent", "av": "avukat", "sn": "sayın", "st": "sent", "mr": "mister", "mrs": "misis", "jr": "cunyır",
+             "vb": "ve benzeri", "vd": "ve diğerleri"}
     WORDS = frozenset(("no", "av", "hz"))
 
     # ------------------------------------------------------------------ text
@@ -89,12 +93,18 @@ class Turkish(RuleG2P):
         if re.fullmatch(r"([01]?\d|2[0-4])\.[0-5]\d", digits):          # 11.30 is a time
             h, m = digits.split(".")
             return super().number(h) + (super().number(m) if m != "00" else [])
+        if re.fullmatch(r"\d+\.\d\d?", digits):                        # 802.11, 2.5: with the point of other countries
+            h, m = digits.split(".")
+            return super().number(h) + ["nokta"] + ["sıfır"] * (len(m) - len(m.lstrip("0"))) + (super().number(m) if m.strip("0") else [])
         return super().number(digits)
 
     def _tokens(self, text):
         # units with a sign or a digit in them stand apart from the number and the words
-        units = [(m.group(2), m.span(2)) for m in re.finditer(r"(\d ?)(km/[hs]|[kcm]?m[²2³3])(?!\w)", text)]
-        for t, (a, b) in units:
+        units = [(m.group(2), m.span(2), UNITS[m.group(2)]) for m in re.finditer(r"(\d ?)(km/[hs]|m/s|[kcm]?m[²2³3])(?!\w)", text)]
+        # before and after Christ
+        units += [(m.group(), m.span(), "milattan " + ("önce" if "Ö" in m.group() else "sonra"))
+                  for m in re.finditer(r"(?<!\w)M(?:Ö|\. ?Ö\.|S(?= ?\d)|\. ?S\.)(?!\w)", text)]
+        for t, (a, b), _ in units:
             text = text[:a] + " " * (b - a) + text[b:]
         out, shout = [], shouted(text)
         for t, span, parts in super()._tokens(text):
@@ -104,8 +114,16 @@ class Turkish(RuleG2P):
                 _, (a, _), n = out.pop()                                # 5'inci
                 span, parts = (a, span[1]), n[:-1] + [ordinal(n[-1])]
                 t = text[slice(*span)]
+            elif raw.lower() in ("st", "nd", "rd", "th") and out and out[-1][0].isdigit() and out[-1][1][1] == span[0]:
+                _, (a, _), n = out.pop()                                # 2nd
+                span, parts = (a, span[1]), n[:-1] + [ordinal(n[-1])]
+                t = text[slice(*span)]
             elif raw[0].isalpha() and parts == [t.lower()]:
-                parts = self.spelled(raw, rest, shout)
+                unit, _, end = re.sub("[’`´ʼ]", "'", raw).partition("'")
+                if end and unit in self.UNIT and out and out[-1][0][-1:].isdigit():
+                    parts = self.UNIT[unit].split() + [end]             # 360 km'lik
+                else:
+                    parts = self.spelled(raw, rest, shout)
             elif raw[0].isdigit() and parts and re.match(r"\. +([a-zçğıöşü]|(Dünya|Yüzyıl|Ordu|Cadde|Sokak)\b)", rest):
                 parts = parts[:-1] + [ordinal(parts[-1])]               # 19. yüzyıl
             if out and raw == "%" and out[-1][0][0].isdigit() and not rest[:1].isdigit():
@@ -113,20 +131,33 @@ class Turkish(RuleG2P):
                 span, parts = (a, span[1]), parts + (n or [])
                 t = text[slice(*span)]
             out.append((t, span, parts))
-        return sorted(out + [(t, s, UNITS[t].split()) for t, s in units], key=lambda z: z[1])
+        out = fractions(early(out, text, ["sıfır"]), text, lambda n, m: [*self.number(str(n)), "bölü", *self.number(str(m))])
+        out = scaled(times(address(out, text, ["nokta"], "ve"), ["çarpı"]), self.SCALE, frozenset(v for c, v in self.SIGN.items() if c in "$€£¥₺"))
+        return sorted(out + [(t, s, said.split()) for t, s, said in units], key=lambda z: z[1])
 
     def spelled(self, raw: str, rest: str = "", shout: bool = False) -> list[str]:
         """The words a written word is read as: letters of an abbreviation, then its suffix."""
         head, _, tail = re.sub("[’`´ʼ]", "'", raw).partition("'")
+        bits = re.split("[-‐‑]", raw)
+        if raw.lower() in WORDS:
+            return [raw.lower()]
+        if len(bits) > 1 and any(b.isupper() for b in bits) and not shout:
+            return [p for b in bits if b for p in self.spelled(b, "", shout)]           # XDR-TB
         low = lower(head)
+        if head.isupper() and len(head) > 1 and head.isascii() and not shout:
+            low = low.replace("ı", "i")                                 # COVID, FIFA: only a word with Turkish letters has ı
         names = None
         if head.isupper() and len(head) > 1 and not shout and not re.fullmatch("[IVX]+", head):
             if low in ENGLISH:
                 names = ENGLISH[low].split()
             elif len(head) <= 3 and not re.fullmatch(f"[^{VOWEL}]?[{VOWEL}][^{VOWEL}][{VOWEL}]?", low) \
                     or not re.search(f"[{VOWEL}]", low) \
-                    or re.search(f"^(?!st|sp|sk)[^{VOWEL}]{{3}}|[^{VOWEL}]{{4}}", low) or low in ("ab", "abd", "ak", "it"):
+                    or re.search(f"^(?!st|sp|sk)[^{VOWEL}]{{3}}|[^{VOWEL}]{{4}}|[^{VOWEL}]{{3}}$", low) or low in ("ab", "abd", "ak", "it"):
                 names = [p for c in low for p in LETTER.get(c, c).split("-")]
+            else:
+                return [low + ("'" + tail if tail else "")]
+        elif (len(head) == 1 or len(head) == 2 and head[0] == head[1]) and head.isalpha() and not re.search(f"[{VOWEL}]", low) and low not in WORDS:
+            names = [p for c in low for p in LETTER.get(c, c).split("-")]                # H, rr
         elif re.fullmatch("I{1,3}|IV|VI{0,3}|IX|XI{0,3}|XIV|XVI{0,3}|XIX|XXI?", head) and (len(head) > 1 or rest.startswith(". Dünya")):
             n = sum(-v if v < w else v for v, w in zip(*(lambda d: (d, d[1:] + [0]))([dict(I=1, V=5, X=10)[c] for c in head])))
             names = super().number(str(n))
