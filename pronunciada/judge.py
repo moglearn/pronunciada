@@ -5,8 +5,9 @@ speech model's 20 ms rows around the sound (three inner layers, the sound probab
 loudness), so it sees how a sound was said and not only which symbol won. It was trained on native
 recordings with the right text and with texts where one sound, tone, stress or word is wrong, on
 single words, and on rated learners. Two networks trained apart are averaged in one file,
-data/judge/judge.onnx (3.8 MB). Five languages read data/judge/added.onnx instead, the same
-networks taught on with more speech of theirs.
+data/judge/judge.onnx (3.8 MB). Mandarin reads mandarin.onnx, the same networks with the sentence
+grades of version 1.5.0. The added languages read files of their own (OWN), the same networks
+taught on with more speech of theirs.
 
 The probabilities of words, sounds and Mandarin tones are the mean of the calibrators' and the
 judge's in log-odds, and so are the 0-1 sentence grades in English and Mandarin. The two make
@@ -33,11 +34,15 @@ OWN = {**dict.fromkeys(("ar", "da", "he", "ro", "vi"), "added.onnx"),
        **dict.fromkeys(("ca", "hr", "tr"), "added6.onnx"),
        **dict.fromkeys(("nb", "sv"), "added7.onnx")}
 OWN_WEIGHT = 0.9
+# The networks were taught to keep the sentence grades of version 1.5.0 while they learned more about words and sounds.
+# In English that held. In Mandarin the accuracy grade agreed slightly less with the teachers, so Mandarin's file also
+# holds the networks of 1.5.0 and takes the sentence grades from them (results/judge.md).
+SHARED = {"zh": "mandarin.onnx"}
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
 # judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
 # English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
-STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0,
+STRICTER = {"word": {"core": 1.75, "zh": 1.5, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "sw": 0.5,
                      "da": -0.5, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
                      "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0,
                      "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0,
@@ -77,7 +82,7 @@ def enabled() -> bool:
 
 def network(lang: str) -> str:
     """The file in data/judge that judges a language."""
-    return OWN.get(lang, "judge.onnx")
+    return OWN.get(lang) or SHARED.get(lang, "judge.onnx")
 
 
 def weight(lang: str) -> float:

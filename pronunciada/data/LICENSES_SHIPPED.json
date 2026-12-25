@@ -119,6 +119,14 @@
    "share_alike_question": true
   },
   {
+   "path": "judge/mandarin.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
+   "basis": "results/judge.md",
+   "notes": "judge.onnx for sounds, words and tones, with the networks of version 1.5.0 for the sentence grades; read for Mandarin only. Trained on references from the shipped lexicons.",
+   "share_alike_question": true
+  },
+  {
    "path": "timing/refiner_knf.onnx",
    "licence": "Apache-2.0",
    "source": "LibriSpeech (CC BY 4.0), AISHELL-3 (Apache-2.0) and FLEURS (CC BY 4.0) train, with forced-aligner times as the teacher",
@@ -2786,6 +2794,14 @@
    "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
    "basis": "results/judge.md",
    "notes": "Trained on references from the shipped lexicons.",
+   "share_alike_question": true
+  },
+  "judge/mandarin.onnx": {
+   "path": "judge/mandarin.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
+   "basis": "results/judge.md",
+   "notes": "judge.onnx for sounds, words and tones, with the networks of version 1.5.0 for the sentence grades; read for Mandarin only. Trained on references from the shipped lexicons.",
    "share_alike_question": true
   },
   "length/ja.json": {

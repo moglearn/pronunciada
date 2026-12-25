@@ -14,6 +14,10 @@ Each release has full notes, with the measurements behind every change, on the
   90 %, and so on for 19 of the 20. Swahili keeps the network it had (`results/extended_languages.md`, round 4). Norwegian
   and Swedish are looked up in word lists. The networks are 3.8 MB each, one per two to five languages, and only the one
   a language needs is loaded.
+- The second scoring network of the first ten languages was taught on with 285,000 texts, mostly native recordings paired with their
+  own text or with one that has a planted mistake. On sentences kept out of training it catches 83 % of the slightly wrong words (80 %
+  before) and flags 1.1 % of the right ones (1.3 % before). The grades of rated learners stay as they were
+  (`results/judge.md`).
 - Codes, units, version numbers, amounts like "$2.3 million" and words in another script are read the way people say them, in all
   35 languages. Fewer words are skipped in Japanese, Korean, Mandarin and Russian.
 - `tier` is now `core`, `extended` or `ipa`. `languages("experimental")` returns an empty list, and so does `EXPERIMENTAL` in
