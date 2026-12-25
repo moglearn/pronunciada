@@ -22,12 +22,17 @@ from importlib import resources
 import numpy as np
 
 WEIGHT = 0.5
+# Languages with a network of their own: the same network, taught on with three times the native speech of the language
+# (results/extended_languages.md). It counts for more, because the calibrators know nothing about these languages.
+OWN = {"da": "da_ar.onnx", "ar": "da_ar.onnx"}
+OWN_WEIGHT = 0.7
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
 # judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
 # English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
-STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "experimental": 1.0},
-            "sound": {"core": 1.75, "extended": 1.5, "experimental": 1.5},
+STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "experimental": 1.0,
+                     "da": -0.5, "ar": 0.0},
+            "sound": {"core": 1.75, "extended": 1.5, "experimental": 1.5, "da": 0.0, "ar": 0.0},
             "tone": {"core": 3.0, "extended": 3.0, "experimental": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
 ONE_WORD = -0.75
@@ -50,14 +55,23 @@ def enabled() -> bool:
     return os.environ.get("PRONUNCIADA_JUDGE", "1").strip().lower() not in ("0", "off", "false", "no")
 
 
+def network(lang: str) -> str:
+    """The file in data/judge that judges a language."""
+    return OWN.get(lang, "judge.onnx")
+
+
+def weight(lang: str) -> float:
+    return OWN_WEIGHT if lang in OWN else WEIGHT
+
+
 @functools.lru_cache(maxsize=4)
-def session(threads: int = 1):
+def session(threads: int = 1, name: str = "judge.onnx"):
     import onnxruntime as ort
 
     so = ort.SessionOptions()
     so.intra_op_num_threads = threads
     so.log_severity_level = 3
-    data = resources.files("pronunciada").joinpath("data/judge/judge.onnx").read_bytes()
+    data = resources.files("pronunciada").joinpath(f"data/judge/{name}").read_bytes()
     return ort.InferenceSession(data, so, providers=["CPUExecutionProvider"])
 
 
@@ -146,7 +160,7 @@ def judge(lp, emb: dict, track, ref, dur: float, threads: int = 1) -> dict | Non
     The grades are on the judge's own scales (see GRADES). None when there is nothing to judge."""
     if not ref.phones or len(lp) < 2 or any(k not in emb for k, _ in LAYERS):
         return None
-    sound, word, sentence = session(threads).run(None, inputs(lp, emb, track, ref, dur))
+    sound, word, sentence = session(threads, network(ref.lang)).run(None, inputs(lp, emb, track, ref, dur))
     sound = sound.astype(np.float64)
     return {"word": -word[:, 1].astype(np.float64), "sound": -sound[:, 3], "tone": -sound[:, 4],
             "sentence": sentence}

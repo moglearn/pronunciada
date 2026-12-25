@@ -11,6 +11,7 @@ from __future__ import annotations
 import functools
 import re
 
+from . import _eu_common as C
 from ._rules import RuleG2P
 
 _V = "aeiouyæøå"
@@ -652,11 +653,38 @@ class Danish(RuleG2P):
                     best = (a, b)
         return best
 
+    @functools.cached_property
+    def _lex(self):
+        return C.load_lexicon("da.tsv.gz")[0]
+
+    def _listed(self, s: str) -> tuple[str, ...]:
+        """The dictionary's pronunciations of a word, or of the known words it is made of."""
+        r = self._lex.get(s)
+        if r:
+            return tuple(r.split("|"))
+        if len(s) > 3 and s[-1] == "s" and (r := self._lex.get(s[:-1])):       # a genitive
+            return tuple(x + "s" for x in r.split("|"))
+        best = None
+        for k in range(3, len(s) - 2):                              # a compound, with or without s or e between
+            b = self._lex.get(s[k:]) or s[-1] == "s" and len(s) - k > 4 and (self._lex.get(s[k:-1]) or "").replace("|", "s|") + "s"
+            if not b or b == "s" or not any(ch in _V for ch in s[k:]):
+                continue
+            for a, link, cost in ((s[:k], "", 0), (s[:k - 1], s[k - 1], 1)):
+                r = self._lex.get(a) if len(a) > 2 and (not link or link in "se") else None
+                if r and any(ch in _V for ch in a):
+                    c = cost + 6 * (min(len(a), len(s) - k) < 4) - min(len(a), len(s) - k) / 9
+                    if best is None or c < best[0]:
+                        best = c, r.split("|")[0] + {"": "", "s": "s", "e": "ə"}[link] + "." + b.split("|")[0]
+        return (best[1],) if best else ()
+
     @functools.lru_cache(maxsize=20000)
     def _read(self, s: str) -> tuple[str, ...]:
         """The pronunciations of a word on its own."""
-        if s in WORDS:
-            return WORDS[s]
+        return WORDS.get(s) or self._listed(s) or self._ruled(s)
+
+    @functools.lru_cache(maxsize=20000)
+    def _ruled(self, s: str) -> tuple[str, ...]:
+        """By the spelling rules."""
         if s in _TAIL:
             return (_TAIL[s],)
         r = self._part(s)

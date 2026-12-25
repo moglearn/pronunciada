@@ -284,11 +284,11 @@ def add_judge(b: Bundle, lang: str, tier: str, data: Path) -> None:
     from pronunciada import acoustic as A
     from pronunciada import judge as J
 
-    b.array("judge/onnx", np.frombuffer((data / "judge" / "judge.onnx").read_bytes(), np.uint8))
+    b.array("judge/onnx", np.frombuffer((data / "judge" / J.network(lang)).read_bytes(), np.uint8))
     b.lines("judge/layers", [A.ALL_LAYER_OUTPUTS[k] for k, _ in J.LAYERS])
     b.array("judge/scales", np.asarray([v for _, v in J.LAYERS], np.float64))
     b.lines("judge/columns", list(J.COLUMNS))
-    b.scalar("judge/weight", J.WEIGHT)
+    b.scalar("judge/weight", J.weight(lang))
     b.scalar("judge/word_shift", J.stricter("word", lang, tier))
     b.scalar("judge/one_word_shift", J.stricter("word", lang, tier, 1))
     b.scalar("judge/skipped_shift", J.SKIPPED)
