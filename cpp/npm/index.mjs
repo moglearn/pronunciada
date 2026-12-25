@@ -16,7 +16,7 @@ export const FILES = 'https://huggingface.co/spaces/kimitonatsu/pronunciada/reso
 
 const CACHE = 'pronunciada-1';
 const MODEL = 'model.onnx?v=2';   // 2: the same weights in a faster graph (1.5.0)
-const DATA = '1.5.0';        // in the language file's address, so that a kept file of an earlier version is not used
+const DATA = '1.6.0';        // in the language file's address, so that a kept file of an earlier version is not used
 
 // A file as bytes: from Cache Storage when the browser has it, else downloaded and kept.
 async function download(url, onProgress) {

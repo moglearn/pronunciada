@@ -36,8 +36,8 @@ said = [(i, w) for i, w in enumerate(attempt.words) if not w.omitted]
 wi, word = min(said, key=lambda iw: iw[1].prob)
 pi, sound = min(enumerate(word.phones), key=lambda ip: ip[1].prob)
 
-word.text, word.prob        # "float", 0.41
-sound.ipa, sound.prob       # "l", 0.64
+word.text, word.prob        # "float", 0.44
+sound.ipa, sound.prob       # "oʊ", 0.64
 ```
 
 Pick one sound per attempt, because a learner can work on one thing at a time.

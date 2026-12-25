@@ -348,16 +348,16 @@ def docs_page() -> str:
 
 result = pronunciada.score("clip.wav", "It was a beautiful day for a float", lang="en")
 
-result.prob                <span class="c"># 0.67, the sentence</span>
-result.words[7].prob       <span class="c"># 0.41, the word "float"</span>
-result.words[7].phones     <span class="c"># f 0.94, l 0.64, oʊ 0.65, t 0.80</span></pre>
+result.prob                <span class="c"># 0.73, the sentence</span>
+result.words[7].prob       <span class="c"># 0.44, the word "float"</span>
+result.words[7].phones     <span class="c"># f 0.95, l 0.73, oʊ 0.64, t 0.90</span></pre>
 <p>You give it a recording and the text the speaker was reading. It returns the probability, from 0 to 1, that a human rater would accept each sound, each word and the sentence. The numbers above come from the first recording on the <a href="../samples/">samples page</a>.</p>
 
 <h2>Languages</h2>
 <p>These ten have their own dictionaries and models.</p>
 {langs}
 <p><code>pip install "pronunciada[all]"</code> installs every language. The Japanese extra adds about 300 MB of dictionaries.</p>
-<p>20 more languages are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. They are scored without tone, stress or length checks and were tested on native speakers only. Their codes are in the <a href="{GITHUB}/blob/main/docs/LANGUAGES.md#extended">language guide</a>.</p>
+<p>25 more languages are read by spelling rules: Arabic, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Filipino, Finnish, Greek, Hebrew, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Romanian, Slovak, Swahili, Swedish, Thai, Turkish, Ukrainian and Vietnamese. They are scored without tone, stress or length checks and were tested on native speakers only. Their codes are in the <a href="{GITHUB}/blob/main/docs/LANGUAGES.md#extended">language guide</a>.</p>
 
 <h2>More than one recording</h2>
 <p>Create a <code>Scorer</code> once and reuse it, so the model is loaded once.</p>
@@ -394,7 +394,7 @@ result = scorer.score("clip.wav", "我家有四口人")</pre>
   "Buenos días" --lang es</pre>
 </div>"""
     return shell(path="docs/", title="Docs: install Pronunciada and score a recording", active="docs", main_class="docs",
-                 desc="Install Pronunciada with pip and score a recording in three lines of Python. It covers 30 languages and also runs from the "
+                 desc="Install Pronunciada with pip and score a recording in three lines of Python. It covers 35 languages and also runs from the "
                       "command line, as a local HTTP server and in an Azure-compatible mode.",
                  body=body, css=DOCS_CSS)
 
@@ -416,7 +416,7 @@ def jsonld() -> str:
     version = re.search(r'__version__ = "([^"]+)"', (ROOT / "pronunciada/__init__.py").read_text(encoding="utf-8")).group(1)
     data = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pronunciada",
-        "description": "Open-source pronunciation assessment for 30 languages that runs on the device. It scores each sound, "
+        "description": "Open-source pronunciation assessment for 35 languages that runs on the device. It scores each sound, "
                        "each word and the sentence of a language learner's recording.",
         "url": SITE, "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux",
         "softwareVersion": version, "license": "https://www.apache.org/licenses/LICENSE-2.0",

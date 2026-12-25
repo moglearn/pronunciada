@@ -6,7 +6,7 @@ colorTo: green
 sdk: static
 pinned: true
 license: apache-2.0
-short_description: On-device pronunciation assessment, 30 languages
+short_description: On-device pronunciation assessment, 35 languages
 tags:
   - pronunciation
   - speech
@@ -16,7 +16,7 @@ tags:
 
 # Pronunciada
 
-On-device pronunciation assessment with cloud-level accuracy. An open-source Python library that grades a language learner's speech sound by sound, in 30 languages.
+On-device pronunciation assessment with cloud-level accuracy. An open-source Python library that grades a language learner's speech sound by sound, in 35 languages.
 
 - Website: https://pronunciada.dev
 - Source: https://github.com/moglearn/pronunciada

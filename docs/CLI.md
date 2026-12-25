@@ -83,7 +83,7 @@ pronunciada check clip.wav "It was a beautiful day for a float" --json
 {
  "lang": "en",
  "text": "It was a beautiful day for a float",
- "prob": 0.6704088869462931,
+ "prob": 0.7308185971166279,
  "strictness": 0.5,
  "words": [
   ...

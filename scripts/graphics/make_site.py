@@ -337,13 +337,13 @@ def readme_images() -> None:
     head = f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}{css}{dark}</style></head><body>"
     gradient = (ROOT / "site/assets/gradient.jpg").as_uri()
     card = f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}{CARD_CSS.replace('GRADIENT', gradient)}</style></head><body>"
-    render(card + figure_stats() + "</body></html>", ROOT / "docs/assets/key-figures-128-rt.jpg", 920, 196)
+    render(card + figure_stats() + "</body></html>", ROOT / "docs/assets/key-figures-128-35.jpg", 920, 196)
     render(card + figure_runs() + "</body></html>", ROOT / "docs/assets/runs-rt.jpg", 920, 196)
     pipe = card.replace("</style>", PIPE_CSS + "</style>") + figure_pipeline() + "</body></html>"
     render(pipe, ROOT / "docs/assets/pipeline-line-3.jpg", 920, 400)
     langs = re.search(r'<div class="langs">.*?</div>', page, re.S).group(0)
     card_html = head.replace("url(assets/gradient.jpg)", f"url('{(ROOT / 'site/assets/gradient.jpg').as_uri()}')") + langs + "</body></html>"
-    render(card_html, ROOT / "docs/assets/languages-30.jpg", 920, height_of(card_html, 920))
+    render(card_html, ROOT / "docs/assets/languages-35.jpg", 920, height_of(card_html, 920))
 
 
 BLOCKS = {"stats": stats, "hero-wave": hero_wave, "chart-systems": chart_systems, "chart-headtohead": chart_headtohead, "chart-tally": chart_tally, "runs": runs, "chart-cost": chart_cost, "chart-speed": chart_speed}
@@ -362,4 +362,4 @@ if __name__ == "__main__":
     space.write_text(re.sub(r"(<!-- gen:stats -->).*?(<!-- /gen:stats -->)", lambda m: f"{m.group(1)}\n{stats()}\n{m.group(2)}", text, flags=re.S),
                      encoding="utf-8")
     readme_images()
-    print(f"filled {len(BLOCKS)} blocks in site/index.html and the figures in huggingface/space_static/index.html; wrote docs/assets/key-figures-128-rt.jpg, runs-rt.jpg, pipeline-line-3.jpg and languages-30.jpg")
+    print(f"filled {len(BLOCKS)} blocks in site/index.html and the figures in huggingface/space_static/index.html; wrote docs/assets/key-figures-128-35.jpg, runs-rt.jpg, pipeline-line-3.jpg and languages-35.jpg")

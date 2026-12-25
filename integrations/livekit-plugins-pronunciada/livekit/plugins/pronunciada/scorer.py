@@ -16,7 +16,7 @@ class TurnScorer:
     """Scores what the user said in their last turn against a reference text.
 
     It runs on the machine the agent runs on, with Pronunciada: a 52 MB model, no API key,
-    30 languages. Use it in three steps::
+    35 languages. Use it in three steps::
 
         class Tutor(Agent):
             def __init__(self) -> None:

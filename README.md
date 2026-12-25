@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://pronunciada.dev/">
     <picture>
-      <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-compact-30.jpg">
-      <img src="docs/assets/readme-cover-30.jpg" width="100%" alt="Pronunciada — On-device pronunciation scoring in 30 languages with a 52 MB model">
+      <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-compact-35.jpg">
+      <img src="docs/assets/readme-cover-35.jpg" width="100%" alt="Pronunciada — On-device pronunciation scoring in 35 languages with a 52 MB model">
     </picture>
   </a>
 </p>
@@ -124,10 +124,10 @@ pronunciada check en-learner-1.mp3 "It was a beautiful day for a float" --lang e
 The [model](https://huggingface.co/kimitonatsu/pronunciada) downloads on first use. Save [score.py](docs/examples/score.py) beside the MP3 and run `python score.py`.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 579px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 849px)" srcset="docs/assets/readme-terminal-1-5-compact.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme-terminal-1-5.png">
-  <source media="(max-width: 579px), (min-width: 768px) and (max-width: 849px)" srcset="docs/assets/readme-terminal-1-5-compact.gif">
-  <img src="docs/assets/readme-terminal-1-5.gif" width="100%" alt="Running score.py on the learner recording prints the terminal report. Sentence 67%, accuracy 8.3/10, fluency 8.9/10. The words beautiful and float score 68% and 41%. For float the sounds score /f/ 94%, /l/ 64%, /oʊ/ 65% and /t/ 80%, and together 11%.">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 579px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 849px)" srcset="docs/assets/readme-terminal-1-6-compact.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme-terminal-1-6.png">
+  <source media="(max-width: 579px), (min-width: 768px) and (max-width: 849px)" srcset="docs/assets/readme-terminal-1-6-compact.gif">
+  <img src="docs/assets/readme-terminal-1-6.gif" width="100%" alt="Running score.py on the learner recording prints the terminal report. Sentence 73%, accuracy 8.2/10, fluency 8.8/10. The words beautiful and float score 77% and 44%. For float the sounds score /f/ 95%, /l/ 73%, /oʊ/ 64% and /t/ 90%, and together 11%.">
 </picture>
 
 <details>
@@ -141,12 +141,12 @@ text = "It was a beautiful day for a float"
 result = scorer.score("en-learner-1.mp3", text)
 
 word = min(result.words, key=lambda w: w.prob)
-print(word.text, round(word.prob, 2))  # float 0.41
+print(word.text, round(word.prob, 2))  # float 0.44
 for phone in word.phones:
     print(phone.ipa, round(phone.prob, 2))
 ```
 
-Reuse the same `Scorer` across recordings. [`prob`](docs/SCORES.md) estimates the chance that a rater would accept the pronunciation. The lowest sound score in *float* is **/l/** at **0.64**.
+Reuse the same `Scorer` across recordings. [`prob`](docs/SCORES.md) estimates the chance that a rater would accept the pronunciation. *float* is below 0.5, so it counts as mispronounced.
 
 </details>
 
@@ -164,12 +164,12 @@ On our [six-language benchmark](results/learner_benchmark.md#overall-multilingua
 
 <picture>
   <source media="(max-width: 610px), (min-width: 768px) and (max-width: 872px)" srcset="docs/assets/readme-languages-compact.jpg">
-  <img src="docs/assets/languages-30.jpg" width="100%" alt="English, Mandarin, Japanese, Spanish, French, German, Italian, Brazilian Portuguese, Russian and Korean.">
+  <img src="docs/assets/languages-35.jpg" width="100%" alt="English, Mandarin, Japanese, Spanish, French, German, Italian, Brazilian Portuguese, Russian and Korean.">
 </picture>
 
 These ten have their own dictionaries and models. Add Mandarin and Japanese with `pip install "pronunciada[all]"`.
 
-**20 more languages** are read by spelling rules: Bulgarian, Catalan, Croatian, Czech, Dutch, Filipino, Finnish, Greek, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Slovak, Swahili, Swedish, Thai, Turkish and Ukrainian. On native speech with planted mistakes they [caught 84 to 96% of the wrong words](results/extended_languages.md) with 5% false alarms.
+**25 more languages** are read by spelling rules: Arabic, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Filipino, Finnish, Greek, Hebrew, Hindi, Hungarian, Indonesian, Malay, Norwegian, Polish, Romanian, Slovak, Swahili, Swedish, Thai, Turkish, Ukrainian and Vietnamese. On native speech with planted mistakes they [caught 85 to 98% of the wrong words](results/extended_languages.md) with 5% false alarms.
 
 <details>
 <summary>Language codes and extra features</summary>
@@ -187,7 +187,7 @@ These ten have their own dictionaries and models. Add Mandarin and Japanese with
 | Russian | `ru` | `pronunciada` | Word stress, palatalization |
 | Korean | `ko` | `pronunciada` | Aspirated and tense consonants |
 
-Mandarin accepts Simplified and Traditional Chinese. Japanese adds about 300 MB of dictionaries. The [codes of the 20 other languages](docs/LANGUAGES.md#extended) work the same way, without tone, stress or length checks. Arabic, Danish, Hebrew, Romanian and Vietnamese are [experimental](docs/LANGUAGES.md#experimental). In Python, `lang="ipa"` also lets you supply a pronunciation for other languages, names or dialects. [How IPA scoring differs](docs/LANGUAGES.md#ipa)
+Mandarin accepts Simplified and Traditional Chinese. Japanese adds about 300 MB of dictionaries. The [codes of the 25 other languages](docs/LANGUAGES.md#extended) work the same way, without tone, stress or length checks. In Python, `lang="ipa"` also lets you supply a pronunciation for other languages, names or dialects. [How IPA scoring differs](docs/LANGUAGES.md#ipa)
 
 </details>
 

@@ -2,7 +2,7 @@
 
     python scripts/graphics/make_walkthrough.py
 
-Requires pronunciada 1.5.0, Playwright, Chrome and ffmpeg. The two layouts
+Requires pronunciada 1.6.0, Playwright, Chrome and ffmpeg. The two layouts
 reflow the same program and ANSI report. No editor or terminal recording files
 are needed. The background and terminal palette come from make_cli_gif.py.
 """
@@ -199,7 +199,7 @@ def main():
         # Dithering tiny GPU rounding changes would otherwise inflate the GIF.
         browser = play.chromium.launch(executable_path=chrome(), chromium_sandbox=True, args=["--disable-gpu"])
         for compact in (False, True):
-            name = "readme-terminal-1-5-compact" if compact else "readme-terminal-1-5"
+            name = "readme-terminal-1-6-compact" if compact else "readme-terminal-1-6"
             page = setup(browser, source, output, compact)
             capture(page, work / name, name)
             page.close()

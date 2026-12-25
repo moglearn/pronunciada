@@ -1,7 +1,7 @@
 [project]
 name = "pronunciada"
-version = "1.5.0"
-description = "On-device pronunciation assessment in 30 languages: phoneme, word and sentence scores, tones and stress"
+version = "1.6.0"
+description = "On-device pronunciation assessment in 35 languages: phoneme, word and sentence scores, tones and stress"
 readme = "README.md"
 requires-python = ">=3.10"
 # Code: Apache-2.0. Bundled data: the it / pt / ru lexicons under pronunciada/data/lex are

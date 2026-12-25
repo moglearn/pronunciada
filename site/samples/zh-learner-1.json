@@ -22,18 +22,18 @@
  "result": {
   "lang": "zh",
   "text": "我家有四口人",
-  "prob": 0.974101421839404,
+  "prob": 0.9767207512141578,
   "strictness": 0.5,
   "words": [
    {
     "text": "我家",
-    "prob": 0.9436454193501598,
+    "prob": 0.9476829204775823,
     "start": 0.59,
     "end": 1.01,
     "phones": [
      {
       "ipa": "w",
-      "prob": 0.9967482204484509,
+      "prob": 0.9967338067984284,
       "start": 0.59,
       "end": 0.63,
       "features": {
@@ -51,7 +51,7 @@
      },
      {
       "ipa": "ɔ",
-      "prob": 0.9900994232431436,
+      "prob": 0.9873150735939867,
       "start": 0.65,
       "end": 0.67,
       "features": {
@@ -69,7 +69,7 @@
      },
      {
       "ipa": "tɕ",
-      "prob": 0.9719380810664282,
+      "prob": 0.9774004669064968,
       "start": 0.83,
       "end": 0.91,
       "features": {
@@ -87,7 +87,7 @@
      },
      {
       "ipa": "j",
-      "prob": 0.9939906098150928,
+      "prob": 0.9927451912338434,
       "start": 0.93,
       "end": 0.95,
       "features": {
@@ -105,7 +105,7 @@
      },
      {
       "ipa": "a",
-      "prob": 0.9660687640928288,
+      "prob": 0.982375008999361,
       "start": 0.97,
       "end": 1.01,
       "features": {
@@ -129,10 +129,10 @@
       "end": 0.67,
       "tone_expected": 3,
       "tone_heard": 3,
-      "tone_prob": 0.9251365356513124,
+      "tone_prob": 0.9365320826522957,
       "stress_expected": null,
       "stress_prob": null,
-      "prob": 0.9917996118726108
+      "prob": 0.992443512673727
      },
      {
       "text": "家",
@@ -140,15 +140,15 @@
       "end": 1.01,
       "tone_expected": 1,
       "tone_heard": 1,
-      "tone_prob": 0.9191290659160073,
+      "tone_prob": 0.930514083461569,
       "stress_expected": null,
       "stress_prob": null,
-      "prob": 0.9577563872105916
+      "prob": 0.9763268631109704
      }
     ],
     "sounds_prob": 0.9722602243377211,
     "stress_prob": null,
-    "tone_prob": 0.9890803471184023,
+    "tone_prob": 0.990838896129046,
     "present_prob": 0.9997595250473845,
     "omitted": false,
     "length_prob": null,
@@ -157,13 +157,13 @@
    },
    {
     "text": "有",
-    "prob": 0.9906000930198635,
+    "prob": 0.9924589384020567,
     "start": 1.71,
     "end": 1.87,
     "phones": [
      {
       "ipa": "y",
-      "prob": 0.9979602742161673,
+      "prob": 0.9983338354558414,
       "start": 1.71,
       "end": 1.75,
       "features": {
@@ -181,7 +181,7 @@
      },
      {
       "ipa": "oʊ",
-      "prob": 0.9968272128722605,
+      "prob": 0.9976501480896163,
       "start": 1.77,
       "end": 1.87,
       "features": {
@@ -205,15 +205,15 @@
       "end": 1.87,
       "tone_expected": 3,
       "tone_heard": 3,
-      "tone_prob": 0.7395618660532604,
+      "tone_prob": 0.8437286924731046,
       "stress_expected": null,
       "stress_prob": null,
-      "prob": 0.9868875689808569
+      "prob": 0.9926374353967877
      }
     ],
     "sounds_prob": 0.9999000000000001,
     "stress_prob": null,
-    "tone_prob": 0.9650526257849473,
+    "tone_prob": 0.9813097111757708,
     "present_prob": 0.999981176758865,
     "omitted": false,
     "length_prob": null,
@@ -222,13 +222,13 @@
    },
    {
     "text": "四口",
-    "prob": 0.5601742781936973,
+    "prob": 0.488837736647727,
     "start": 2.03,
     "end": 2.43,
     "phones": [
      {
       "ipa": "s",
-      "prob": 0.9712545931711063,
+      "prob": 0.9810344906841669,
       "start": 2.03,
       "end": 2.05,
       "features": {
@@ -246,7 +246,7 @@
      },
      {
       "ipa": "ɯ",
-      "prob": 0.9770944090909913,
+      "prob": 0.9728501407641672,
       "start": 2.11,
       "end": 2.13,
       "features": {
@@ -264,7 +264,7 @@
      },
      {
       "ipa": "kʰ",
-      "prob": 0.9603254490813107,
+      "prob": 0.9756821842141041,
       "start": 2.23,
       "end": 2.29,
       "features": {
@@ -282,7 +282,7 @@
      },
      {
       "ipa": "oʊ",
-      "prob": 0.959324768743213,
+      "prob": 0.9725811392785557,
       "start": 2.33,
       "end": 2.43,
       "features": {
@@ -306,10 +306,10 @@
       "end": 2.13,
       "tone_expected": 4,
       "tone_heard": 1,
-      "tone_prob": 0.20325300042823405,
+      "tone_prob": 0.1851310387870305,
       "stress_expected": null,
       "stress_prob": null,
-      "prob": 0.8106026208074785
+      "prob": 0.793735759119968
      },
      {
       "text": "口",
@@ -317,15 +317,15 @@
       "end": 2.43,
       "tone_expected": 3,
       "tone_heard": 2,
-      "tone_prob": 0.06821193831839772,
+      "tone_prob": 0.08272531964259788,
       "stress_expected": null,
       "stress_prob": null,
-      "prob": 0.6199418392694382
+      "prob": 0.6684614707283778
      }
     ],
     "sounds_prob": 0.925854961216314,
     "stress_prob": null,
-    "tone_prob": 0.41006854120854136,
+    "tone_prob": 0.46130813519753494,
     "present_prob": 0.9566091963697388,
     "omitted": false,
     "length_prob": null,
@@ -334,13 +334,13 @@
    },
    {
     "text": "人",
-    "prob": 0.9409478830437615,
+    "prob": 0.9638952455777372,
     "start": 2.53,
     "end": 2.77,
     "phones": [
      {
       "ipa": "ʐ",
-      "prob": 0.9885322441108336,
+      "prob": 0.990958663633333,
       "start": 2.53,
       "end": 2.55,
       "features": {
@@ -358,7 +358,7 @@
      },
      {
       "ipa": "ə",
-      "prob": 0.9698161041310376,
+      "prob": 0.9830327313157763,
       "start": 2.61,
       "end": 2.63,
       "features": {
@@ -376,7 +376,7 @@
      },
      {
       "ipa": "n",
-      "prob": 0.9777567508189288,
+      "prob": 0.9851834896354957,
       "start": 2.75,
       "end": 2.77,
       "features": {
@@ -400,15 +400,15 @@
       "end": 2.77,
       "tone_expected": 2,
       "tone_heard": 2,
-      "tone_prob": 0.8315263285655832,
+      "tone_prob": 0.9499936899177502,
       "stress_expected": null,
       "stress_prob": null,
-      "prob": 0.9292843603224488
+      "prob": 0.9728171530747514
      }
     ],
     "sounds_prob": 0.9638213934501936,
     "stress_prob": null,
-    "tone_prob": 0.9804978569358461,
+    "tone_prob": 0.9948590274158613,
     "present_prob": 0.96887793852229,
     "omitted": false,
     "length_prob": null,
@@ -419,20 +419,20 @@
   "fluency": 0.8232138067496653,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.578,
-   "load": 1.247,
-   "audio_check": 0.466,
-   "fbank": 12.226,
-   "model": 112.856,
-   "adapter": 0.291,
-   "align": 155.179,
-   "features": 71.335,
-   "delivery": 1.334,
-   "calibrate": 2.75,
-   "prosody": 8.106,
-   "judge": 0.014,
-   "assemble": 1.543,
-   "total": 370.182
+   "g2p": 0.194,
+   "load": 0.949,
+   "audio_check": 0.312,
+   "fbank": 2.97,
+   "model": 20.156,
+   "adapter": 0.178,
+   "align": 9.228,
+   "features": 4.951,
+   "delivery": 1.0,
+   "calibrate": 1.527,
+   "prosody": 2.085,
+   "judge": 57.897,
+   "assemble": 1.019,
+   "total": 103.259
   },
   "warnings": [],
   "scores": {

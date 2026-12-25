@@ -6,8 +6,8 @@ loudness), so it sees how a sound was said and not only which symbol won. It was
 recordings with the right text and with texts where one sound, tone, stress or word is wrong, on
 single words, and on rated learners. Two networks trained apart are averaged in one file,
 data/judge/judge.onnx (3.8 MB). Mandarin reads mandarin.onnx, the same networks with the sentence
-grades of version 1.5.0. The added languages read files of their own (OWN), the same networks
-taught on with more speech of theirs.
+grades of version 1.5.0. The added languages read files of their own (OWN, 2.2 MB each), the same
+networks taught on with more speech of theirs.
 
 The probabilities of words, sounds and Mandarin tones are the mean of the calibrators' and the
 judge's in log-odds, and so are the 0-1 sentence grades in English and Mandarin. The two make
@@ -44,9 +44,10 @@ _OWN_LINE = ("ar", "bg", "ca", "cs", "el", "fi", "fil", "he", "hi", "hr", "hu", 
              "th", "tr", "uk", "vi")
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
 # judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
-# English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
-STRICTER = {"word": {"core": 2.55, "zh": 2.1, "pt": 1.8, "ru": 1.8, "ko": 1.8, "extended": 1.0, "sw": 0.5, "da": -0.5,
-                     **dict.fromkeys(_OWN_LINE, 0.0)},
+# English, all kept out of the judge's training. For 1.6.0 the word line of the ten was set again, to flag as many right
+# native words as 1.5.0 did (results/judge.md). The languages read by spelling rules: set on their dev recordings.
+STRICTER = {"word": {"core": 2.15, "en": 2.55, "zh": 2.1, "pt": 1.4, "ru": 1.4, "ko": 1.4, "extended": 1.0, "sw": 0.5,
+                     "da": -0.5, **dict.fromkeys(_OWN_LINE, 0.0)},
             "sound": {"core": 1.75, "extended": 1.5, "da": 0.0, **dict.fromkeys(_OWN_LINE, 0.0)},
             "tone": {"core": 3.0, "extended": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)

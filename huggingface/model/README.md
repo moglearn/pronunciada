@@ -32,13 +32,13 @@ tags:
 
 # Pronunciada
 
-Open source · 30 languages · runs on the device
+Open source · 35 languages · runs on the device
 
 [Website](https://pronunciada.dev) · [GitHub](https://github.com/moglearn/pronunciada) · [PyPI](https://pypi.org/project/pronunciada/) · [Benchmarks](https://pronunciada.dev/benchmarks/)
 
 Pronunciada listens to someone read a sentence and scores each sound, each word and the whole sentence. In 163 comparisons with Azure and four other systems on recordings of real learners, it was significantly better in 128 and significantly worse in none.
 
-![Key figures: 128 significant wins and no significant loss against five other systems, 30 languages, a 52 MB model, 77 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-128-rt.jpg)
+![Key figures: 128 significant wins and no significant loss against five other systems, 35 languages, a 52 MB model, 77 times faster than real time on a laptop CPU.](https://raw.githubusercontent.com/moglearn/pronunciada/main/docs/assets/key-figures-128-35.jpg)
 
 ## What is in this repository
 
