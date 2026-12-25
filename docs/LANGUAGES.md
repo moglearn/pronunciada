@@ -6,11 +6,10 @@ how much Pronunciada knows about the language around it.
 | tier | languages | where the expected sounds come from | models | scores |
 |---|---|---|---|---|
 | core | the ten below | the language's own dictionary and sound rules | its own adapter, native statistics and calibration; tone, stress or length where the language has them | calibrated and benchmarked for the language |
-| extended | the 20 below | spelling rules written for the language, no dictionary | the universal models and the second scoring network, which was also trained on native speech in these languages; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
-| experimental | Arabic, Danish, Hebrew, Romanian, Vietnamese | as extended | as extended | missed the mark on that test |
+| extended | the 25 below | spelling rules written for the language; Danish and Hebrew also have a word list | the universal models and the second scoring network, which was also trained on native speech in these languages; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
 | IPA | any language | you write the pronunciation in IPA | the universal models, nothing fitted to the language | as good as your transcription; not checked per language |
 
-`result.tier` says which one produced a result: `"core"`, `"extended"`, `"experimental"` or `"ipa"`. `pronunciada langs` and
+`result.tier` says which one produced a result: `"core"`, `"extended"` or `"ipa"`. `pronunciada langs` and
 `pronunciada.languages.languages()` list every code with its tier.
 
 The API is the same in all of them:
@@ -41,19 +40,20 @@ American and European Spanish), so a speaker of another variety is judged agains
 
 ## Extended
 
-Bulgarian `bg`, Catalan `ca`, Croatian `hr`, Czech `cs`, Dutch `nl`, Filipino `fil`, Finnish `fi`, Greek `el`, Hindi `hi`, Hungarian `hu`, Indonesian `id`, Malay `ms`, Norwegian Bokmål `nb`, Polish `pl`, Slovak `sk`, Swahili `sw`, Swedish `sv`, Thai `th`, Turkish `tr`, Ukrainian `uk`.
+Arabic `ar`, Bulgarian `bg`, Catalan `ca`, Croatian `hr`, Czech `cs`, Danish `da`, Dutch `nl`, Filipino `fil`, Finnish `fi`, Greek `el`,
+Hebrew `he`, Hindi `hi`, Hungarian `hu`, Indonesian `id`, Malay `ms`, Norwegian Bokmål `nb`, Polish `pl`, Romanian `ro`, Slovak `sk`,
+Swahili `sw`, Swedish `sv`, Thai `th`, Turkish `tr`, Ukrainian `uk`, Vietnamese `vi`.
 
-These are read by spelling rules. A foreign name or an irregular word can get the wrong expected sounds, and then a right
+These are read by spelling rules. Danish and Hebrew look words up in a list first, because their spelling leaves too much
+out. A foreign name or an irregular word can get the wrong expected sounds, and then a right
 word scores low. Each language had to catch at least 83 % of planted mistakes in native speech while flagging at
 most 5 % of the right words. They catch 84 to 96 % ([results/extended_languages.md](../results/extended_languages.md)).
 Nobody has rated learners of these languages for us, so how closely the scores follow a teacher is not known. Tones in
-Thai and vowel length are not scored.
+Thai and Vietnamese and vowel length are not scored.
 
-## Experimental
-
-Arabic `ar`, Danish `da`, Hebrew `he`, Romanian `ro`, Vietnamese `vi`. They work the same way and missed the same
-test: Romanian 83 %, Vietnamese 82 %, Arabic 80 %, Danish 78 %, Hebrew 54 %. Do not grade anyone with them. Vietnamese
-tones are not scored. Arabic and Hebrew are better with the vowels written.
+Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark in 1.5.0 and were marked experimental. Since 1.6.0 they have
+a scoring network of their own and pass with 85 to 94 %. In Arabic and Hebrew, written vowels are used when the text has
+them. Keep Latin letters out of prompts in these two: many readers took such sentences in another order than the text.
 
 ## Another text, and single words
 

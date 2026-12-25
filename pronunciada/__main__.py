@@ -277,8 +277,7 @@ def cmd_langs(a) -> int:
         status = "ready" if x["ready"] else "missing " + ", ".join(x["missing"])
         print(f"{x['code']:<5} {x['name']:<29} {x['tier']:<10} {need:<22} {status}")
     print("\ncore: calibrated on learners or on tests of the language. extended: tested on native speakers and planted "
-          "mistakes. experimental: same tests, not passed yet. "
-          "ipa: you write the pronunciation in IPA. Details: docs/LANGUAGES.md")
+          "mistakes. ipa: you write the pronunciation in IPA. Details: docs/LANGUAGES.md")
     return 0
 
 

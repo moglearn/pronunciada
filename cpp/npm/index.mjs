@@ -10,8 +10,8 @@ export const LANGUAGES = [
   'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'it',
   'ja', 'ko', 'ms', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sv', 'sw', 'th', 'tr', 'uk', 'vi', 'zh',
 ];
-// Less reliable than the others: docs/LANGUAGES.md in the repository has the measurements.
-export const EXPERIMENTAL = ['ar', 'da', 'he', 'ro', 'vi'];
+// Empty since 1.6.0: every language passed its test. Kept so that existing imports go on working.
+export const EXPERIMENTAL = [];
 export const FILES = 'https://huggingface.co/spaces/kimitonatsu/pronunciada/resolve/main/models/';
 
 const CACHE = 'pronunciada-1';

@@ -2,10 +2,10 @@
 
 Pronunciation scoring that runs in the browser and in Node. Give it a recording and the sounds the
 speaker was meant to say; it returns a score for the sentence, each word and each sound, with times.
-30 languages, one 52 MB model, no server. The audio never leaves the device.
+35 languages, one 52 MB model, no server. The audio never leaves the device.
 
 This is the WebAssembly build of [Pronunciada](https://github.com/moglearn/pronunciada). On a sample
-recording in each of its 35 languages (five are experimental) it returns the same scores as the Python
+recording in each of them it returns the same scores as the Python
 package, to four decimals. Try it: [demo.pronunciada.dev](https://demo.pronunciada.dev).
 
 ```bash
@@ -71,8 +71,7 @@ If your bundler moves the `.wasm` file, say where it is: `createScorer({ ..., lo
 ## API
 
 - `createScorer({ lang, model?, bundle?, onProgress?, locateFile? })` resolves to a scorer.
-  Languages: `bg ca cs de el en es fi fil fr hi hr hu id it ja ko ms nb nl pl pt ru sk sv sw th tr uk zh`,
-  and as experimental ones `ar da he ro vi`
+  Languages: `ar bg ca cs da de el en es fi fil fr he hi hr hu id it ja ko ms nb nl pl pt ro ru sk sv sw th tr uk vi zh`
   ([measurements](https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md)).
 - `scorer.score(samples, target, strictness = 0.5)`: `samples` is a mono `Float32Array` at 16 kHz, up
   to 60 seconds long. Returns `{ prob, scores, completeness, warnings, words: [{ text, prob, start, end, omitted,

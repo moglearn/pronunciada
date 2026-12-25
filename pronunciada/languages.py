@@ -1,4 +1,4 @@
-"""Supported languages in their four tiers and what their text front-ends need (no model load).
+"""Supported languages in their three tiers and what their text front-ends need (no model load).
 
     from pronunciada.languages import languages
     languages()   # [{"code": "zh", "name": "Mandarin Chinese", "extra": "zh", "ready": True, ...}, ...]
@@ -25,8 +25,8 @@ def _installed(mod: str) -> bool:
 
 
 def languages(tier: str | None = None) -> list[dict]:
-    """Every language, then "ipa". tier: only "core", "extended", "experimental" or "ipa"
-    (docs/LANGUAGES.md). "ready" is False when the text front-end lacks a pip extra ("missing")."""
+    """Every language, then "ipa". tier: only "core", "extended" or "ipa" (docs/LANGUAGES.md).
+    "ready" is False when the text front-end lacks a pip extra ("missing")."""
     from .text.base import IPA
 
     out = []

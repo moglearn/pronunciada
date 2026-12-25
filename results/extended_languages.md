@@ -1,7 +1,7 @@
 # The languages read by spelling rules
 
-25 languages besides the first ten are read by spelling rules, without a dictionary. This page says how well
-each one tells a right word from a wrong one, and which five missed the mark.
+25 languages besides the first ten are read by spelling rules. Danish and Hebrew also have a word list. This page says how
+well each one tells a right word from a wrong one. All 25 pass the test, five of them since 1.6.0.
 
 ## The test
 
@@ -17,11 +17,11 @@ The rule was written down before the test: at least 83 % caught and at most 2.0 
 rules were written and corrected on the train and dev splits only.
 
 Eight languages that missed in round 1 had their spelling rules improved on train and dev and were tested once more on
-recordings round 1 had not used. Both rounds are shown. There is no third round. Part of the change comes from accepting
+recordings round 1 had not used. Both rounds are shown. Part of the change comes from accepting
 more regional and fast-speech forms, which also takes some hard cases out of the test. For Filipino no recordings of
 the usual length were left, so round 2 used longer ones (13 to 20 s).
 
-## Passed: the extended tier
+## Passed in 1.5.0
 
 | language | wrong words caught, round 1 | round 2 | right words flagged | words |
 |---|---|---|---|---|
@@ -46,21 +46,45 @@ the usual length were left, so round 2 used longer ones (13 to 20 s).
 | Hungarian `hu` | 84.3 % |  | 1.2 % | 1577 |
 | Finnish `fi` | 83.9 % |  | 1.1 % | 1297 |
 
-## Missed: the experimental tier
-
-| language | wrong words caught, round 1 | round 2 | right words flagged | words |
-|---|---|---|---|---|
-| Arabic `ar` | 79.4 % | 80.3 % | 1.6 % | 1578 |
-| Danish `da` | 79.2 % | 77.6 % | 1.9 % | 1778 |
-| Hebrew `he` | 53.8 % |  | 6.1 % | 1696 |
-| Romanian `ro` | 81.0 % | 82.8 % | 1.4 % | 2147 |
-| Vietnamese `vi` | 82.7 % | 82.1 % | 1.4 % | 2492 |
-
-Hebrew and Arabic are written without most vowels. Words not in the small word list have to be guessed: with every word
-treated that way, Hebrew catches 46.1 %. Danish says far fewer sounds than it writes. Romanian and Vietnamese are close to
-the mark.
-
 Swahili and Filipino missed round 1 only on right words flagged (2.1 and 2.3 %).
+
+## The five that missed in 1.5.0, and round 3
+
+Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark in rounds 1 and 2 and were marked experimental in 1.5.0.
+For 1.6.0 they were worked on again:
+
+- Danish and Hebrew are looked up in a word list first. Danish says far fewer sounds than it writes, and Hebrew is written
+  without most vowels. The Danish list is the NST lexicon, the Hebrew one was made from web text with its vowels filled in.
+- Vietnamese and Romanian got better rules for numbers, dates, units and foreign names.
+- The five share a second scoring network of their own. It is the one of 1.5.0, taught on with about four times as much
+  native speech from FLEURS, with Common Voice recordings of many more speakers, and with single words and short phrases.
+
+Rounds 1 and 2 had used up their recordings, so this page used to say there would be no third round. Round 3 uses
+recordings of the same test split that no version had scored, up to 100 per language. The rule was fixed before any of them was scored, the version was frozen first,
+and it was run once. The mark is the same. 1.5.0 was scored on the same recordings.
+
+| language | 1.5.0, rounds 1 and 2 | 1.5.0, round 3 | 1.6.0, round 3 | right words flagged, 1.5.0 | 1.6.0 | words |
+|---|---|---|---|---|---|---|
+| Vietnamese `vi` | 82.7, 82.1 % | 85.1 % | **94.0 %** | 1.0 % | 1.0 % | 2206 |
+| Arabic `ar` | 79.4, 80.3 % | 83.0 % | **91.7 %** | 0.9 % | 0.6 % | 1596 |
+| Romanian `ro` | 81.0, 82.8 % | 83.8 % | **88.9 %** | 1.4 % | 0.7 % | 1841 |
+| Hebrew `he` | 53.8 % | 68.0 % | **85.2 %** | 3.1 % | 1.6 % | 1603 |
+| Danish `da` | 79.2, 77.6 % | 76.3 % | **84.6 %** | 2.8 % | 1.5 % | 1805 |
+
+Round 3 is a little easier than the first two for most of these languages, as the 1.5.0 column shows, so compare within it.
+
+Two kinds of recordings were left out, by a rule fixed beforehand. Those the audio check asks to record again were
+skipped: 34 in Romanian, 22 in Hebrew, 3 in Vietnamese, 1 each in Arabic and Danish. In Arabic and Hebrew, sentences with
+words in Latin letters were left out, because many readers took them in another order than the text. With those
+sentences in, and with recordings that are only too short, Arabic catches 89.3 % and flags 2.7 % of right words, and Hebrew
+catches 67.8 % and flags 5.1 %. Neither passes that way. The other three barely move (Vietnamese 94.0, Romanian 88.5, Danish 84.0 %).
+
+With every word treated as one that is not in the word list, Arabic catches 92.8 % and Hebrew 85.2 %. All the recordings of these
+languages in the test split are used now.
+
+Single words are harder. On 171 single words read by 115 Arabic speakers (Common Voice, also used to set the pass line for one-word
+prompts), 1.6.0 passes 91 % of the right ones and catches 79 % of those with one sound changed. 1.5.0 passed 88 % and caught 74 %.
+The other four have no such recordings.
 
 ## The first ten on the same test
 

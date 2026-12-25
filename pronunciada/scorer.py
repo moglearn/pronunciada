@@ -101,9 +101,8 @@ class Scorer:
         from .variants import NativeStats
 
         self.lang = normalize_lang(lang)
-        # "core": the language's own adapter, native statistics and calibration. "extended" and
-        # "experimental" have spelling rules and read the universal models under the config key
-        # GENERIC; "ipa" has only the universal models (docs/LANGUAGES.md)
+        # "core": the language's own adapter, native statistics and calibration. "extended" has
+        # spelling rules and reads the universal models under the config key GENERIC; "ipa" has only the universal models (docs/LANGUAGES.md)
         self.tier = lang_tier(self.lang)
         ck = self.lang if self.tier == "core" else GENERIC
         self.strictness = float(strictness)

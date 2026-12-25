@@ -1,5 +1,5 @@
 export declare const LANGUAGES: readonly string[];
-/** The languages of LANGUAGES that are less reliable than the others. */
+/** Empty since 1.6.0: no language of LANGUAGES is less tested than the others. */
 export declare const EXPERIMENTAL: readonly string[];
 export declare const FILES: string;
 

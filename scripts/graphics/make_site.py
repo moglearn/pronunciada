@@ -26,7 +26,7 @@ def times_real_time(q: dict) -> int:
 
 
 def language_count() -> int:
-    """The core and extended languages (docs/LANGUAGES.md); the experimental ones are not counted."""
+    """The core and extended languages (docs/LANGUAGES.md)."""
     import sys
     sys.path.insert(0, str(ROOT))
     from pronunciada.languages import languages
