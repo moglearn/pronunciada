@@ -12,26 +12,26 @@ Every comparison with an Azure column above, 84 in total, each classified by its
 | learner errors | 2 | 2 | 0 | 0 | 0 | 0 |
 | coaching | 4 | 4 | 0 | 0 | 0 | 0 |
 | OMPAL | 6 | 6 | 0 | 0 | 0 | 0 |
-| tone swaps | 3 | 1 | 1 | 0 | 1 | 0 |
-| swap benchmark | 50 | 41 | 8 | 0 | 1 | 0 |
-| cv-real test A | 11 | 2 | 6 | 0 | 3 | 0 |
+| tone swaps | 3 | 2 | 1 | 0 | 0 | 0 |
+| swap benchmark | 50 | 44 | 6 | 0 | 0 | 0 |
+| cv-real test A | 11 | 3 | 4 | 0 | 4 | 0 |
 | cv-real test B | 2 | 2 | 0 | 0 | 0 | 0 |
-| **all** | 84 | 62 | 16 | 0 | 6 | 0 |
+| **all** | 84 | 67 | 12 | 0 | 5 | 0 |
 
 By language:
 
 | lang | n | ahead (significant) | ahead (not significant) | level | behind (not significant) | behind (significant) |
 |---|---|---|---|---|---|---|
-| en | 19 | 16 | 1 | 0 | 2 | 0 |
-| zh | 16 | 8 | 7 | 0 | 1 | 0 |
+| en | 19 | 16 | 2 | 0 | 1 | 0 |
+| zh | 16 | 10 | 6 | 0 | 0 | 0 |
 | ja | 6 | 4 | 1 | 0 | 1 | 0 |
-| es | 6 | 5 | 1 | 0 | 0 | 0 |
+| es | 6 | 6 | 0 | 0 | 0 | 0 |
 | fr | 6 | 5 | 1 | 0 | 0 | 0 |
 | de | 7 | 6 | 1 | 0 | 0 | 0 |
 | it | 6 | 5 | 1 | 0 | 0 | 0 |
-| pt | 6 | 4 | 1 | 0 | 1 | 0 |
-| ru | 6 | 5 | 1 | 0 | 0 | 0 |
-| ko | 6 | 4 | 1 | 0 | 1 | 0 |
+| pt | 6 | 5 | 0 | 0 | 1 | 0 |
+| ru | 6 | 5 | 0 | 0 | 1 | 0 |
+| ko | 6 | 5 | 0 | 0 | 1 | 0 |
 
 Significantly behind: none.
 
@@ -57,10 +57,10 @@ Pronunciada vs gop over 60 rows: significantly ahead 56, not different 4, signif
 |---|---|---|---|---|---|---|---|
 | individual sounds | 47369 | 0.698 [0.632, 0.745] | 0.435 [0.389, 0.481] | 0.347 [0.314, 0.378] | +0.263 [+0.229, +0.287] | 0.002 | **ahead** |
 | words | 15967 | 0.672 [0.600, 0.725] | 0.394 [0.336, 0.450] | 0.338 [0.291, 0.381] | +0.278 [+0.244, +0.302] | 0.002 | **ahead** |
-| sentence accuracy | 2500 | 0.800 [0.749, 0.836] | 0.583 [0.508, 0.640] | 0.601 [0.530, 0.655] | +0.218 [+0.171, +0.262] | 0.002 | **ahead** |
-| sentence fluency | 2500 | 0.831 [0.786, 0.864] | 0.561 [0.473, 0.638] | 0.584 [0.504, 0.640] | +0.270 [+0.182, +0.350] | 0.002 | **ahead** |
-| sentence prosodic | 2500 | 0.820 [0.777, 0.854] | 0.588 [0.508, 0.656] | 0.613 [0.540, 0.662] | +0.233 [+0.156, +0.305] | 0.002 | **ahead** |
-| sentence total | 2500 | 0.814 [0.767, 0.848] | 0.614 [0.538, 0.682] | 0.619 [0.552, 0.670] | +0.200 [+0.138, +0.255] | 0.002 | **ahead** |
+| sentence accuracy | 2500 | 0.801 [0.751, 0.837] | 0.583 [0.508, 0.640] | 0.601 [0.530, 0.655] | +0.219 [+0.171, +0.263] | 0.002 | **ahead** |
+| sentence fluency | 2500 | 0.832 [0.787, 0.864] | 0.561 [0.473, 0.638] | 0.584 [0.504, 0.640] | +0.271 [+0.184, +0.350] | 0.002 | **ahead** |
+| sentence prosodic | 2500 | 0.821 [0.779, 0.855] | 0.588 [0.508, 0.656] | 0.613 [0.540, 0.662] | +0.234 [+0.158, +0.305] | 0.002 | **ahead** |
+| sentence total | 2500 | 0.815 [0.770, 0.849] | 0.614 [0.538, 0.682] | 0.619 [0.552, 0.670] | +0.201 [+0.140, +0.256] | 0.002 | **ahead** |
 
 **L2-ARCTIC and EpaDB test, ROC AUC of the sound score against the annotators' marks (speaker bootstrap).**
 
@@ -82,16 +82,16 @@ Pronunciada vs gop over 60 rows: significantly ahead 56, not different 4, signif
 
 | test | n | Pronunciada [95 % CI] | ZIPA gop [95 % CI] | ZIPA match [95 % CI] | Δ vs gop [95 % CI] | p | verdict |
 |---|---|---|---|---|---|---|---|
-| word: any error | 8156 | 0.891 [0.864, 0.917] | 0.602 [0.560, 0.644] | 0.590 [0.556, 0.630] | +0.288 [+0.253, +0.330] | < 0.001 | **ahead** |
-| word: tone-only error | 8156 | 0.892 [0.865, 0.919] | 0.552 [0.506, 0.592] | 0.541 [0.509, 0.569] | +0.340 [+0.310, +0.388] | < 0.001 | **ahead** |
-| word: consonant / vowel error | 8156 | 0.882 [0.846, 0.915] | 0.839 [0.787, 0.882] | 0.823 [0.770, 0.863] | +0.043 [+0.016, +0.083] | 0.004 | **ahead** |
+| word: any error | 8156 | 0.891 [0.863, 0.918] | 0.602 [0.560, 0.644] | 0.590 [0.556, 0.630] | +0.289 [+0.253, +0.331] | < 0.001 | **ahead** |
+| word: tone-only error | 8156 | 0.893 [0.865, 0.921] | 0.552 [0.506, 0.592] | 0.541 [0.509, 0.569] | +0.341 [+0.310, +0.389] | < 0.001 | **ahead** |
+| word: consonant / vowel error | 8156 | 0.882 [0.846, 0.916] | 0.839 [0.787, 0.882] | 0.823 [0.770, 0.863] | +0.043 [+0.016, +0.084] | 0.004 | **ahead** |
 | sentence accuracy | 663 | 0.696 [0.551, 0.785] | 0.302 [0.086, 0.426] | 0.270 [0.091, 0.356] | +0.394 [+0.275, +0.539] | < 0.001 | **ahead** |
 
 **Tone swaps (zh, FLEURS test), ROC AUC; utterance bootstrap.**
 
 | test | n | Pronunciada [95 % CI] | ZIPA gop [95 % CI] | ZIPA match [95 % CI] | Δ vs gop [95 % CI] | p | verdict |
 |---|---|---|---|---|---|---|---|
-| zh tone AUC | 150 | 0.888 [0.865, 0.909] | 0.5 (blind) | 0.5 (blind) | +0.388 [+0.365, +0.409] | 0.002 | **ahead** |
+| zh tone AUC | 150 | 0.896 [0.874, 0.917] | 0.5 (blind) | 0.5 (blind) | +0.396 [+0.374, +0.417] | 0.002 | **ahead** |
 
 150 of 150 tone-swapped prompts map to the same ZIPA token sequence as the original prompt (ZIPA has no tone tokens), so the baseline cannot see the change; its AUC is 0.5 by construction and was not computed. Δ = Pronunciada − 0.5, CI and p from Pronunciada's utterance bootstrap.
 
@@ -99,39 +99,39 @@ Pronunciada vs gop over 60 rows: significantly ahead 56, not different 4, signif
 
 | lang | far AUC | near AUC | near hit@5 % |
 |---|---|---|---|
-| en | 0.997 / 0.995 / 0.984, +0.002 **ahead** (0.004) | 0.987 / 0.963 / 0.885, +0.024 **ahead** (0.002) | 0.947 / 0.853 / 0.082, +0.093 **ahead** (0.004) |
-| zh | 0.993 / 0.993 / 0.977, +0.000 level (0.73) | 0.983 / 0.961 / 0.911, +0.023 **ahead** (0.002) | 0.933 / 0.827 / 0.354, +0.107 **ahead** (0.002) |
-| ja | 0.998 / 0.986 / 0.949, +0.011 **ahead** (0.002) | 0.974 / 0.898 / 0.732, +0.077 **ahead** (0.002) | 0.907 / 0.367 / 0.049, +0.540 **ahead** (0.002) |
-| es | 0.999 / 0.998 / 0.989, +0.002 **ahead** (0.002) | 0.998 / 0.916 / 0.812, +0.081 **ahead** (0.002) | 0.993 / 0.380 / 0.092, +0.613 **ahead** (0.002) |
-| fr | 0.999 / 0.995 / 0.969, +0.004 **ahead** (0.002) | 0.990 / 0.928 / 0.811, +0.062 **ahead** (0.002) | 0.967 / 0.453 / 0.193, +0.513 **ahead** (0.002) |
-| de | 0.998 / 0.990 / 0.980, +0.009 **ahead** (0.002) | 0.982 / 0.853 / 0.726, +0.129 **ahead** (0.002) | 0.953 / 0.240 / 0.194, +0.713 **ahead** (0.002) |
-| it | 1.000 / 0.998 / 0.977, +0.002 **ahead** (0.008) | 0.993 / 0.950 / 0.836, +0.043 **ahead** (0.002) | 0.980 / 0.713 / 0.065, +0.267 **ahead** (0.002) |
-| pt | 0.999 / 0.996 / 0.967, +0.003 **ahead** (0.002) | 0.979 / 0.921 / 0.784, +0.058 **ahead** (0.002) | 0.927 / 0.560 / 0.190, +0.367 **ahead** (0.002) |
-| ru | 0.995 / 0.989 / 0.958, +0.006 **ahead** (0.002) | 0.935 / 0.854 / 0.716, +0.081 **ahead** (0.002) | 0.740 / 0.360 / 0.106, +0.380 **ahead** (0.002) |
-| ko | 0.997 / 0.993 / 0.972, +0.004 **ahead** (0.002) | 0.972 / 0.838 / 0.695, +0.134 **ahead** (0.002) | 0.880 / 0.300 / 0.142, +0.580 **ahead** (0.002) |
+| en | 0.997 / 0.995 / 0.984, +0.002 **ahead** (0.002) | 0.991 / 0.963 / 0.885, +0.028 **ahead** (0.002) | 0.980 / 0.853 / 0.082, +0.127 **ahead** (0.002) |
+| zh | 0.994 / 0.993 / 0.977, +0.002 ahead, n.s. (0.16) | 0.989 / 0.961 / 0.911, +0.028 **ahead** (0.002) | 0.967 / 0.827 / 0.354, +0.140 **ahead** (0.002) |
+| ja | 0.998 / 0.986 / 0.949, +0.012 **ahead** (0.002) | 0.978 / 0.898 / 0.732, +0.080 **ahead** (0.002) | 0.907 / 0.367 / 0.049, +0.540 **ahead** (0.002) |
+| es | 0.999 / 0.998 / 0.989, +0.002 **ahead** (0.002) | 0.998 / 0.916 / 0.812, +0.082 **ahead** (0.002) | 1.000 / 0.380 / 0.092, +0.620 **ahead** (0.002) |
+| fr | 0.999 / 0.995 / 0.969, +0.004 **ahead** (0.002) | 0.996 / 0.928 / 0.811, +0.068 **ahead** (0.002) | 0.987 / 0.453 / 0.193, +0.533 **ahead** (0.002) |
+| de | 0.999 / 0.990 / 0.980, +0.009 **ahead** (0.002) | 0.986 / 0.853 / 0.726, +0.133 **ahead** (0.002) | 0.960 / 0.240 / 0.194, +0.720 **ahead** (0.002) |
+| it | 1.000 / 0.998 / 0.977, +0.002 **ahead** (0.002) | 0.995 / 0.950 / 0.836, +0.045 **ahead** (0.002) | 0.980 / 0.713 / 0.065, +0.267 **ahead** (0.002) |
+| pt | 0.999 / 0.996 / 0.967, +0.004 **ahead** (0.002) | 0.983 / 0.921 / 0.784, +0.061 **ahead** (0.002) | 0.927 / 0.560 / 0.190, +0.367 **ahead** (0.002) |
+| ru | 0.998 / 0.989 / 0.958, +0.010 **ahead** (0.002) | 0.951 / 0.854 / 0.716, +0.097 **ahead** (0.002) | 0.813 / 0.360 / 0.106, +0.453 **ahead** (0.002) |
+| ko | 0.997 / 0.993 / 0.972, +0.004 **ahead** (0.002) | 0.975 / 0.838 / 0.695, +0.137 **ahead** (0.002) | 0.887 / 0.300 / 0.142, +0.587 **ahead** (0.002) |
 
 **cv-real test A, AUC of the sentence score (speaker bootstrap).**
 
 | test | n | Pronunciada [95 % CI] | ZIPA gop [95 % CI] | ZIPA match [95 % CI] | Δ vs gop [95 % CI] | p | verdict |
 |---|---|---|---|---|---|---|---|
-| en/A | 400 | 0.750 [0.701, 0.798] | 0.722 [0.670, 0.772] | 0.690 [0.638, 0.743] | +0.028 [+0.003, +0.052] | 0.03 | **ahead** |
-| zh-CN/A | 386 | 0.766 [0.715, 0.814] | 0.719 [0.667, 0.771] | 0.740 [0.687, 0.791] | +0.047 [+0.019, +0.076] | < 0.001 | **ahead** |
-| zh-TW/A | 400 | 0.887 [0.854, 0.918] | 0.845 [0.802, 0.885] | 0.842 [0.802, 0.881] | +0.043 [+0.014, +0.071] | 0.003 | **ahead** |
-| ja/A | 390 | 0.799 [0.749, 0.846] | 0.733 [0.675, 0.787] | 0.755 [0.704, 0.801] | +0.065 [+0.037, +0.096] | < 0.001 | **ahead** |
-| es/A | 396 | 0.779 [0.732, 0.824] | 0.677 [0.624, 0.728] | 0.703 [0.653, 0.754] | +0.103 [+0.051, +0.158] | < 0.001 | **ahead** |
-| fr/A | 396 | 0.802 [0.757, 0.845] | 0.764 [0.715, 0.811] | 0.781 [0.736, 0.825] | +0.038 [+0.013, +0.066] | 0.002 | **ahead** |
-| de/A | 396 | 0.823 [0.781, 0.863] | 0.628 [0.572, 0.683] | 0.699 [0.647, 0.749] | +0.196 [+0.145, +0.249] | < 0.001 | **ahead** |
+| en/A | 400 | 0.749 [0.700, 0.798] | 0.722 [0.670, 0.772] | 0.690 [0.638, 0.743] | +0.027 [+0.002, +0.051] | 0.03 | **ahead** |
+| zh-CN/A | 386 | 0.767 [0.716, 0.816] | 0.719 [0.667, 0.771] | 0.740 [0.687, 0.791] | +0.049 [+0.020, +0.078] | < 0.001 | **ahead** |
+| zh-TW/A | 400 | 0.888 [0.854, 0.918] | 0.845 [0.802, 0.885] | 0.842 [0.802, 0.881] | +0.043 [+0.016, +0.072] | 0.004 | **ahead** |
+| ja/A | 390 | 0.800 [0.751, 0.847] | 0.733 [0.675, 0.787] | 0.755 [0.704, 0.801] | +0.066 [+0.037, +0.097] | < 0.001 | **ahead** |
+| es/A | 396 | 0.781 [0.735, 0.825] | 0.677 [0.624, 0.728] | 0.703 [0.653, 0.754] | +0.104 [+0.053, +0.159] | < 0.001 | **ahead** |
+| fr/A | 396 | 0.806 [0.763, 0.848] | 0.764 [0.715, 0.811] | 0.781 [0.736, 0.825] | +0.043 [+0.017, +0.071] | < 0.001 | **ahead** |
+| de/A | 396 | 0.828 [0.786, 0.866] | 0.628 [0.572, 0.683] | 0.699 [0.647, 0.749] | +0.201 [+0.150, +0.255] | < 0.001 | **ahead** |
 | it/A | 398 | 0.785 [0.738, 0.828] | 0.722 [0.669, 0.773] | 0.718 [0.668, 0.768] | +0.064 [+0.036, +0.094] | < 0.001 | **ahead** |
-| pt/A | 400 | 0.750 [0.701, 0.799] | 0.688 [0.636, 0.739] | 0.722 [0.672, 0.771] | +0.062 [+0.025, +0.101] | < 0.001 | **ahead** |
-| ru/A | 400 | 0.810 [0.765, 0.851] | 0.757 [0.707, 0.805] | 0.730 [0.680, 0.779] | +0.053 [+0.018, +0.090] | 0.003 | **ahead** |
-| ko/A | 22 | 0.818 [0.602, 0.974] | 0.826 [0.615, 0.985] | 0.860 [0.667, 1.000] | -0.008 [-0.197, +0.134] | 1.00 | behind, n.s. |
+| pt/A | 400 | 0.753 [0.704, 0.800] | 0.688 [0.636, 0.739] | 0.722 [0.672, 0.771] | +0.064 [+0.027, +0.103] | < 0.001 | **ahead** |
+| ru/A | 400 | 0.807 [0.763, 0.847] | 0.757 [0.707, 0.805] | 0.730 [0.680, 0.779] | +0.050 [+0.015, +0.087] | 0.004 | **ahead** |
+| ko/A | 22 | 0.818 [0.615, 0.967] | 0.826 [0.615, 0.985] | 0.860 [0.667, 1.000] | -0.008 [-0.197, +0.157] | 1.00 | behind, n.s. |
 
 **cv-real test B, AUC of the sentence score (speaker bootstrap).**
 
 | test | n | Pronunciada [95 % CI] | ZIPA gop [95 % CI] | ZIPA match [95 % CI] | Δ vs gop [95 % CI] | p | verdict |
 |---|---|---|---|---|---|---|---|
-| en/B | 260 | 0.514 [0.444, 0.588] | 0.537 [0.463, 0.609] | 0.520 [0.447, 0.596] | -0.023 [-0.063, +0.020] | 0.26 | behind, n.s. |
-| de/B | 102 | 0.548 [0.429, 0.654] | 0.541 [0.411, 0.663] | 0.599 [0.491, 0.709] | +0.007 [-0.134, +0.149] | 0.91 | ahead, n.s. |
+| en/B | 260 | 0.520 [0.448, 0.593] | 0.537 [0.463, 0.609] | 0.520 [0.447, 0.596] | -0.017 [-0.055, +0.024] | 0.39 | behind, n.s. |
+| de/B | 102 | 0.547 [0.430, 0.657] | 0.541 [0.411, 0.663] | 0.599 [0.491, 0.709] | +0.006 [-0.134, +0.146] | 0.93 | ahead, n.s. |
 
 **Rank check (Spearman).** GOP scores are unbounded log-posteriors with a floor, so Pearson could understate the baseline through nonlinearity alone; this repeats the Pearson rows with Spearman on the same items and the same paired speaker bootstrap (not counted in the row count above).
 
@@ -139,10 +139,10 @@ Pronunciada vs gop over 60 rows: significantly ahead 56, not different 4, signif
 |---|---|---|---|---|---|---|---|
 | speechocean762 individual sounds | 47369 | 0.502 [0.472, 0.533] | 0.309 [0.276, 0.339] | 0.317 [0.286, 0.346] | +0.193 [+0.180, +0.208] | 0.002 | **ahead** |
 | speechocean762 words | 15967 | 0.430 [0.374, 0.480] | 0.350 [0.308, 0.390] | 0.339 [0.299, 0.376] | +0.079 [+0.063, +0.097] | 0.002 | **ahead** |
-| speechocean762 sentence accuracy | 2500 | 0.752 [0.698, 0.795] | 0.606 [0.543, 0.658] | 0.614 [0.547, 0.666] | +0.146 [+0.117, +0.178] | 0.002 | **ahead** |
-| speechocean762 sentence fluency | 2500 | 0.807 [0.756, 0.845] | 0.541 [0.455, 0.609] | 0.574 [0.488, 0.638] | +0.266 [+0.223, +0.316] | 0.002 | **ahead** |
-| speechocean762 sentence prosodic | 2500 | 0.797 [0.740, 0.837] | 0.568 [0.486, 0.630] | 0.603 [0.524, 0.660] | +0.229 [+0.189, +0.274] | 0.002 | **ahead** |
-| speechocean762 sentence total | 2500 | 0.774 [0.720, 0.815] | 0.619 [0.553, 0.670] | 0.627 [0.558, 0.677] | +0.155 [+0.123, +0.188] | 0.002 | **ahead** |
+| speechocean762 sentence accuracy | 2500 | 0.754 [0.700, 0.797] | 0.606 [0.543, 0.658] | 0.614 [0.547, 0.666] | +0.148 [+0.118, +0.179] | 0.002 | **ahead** |
+| speechocean762 sentence fluency | 2500 | 0.807 [0.755, 0.846] | 0.541 [0.455, 0.609] | 0.574 [0.488, 0.638] | +0.265 [+0.223, +0.316] | 0.002 | **ahead** |
+| speechocean762 sentence prosodic | 2500 | 0.798 [0.742, 0.839] | 0.568 [0.486, 0.630] | 0.603 [0.524, 0.660] | +0.230 [+0.190, +0.275] | 0.002 | **ahead** |
+| speechocean762 sentence total | 2500 | 0.775 [0.722, 0.817] | 0.619 [0.553, 0.670] | 0.627 [0.558, 0.677] | +0.156 [+0.125, +0.190] | 0.002 | **ahead** |
 | OMPAL sentence accuracy | 663 | 0.696 [0.529, 0.808] | 0.308 [0.068, 0.468] | 0.295 [0.094, 0.426] | +0.388 [+0.273, +0.510] | < 0.001 | **ahead** |
 
 ## English
@@ -155,10 +155,10 @@ Pearson correlation with the human scores; 95 % speaker-bootstrap CI; Δ = ours 
 |---|---|---|---|---|---|
 | individual sounds | 0.698 [0.632, 0.745] | 0.538 [0.458, 0.600] | +0.160 [+0.138, +0.180] | 0.002 | **ahead** |
 | words | 0.672 [0.600, 0.725] | 0.589 [0.515, 0.647] | +0.083 [+0.044, +0.116] | 0.002 | **ahead** |
-| sentence accuracy | 0.800 [0.749, 0.836] | 0.673 [0.613, 0.720] | +0.127 [+0.098, +0.160] | 0.002 | **ahead** |
-| sentence fluency | 0.831 [0.786, 0.864] | 0.708 [0.628, 0.760] | +0.122 [+0.067, +0.195] | 0.002 | **ahead** |
-| sentence prosodic (intonation) | 0.820 [0.777, 0.854] | 0.827 [0.788, 0.854] | -0.007 [-0.039, +0.024] | 0.76 | behind, n.s. |
-| sentence total | 0.814 [0.767, 0.848] | 0.796 [0.743, 0.834] | +0.017 [-0.012, +0.047] | 0.26 | ahead, n.s. |
+| sentence accuracy | 0.801 [0.751, 0.837] | 0.673 [0.613, 0.720] | +0.128 [+0.100, +0.160] | 0.002 | **ahead** |
+| sentence fluency | 0.832 [0.787, 0.864] | 0.708 [0.628, 0.760] | +0.123 [+0.069, +0.195] | 0.002 | **ahead** |
+| sentence prosodic (intonation) | 0.821 [0.779, 0.855] | 0.827 [0.788, 0.854] | -0.006 [-0.038, +0.025] | 0.80 | behind, n.s. |
+| sentence total | 0.815 [0.770, 0.849] | 0.796 [0.743, 0.834] | +0.019 [-0.008, +0.047] | 0.20 | ahead, n.s. |
 
 ### Finding real learner mistakes (expert-marked wrong sounds, test splits)
 
@@ -192,9 +192,9 @@ Word level: AUC of Pronunciada's score per character (since 28 November 2026 `Sy
 
 | measure | first contact | current [95 % CI] | Azure [95 % CI] | Δ current − Azure | p | verdict |
 |---|---|---|---|---|---|---|
-| word: any error | 0.797 | 0.891 [0.864, 0.917] | 0.704 [0.655, 0.749] | +0.186 | < 0.001 | **ahead** |
-| word: tone-only error | 0.792 | 0.892 [0.865, 0.919] | 0.679 [0.616, 0.737] | +0.213 | < 0.001 | **ahead** |
-| word: consonant / vowel error | 0.820 | 0.882 [0.846, 0.915] | 0.822 [0.737, 0.874] | +0.060 | 0.01 | **ahead** |
+| word: any error | 0.797 | 0.891 [0.863, 0.918] | 0.704 [0.655, 0.749] | +0.187 | < 0.001 | **ahead** |
+| word: tone-only error | 0.792 | 0.893 [0.865, 0.921] | 0.679 [0.616, 0.737] | +0.214 | < 0.001 | **ahead** |
+| word: consonant / vowel error | 0.820 | 0.882 [0.846, 0.916] | 0.822 [0.737, 0.874] | +0.060 | 0.02 | **ahead** |
 | sentence accuracy | 0.388 | 0.696 [0.551, 0.785] | 0.363 [0.175, 0.484] | +0.333 | < 0.001 | **ahead** |
 | sentence fluency | 0.594 | 0.637 [0.551, 0.711] | 0.343 [0.201, 0.462] | +0.293 | < 0.001 | **ahead** |
 | sentence prosody | 0.419 | 0.576 [0.416, 0.699] | 0.189 [0.032, 0.321] | +0.387 | < 0.001 | **ahead** |
@@ -203,9 +203,9 @@ Word level: AUC of Pronunciada's score per character (since 28 November 2026 `Sy
 
 | measure | Pronunciada | Azure | Δ [95 % CI] | p | verdict |
 |---|---|---|---|---|---|
-| detection (AUC) | 0.888 | 0.846 | +0.042 [+0.005, +0.080] | 0.03 | **ahead** |
-| caught at 5 % native false alarms | 0.493 | 0.402 | +0.091 [-0.033, +0.205] | 0.16 | ahead, n.s. |
-| right word blamed | 0.380 | 0.387 | -0.007 [-0.103, +0.087] | 0.91 | behind, n.s. |
+| detection (AUC) | 0.896 | 0.846 | +0.051 [+0.013, +0.088] | 0.01 | **ahead** |
+| caught at 5 % native false alarms | 0.567 | 0.402 | +0.165 [+0.034, +0.273] | 0.02 | **ahead** |
+| right word blamed | 0.447 | 0.387 | +0.060 [-0.037, +0.153] | 0.27 | ahead, n.s. |
 
 ## All ten languages
 
@@ -215,16 +215,16 @@ Word level: AUC of Pronunciada's score per character (since 28 November 2026 `Sy
 
 | lang | far AUC | near AUC | near hit@5 % | far right word | native FA (< 0.6) |
 |---|---|---|---|---|---|
-| en | 0.997 / 0.994 **ahead** (0.002) | 0.987 / 0.963 **ahead** (0.002) | 0.947 / 0.793 **ahead** (0.002) | 0.960 / 0.898 **ahead** (0.004) | 0.024 / 0.022 behind, n.s. (0.66) |
-| zh | 0.993 / 0.989 ahead, n.s. (0.51) | 0.983 / 0.966 **ahead** (0.010) | 0.933 / 0.896 ahead, n.s. (0.16) | 0.900 / 0.899 ahead, n.s. (1.00) | 0.029 / 0.036 ahead, n.s. (0.12) |
-| ja | 0.998 / 0.979 **ahead** (0.004) | 0.974 / 0.919 **ahead** (0.002) | 0.907 / 0.680 **ahead** (0.002) | 0.973 / 0.875 **ahead** (0.002) | 0.019 / 0.020 ahead, n.s. (0.70) |
-| es | 0.999 / 0.993 **ahead** (0.002) | 0.998 / 0.942 **ahead** (0.002) | 0.993 / 0.679 **ahead** (0.002) | 0.973 / 0.910 **ahead** (0.004) | 0.011 / 0.018 **ahead** (0.006) |
-| fr | 0.999 / 0.986 **ahead** (0.002) | 0.990 / 0.937 **ahead** (0.002) | 0.967 / 0.647 **ahead** (0.002) | 0.973 / 0.823 **ahead** (0.002) | 0.018 / 0.020 ahead, n.s. (0.50) |
-| de | 0.998 / 0.982 **ahead** (0.002) | 0.982 / 0.887 **ahead** (0.002) | 0.953 / 0.517 **ahead** (0.002) | 0.967 / 0.921 **ahead** (0.04) | 0.018 / 0.049 **ahead** (0.002) |
-| it | 1.000 / 0.990 **ahead** (0.002) | 0.993 / 0.970 **ahead** (0.002) | 0.980 / 0.913 **ahead** (0.01) | 1.000 / 0.929 **ahead** (0.002) | 0.015 / 0.037 **ahead** (0.002) |
-| pt | 0.999 / 0.991 **ahead** (0.002) | 0.979 / 0.938 **ahead** (0.002) | 0.927 / 0.724 **ahead** (0.002) | 0.987 / 0.906 **ahead** (0.002) | 0.017 / 0.020 ahead, n.s. (0.24) |
-| ru | 0.995 / 0.982 **ahead** (0.002) | 0.935 / 0.909 **ahead** (0.02) | 0.740 / 0.342 **ahead** (0.002) | 0.953 / 0.761 **ahead** (0.002) | 0.027 / 0.054 **ahead** (0.002) |
-| ko | 0.997 / 0.995 **ahead** (0.02) | 0.972 / 0.937 **ahead** (0.002) | 0.880 / 0.708 **ahead** (0.006) | 0.987 / 0.973 ahead, n.s. (0.18) | 0.016 / 0.045 **ahead** (0.002) |
+| en | 0.997 / 0.994 **ahead** (0.002) | 0.991 / 0.963 **ahead** (0.002) | 0.980 / 0.793 **ahead** (0.002) | 0.953 / 0.898 **ahead** (0.02) | 0.019 / 0.022 ahead, n.s. (0.42) |
+| zh | 0.994 / 0.989 ahead, n.s. (0.27) | 0.989 / 0.966 **ahead** (0.002) | 0.967 / 0.896 **ahead** (0.02) | 0.907 / 0.899 ahead, n.s. (0.77) | 0.030 / 0.036 ahead, n.s. (0.15) |
+| ja | 0.998 / 0.979 **ahead** (0.002) | 0.978 / 0.919 **ahead** (0.002) | 0.907 / 0.680 **ahead** (0.002) | 0.973 / 0.875 **ahead** (0.002) | 0.018 / 0.020 ahead, n.s. (0.42) |
+| es | 0.999 / 0.993 **ahead** (0.002) | 0.998 / 0.942 **ahead** (0.002) | 1.000 / 0.679 **ahead** (0.002) | 0.987 / 0.910 **ahead** (0.002) | 0.010 / 0.018 **ahead** (0.002) |
+| fr | 0.999 / 0.986 **ahead** (0.002) | 0.996 / 0.937 **ahead** (0.002) | 0.987 / 0.647 **ahead** (0.002) | 0.987 / 0.823 **ahead** (0.002) | 0.017 / 0.020 ahead, n.s. (0.26) |
+| de | 0.999 / 0.982 **ahead** (0.002) | 0.986 / 0.887 **ahead** (0.002) | 0.960 / 0.517 **ahead** (0.002) | 0.993 / 0.921 **ahead** (0.002) | 0.014 / 0.049 **ahead** (0.002) |
+| it | 1.000 / 0.990 **ahead** (0.002) | 0.995 / 0.970 **ahead** (0.002) | 0.980 / 0.913 **ahead** (0.008) | 1.000 / 0.929 **ahead** (0.002) | 0.013 / 0.037 **ahead** (0.002) |
+| pt | 0.999 / 0.991 **ahead** (0.002) | 0.983 / 0.938 **ahead** (0.002) | 0.927 / 0.724 **ahead** (0.002) | 0.980 / 0.906 **ahead** (0.006) | 0.013 / 0.020 **ahead** (0.01) |
+| ru | 0.998 / 0.982 **ahead** (0.002) | 0.951 / 0.909 **ahead** (0.002) | 0.813 / 0.342 **ahead** (0.002) | 0.987 / 0.761 **ahead** (0.002) | 0.015 / 0.054 **ahead** (0.002) |
+| ko | 0.997 / 0.995 **ahead** (0.01) | 0.975 / 0.937 **ahead** (0.002) | 0.887 / 0.708 **ahead** (0.002) | 0.993 / 0.973 **ahead** (0.04) | 0.018 / 0.045 **ahead** (0.002) |
 
 ### cv-real: real Common Voice recordings judged by volunteers (test half)
 
@@ -232,19 +232,19 @@ Test A: clips the Common Voice reviewers rejected vs clips they accepted; Test B
 
 | locale / test | n (bad / good) | Pronunciada [CI] | Azure [CI] | Δ [CI] | p | verdict |
 |---|---|---|---|---|---|---|
-| en/A | 200 / 200 | 0.750 [0.701, 0.798] | 0.707 [0.656, 0.759] | +0.042 [+0.001, +0.081] | 0.05 | **ahead** |
+| en/A | 200 / 200 | 0.749 [0.700, 0.798] | 0.707 [0.656, 0.759] | +0.041 [+0.001, +0.080] | 0.05 | **ahead** |
 | en/B | 130 / 130 | 0.781 [0.719, 0.832] | 0.599 [0.524, 0.668] | +0.182 [+0.113, +0.251] | < 0.001 | **ahead** |
-| zh-CN/A | 193 / 193 | 0.766 [0.715, 0.814] | 0.764 [0.715, 0.811] | +0.002 [-0.036, +0.040] | 0.92 | ahead, n.s. |
-| zh-TW/A | 200 / 200 | 0.887 [0.854, 0.918] | 0.861 [0.820, 0.898] | +0.027 [-0.012, +0.065] | 0.17 | ahead, n.s. |
-| ja/A | 195 / 195 | 0.799 [0.749, 0.846] | 0.835 [0.791, 0.876] | -0.037 [-0.075, +0.000] | 0.05 | behind, n.s. |
-| es/A | 198 / 198 | 0.779 [0.732, 0.824] | 0.726 [0.674, 0.773] | +0.054 [-0.001, +0.110] | 0.06 | ahead, n.s. |
-| fr/A | 198 / 198 | 0.802 [0.757, 0.845] | 0.732 [0.680, 0.784] | +0.070 [+0.017, +0.121] | 0.007 | **ahead** |
-| de/A | 198 / 198 | 0.823 [0.781, 0.863] | 0.782 [0.735, 0.829] | +0.041 [-0.010, +0.089] | 0.11 | ahead, n.s. |
+| zh-CN/A | 193 / 193 | 0.767 [0.716, 0.816] | 0.764 [0.715, 0.811] | +0.003 [-0.035, +0.041] | 0.88 | ahead, n.s. |
+| zh-TW/A | 200 / 200 | 0.888 [0.854, 0.918] | 0.861 [0.820, 0.898] | +0.027 [-0.011, +0.065] | 0.15 | ahead, n.s. |
+| ja/A | 195 / 195 | 0.800 [0.751, 0.847] | 0.835 [0.791, 0.876] | -0.036 [-0.074, +0.001] | 0.05 | behind, n.s. |
+| es/A | 198 / 198 | 0.781 [0.735, 0.825] | 0.726 [0.674, 0.773] | +0.055 [+0.001, +0.112] | 0.04 | **ahead** |
+| fr/A | 198 / 198 | 0.806 [0.763, 0.848] | 0.732 [0.680, 0.784] | +0.074 [+0.023, +0.124] | 0.005 | **ahead** |
+| de/A | 198 / 198 | 0.828 [0.786, 0.866] | 0.782 [0.735, 0.829] | +0.046 [-0.006, +0.093] | 0.07 | ahead, n.s. |
 | de/B | 51 / 51 | 0.837 [0.734, 0.923] | 0.631 [0.506, 0.742] | +0.206 [+0.058, +0.341] | 0.010 | **ahead** |
-| it/A | 199 / 199 | 0.785 [0.738, 0.828] | 0.755 [0.705, 0.803] | +0.030 [-0.017, +0.079] | 0.21 | ahead, n.s. |
-| pt/A | 200 / 200 | 0.750 [0.701, 0.799] | 0.760 [0.709, 0.806] | -0.010 [-0.069, +0.049] | 0.77 | behind, n.s. |
-| ru/A | 200 / 200 | 0.810 [0.765, 0.851] | 0.809 [0.766, 0.851] | +0.001 [-0.042, +0.043] | 1.00 | ahead, n.s. |
-| ko/A | 11 / 11 | 0.818 [0.602, 0.974] | 0.926 [0.765, 1.000] | -0.107 [-0.353, +0.135] | 0.38 | behind, n.s. |
+| it/A | 199 / 199 | 0.785 [0.738, 0.828] | 0.755 [0.705, 0.803] | +0.030 [-0.015, +0.079] | 0.21 | ahead, n.s. |
+| pt/A | 200 / 200 | 0.753 [0.704, 0.800] | 0.760 [0.709, 0.806] | -0.008 [-0.066, +0.049] | 0.81 | behind, n.s. |
+| ru/A | 200 / 200 | 0.807 [0.763, 0.847] | 0.809 [0.766, 0.851] | -0.003 [-0.045, +0.040] | 0.88 | behind, n.s. |
+| ko/A | 11 / 11 | 0.818 [0.615, 0.967] | 0.926 [0.765, 1.000] | -0.107 [-0.347, +0.142] | 0.40 | behind, n.s. |
 
 ### Native speakers are not punished (FLEURS test, default strictness 0.5; no Azure column)
 
@@ -252,16 +252,16 @@ Share of native sounds / words / sentences accepted (probability ≥ 0.5), and d
 
 | lang | sounds accepted | words accepted | sentences accepted | planted sound errors, AUC | planted word errors, AUC |
 |---|---|---|---|---|---|
-| en | 99.4 % | 98.2 % | 99.2 % | 0.983 | 0.979 |
-| zh | 99.7 % | 97.8 % | 99.8 % | 0.989 | 0.981 |
-| ja | 99.4 % | 97.8 % | 99.0 % | 0.974 | 0.975 |
-| es | 99.7 % | 99.3 % | 99.2 % | 0.993 | 0.993 |
-| fr | 99.4 % | 98.6 % | 99.2 % | 0.989 | 0.981 |
-| de | 99.5 % | 98.0 % | 99.0 % | 0.975 | 0.969 |
-| it | 99.9 % | 99.1 % | 99.8 % | 0.992 | 0.983 |
-| pt | 99.7 % | 98.6 % | 98.5 % | 0.983 | 0.977 |
-| ru | 98.7 % | 98.5 % | 99.0 % | 0.974 | 0.970 |
-| ko | 99.2 % | 98.3 % | 98.4 % | 0.973 | 0.961 |
+| en | 99.4 % | 98.3 % | 99.2 % | 0.983 | 0.985 |
+| zh | 99.7 % | 97.7 % | 99.8 % | 0.989 | 0.984 |
+| ja | 99.4 % | 98.0 % | 99.0 % | 0.973 | 0.980 |
+| es | 99.7 % | 99.3 % | 99.8 % | 0.994 | 0.995 |
+| fr | 99.4 % | 98.6 % | 99.5 % | 0.990 | 0.986 |
+| de | 99.6 % | 98.1 % | 99.5 % | 0.976 | 0.980 |
+| it | 99.9 % | 99.3 % | 99.8 % | 0.992 | 0.985 |
+| pt | 99.8 % | 98.8 % | 99.0 % | 0.984 | 0.982 |
+| ru | 98.8 % | 98.9 % | 99.2 % | 0.976 | 0.975 |
+| ko | 99.2 % | 98.1 % | 98.2 % | 0.973 | 0.968 |
 
 ### Specific sound contrasts (contrast audit, FLEURS test; no Azure column)
 
@@ -269,126 +269,126 @@ One sound of the prompt is changed to its partner in a contrast (e.g. plain → 
 
 | lang | contrast | direction (said → expected) | n | sound hit@5 % | word hit@5 % | verdict |
 |---|---|---|---|---|---|---|
-| en | voicing | voiced → voiceless | 120 | 96 % | 79 % | seen |
-| en | voicing | voiceless → voiced | 120 | 94 % | 89 % | seen |
-| en | tense_lax | tense → lax | 120 | 96 % | 88 % | seen |
+| en | voicing | voiced → voiceless | 120 | 95 % | 84 % | seen |
+| en | voicing | voiceless → voiced | 120 | 97 % | 91 % | seen |
+| en | tense_lax | tense → lax | 120 | 97 % | 89 % | seen |
 | en | tense_lax | lax → tense | 120 | 98 % | 97 % | seen |
-| en | th_s | θ → s | 120 | 98 % | 96 % | seen |
-| en | th_s | s → θ | 120 | 100 % | 95 % | seen |
-| en | dh_z | ð → z | 120 | 99 % | 98 % | seen |
-| en | dh_z | z → ð | 120 | 100 % | 98 % | seen |
-| en | dh_d | ð → d | 120 | 94 % | 91 % | seen |
+| en | th_s | θ → s | 120 | 98 % | 97 % | seen |
+| en | th_s | s → θ | 120 | 100 % | 96 % | seen |
+| en | dh_z | ð → z | 120 | 98 % | 98 % | seen |
+| en | dh_z | z → ð | 120 | 100 % | 99 % | seen |
+| en | dh_d | ð → d | 120 | 97 % | 92 % | seen |
 | en | dh_d | d → ð | 120 | 100 % | 98 % | seen |
-| en | v_w | v → w | 120 | 100 % | 95 % | seen |
+| en | v_w | v → w | 120 | 99 % | 97 % | seen |
 | en | v_w | w → v | 120 | 100 % | 100 % | seen |
-| en | v_b | v → b | 120 | 98 % | 98 % | seen |
-| en | v_b | b → v | 120 | 99 % | 95 % | seen |
+| en | v_b | v → b | 120 | 99 % | 97 % | seen |
+| en | v_b | b → v | 120 | 99 % | 94 % | seen |
 | en | ae_e | æ → ɛ | 120 | 98 % | 90 % | seen |
-| en | ae_e | ɛ → æ | 120 | 99 % | 91 % | seen |
+| en | ae_e | ɛ → æ | 120 | 99 % | 89 % | seen |
 | en | r_l | ɹ → l | 120 | 100 % | 98 % | seen |
-| en | r_l | l → ɹ | 120 | 100 % | 99 % | seen |
-| en | s_sh | s → ʃ | 120 | 99 % | 97 % | seen |
-| en | s_sh | ʃ → s | 120 | 97 % | 93 % | seen |
+| en | r_l | l → ɹ | 120 | 100 % | 100 % | seen |
+| en | s_sh | s → ʃ | 120 | 99 % | 98 % | seen |
+| en | s_sh | ʃ → s | 120 | 96 % | 92 % | seen |
 | en | m_n | m → n | 120 | 100 % | 100 % | seen |
 | en | m_n | n → m | 120 | 100 % | 98 % | seen |
-| en | n_ng | n → ŋ | 120 | 98 % | 97 % | seen |
-| en | n_ng | ŋ → n | 120 | 98 % | 92 % | seen |
-| zh | aspiration | aspirated → plain | 120 | 99 % | 57 % | seen |
-| zh | aspiration | plain → aspirated | 120 | 99 % | 87 % | seen |
-| zh | retroflex | retroflex → dental | 120 | 100 % | 73 % | seen |
-| zh | retroflex | dental → retroflex | 120 | 97 % | 74 % | seen |
-| zh | n_ng | n → ŋ | 120 | 94 % | 75 % | seen |
-| zh | n_ng | ŋ → n | 120 | 93 % | 64 % | seen |
+| en | n_ng | n → ŋ | 120 | 99 % | 95 % | seen |
+| en | n_ng | ŋ → n | 120 | 98 % | 88 % | seen |
+| zh | aspiration | aspirated → plain | 120 | 99 % | 65 % | seen |
+| zh | aspiration | plain → aspirated | 120 | 99 % | 92 % | seen |
+| zh | retroflex | retroflex → dental | 120 | 99 % | 74 % | seen |
+| zh | retroflex | dental → retroflex | 120 | 98 % | 73 % | seen |
+| zh | n_ng | n → ŋ | 120 | 96 % | 82 % | seen |
+| zh | n_ng | ŋ → n | 120 | 95 % | 70 % | seen |
 | zh | y_u | y → u | 120 | 100 % | 99 % | seen |
 | zh | y_u | u → y | 120 | 100 % | 99 % | seen |
 | zh | r_l | ʐ → l | 120 | 99 % | 88 % | seen |
-| zh | r_l | l → ʐ | 120 | 100 % | 78 % | seen |
-| zh | tone | dictionary tone → other tone | 240 | 75 % | 53 % | seen |
-| zh | m_n | m → n | 120 | 99 % | 89 % | seen |
+| zh | r_l | l → ʐ | 120 | 99 % | 77 % | seen |
+| zh | tone | dictionary tone → other tone | 240 | 76 % | 56 % | seen |
+| zh | m_n | m → n | 120 | 99 % | 92 % | seen |
 | zh | m_n | n → m | 120 | 100 % | 100 % | seen |
-| ja | voicing | voiced → voiceless | 120 | 90 % | 76 % | seen |
-| ja | voicing | voiceless → voiced | 120 | 80 % | 76 % | seen |
-| ja | s_sh | s → ʃ | 119 | 96 % | 63 % | seen |
-| ja | s_sh | ʃ → s | 120 | 42 % | 80 % | weak |
+| ja | voicing | voiced → voiceless | 120 | 91 % | 82 % | seen |
+| ja | voicing | voiceless → voiced | 120 | 87 % | 79 % | seen |
+| ja | s_sh | s → ʃ | 119 | 97 % | 71 % | seen |
+| ja | s_sh | ʃ → s | 120 | 59 % | 82 % | weak |
 | ja | m_n | m → n | 120 | 94 % | 90 % | seen |
-| ja | m_n | n → m | 120 | 99 % | 98 % | seen |
-| es | tap_trill | trill → tap | 120 | 57 % | 70 % | weak |
-| es | tap_trill | tap → trill | 120 | 95 % | 82 % | seen |
+| ja | m_n | n → m | 120 | 97 % | 97 % | seen |
+| es | tap_trill | trill → tap | 120 | 63 % | 72 % | seen |
+| es | tap_trill | tap → trill | 120 | 94 % | 88 % | seen |
 | es | voicing | voiced → voiceless | 120 | 100 % | 99 % | seen |
-| es | voicing | voiceless → voiced | 120 | 100 % | 97 % | seen |
-| es | m_n | m → n | 120 | 99 % | 97 % | seen |
+| es | voicing | voiceless → voiced | 120 | 100 % | 98 % | seen |
+| es | m_n | m → n | 120 | 99 % | 98 % | seen |
 | es | m_n | n → m | 120 | 100 % | 100 % | seen |
-| fr | nasal | nasal → oral | 120 | 87 % | 93 % | seen |
-| fr | nasal | oral → nasal | 120 | 100 % | 94 % | seen |
-| fr | round_front | rounded → unrounded | 120 | 98 % | 94 % | seen |
+| fr | nasal | nasal → oral | 120 | 93 % | 95 % | seen |
+| fr | nasal | oral → nasal | 120 | 99 % | 96 % | seen |
+| fr | round_front | rounded → unrounded | 120 | 98 % | 95 % | seen |
 | fr | round_front | unrounded → rounded | 120 | 100 % | 100 % | seen |
-| fr | front_back | front → back | 120 | 97 % | 94 % | seen |
+| fr | front_back | front → back | 120 | 98 % | 93 % | seen |
 | fr | front_back | back → front | 120 | 100 % | 98 % | seen |
-| fr | mid_vowels | close → open | 120 | 82 % | 67 % | seen |
-| fr | mid_vowels | open → close | 120 | 95 % | 87 % | seen |
-| fr | voicing | voiced → voiceless | 120 | 99 % | 93 % | seen |
+| fr | mid_vowels | close → open | 120 | 88 % | 76 % | seen |
+| fr | mid_vowels | open → close | 120 | 96 % | 85 % | seen |
+| fr | voicing | voiced → voiceless | 120 | 98 % | 92 % | seen |
 | fr | voicing | voiceless → voiced | 120 | 98 % | 96 % | seen |
-| fr | s_sh | s → ʃ | 134 | 100 % | 99 % | seen |
-| fr | s_sh | ʃ → s | 106 | 99 % | 92 % | seen |
-| fr | m_n | m → n | 120 | 99 % | 100 % | seen |
-| fr | m_n | n → m | 120 | 100 % | 99 % | seen |
-| de | vowel_length | long → short | 120 | 58 % | 36 % | weak |
-| de | vowel_length | short → long | 120 | 85 % | 72 % | seen |
-| de | round_front | rounded → unrounded | 120 | 90 % | 79 % | seen |
-| de | round_front | unrounded → rounded | 120 | 100 % | 98 % | seen |
-| de | front_back | front → back | 120 | 98 % | 78 % | seen |
+| fr | s_sh | s → ʃ | 134 | 100 % | 100 % | seen |
+| fr | s_sh | ʃ → s | 106 | 100 % | 91 % | seen |
+| fr | m_n | m → n | 120 | 100 % | 100 % | seen |
+| fr | m_n | n → m | 120 | 99 % | 98 % | seen |
+| de | vowel_length | long → short | 120 | 69 % | 54 % | seen |
+| de | vowel_length | short → long | 120 | 87 % | 78 % | seen |
+| de | round_front | rounded → unrounded | 120 | 92 % | 86 % | seen |
+| de | round_front | unrounded → rounded | 120 | 99 % | 98 % | seen |
+| de | front_back | front → back | 120 | 99 % | 89 % | seen |
 | de | front_back | back → front | 120 | 100 % | 98 % | seen |
-| de | voicing | voiced → voiceless | 120 | 88 % | 74 % | seen |
-| de | voicing | voiceless → voiced | 120 | 98 % | 83 % | seen |
-| de | final_devoicing | devoiced → voiced | 153 | 45 % | 22 % | weak |
-| de | s_sh | s → ʃ | 120 | 98 % | 92 % | seen |
-| de | s_sh | ʃ → s | 120 | 55 % | 60 % | weak |
-| de | ich_isch | ç → ʃ | 120 | 98 % | 97 % | seen |
+| de | voicing | voiced → voiceless | 120 | 88 % | 78 % | seen |
+| de | voicing | voiceless → voiced | 120 | 97 % | 86 % | seen |
+| de | final_devoicing | devoiced → voiced | 153 | 48 % | 31 % | weak |
+| de | s_sh | s → ʃ | 120 | 98 % | 95 % | seen |
+| de | s_sh | ʃ → s | 120 | 57 % | 61 % | weak |
+| de | ich_isch | ç → ʃ | 120 | 98 % | 95 % | seen |
 | de | ich_isch | ʃ → ç | 120 | 100 % | 100 % | seen |
-| de | m_n | m → n | 120 | 93 % | 94 % | seen |
+| de | m_n | m → n | 120 | 94 % | 93 % | seen |
 | de | m_n | n → m | 120 | 99 % | 98 % | seen |
 | de | n_ng | n → ŋ | 120 | 100 % | 99 % | seen |
-| de | n_ng | ŋ → n | 120 | 88 % | 80 % | seen |
-| it | gemination | geminate → single | 119 | 5 % | 17 % | blind |
-| it | gemination | single → geminate | 120 | 100 % | 47 % | seen |
-| it | mid_vowels | close → open | 120 | 94 % | 91 % | seen |
-| it | mid_vowels | open → close | 120 | 45 % | 18 % | weak |
+| de | n_ng | ŋ → n | 120 | 89 % | 81 % | seen |
+| it | gemination | geminate → single | 119 | 5 % | 13 % | blind |
+| it | gemination | single → geminate | 120 | 99 % | 59 % | seen |
+| it | mid_vowels | close → open | 120 | 96 % | 92 % | seen |
+| it | mid_vowels | open → close | 120 | 48 % | 20 % | weak |
 | it | voicing | voiced → voiceless | 120 | 98 % | 92 % | seen |
 | it | voicing | voiceless → voiced | 119 | 97 % | 94 % | seen |
-| it | s_sh | s → ʃ | 187 | 99 % | 94 % | seen |
-| it | s_sh | ʃ → s | 53 | 85 % | 47 % | seen |
-| it | m_n | m → n | 120 | 99 % | 100 % | seen |
+| it | s_sh | s → ʃ | 187 | 99 % | 95 % | seen |
+| it | s_sh | ʃ → s | 53 | 92 % | 49 % | seen |
+| it | m_n | m → n | 120 | 99 % | 99 % | seen |
 | it | m_n | n → m | 119 | 100 % | 100 % | seen |
-| pt | nasal | nasal → oral | 116 | 43 % | 50 % | weak |
-| pt | nasal | oral → nasal | 120 | 98 % | 90 % | seen |
-| pt | mid_vowels | close → open | 120 | 80 % | 66 % | seen |
+| pt | nasal | nasal → oral | 113 | 56 % | 65 % | weak |
+| pt | nasal | oral → nasal | 120 | 98 % | 88 % | seen |
+| pt | mid_vowels | close → open | 120 | 85 % | 73 % | seen |
 | pt | mid_vowels | open → close | 120 | 36 % | 21 % | weak |
-| pt | tap_trill | strong r → tap | 61 | 59 % | 20 % | weak |
+| pt | tap_trill | strong r → tap | 61 | 84 % | 36 % | seen |
 | pt | tap_trill | tap → strong r | 179 | 99 % | 99 % | seen |
-| pt | voicing | voiced → voiceless | 120 | 89 % | 88 % | seen |
-| pt | voicing | voiceless → voiced | 120 | 100 % | 94 % | seen |
-| pt | s_sh | s → ʃ | 168 | 100 % | 94 % | seen |
-| pt | s_sh | ʃ → s | 72 | 79 % | 58 % | seen |
-| pt | m_n | m → n | 120 | 91 % | 91 % | seen |
-| pt | m_n | n → m | 120 | 99 % | 98 % | seen |
-| ru | hard_soft | soft → hard | 120 | 38 % | 23 % | weak |
-| ru | hard_soft | hard → soft | 120 | 95 % | 85 % | seen |
-| ru | unstressed_vowel | reduced → full | 240 | 78 % | 70 % | seen |
-| ru | voicing | voiced → voiceless | 120 | 86 % | 76 % | seen |
-| ru | voicing | voiceless → voiced | 120 | 97 % | 87 % | seen |
-| ru | final_devoicing | devoiced → voiced | 133 | 68 % | 15 % | seen |
+| pt | voicing | voiced → voiceless | 120 | 88 % | 88 % | seen |
+| pt | voicing | voiceless → voiced | 120 | 100 % | 98 % | seen |
+| pt | s_sh | s → ʃ | 168 | 100 % | 97 % | seen |
+| pt | s_sh | ʃ → s | 72 | 85 % | 64 % | seen |
+| pt | m_n | m → n | 120 | 90 % | 90 % | seen |
+| pt | m_n | n → m | 120 | 98 % | 96 % | seen |
+| ru | hard_soft | soft → hard | 120 | 34 % | 21 % | weak |
+| ru | hard_soft | hard → soft | 120 | 95 % | 89 % | seen |
+| ru | unstressed_vowel | reduced → full | 240 | 81 % | 75 % | seen |
+| ru | voicing | voiced → voiceless | 120 | 89 % | 83 % | seen |
+| ru | voicing | voiceless → voiced | 120 | 97 % | 90 % | seen |
+| ru | final_devoicing | devoiced → voiced | 134 | 72 % | 24 % | seen |
 | ru | s_sh | s → ʂ | 120 | 100 % | 100 % | seen |
-| ru | s_sh | ʂ → s | 120 | 98 % | 96 % | seen |
-| ru | m_n | m → n | 120 | 99 % | 97 % | seen |
-| ru | m_n | n → m | 120 | 99 % | 99 % | seen |
-| ko | aspiration | aspirated → plain | 120 | 34 % | 26 % | weak |
-| ko | aspiration | plain → aspirated | 120 | 84 % | 66 % | seen |
-| ko | eo_o | ɔ → o | 120 | 39 % | 51 % | weak |
-| ko | eo_o | o → ɔ | 120 | 83 % | 71 % | seen |
+| ru | s_sh | ʂ → s | 120 | 100 % | 99 % | seen |
+| ru | m_n | m → n | 120 | 97 % | 95 % | seen |
+| ru | m_n | n → m | 120 | 100 % | 99 % | seen |
+| ko | aspiration | aspirated → plain | 120 | 34 % | 23 % | weak |
+| ko | aspiration | plain → aspirated | 120 | 90 % | 74 % | seen |
+| ko | eo_o | ɔ → o | 120 | 49 % | 52 % | weak |
+| ko | eo_o | o → ɔ | 120 | 88 % | 77 % | seen |
 | ko | m_n | m → n | 120 | 93 % | 92 % | seen |
 | ko | m_n | n → m | 120 | 92 % | 92 % | seen |
-| ko | n_ng | n → ŋ | 120 | 66 % | 62 % | seen |
-| ko | n_ng | ŋ → n | 120 | 70 % | 63 % | seen |
+| ko | n_ng | n → ŋ | 120 | 88 % | 77 % | seen |
+| ko | n_ng | ŋ → n | 120 | 72 % | 67 % | seen |
 
 ### Japanese vowel length and っ (FLEURS test, planted length swaps; no Azure column)
 
@@ -396,13 +396,13 @@ Shipped runtime (`PhoneResult.length_prob`, `WordResult.prob`), 400 test clips. 
 
 | direction (said → expected) | n | sound caught | word caught |
 |---|---|---|---|
-| long vowel → short | 624 | 96 % | 31 % |
-| short vowel → long | 702 | 98 % | 93 % |
-| doubled consonant → single | 254 | 96 % | 24 % |
-| single consonant → doubled | 538 | 99 % | 87 % |
-| all | 2118 | 97 % | 65 % |
+| long vowel → short | 625 | 96 % | 33 % |
+| short vowel → long | 705 | 98 % | 95 % |
+| doubled consonant → single | 255 | 96 % | 23 % |
+| single consonant → doubled | 537 | 99 % | 93 % |
+| all | 2122 | 98 % | 68 % |
 
-Native word acceptance at strictness 0.5 on these clips: 97.8 %.
+Native word acceptance at strictness 0.5 on these clips: 98.0 %.
 
 ### Coaching tips on native speakers (FLEURS test; no Azure column)
 
@@ -410,46 +410,36 @@ Share of 250 native test clips per language that get at least one pronunciation 
 
 | lang | clips with a pronunciation tip, before → after | tips per clip, before → after |
 |---|---|---|
-| en | 90 % → 22 % | 1.80 → 0.25 |
-| zh | 10 % → 8 % | 0.12 → 0.09 |
-| ja | 66 % → 20 % | 1.07 → 0.24 |
-| es | 74 % → 13 % | 1.36 → 0.16 |
-| fr | 89 % → 24 % | 2.00 → 0.29 |
-| de | 46 % → 8 % | 0.70 → 0.09 |
-| it | 72 % → 11 % | 1.31 → 0.12 |
-| pt | 42 % → 10 % | 0.60 → 0.11 |
-| ru | 93 % → 19 % | 2.16 → 0.23 |
-| ko | 56 % → 12 % | 0.84 → 0.15 |
+| en | 90 % → 20 % | 1.80 → 0.22 |
+| zh | 10 % → 8 % | 0.12 → 0.10 |
+| ja | 67 % → 18 % | 1.07 → 0.20 |
+| es | 74 % → 11 % | 1.36 → 0.13 |
+| fr | 89 % → 22 % | 2.01 → 0.26 |
+| de | 46 % → 8 % | 0.69 → 0.10 |
+| it | 72 % → 9 % | 1.31 → 0.11 |
+| pt | 42 % → 10 % | 0.61 → 0.11 |
+| ru | 93 % → 16 % | 2.20 → 0.20 |
+| ko | 56 % → 12 % | 0.85 → 0.14 |
 
-Learners, before → after: English (speechocean762 test) utterances with an expert-marked wrong sound that get a pronunciation tip 64 % → 29 %, tips right 66 % → 75 %, clean utterances with a tip 22 % → 4 %; Mandarin (OMPAL test) 23 % → 22 %, 68 % → 72 %, 2 % → 2 %.
+Learners, before → after: English (speechocean762 test) utterances with an expert-marked wrong sound that get a pronunciation tip 64 % → 24 %, tips right 66 % → 79 %, clean utterances with a tip 22 % → 3 %; Mandarin (OMPAL test) 23 % → 22 %, 68 % → 72 %, 2 % → 1 %.
 
 ## Speed, size, and what runs where
 
-End-to-end `Scorer.score` on 100 speechocean762 clips (mean 3.5 s of audio), laptop CPU (Apple M3 Pro), no other benchmark running (1-minute load average 3.0 at the start, other processes included), posterior cache cleared per clip (`bench/eval_english.py --steps speed`):
-
-| model | 4 threads, median (p95) | 1 thread, median (p95) |
-|---|---|---|
-| 52 MB model (default) | 48 ms (65) | 77 ms (118) |
-| full 260 MB model | 56 ms (79) | 117 ms (188) |
-
-The README and the site quote 58 ms for the default model at 6 threads and the benchmark page 131 ms at 1 thread: those are the learner benchmark's timing runs on 200 recordings (`bench/ondevice.py`, [learner_benchmark.md](learner_benchmark.md)), made on the same day with other recordings than the table above.
-
-Acoustic model download on first use: 52.3 MB (the default) or 260.3 MB (the full model, `Scorer(lang, precision="fp32")`); MB = 10^6 bytes. The model cache keeps one file per precision (the download with the extra encoder outputs declared, the same size), so that is also the size on disk.
 
 Longer clips next to Azure (not a controlled comparison: different clip sets of similar length; ours = FLEURS test, 3 processes with 1 thread each in parallel; Azure = REST round trip to westus incl. upload, fleurs-swap clips):
 
 | lang | Pronunciada median (median audio) | Azure median (mean audio) |
 |---|---|---|
-| en | 251 ms (9.4 s) | 2.34 s (9.4 s) |
-| zh | 267 ms (10.7 s) | 1.82 s (10.6 s) |
-| ja | 312 ms (12.4 s) | 2.22 s (12.0 s) |
-| es | 297 ms (11.6 s) | 1.94 s (11.6 s) |
-| fr | 243 ms (10.2 s) | 2.18 s (10.4 s) |
-| de | 338 ms (11.4 s) | 2.49 s (12.0 s) |
-| it | 342 ms (13.9 s) | 2.95 s (13.3 s) |
-| pt | 323 ms (12.1 s) | 2.17 s (12.2 s) |
-| ru | 306 ms (11.1 s) | 2.25 s (10.9 s) |
-| ko | 307 ms (12.3 s) | 1.82 s (11.7 s) |
+| en | 348 ms (9.4 s) | 2.34 s (9.4 s) |
+| zh | 304 ms (10.7 s) | 1.82 s (10.6 s) |
+| ja | 367 ms (12.4 s) | 2.22 s (12.0 s) |
+| es | 333 ms (11.6 s) | 1.94 s (11.6 s) |
+| fr | 287 ms (10.2 s) | 2.18 s (10.4 s) |
+| de | 384 ms (11.4 s) | 2.49 s (12.0 s) |
+| it | 401 ms (13.9 s) | 2.95 s (13.3 s) |
+| pt | 394 ms (12.1 s) | 2.17 s (12.2 s) |
+| ru | 316 ms (11.1 s) | 2.25 s (10.9 s) |
+| ko | 348 ms (12.3 s) | 1.82 s (11.7 s) |
 
 What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first model download, no audio leaves the device). Shipped package data ≈ 47 MB (word-check models ≈ 13 MB; second network ≈ 4 MB; pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). There is no packaged phone library; the C++ core was timed in a test app on an iPhone (docs/CPP_PHONE_MEASUREMENT.md).
 

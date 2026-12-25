@@ -9,32 +9,32 @@
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.22,
-    "pron_tips_per_clip": 0.252
+    "share_clips_with_pron_tip": 0.2,
+    "pron_tips_per_clip": 0.216
    }
   },
   "zh": {
    "before": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.104,
-    "pron_tips_per_clip": 0.116
+    "pron_tips_per_clip": 0.12
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.08,
-    "pron_tips_per_clip": 0.088
+    "share_clips_with_pron_tip": 0.084,
+    "pron_tips_per_clip": 0.096
    }
   },
   "ja": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.664,
-    "pron_tips_per_clip": 1.068
+    "share_clips_with_pron_tip": 0.668,
+    "pron_tips_per_clip": 1.072
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.204,
-    "pron_tips_per_clip": 0.24
+    "share_clips_with_pron_tip": 0.176,
+    "pron_tips_per_clip": 0.2
    }
   },
   "es": {
@@ -45,80 +45,80 @@
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.132,
-    "pron_tips_per_clip": 0.16
+    "share_clips_with_pron_tip": 0.112,
+    "pron_tips_per_clip": 0.128
    }
   },
   "fr": {
    "before": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.888,
-    "pron_tips_per_clip": 2.0
+    "pron_tips_per_clip": 2.008
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.236,
-    "pron_tips_per_clip": 0.288
+    "share_clips_with_pron_tip": 0.22,
+    "pron_tips_per_clip": 0.264
    }
   },
   "de": {
    "before": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.46,
-    "pron_tips_per_clip": 0.696
+    "pron_tips_per_clip": 0.688
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.076,
-    "pron_tips_per_clip": 0.092
+    "share_clips_with_pron_tip": 0.084,
+    "pron_tips_per_clip": 0.1
    }
   },
   "it": {
    "before": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.72,
-    "pron_tips_per_clip": 1.308
+    "pron_tips_per_clip": 1.312
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.108,
-    "pron_tips_per_clip": 0.124
+    "share_clips_with_pron_tip": 0.092,
+    "pron_tips_per_clip": 0.108
    }
   },
   "pt": {
    "before": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.416,
-    "pron_tips_per_clip": 0.6
+    "pron_tips_per_clip": 0.612
    },
    "after": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.1,
-    "pron_tips_per_clip": 0.112
+    "pron_tips_per_clip": 0.108
    }
   },
   "ru": {
    "before": {
     "clips": 250,
     "share_clips_with_pron_tip": 0.928,
-    "pron_tips_per_clip": 2.164
+    "pron_tips_per_clip": 2.204
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.192,
-    "pron_tips_per_clip": 0.228
+    "share_clips_with_pron_tip": 0.16,
+    "pron_tips_per_clip": 0.196
    }
   },
   "ko": {
    "before": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.56,
-    "pron_tips_per_clip": 0.844
+    "share_clips_with_pron_tip": 0.564,
+    "pron_tips_per_clip": 0.848
    },
    "after": {
     "clips": 250,
-    "share_clips_with_pron_tip": 0.116,
-    "pron_tips_per_clip": 0.148
+    "share_clips_with_pron_tip": 0.12,
+    "pron_tips_per_clip": 0.14
    }
   }
  },
@@ -135,13 +135,13 @@
   "after": {
    "utterances": 2500,
    "with_marked_sound": 2297,
-   "a_marked_utts_with_pron_tip": 0.2929908576404005,
-   "b_pron_tips_right": 0.7463271302644466,
-   "n_pron_tips": 1021,
-   "c_clean_utts_with_pron_tip": 0.04433497536945813,
+   "a_marked_utts_with_pron_tip": 0.24031345232912493,
+   "b_pron_tips_right": 0.7867469879518072,
+   "n_pron_tips": 830,
+   "c_clean_utts_with_pron_tip": 0.034482758620689655,
    "n_clean_utts": 203
   },
-  "a_relative_change": -0.5387251542152159
+  "a_relative_change": -0.6216586703221385
  },
  "ompal_test": {
   "before": {
@@ -156,12 +156,12 @@
   "after": {
    "utterances": 663,
    "with_marked_sound": 160,
-   "a_marked_utts_with_pron_tip": 0.21875,
+   "a_marked_utts_with_pron_tip": 0.225,
    "b_pron_tips_right": 0.717391304347826,
    "n_pron_tips": 46,
-   "c_clean_utts_with_pron_tip": 0.015904572564612324,
+   "c_clean_utts_with_pron_tip": 0.013916500994035786,
    "n_clean_utts": 503
   },
-  "a_relative_change": -0.05405405405405406
+  "a_relative_change": -0.027027027027027084
  }
 }

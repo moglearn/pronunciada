@@ -19,6 +19,30 @@ with `--only chivox` (Chivox) and `--only toneperfect` (TonePerfect). Generated 
 system, intervals and paired differences), `learner_benchmark_sample.json` / `_sample_tables.md`,
 `learner_benchmark_systems.json`, `learner_benchmark_cost/`.
 
+## Added on 25 December 2026: version 1.6.0
+
+Version 1.6.0 has a second scoring network taught on with more native speech ([judge.md](judge.md)) and reads codes, units and
+foreign words better. The default model was scored again on every recording except the L3HK ones. The counts are the same as in 1.5.0,
+system by system: of 163 comparisons, 128 significantly better, 35 level and none significantly worse. The overall score in six
+languages is 0.840 again. Sentence grades in English move by about 0.001, all but a handful of the Spanish, French and Italian ones
+are identical, and the German and Mandarin ones are identical.
+
+The L3HK rows are the ones of 1.5.0. They use the sentence grade, which the network does not enter in German, Spanish and French, and
+only 3 of the 5,760 texts are read differently now.
+
+These recordings were scored twice for this version. The first network lost on two tests, the Speech Accent Archive and Mandarin
+sentence accuracy, and was replaced. [judge.md](judge.md) says how.
+
+| test | 1.5.0 | 1.6.0 |
+|---|---:|---:|
+| overall score, six languages (ZIPA alone 0.621) | 0.840 | 0.840 |
+| English sentence accuracy, Pearson (speechocean762) | 0.800 | 0.801 |
+| Mandarin sentence accuracy, Pearson (OMPAL) | 0.696 | 0.696 |
+| Mandarin characters with any error, AUC (OMPAL) | 0.891 | 0.891 |
+| English stories, native or learner, AUC (LeaP) | 0.859 | 0.866 |
+| English stories, native or learner, by speaker, AUC (LeaP) | 0.957 | 0.946 |
+| English paragraph, native or learner, AUC (Speech Accent Archive) | 0.864 | 0.862 |
+
 ## Added on 23 December 2026: version 1.5.0
 
 Version 1.5.0 has a second scoring network ([judge.md](judge.md)), adds silence to recordings that are cut tight, and

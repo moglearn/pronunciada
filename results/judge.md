@@ -6,40 +6,55 @@ the sound, with pitch and loudness. Its answer is averaged with the earlier one 
 sounds and Mandarin tones, and for the sentence grades in English and Mandarin. The 0 to 1 grades of single words and sounds
 are unchanged.
 
+Since 1.6.0 Mandarin has a file of its own, `mandarin.onnx` (7.6 MB), and 24 of the 25 added languages use networks of their
+own ([extended_languages.md](extended_languages.md)). `judge.onnx` serves the other nine of the first ten, and Swahili.
+
 It was trained on native recordings in 35 languages, with the right text and with texts that have one mistake planted,
 and on rated learners: the training half of speechocean762 and the development half of OMPAL. One in five speakers or
 sentences was kept out to choose settings on. `PRONUNCIADA_JUDGE=0` turns it off.
+
+## 1.6.0: taught on with more native speech
+
+The network of 1.5.0 was taught on with 285,000 more texts, most of them native recordings paired with their own text or with one that has
+a planted mistake. Choices were made on recordings kept out of training. On those, right words flagged go from 1.31 to 1.10 %,
+and slightly wrong words caught at the 0.5 line from 79.8 to 83.2 %.
+
+The first version of it was better at words and worse at sentence grades. On the learner tests the Speech Accent Archive
+fell from 0.864 to 0.849 (p 0.03), and Mandarin sentence accuracy on OMPAL from 0.696 to 0.682 (p 0.002). The sentence output had
+gone out of step with the layers below it. A new network was then taught both things at once, the new answers for words and sounds
+and the 1.5.0 grades for sentences. The learner tests were run a second time. English was level again and Mandarin accuracy was still
+a little lower (0.690, p 0.01), so Mandarin's file also carries the 1.5.0 networks and takes its sentence grades from them. So the
+learner tests were looked at twice for this version, and what was changed after each look is what this paragraph says.
 
 ## Sentences with a planted mistake, ten languages
 
 The benchmark of [azure_swap.md](azure_swap.md), 4,650 scored texts, averages over the languages.
 
-| | 1.4.1 | now | Azure |
-|---|---|---|---|
-| a similar sound: right word named | 79.5 % | 84.8 % | 59.2 % |
-| a similar sound: caught at 5 % false alarms | 89.0 % | 92.3 % | 69.0 % |
-| another word: right word named | 94.7 % | 96.7 % | 88.9 % |
-| native words flagged | 2.4 % | 1.9 % | 3.2 % |
-| Mandarin tones, area under the curve | 0.833 | 0.888 | 0.846 |
+| | 1.4.1 | 1.5.0 | 1.6.0 | Azure |
+|---|---|---|---|---|
+| a similar sound: right word named | 79.5 % | 84.8 % | 88.2 % | 59.2 % |
+| a similar sound: caught at 5 % false alarms | 89.0 % | 92.3 % | 94.1 % | 69.0 % |
+| another word: right word named | 94.7 % | 96.7 % | 97.6 % | 88.9 % |
+| native words flagged | 2.4 % | 1.9 % | 1.7 % | 3.2 % |
+| Mandarin tones, area under the curve | 0.833 | 0.888 | 0.896 | 0.846 |
 
-Of 73 comparisons with planted mistakes, 26 were better than 1.4.1, 47 level and none worse (p < 0.05, build of
-23 December; the averages above moved by at most half a point since). [SCOREBOARD.md](SCOREBOARD.md) has every
-comparison with Azure.
+[SCOREBOARD.md](SCOREBOARD.md) has every comparison with Azure: 67 of 84 are significantly better (62 in 1.5.0), 17 show no
+significant difference and none are worse. Azure's answers are the ones from November 2026.
 
 ## Learners rated by people
 
-| | 1.4.1 | now |
-|---|---|---|
-| Mandarin characters with any error (OMPAL test), area | 0.862 | 0.891 |
-| Mandarin sentence accuracy (OMPAL test), correlation with teachers | 0.634 | 0.696 |
-| English stories, native or learner (LeaP, exact readings), area | 0.755 | 0.827 |
-| English sentence total (speechocean762 test), correlation | 0.806 | 0.814 (level) |
-| English word grade (speechocean762 test), correlation | 0.674 | 0.672 |
-| English marked sounds (L2-ARCTIC / EpaDB), area | 0.773 / 0.755 | 0.773 / 0.754 (level) |
+| | 1.4.1 | 1.5.0 | 1.6.0 |
+|---|---|---|---|
+| Mandarin characters with any error (OMPAL test), area | 0.862 | 0.891 | 0.891 |
+| Mandarin sentence accuracy (OMPAL test), correlation with teachers | 0.634 | 0.696 | 0.696 |
+| English stories, native or learner (LeaP, exact readings), area | 0.755 | 0.828 | 0.830 |
+| English paragraph, native or learner (Speech Accent Archive), area | | 0.864 | 0.862 |
+| English sentence total (speechocean762 test), correlation | 0.806 | 0.814 | 0.815 |
+| English word grade (speechocean762 test), correlation | 0.674 | 0.672 | 0.672 |
+| English marked sounds (L2-ARCTIC / EpaDB), area | 0.773 / 0.755 | 0.773 / 0.754 | 0.773 / 0.754 |
 
-German, Spanish, French and Italian learner rows are level. One Mandarin row is slightly lower: the order in which it puts
-sentences by teacher accuracy, 0.639 to 0.636. On rated learners of English the gain is small: at 0.5 it flags 3.7 %
-of the good words instead of 4.4 % and finds about the same share of the bad ones (56 %).
+German, Spanish, French and Italian learner rows are level. One Mandarin row is slightly lower than in 1.4.1: the order in which it
+puts sentences by teacher accuracy, 0.639 to 0.636.
 
 ## Sentences
 
@@ -65,26 +80,26 @@ sentence in either version. It shows on the word and the character.
 Common Voice test clips, half of them voted down by its reviewers, area under the curve for the sentence `prob`. This is
 the one test with human labels in all ten languages.
 
-| | clips | 1.4.1 | now | Azure | p against Azure |
-|---|---|---|---|---|---|
-| English | 400 | 0.745 | 0.750 | 0.707 | 0.046 (ahead) |
-| Mandarin (China) | 386 | 0.742 | 0.766 | 0.764 | 0.92 |
-| Mandarin (Taiwan) | 400 | 0.879 | 0.887 | 0.861 | 0.17 |
-| Japanese | 390 | 0.812 | 0.799 | 0.835 | 0.052 (behind) |
-| Spanish | 396 | 0.743 | 0.779 | 0.726 | 0.056 |
-| French | 396 | 0.768 | 0.802 | 0.732 | 0.007 (ahead) |
-| German | 396 | 0.819 | 0.823 | 0.782 | 0.11 |
-| Italian | 398 | 0.766 | 0.785 | 0.755 | 0.21 |
-| Portuguese | 400 | 0.708 | 0.750 | 0.760 | 0.77 |
-| Russian | 400 | 0.788 | 0.810 | 0.809 | 1.00 |
-| Korean | 22 | 0.851 | 0.818 | 0.926 | 0.39 |
+| | clips | 1.4.1 | 1.5.0 | 1.6.0 | Azure | p, 1.6.0 against Azure |
+|---|---|---|---|---|---|---|
+| English | 400 | 0.745 | 0.750 | 0.749 | 0.707 | 0.048 (ahead) |
+| Mandarin (China) | 386 | 0.742 | 0.766 | 0.767 | 0.764 | 0.88 |
+| Mandarin (Taiwan) | 400 | 0.879 | 0.887 | 0.888 | 0.861 | 0.15 |
+| Japanese | 390 | 0.812 | 0.799 | 0.800 | 0.835 | 0.054 (behind) |
+| Spanish | 396 | 0.743 | 0.779 | 0.781 | 0.726 | 0.044 (ahead) |
+| French | 396 | 0.768 | 0.802 | 0.806 | 0.732 | 0.005 (ahead) |
+| German | 396 | 0.819 | 0.823 | 0.828 | 0.782 | 0.07 |
+| Italian | 398 | 0.766 | 0.785 | 0.785 | 0.755 | 0.21 |
+| Portuguese | 400 | 0.708 | 0.750 | 0.753 | 0.760 | 0.81 |
+| Russian | 400 | 0.788 | 0.810 | 0.807 | 0.809 | 0.88 |
+| Korean | 22 | 0.851 | 0.818 | 0.818 | 0.926 | 0.40 |
 
 Japanese is the weak spot. The gap to Azure just misses significance at the 0.05 used everywhere here, and Japanese is
 one of two languages below 1.4.1. The other is Korean, with 22 clips.
 
 This test was run twice for 1.5.0. In the first run, before the sentence formula above and the fixes to old Japanese
 spelling, Japanese had 0.796 and Azure was significantly ahead (p 0.043). Both changes were then made on the practice
-clips, and the test was run once more. Clips are often voted down for noise, a cut start or a missing word.
+clips, and the test was run once more. For 1.6.0 it was run once, on the finished version. Clips are often voted down for noise, a cut start or a missing word.
 
 ## Single words
 
@@ -94,9 +109,21 @@ one sound changed, one dropped, or another word.
 | | right words failed | wrong words caught |
 |---|---|---|
 | 1.4.1 | 6.5 % | 49 % |
-| now | 7.4 % | 62 % |
+| 1.5.0 | 7.4 % | 62 % |
 
 A dropped sound in a single word is still mostly missed (about 1 in 5 caught).
+
+For 1.6.0 a new test was written (`bench/shortword/singles.py`): 679 recordings of one word by Common Voice speakers of the held-out
+half, seven languages, both versions on the same recordings and texts.
+
+| | 1.5.0 | 1.6.0 |
+|---|---|---|
+| right words failed | 4.9 % | 4.0 % |
+| one sound changed for a near one: caught | 61.9 % | 64.8 % |
+| a sound in the text that was not said: caught | 75.1 % | 77.8 % |
+| another word: caught | 98.5 % | 98.1 % |
+
+English is the weakest: 6.9 % of the right words fail and half of the changed sounds are caught.
 
 ## Reading along (`Scorer.live`)
 
@@ -116,7 +143,7 @@ The network accepts a tone more easily than the earlier scorer, so 3.0 is taken 
 rated learners (OMPAL, development speakers) and on native sentences and syllables cut from them (AISHELL-3, test
 speakers), where it lets as many wrong tones through as 1.4.1 and passes more of the right ones:
 
-| `tone_prob` at 0.5 | right tones passed, 1.4.1 | now | wrong tones passed, 1.4.1 | now |
+| `tone_prob` at 0.5 | right tones passed, 1.4.1 | 1.5.0 | wrong tones passed, 1.4.1 | 1.5.0 |
 |---|---|---|---|---|
 | learners, 7,123 characters | 67 % | 77 % | 12 % | 12 % |
 | native sentences, one tone changed in the text, 795 | 81 % | 93 % | 6 % | 6 % |
@@ -128,5 +155,5 @@ tones pass as a word (29 % in 1.4.1) and 92 % of the right ones (93 %).
 
 ## Cost
 
-About 40 ms for a 10 s recording on a laptop CPU. The C++ core, the npm package and the browser build have it too, with the same scores as Python
+About 40 ms for a 10 s recording on a laptop CPU, and a few more in Mandarin since 1.6.0. The C++ core, the npm package and the browser build have it too, with the same scores as Python
 (`results/cpp_parity_summary.md`).

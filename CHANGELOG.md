@@ -18,6 +18,8 @@ Each release has full notes, with the measurements behind every change, on the
   own text or with one that has a planted mistake. On sentences kept out of training it catches 83 % of the slightly wrong words (80 %
   before) and flags 1.1 % of the right ones (1.3 % before). The grades of rated learners stay as they were
   (`results/judge.md`).
+- Against Azure 67 of 84 comparisons are now significantly better (62 before) and none worse. In prompts of one word 4.0 % of the
+  right words fail (4.9 % before) and 80 % of the wrong ones are caught (79 % before).
 - Codes, units, version numbers, amounts like "$2.3 million" and words in another script are read the way people say them, in all
   35 languages. Fewer words are skipped in Japanese, Korean, Mandarin and Russian.
 - `tier` is now `core`, `extended` or `ipa`. `languages("experimental")` returns an empty list, and so does `EXPERIMENTAL` in
