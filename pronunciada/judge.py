@@ -25,15 +25,18 @@ import numpy as np
 WEIGHT = 0.5
 # Languages with a network of their own: the same network, taught on with more native speech of the language
 # (results/extended_languages.md). It counts for more, because the calibrators know nothing about these languages.
-OWN = dict.fromkeys(("ar", "da", "he", "ro", "vi"), "added.onnx")
+OWN = {**dict.fromkeys(("ar", "da", "he", "ro", "vi"), "added.onnx"),
+       **dict.fromkeys(("fi", "hu", "id", "ms"), "added2.onnx")}
 OWN_WEIGHT = 0.9
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
 # judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
 # English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
 STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0,
-                     "da": -0.5, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0},
-            "sound": {"core": 1.75, "extended": 1.5, "da": 0.0, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0},
+                     "da": -0.5, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
+                     "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0},
+            "sound": {"core": 1.75, "extended": 1.5, "da": 0.0, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
+                      "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0},
             "tone": {"core": 3.0, "extended": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
 ONE_WORD = -0.75
