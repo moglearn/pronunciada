@@ -39,24 +39,15 @@ OWN_WEIGHT = 0.9
 # holds the networks of 1.5.0 and takes the sentence grades from them (results/judge.md).
 SHARED = {"zh": "mandarin.onnx"}
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
+# languages with a network of their own that needs nothing taken off
+_OWN_LINE = ("ar", "bg", "ca", "cs", "el", "fi", "fil", "he", "hi", "hr", "hu", "id", "ms", "nb", "nl", "pl", "ro", "sk", "sv",
+             "th", "tr", "uk", "vi")
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
 # judge (words 1 in 80, sounds 1 in 350). Core: set on native recordings of the ten languages and on rated learners of
 # English, all kept out of the judge's training. The languages read by spelling rules: set on their dev recordings.
-STRICTER = {"word": {"core": 1.75, "zh": 1.5, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0, "sw": 0.5,
-                     "da": -0.5, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
-                     "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0,
-                     "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0,
-                     "cs": 0.0, "sk": 0.0, "uk": 0.0, "bg": 0.0,
-                     "nl": 0.0, "hi": 0.0, "th": 0.0, "fil": 0.0,
-                     "ca": 0.0, "hr": 0.0, "tr": 0.0,
-                     "nb": 0.0, "sv": 0.0},
-            "sound": {"core": 1.75, "extended": 1.5, "da": 0.0, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
-                      "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0,
-                      "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0,
-                      "cs": 0.0, "sk": 0.0, "uk": 0.0, "bg": 0.0,
-                      "nl": 0.0, "hi": 0.0, "th": 0.0, "fil": 0.0,
-                      "ca": 0.0, "hr": 0.0, "tr": 0.0,
-                      "nb": 0.0, "sv": 0.0},
+STRICTER = {"word": {"core": 2.55, "zh": 2.1, "pt": 1.8, "ru": 1.8, "ko": 1.8, "extended": 1.0, "sw": 0.5, "da": -0.5,
+                     **dict.fromkeys(_OWN_LINE, 0.0)},
+            "sound": {"core": 1.75, "extended": 1.5, "da": 0.0, **dict.fromkeys(_OWN_LINE, 0.0)},
             "tone": {"core": 3.0, "extended": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
 ONE_WORD = -0.75
