@@ -27,7 +27,8 @@ WEIGHT = 0.5
 # (results/extended_languages.md). It counts for more, because the calibrators know nothing about these languages.
 OWN = {**dict.fromkeys(("ar", "da", "he", "ro", "vi"), "added.onnx"),
        **dict.fromkeys(("fi", "hu", "id", "ms"), "added2.onnx"),
-       **dict.fromkeys(("pl", "el", "nb", "sv"), "added3.onnx")}
+       **dict.fromkeys(("pl", "el", "nb", "sv"), "added3.onnx"),
+       **dict.fromkeys(("cs", "sk", "uk", "bg"), "added4.onnx")}
 OWN_WEIGHT = 0.9
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
@@ -36,10 +37,12 @@ SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks lef
 STRICTER = {"word": {"core": 1.75, "zh": 1.0, "pt": 1.0, "ru": 1.0, "ko": 1.0, "extended": 1.0,
                      "da": -0.5, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
                      "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0,
-                     "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0},
+                     "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0,
+                     "cs": 0.0, "sk": 0.0, "uk": 0.0, "bg": 0.0},
             "sound": {"core": 1.75, "extended": 1.5, "da": 0.0, "ar": 0.0, "he": 0.0, "ro": 0.0, "vi": 0.0,
                       "fi": 0.0, "hu": 0.0, "id": 0.0, "ms": 0.0,
-                      "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0},
+                      "pl": 0.0, "el": 0.0, "nb": 0.0, "sv": 0.0,
+                      "cs": 0.0, "sk": 0.0, "uk": 0.0, "bg": 0.0},
             "tone": {"core": 3.0, "extended": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
 ONE_WORD = -0.75
