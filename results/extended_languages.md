@@ -123,6 +123,12 @@ run once, with 1.5.0 on the same recordings.
 Swahili had only 10 recordings left. The new network caught a little less there, so by the rule Swahili keeps the network it had in
 1.5.0. Filipino had 36 recordings. All recordings of these languages in the test split are used now.
 
+### Smaller files
+
+After the tests the networks of the added languages were stored in 8 bits instead of 16, 2.2 MB each instead of 4.0
+(`bench/opt/judge_q8.py`). On 36 practice recordings of each of 24 languages the two catch the same number of wrong words, 93.9 %, and flag as many right ones
+(0.76 %). The tables above were measured with the 16-bit files.
+
 ## The first ten on the same test
 
 English 92.2 %, Mandarin Chinese 92.7 %, Japanese 93.7 %, Spanish 98.2 %, French 96.2 %, German 93.6 %, Italian 96.3 %, Portuguese 91.7 %, Russian 87.5 %, Korean 83.7 %. Mean 92.6 %.

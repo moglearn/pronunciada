@@ -2,6 +2,8 @@
 
 Every matrix of the network goes from float16 to int8 with one scale per output column. ONNX Runtime unpacks them when
 the file is loaded, so the arithmetic, the speed and the memory stay the same and only the file halves (4.0 to 2.2 MB).
+The unpacking is a cast and a product on purpose. With DequantizeLinear some builds of ONNX Runtime put rounded
+products in place of the matrix products, and then C++ and Python differed by 0.002.
 Used for the added languages (results/extended_languages.md, "Smaller files").
 """
 import os
@@ -29,8 +31,9 @@ def convert(source: str, target: str) -> int:
         users = [n for n in graph.node if t.name in n.input]
         assert users and all(n.op_type == "Cast" for n in users), t.name
         for n in users:
-            unpack.append(helper.make_node("DequantizeLinear", [t.name + "_q", t.name + "_s"], [n.output[0]],
-                                           name=f"{t.name}_dq{len(unpack)}", axis=1))
+            whole = f"{t.name}_f{len(unpack)}"
+            unpack += [helper.make_node("Cast", [t.name + "_q"], [whole], name=whole, to=TensorProto.FLOAT),
+                       helper.make_node("Mul", [whole, t.name + "_s"], [n.output[0]], name=whole + "_mul")]
             graph.node.remove(n)
     del graph.initializer[:]
     graph.initializer.extend(keep + packed)

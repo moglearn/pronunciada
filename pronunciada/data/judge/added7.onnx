@@ -1,172 +1,256 @@
-pytorch2.15.0:¢ûƒ
-q
-J.0.os.1.weight_h_q
-J.0.os.1.weight_h_sJ.0.os.1.weightJ.0.os.1.weight_h_dq0"DequantizeLinear*
-axis 
-q
-J.1.os.1.weight_h_q
-J.1.os.1.weight_h_sJ.1.os.1.weightJ.1.os.1.weight_h_dq1"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1107_h_q
-onnx::MatMul_1107_h_sonnx::MatMul_1107onnx::MatMul_1107_h_dq2"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1108_h_q
-onnx::MatMul_1108_h_sonnx::MatMul_1108onnx::MatMul_1108_h_dq3"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1110_h_q
-onnx::MatMul_1110_h_sonnx::MatMul_1110onnx::MatMul_1110_h_dq4"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1111_h_q
-onnx::MatMul_1111_h_sonnx::MatMul_1111onnx::MatMul_1111_h_dq5"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1112_h_q
-onnx::MatMul_1112_h_sonnx::MatMul_1112onnx::MatMul_1112_h_dq6"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1116_h_q
-onnx::MatMul_1116_h_sonnx::MatMul_1116onnx::MatMul_1116_h_dq7"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1117_h_q
-onnx::MatMul_1117_h_sonnx::MatMul_1117onnx::MatMul_1117_h_dq8"DequantizeLinear*
-axis 
-y
-onnx::MatMul_1118_h_q
-onnx::MatMul_1118_h_sonnx::MatMul_1118onnx::MatMul_1118_h_dq9"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1119_h_q
-onnx::MatMul_1119_h_sonnx::MatMul_1119onnx::MatMul_1119_h_dq10"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1121_h_q
-onnx::MatMul_1121_h_sonnx::MatMul_1121onnx::MatMul_1121_h_dq11"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1122_h_q
-onnx::MatMul_1122_h_sonnx::MatMul_1122onnx::MatMul_1122_h_dq12"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1123_h_q
-onnx::MatMul_1123_h_sonnx::MatMul_1123onnx::MatMul_1123_h_dq13"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1124_h_q
-onnx::MatMul_1124_h_sonnx::MatMul_1124onnx::MatMul_1124_h_dq14"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1136_h_q
-onnx::MatMul_1136_h_sonnx::MatMul_1136onnx::MatMul_1136_h_dq15"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1137_h_q
-onnx::MatMul_1137_h_sonnx::MatMul_1137onnx::MatMul_1137_h_dq16"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1138_h_q
-onnx::MatMul_1138_h_sonnx::MatMul_1138onnx::MatMul_1138_h_dq17"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1139_h_q
-onnx::MatMul_1139_h_sonnx::MatMul_1139onnx::MatMul_1139_h_dq18"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1151_h_q
-onnx::MatMul_1151_h_sonnx::MatMul_1151onnx::MatMul_1151_h_dq19"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1152_h_q
-onnx::MatMul_1152_h_sonnx::MatMul_1152onnx::MatMul_1152_h_dq20"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1153_h_q
-onnx::MatMul_1153_h_sonnx::MatMul_1153onnx::MatMul_1153_h_dq21"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1161_h_q
-onnx::MatMul_1161_h_sonnx::MatMul_1161onnx::MatMul_1161_h_dq22"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1162_h_q
-onnx::MatMul_1162_h_sonnx::MatMul_1162onnx::MatMul_1162_h_dq23"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1164_h_q
-onnx::MatMul_1164_h_sonnx::MatMul_1164onnx::MatMul_1164_h_dq24"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1165_h_q
-onnx::MatMul_1165_h_sonnx::MatMul_1165onnx::MatMul_1165_h_dq25"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1166_h_q
-onnx::MatMul_1166_h_sonnx::MatMul_1166onnx::MatMul_1166_h_dq26"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1169_h_q
-onnx::MatMul_1169_h_sonnx::MatMul_1169onnx::MatMul_1169_h_dq27"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1170_h_q
-onnx::MatMul_1170_h_sonnx::MatMul_1170onnx::MatMul_1170_h_dq28"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1171_h_q
-onnx::MatMul_1171_h_sonnx::MatMul_1171onnx::MatMul_1171_h_dq29"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1172_h_q
-onnx::MatMul_1172_h_sonnx::MatMul_1172onnx::MatMul_1172_h_dq30"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1174_h_q
-onnx::MatMul_1174_h_sonnx::MatMul_1174onnx::MatMul_1174_h_dq31"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1175_h_q
-onnx::MatMul_1175_h_sonnx::MatMul_1175onnx::MatMul_1175_h_dq32"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1176_h_q
-onnx::MatMul_1176_h_sonnx::MatMul_1176onnx::MatMul_1176_h_dq33"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1177_h_q
-onnx::MatMul_1177_h_sonnx::MatMul_1177onnx::MatMul_1177_h_dq34"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1189_h_q
-onnx::MatMul_1189_h_sonnx::MatMul_1189onnx::MatMul_1189_h_dq35"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1190_h_q
-onnx::MatMul_1190_h_sonnx::MatMul_1190onnx::MatMul_1190_h_dq36"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1191_h_q
-onnx::MatMul_1191_h_sonnx::MatMul_1191onnx::MatMul_1191_h_dq37"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1192_h_q
-onnx::MatMul_1192_h_sonnx::MatMul_1192onnx::MatMul_1192_h_dq38"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1204_h_q
-onnx::MatMul_1204_h_sonnx::MatMul_1204onnx::MatMul_1204_h_dq39"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1205_h_q
-onnx::MatMul_1205_h_sonnx::MatMul_1205onnx::MatMul_1205_h_dq40"DequantizeLinear*
-axis 
-z
-onnx::MatMul_1206_h_q
-onnx::MatMul_1206_h_sonnx::MatMul_1206onnx::MatMul_1206_h_dq41"DequantizeLinear*
-axis 
+pytorch2.15.0:²’„
+R
+J.0.os.1.weight_h_qJ.0.os.1.weight_h_f0J.0.os.1.weight_h_f0"Cast*	
+to 
+[
+J.0.os.1.weight_h_f0
+J.0.os.1.weight_h_sJ.0.os.1.weightJ.0.os.1.weight_h_f0_mul"Mul
+R
+J.1.os.1.weight_h_qJ.1.os.1.weight_h_f2J.1.os.1.weight_h_f2"Cast*	
+to 
+[
+J.1.os.1.weight_h_f2
+J.1.os.1.weight_h_sJ.1.os.1.weightJ.1.os.1.weight_h_f2_mul"Mul
+X
+onnx::MatMul_1107_h_qonnx::MatMul_1107_h_f4onnx::MatMul_1107_h_f4"Cast*	
+to 
+c
+onnx::MatMul_1107_h_f4
+onnx::MatMul_1107_h_sonnx::MatMul_1107onnx::MatMul_1107_h_f4_mul"Mul
+X
+onnx::MatMul_1108_h_qonnx::MatMul_1108_h_f6onnx::MatMul_1108_h_f6"Cast*	
+to 
+c
+onnx::MatMul_1108_h_f6
+onnx::MatMul_1108_h_sonnx::MatMul_1108onnx::MatMul_1108_h_f6_mul"Mul
+X
+onnx::MatMul_1110_h_qonnx::MatMul_1110_h_f8onnx::MatMul_1110_h_f8"Cast*	
+to 
+c
+onnx::MatMul_1110_h_f8
+onnx::MatMul_1110_h_sonnx::MatMul_1110onnx::MatMul_1110_h_f8_mul"Mul
+Z
+onnx::MatMul_1111_h_qonnx::MatMul_1111_h_f10onnx::MatMul_1111_h_f10"Cast*	
+to 
+e
+onnx::MatMul_1111_h_f10
+onnx::MatMul_1111_h_sonnx::MatMul_1111onnx::MatMul_1111_h_f10_mul"Mul
+Z
+onnx::MatMul_1112_h_qonnx::MatMul_1112_h_f12onnx::MatMul_1112_h_f12"Cast*	
+to 
+e
+onnx::MatMul_1112_h_f12
+onnx::MatMul_1112_h_sonnx::MatMul_1112onnx::MatMul_1112_h_f12_mul"Mul
+Z
+onnx::MatMul_1116_h_qonnx::MatMul_1116_h_f14onnx::MatMul_1116_h_f14"Cast*	
+to 
+e
+onnx::MatMul_1116_h_f14
+onnx::MatMul_1116_h_sonnx::MatMul_1116onnx::MatMul_1116_h_f14_mul"Mul
+Z
+onnx::MatMul_1117_h_qonnx::MatMul_1117_h_f16onnx::MatMul_1117_h_f16"Cast*	
+to 
+e
+onnx::MatMul_1117_h_f16
+onnx::MatMul_1117_h_sonnx::MatMul_1117onnx::MatMul_1117_h_f16_mul"Mul
+Z
+onnx::MatMul_1118_h_qonnx::MatMul_1118_h_f18onnx::MatMul_1118_h_f18"Cast*	
+to 
+e
+onnx::MatMul_1118_h_f18
+onnx::MatMul_1118_h_sonnx::MatMul_1118onnx::MatMul_1118_h_f18_mul"Mul
+Z
+onnx::MatMul_1119_h_qonnx::MatMul_1119_h_f20onnx::MatMul_1119_h_f20"Cast*	
+to 
+e
+onnx::MatMul_1119_h_f20
+onnx::MatMul_1119_h_sonnx::MatMul_1119onnx::MatMul_1119_h_f20_mul"Mul
+Z
+onnx::MatMul_1121_h_qonnx::MatMul_1121_h_f22onnx::MatMul_1121_h_f22"Cast*	
+to 
+e
+onnx::MatMul_1121_h_f22
+onnx::MatMul_1121_h_sonnx::MatMul_1121onnx::MatMul_1121_h_f22_mul"Mul
+Z
+onnx::MatMul_1122_h_qonnx::MatMul_1122_h_f24onnx::MatMul_1122_h_f24"Cast*	
+to 
+e
+onnx::MatMul_1122_h_f24
+onnx::MatMul_1122_h_sonnx::MatMul_1122onnx::MatMul_1122_h_f24_mul"Mul
+Z
+onnx::MatMul_1123_h_qonnx::MatMul_1123_h_f26onnx::MatMul_1123_h_f26"Cast*	
+to 
+e
+onnx::MatMul_1123_h_f26
+onnx::MatMul_1123_h_sonnx::MatMul_1123onnx::MatMul_1123_h_f26_mul"Mul
+Z
+onnx::MatMul_1124_h_qonnx::MatMul_1124_h_f28onnx::MatMul_1124_h_f28"Cast*	
+to 
+e
+onnx::MatMul_1124_h_f28
+onnx::MatMul_1124_h_sonnx::MatMul_1124onnx::MatMul_1124_h_f28_mul"Mul
+Z
+onnx::MatMul_1136_h_qonnx::MatMul_1136_h_f30onnx::MatMul_1136_h_f30"Cast*	
+to 
+e
+onnx::MatMul_1136_h_f30
+onnx::MatMul_1136_h_sonnx::MatMul_1136onnx::MatMul_1136_h_f30_mul"Mul
+Z
+onnx::MatMul_1137_h_qonnx::MatMul_1137_h_f32onnx::MatMul_1137_h_f32"Cast*	
+to 
+e
+onnx::MatMul_1137_h_f32
+onnx::MatMul_1137_h_sonnx::MatMul_1137onnx::MatMul_1137_h_f32_mul"Mul
+Z
+onnx::MatMul_1138_h_qonnx::MatMul_1138_h_f34onnx::MatMul_1138_h_f34"Cast*	
+to 
+e
+onnx::MatMul_1138_h_f34
+onnx::MatMul_1138_h_sonnx::MatMul_1138onnx::MatMul_1138_h_f34_mul"Mul
+Z
+onnx::MatMul_1139_h_qonnx::MatMul_1139_h_f36onnx::MatMul_1139_h_f36"Cast*	
+to 
+e
+onnx::MatMul_1139_h_f36
+onnx::MatMul_1139_h_sonnx::MatMul_1139onnx::MatMul_1139_h_f36_mul"Mul
+Z
+onnx::MatMul_1151_h_qonnx::MatMul_1151_h_f38onnx::MatMul_1151_h_f38"Cast*	
+to 
+e
+onnx::MatMul_1151_h_f38
+onnx::MatMul_1151_h_sonnx::MatMul_1151onnx::MatMul_1151_h_f38_mul"Mul
+Z
+onnx::MatMul_1152_h_qonnx::MatMul_1152_h_f40onnx::MatMul_1152_h_f40"Cast*	
+to 
+e
+onnx::MatMul_1152_h_f40
+onnx::MatMul_1152_h_sonnx::MatMul_1152onnx::MatMul_1152_h_f40_mul"Mul
+Z
+onnx::MatMul_1153_h_qonnx::MatMul_1153_h_f42onnx::MatMul_1153_h_f42"Cast*	
+to 
+e
+onnx::MatMul_1153_h_f42
+onnx::MatMul_1153_h_sonnx::MatMul_1153onnx::MatMul_1153_h_f42_mul"Mul
+Z
+onnx::MatMul_1161_h_qonnx::MatMul_1161_h_f44onnx::MatMul_1161_h_f44"Cast*	
+to 
+e
+onnx::MatMul_1161_h_f44
+onnx::MatMul_1161_h_sonnx::MatMul_1161onnx::MatMul_1161_h_f44_mul"Mul
+Z
+onnx::MatMul_1162_h_qonnx::MatMul_1162_h_f46onnx::MatMul_1162_h_f46"Cast*	
+to 
+e
+onnx::MatMul_1162_h_f46
+onnx::MatMul_1162_h_sonnx::MatMul_1162onnx::MatMul_1162_h_f46_mul"Mul
+Z
+onnx::MatMul_1164_h_qonnx::MatMul_1164_h_f48onnx::MatMul_1164_h_f48"Cast*	
+to 
+e
+onnx::MatMul_1164_h_f48
+onnx::MatMul_1164_h_sonnx::MatMul_1164onnx::MatMul_1164_h_f48_mul"Mul
+Z
+onnx::MatMul_1165_h_qonnx::MatMul_1165_h_f50onnx::MatMul_1165_h_f50"Cast*	
+to 
+e
+onnx::MatMul_1165_h_f50
+onnx::MatMul_1165_h_sonnx::MatMul_1165onnx::MatMul_1165_h_f50_mul"Mul
+Z
+onnx::MatMul_1166_h_qonnx::MatMul_1166_h_f52onnx::MatMul_1166_h_f52"Cast*	
+to 
+e
+onnx::MatMul_1166_h_f52
+onnx::MatMul_1166_h_sonnx::MatMul_1166onnx::MatMul_1166_h_f52_mul"Mul
+Z
+onnx::MatMul_1169_h_qonnx::MatMul_1169_h_f54onnx::MatMul_1169_h_f54"Cast*	
+to 
+e
+onnx::MatMul_1169_h_f54
+onnx::MatMul_1169_h_sonnx::MatMul_1169onnx::MatMul_1169_h_f54_mul"Mul
+Z
+onnx::MatMul_1170_h_qonnx::MatMul_1170_h_f56onnx::MatMul_1170_h_f56"Cast*	
+to 
+e
+onnx::MatMul_1170_h_f56
+onnx::MatMul_1170_h_sonnx::MatMul_1170onnx::MatMul_1170_h_f56_mul"Mul
+Z
+onnx::MatMul_1171_h_qonnx::MatMul_1171_h_f58onnx::MatMul_1171_h_f58"Cast*	
+to 
+e
+onnx::MatMul_1171_h_f58
+onnx::MatMul_1171_h_sonnx::MatMul_1171onnx::MatMul_1171_h_f58_mul"Mul
+Z
+onnx::MatMul_1172_h_qonnx::MatMul_1172_h_f60onnx::MatMul_1172_h_f60"Cast*	
+to 
+e
+onnx::MatMul_1172_h_f60
+onnx::MatMul_1172_h_sonnx::MatMul_1172onnx::MatMul_1172_h_f60_mul"Mul
+Z
+onnx::MatMul_1174_h_qonnx::MatMul_1174_h_f62onnx::MatMul_1174_h_f62"Cast*	
+to 
+e
+onnx::MatMul_1174_h_f62
+onnx::MatMul_1174_h_sonnx::MatMul_1174onnx::MatMul_1174_h_f62_mul"Mul
+Z
+onnx::MatMul_1175_h_qonnx::MatMul_1175_h_f64onnx::MatMul_1175_h_f64"Cast*	
+to 
+e
+onnx::MatMul_1175_h_f64
+onnx::MatMul_1175_h_sonnx::MatMul_1175onnx::MatMul_1175_h_f64_mul"Mul
+Z
+onnx::MatMul_1176_h_qonnx::MatMul_1176_h_f66onnx::MatMul_1176_h_f66"Cast*	
+to 
+e
+onnx::MatMul_1176_h_f66
+onnx::MatMul_1176_h_sonnx::MatMul_1176onnx::MatMul_1176_h_f66_mul"Mul
+Z
+onnx::MatMul_1177_h_qonnx::MatMul_1177_h_f68onnx::MatMul_1177_h_f68"Cast*	
+to 
+e
+onnx::MatMul_1177_h_f68
+onnx::MatMul_1177_h_sonnx::MatMul_1177onnx::MatMul_1177_h_f68_mul"Mul
+Z
+onnx::MatMul_1189_h_qonnx::MatMul_1189_h_f70onnx::MatMul_1189_h_f70"Cast*	
+to 
+e
+onnx::MatMul_1189_h_f70
+onnx::MatMul_1189_h_sonnx::MatMul_1189onnx::MatMul_1189_h_f70_mul"Mul
+Z
+onnx::MatMul_1190_h_qonnx::MatMul_1190_h_f72onnx::MatMul_1190_h_f72"Cast*	
+to 
+e
+onnx::MatMul_1190_h_f72
+onnx::MatMul_1190_h_sonnx::MatMul_1190onnx::MatMul_1190_h_f72_mul"Mul
+Z
+onnx::MatMul_1191_h_qonnx::MatMul_1191_h_f74onnx::MatMul_1191_h_f74"Cast*	
+to 
+e
+onnx::MatMul_1191_h_f74
+onnx::MatMul_1191_h_sonnx::MatMul_1191onnx::MatMul_1191_h_f74_mul"Mul
+Z
+onnx::MatMul_1192_h_qonnx::MatMul_1192_h_f76onnx::MatMul_1192_h_f76"Cast*	
+to 
+e
+onnx::MatMul_1192_h_f76
+onnx::MatMul_1192_h_sonnx::MatMul_1192onnx::MatMul_1192_h_f76_mul"Mul
+Z
+onnx::MatMul_1204_h_qonnx::MatMul_1204_h_f78onnx::MatMul_1204_h_f78"Cast*	
+to 
+e
+onnx::MatMul_1204_h_f78
+onnx::MatMul_1204_h_sonnx::MatMul_1204onnx::MatMul_1204_h_f78_mul"Mul
+Z
+onnx::MatMul_1205_h_qonnx::MatMul_1205_h_f80onnx::MatMul_1205_h_f80"Cast*	
+to 
+e
+onnx::MatMul_1205_h_f80
+onnx::MatMul_1205_h_sonnx::MatMul_1205onnx::MatMul_1205_h_f80_mul"Mul
+Z
+onnx::MatMul_1206_h_qonnx::MatMul_1206_h_f82onnx::MatMul_1206_h_f82"Cast*	
+to 
+e
+onnx::MatMul_1206_h_f82
+onnx::MatMul_1206_h_sonnx::MatMul_1206onnx::MatMul_1206_h_f82_mul"Mul
 -
 J.0.fe.bias_hJ.0.fe.bias"Cast*	
 to 

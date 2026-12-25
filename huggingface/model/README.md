@@ -42,7 +42,7 @@ Pronunciada listens to someone read a sentence and scores each sound, each word 
 
 ## What is in this repository
 
-Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) as its phone recognizer, by default in a 52 MB copy with compressed weights. This repository holds that copy and the small models that Pronunciada adds on top of ZIPA, about 33 MB in total:
+Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) as its phone recognizer, by default in a 52 MB copy with compressed weights. This repository holds that copy and the small models that Pronunciada adds on top of ZIPA, about 55 MB in total:
 
 | Folder | Contents |
 | --- | --- |
@@ -51,7 +51,7 @@ Pronunciada uses [ZIPA](https://huggingface.co/anyspeech/zipa-small-crctc-500k) 
 | `prosody/` | Mandarin tone and word stress models (ONNX). |
 | `length/` | Japanese vowel length. |
 | `coach/` | Small classifiers on ZIPA's intermediate layers for consonant contrasts, such as Korean tense consonants. They feed the word scores and the two-sound check. |
-| `judge/` | The second scoring network (3.9 MB, 35 languages). Its answer is averaged with the calibrators'. |
+| `judge/` | The second scoring network: one for nine of the first ten languages (3.9 MB), one for Mandarin (7.6 MB) and seven for the added languages (2.2 MB each). Only the one a language needs is loaded. Its answer is averaged with the calibrators'. |
 | `native/` | Accepted native variants per language. |
 | `zipa-small-crctc-500k/` | `model.q4-fast.onnx`, a 52 MB copy of ZIPA with its weights stored in 4 or 8 bits and its operations rewritten to run faster. Pronunciada loads it by default since 1.5.0. `model.q4.onnx` is the same model before that rewrite, for older versions. The folder's README says what was changed. |
 
@@ -137,7 +137,7 @@ Size on disk is everything a system loads. For Pronunciada that is the 52 MB spe
 
 Pronunciada does not retrain a speech model. [ZIPA](https://github.com/lingjzhu/zipa), an open phone recognizer, is used for every language with the weights its authors released, stored in fewer bits. It listens to the recording and reports the sounds it hears. It never sees the text.
 
-Everything Pronunciada adds sits around ZIPA and comes to 47 MB. A dictionary and the sound rules of each language turn the text into the sounds a speaker should produce. A small adapter corrects ZIPA's habits in each language. For every expected sound, the scorer weighs three explanations: it was said, it was replaced by another sound, or it was dropped. Calibration models fitted on expert-scored speech turn that evidence into the probabilities you get back. Separate small models read tone, stress and length from ZIPA's inner layers.
+Everything Pronunciada adds sits around ZIPA and comes to 77 MB for all 35 languages. A dictionary and the sound rules of each language turn the text into the sounds a speaker should produce. A small adapter corrects ZIPA's habits in each language. For every expected sound, the scorer weighs three explanations: it was said, it was replaced by another sound, or it was dropped. Calibration models fitted on expert-scored speech turn that evidence into the probabilities you get back. Separate small models read tone, stress and length from ZIPA's inner layers.
 
 <details>
 <summary><b>Our breakthroughs</b></summary>

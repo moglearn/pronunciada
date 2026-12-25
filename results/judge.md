@@ -19,6 +19,11 @@ The network of 1.5.0 was taught on with 285,000 more texts, most of them native 
 a planted mistake. Choices were made on recordings kept out of training. On those, right words flagged go from 1.31 to 1.10 %,
 and slightly wrong words caught at the 0.5 line from 79.8 to 83.2 %.
 
+The 0.5 line for words was then set again. On rated learners of English the new network had passed more bad words than 1.5.0
+(35 % of the worst-rated ones against 33 %), because it flagged fewer words of every kind. The line now stands where as many right
+words of native speakers fall under it as in 1.5.0, 101 of about 8,000 (1.31 %), and 84.1 % of the slightly wrong ones are caught.
+Only the word scores moved. Sounds, tones and sentence grades did not.
+
 The first version of it was better at words and worse at sentence grades. On the learner tests the Speech Accent Archive
 fell from 0.864 to 0.849 (p 0.03), and Mandarin sentence accuracy on OMPAL from 0.696 to 0.682 (p 0.002). The sentence output had
 gone out of step with the layers below it. A new network was then taught both things at once, the new answers for words and sounds

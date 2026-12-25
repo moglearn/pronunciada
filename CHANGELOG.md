@@ -12,11 +12,11 @@ Each release has full notes, with the measurements behind every change, on the
 - The other added languages catch more wrong words, and most flag fewer right ones. On native recordings no version had scored,
   Dutch goes from 91 to 98 %, Norwegian from 86 to 94 %, Finnish from 83 to 93 %, Polish from 82 to 91 %, Hungarian from 79 to
   90 %, and so on for 19 of the 20. Swahili keeps the network it had (`results/extended_languages.md`, round 4). Norwegian
-  and Swedish are looked up in word lists. The networks are 3.8 MB each, one per two to five languages, and only the one
+  and Swedish are looked up in word lists. The networks are 2.2 MB each, one per two to five languages, and only the one
   a language needs is loaded.
 - The second scoring network of the first ten languages was taught on with 285,000 texts, mostly native recordings paired with their
-  own text or with one that has a planted mistake. On sentences kept out of training it catches 83 % of the slightly wrong words (80 %
-  before) and flags 1.1 % of the right ones (1.3 % before). The grades of rated learners stay as they were
+  own text or with one that has a planted mistake. On sentences kept out of training it catches 84 % of the slightly wrong words (80 %
+  before) and flags as many right ones (1.3 %). The grades of rated learners stay as they were
   (`results/judge.md`).
 - Against Azure 67 of 84 comparisons are now significantly better (62 before) and none worse. In prompts of one word 4.0 % of the
   right words fail (4.9 % before) and 80 % of the wrong ones are caught (79 % before).
