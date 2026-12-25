@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pronunciada: state-of-the-art pronunciation assessment in a 52 MB model</title>
-<meta name="description" content="Open-source pronunciation scoring for 30 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 128 and worse in none. The 52 MB model scores a sentence in about 60 ms on a laptop CPU.">
+<meta name="description" content="Open-source pronunciation scoring for 35 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 128 and worse in none. The 52 MB model scores a sentence in about 60 ms on a laptop CPU.">
 <meta property="og:title" content="Pronunciada: state-of-the-art pronunciation assessment in a 52 MB model">
-<meta property="og:description" content="Open-source pronunciation scoring for 30 languages. The 52 MB model scores a sentence in about 60 ms on a laptop CPU. It has 128 significant wins and no loss against Azure and four other systems.">
+<meta property="og:description" content="Open-source pronunciation scoring for 35 languages. The 52 MB model scores a sentence in about 60 ms on a laptop CPU. It has 128 significant wins and no loss against Azure and four other systems.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pronunciada.dev/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-52mb.jpg">
 <link rel="canonical" href="https://pronunciada.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- gen:jsonld -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pronunciada", "description": "Open-source pronunciation assessment for 30 languages that runs on the device. It scores each sound, each word and the sentence of a language learner's recording.", "url": "https://pronunciada.dev/", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "softwareVersion": "1.5.0", "license": "https://www.apache.org/licenses/LICENSE-2.0", "downloadUrl": "https://pypi.org/project/pronunciada/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Moglearn", "url": "https://moglearn.com"}, "sameAs": ["https://github.com/moglearn/pronunciada", "https://pypi.org/project/pronunciada/", "https://huggingface.co/kimitonatsu/pronunciada"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pronunciada", "description": "Open-source pronunciation assessment for 35 languages that runs on the device. It scores each sound, each word and the sentence of a language learner's recording.", "url": "https://pronunciada.dev/", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "softwareVersion": "1.5.0", "license": "https://www.apache.org/licenses/LICENSE-2.0", "downloadUrl": "https://pypi.org/project/pronunciada/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Moglearn", "url": "https://moglearn.com"}, "sameAs": ["https://github.com/moglearn/pronunciada", "https://pypi.org/project/pronunciada/", "https://huggingface.co/kimitonatsu/pronunciada"]}</script>
 <!-- /gen:jsonld -->
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
@@ -388,7 +388,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
     <li lang="en">English</li><li lang="zh">中文</li><li lang="ja">日本語</li><li lang="es">Español</li><li lang="fr">Français</li>
     <li lang="de">Deutsch</li><li lang="it">Italiano</li><li lang="pt">Português</li><li lang="ru">Русский</li><li lang="ko">한국어</li>
   </ul>
-  <p>These ten share one speech model and each has a small adapter. <a href="https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md#extended">20 more languages</a>, from Dutch to Hindi, are read by spelling rules.</p>
+  <p>These ten share one speech model and each has a small adapter. <a href="https://github.com/moglearn/pronunciada/blob/main/docs/LANGUAGES.md#extended">25 more languages</a>, from Dutch to Hindi, are read by spelling rules.</p>
 </div>
 <!-- gen:chart-tally -->
 <figure class="chart"><div class="ch-head stack"><figcaption>Comparisons with Azure, by language</figcaption><div class="ch-key"><span><i class="own"></i>Pronunciada significantly better</span><span><i class="same"></i>No significant difference</span><span><i class="behind"></i>Azure significantly better</span></div></div><div class="tl"><div class="tl-row"><span class="tl-name">English</span><span class="tl-bar"><i class="own" style="width:84.21%">16</i><i class="same" style="width:15.79%">3</i></span><span class="tl-n">of 19</span></div><div class="tl-row"><span class="tl-name">Mandarin</span><span class="tl-bar"><i class="own" style="width:42.11%">8</i><i class="same" style="width:42.11%">8</i></span><span class="tl-n">of 16</span></div><div class="tl-row"><span class="tl-name">Japanese</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Spanish</span><span class="tl-bar"><i class="own" style="width:26.32%">5</i><i class="same" style="width:5.26%">1</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">French</span><span class="tl-bar"><i class="own" style="width:26.32%">5</i><i class="same" style="width:5.26%">1</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">German</span><span class="tl-bar"><i class="own" style="width:31.58%">6</i><i class="same" style="width:5.26%">1</i></span><span class="tl-n">of 7</span></div><div class="tl-row"><span class="tl-name">Italian</span><span class="tl-bar"><i class="own" style="width:26.32%">5</i><i class="same" style="width:5.26%">1</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Portuguese</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Russian</span><span class="tl-bar"><i class="own" style="width:26.32%">5</i><i class="same" style="width:5.26%">1</i></span><span class="tl-n">of 6</span></div><div class="tl-row"><span class="tl-name">Korean</span><span class="tl-bar"><i class="own" style="width:21.05%">4</i><i class="same" style="width:10.53%">2</i></span><span class="tl-n">of 6</span></div></div><p class="ch-foot">84 comparisons on held-out public test sets. Significance is from paired tests at p &lt; 0.05.</p></figure>
@@ -464,9 +464,9 @@ result = pronunciada.score(
     lang="en",
 )
 
-result.prob                <span class="c"># 0.67, the sentence</span>
-result.words[7].prob       <span class="c"># 0.41, the word "float"</span>
-result.words[7].phones     <span class="c"># f 0.94, l 0.64, oʊ 0.65, t 0.80</span></pre>
+result.prob                <span class="c"># 0.73, the sentence</span>
+result.words[7].prob       <span class="c"># 0.44, the word "float"</span>
+result.words[7].phones     <span class="c"># f 0.95, l 0.73, oʊ 0.64, t 0.90</span></pre>
 </div>
 
 <dl class="facts">
