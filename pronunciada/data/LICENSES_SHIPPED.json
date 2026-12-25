@@ -2769,7 +2769,7 @@
    "licence": "Apache-2.0",
    "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
    "basis": "results/extended_languages.md",
-   "notes": "judge.onnx taught on with more FLEURS and Common Voice speech of Catalan, Croatian (FLEURS only), Swahili and Turkish; read for these languages only.",
+   "notes": "judge.onnx taught on with more FLEURS and Common Voice speech of Catalan, Croatian (FLEURS only), Swahili and Turkish; read for Catalan, Croatian and Turkish only.",
    "share_alike_question": true
   },
   "judge/judge.onnx": {

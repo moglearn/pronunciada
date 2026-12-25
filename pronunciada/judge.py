@@ -30,7 +30,7 @@ OWN = {**dict.fromkeys(("ar", "da", "he", "ro", "vi"), "added.onnx"),
        **dict.fromkeys(("pl", "el", "nb", "sv"), "added3.onnx"),
        **dict.fromkeys(("cs", "sk", "uk", "bg"), "added4.onnx"),
        **dict.fromkeys(("nl", "hi", "th", "fil"), "added5.onnx"),
-       **dict.fromkeys(("ca", "hr", "sw", "tr"), "added6.onnx")}
+       **dict.fromkeys(("ca", "hr", "tr"), "added6.onnx")}
 OWN_WEIGHT = 0.9
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
 # taken off it for every word and every sound, so that about as many right ones fall under 0.5 as did before the
