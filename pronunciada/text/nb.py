@@ -1,6 +1,7 @@
 """Norwegian text front-end: Bokmål as read aloud in Urban East Norwegian (Oslo and around).
 
-Spelling rules, no dictionary. A word is read in this order: the table of irregular words, an
+A word is read in this order: the table of irregular words, the word list (data/lex/nb.tsv.gz: words
+that the rules read in another way than the NST lexicon, see scripts/build_nordic_lexicon.py), an
 irregular stem with a regular ending, a compound of known parts, and the letter rules. The rules
 find the stressed vowel first, because length and quality hang on it. r joins a following t, d, n,
 l or s to one retroflex sound, also across words.
@@ -10,6 +11,8 @@ from __future__ import annotations
 import functools
 import re
 
+from . import _eu_common as C
+from . import _nl_names as names
 from ._rules import RuleG2P
 
 _V = "aeiouyæøå"
@@ -30,6 +33,15 @@ def _table(text: str) -> dict[str, tuple[str, ...]]:
 
 # Words the rules get wrong, above all the short frequent ones.
 WORDS = _table("""
+xray=ɛksɾæɪ youtube=jʉːtjʉːb iphone=ɑɪfʊn facebook=fæɪsbʊk e-post=eːpɔst email=iːmæɪl e-mail=iːmæɪl www=veː.veː.veː
+sikkerhet=sɪkəɾheːt sikkerheten=sɪkəɾheːtən enhet=eːnheːt enheten=eːnheːtən enheter=eːnheːtəɾ enhetene=eːnheːtənə uavhengighet=ʉː.ɑːvhɛŋiheːt
+tjenestemann=tjeːnəstəmɑn tjenestemenn=tjeːnəstəmɛn atlanterhavet=ɑtlɑntəɾhɑːvə(t) stillehavet=stɪləhɑːvə(t) etterpå=ɛtəɾpoː foregå=foːɾəɡoː foregår=foːɾəɡoːɾ gjennomgå=jɛnɔmɡoː gjennomgår=jɛnɔmɡoːɾ tiår=tiː.oːɾ tiårene=tiː.oːɾənə
+reisebyrå=ɾæɪsəbyɾoː byrå=byɾoː innså=ɪnsoː platå=plɑtoː innpå=ɪnpoː bakpå=bɑːkpoː dinosaurer=dinusæʉɾəɾ dinosaurene=dinusæʉɾənə kopi=kupiː kopier=kupiːəɾ sovjetunionen=sɔvjətʉniuːnən sovjetunionens=sɔvjətʉniuːnəns
+bakterie=bɑkteːɾiə bakterier=bɑkteːɾiəɾ bakterien=bɑkteːɾiən bakteriene=bɑkteːɾiənə materie=mɑteːɾiə materien=mɑteːɾiən arterier=ɑʈeːɾiəɾ imperiet=ɪmpeːɾiə(t) imperium=ɪmpeːɾiʉm ministeriet=minɪsteːɾiə(t) kavaleriet=kɑvɑləɾiːə(t)
+armenia=ɑɾmeːniɑ slovenia=ʂluveːniɑ nigeria=niɡeːɾiɑ karenia=kɑɾeːniɑ algerie=ɑlʃəɾiː slakterier=ʂlɑktəɾiːəɾ slakteriene=ʂlɑktəɾiːənə malerier=mɑːləɾiːəɾ hulemalerier=hʉːləmɑːləɾiːəɾ veggmalerier=vɛɡmɑːləɾiːəɾ trykkeriet=tɾʏkəɾiːə(t)
+seriøs=sæɾiøːs seriøst=sæɾiøːst seriøse=sæɾiøːsə billigere=bɪliəɾə dynastiet=dynɑstiːə(t) dynasti=dynɑstiː østerrike=œstəɾiːkə kolonien=kuluniːən koloni=kuluniː kolonier=kuluniːəɾ forhåpentligvis=fɔɾhoːpəntliviːs
+halvkule=hɑlkʉːlə halvkulen=hɑlkʉːlən krigføring=kɾiːɡføːɾɪŋ krigføringen=kɾiːɡføːɾɪŋən lovgivningen=loːvjiːvnɪŋən lovgivning=loːvjiːvnɪŋ lovforslaget=loːvfɔʂlɑːɡə(t) lovforslag=loːvfɔʂlɑːɡ håndskrift=hɔnskɾɪft
+cyanursyre=syː.ɑnʉːɾsyːɾə cyanurinsyre=syː.ɑnʉɾiːnsyːɾə sikkerhets=sɪkəɾheːts brasil=bɾɑsiːl alaska=ɑlɑskɑ molekylene=muləkyːlənə molekyler=muləkyːləɾ vannmolekyler=vɑnmuləkyːləɾ 
 og=ɔ|ɔɡ i=iː|i jeg=jæɪ|jɛɪ meg=mæɪ|mɛɪ deg=dæɪ|dɛɪ seg=sæɪ|sɛɪ det=deː|de|dɛ de=diː|di dem=dɛm er=æːɾ|æɾ|ɛɾ en=eːn|ən|ɛn
 et=ɛt|ət|eːt ett=ɛt én=eːn av=ɑː(v)|ɑ(v)|ɑːv til=tɪl|te på=poː|pɔ å=oː|ɔ som=sɔm at=ɑt har=hɑːɾ|hɑɾ ha=hɑː den=dɛn
 han=hɑn hun=hʉn ham=hɑm vi=viː|vi du=dʉː|dʉ dere=deːɾə hva=vɑː|vɑ hvem=vɛm hvor=vʊɾ|vuːɾ hvorfor=vʊɾfɔɾ
@@ -55,10 +67,10 @@ sjuende=ʃʉːənə|ʃʉːəndə åttende=ɔtənə|ɔtəndə niende=niːənə|ni
 million=mɪliuːn milliard=mɪljɑɖ|mɪliɑɾd milliarder=mɪljɑɖəɾ|mɪliɑɾdəɾ ja=jɑː nei=næɪ jo=juː nok=nɔk noka=nuːkɑ
 aldri=ɑldɾi alltid=ɑltiːd|ɑltiː ofte=ɔftə igjen=ijɛn hjem=jɛm hjemme=jɛmːə inne=ɪnːə ute=ʉːtə oppe=ɔpːə nede=neːdə
 fram=fɾɑm frem=fɾɛm langs=lɑŋs samt=sɑmt både=boːdə enten=ɛntən verken=væɾkən samme=sɑmːə egen=eːɡən eget=eːɡət
-egne=eːɡnə|æɪnə egentlig=eːɡəntli deretter=dæːɾɛtəɾ|dæɾɛtːəɾ dessuten=dɛsʉːtən dessverre=dɛsværːə likevel=liːkəvɛl ifølge=ifœlɡə man=mɑn poeng=pʊ.ɛŋ poenget=pʊ.ɛŋə ol=uːɛl generelt=ʃenəɾɛlt|ɡenəɾɛlt generell=ʃenəɾɛl|ɡenəɾɛl generelle=ʃenəɾɛlə|ɡenəɾɛlə cirka=sɪɾkɑ show=ʃɔv|ʃɔʊ design=dɪsɑɪn oktober=ɔktuːbəɾ
+egne=eːɡnə|æɪnə egentlig=eːɡəntli deretter=dæːɾɛtəɾ|dæɾɛtːəɾ dessuten=dɛsʉːtən dessverre=dɛsværːə likevel=liːkəvɛl ifølge=ifœlɡə man=mɑn poeng=pʊ.ɛŋ poenget=pʊ.ɛŋə ol=uːɛl generelt=ɡenəɾɛlt|ʃenəɾɛlt generell=ɡenəɾɛl|ʃenəɾɛl generelle=ɡenəɾɛlə|ʃenəɾɛlə cirka=sɪɾkɑ show=ʃɔv|ʃɔʊ design=dɪsɑɪn oktober=ɔktuːbəɾ
 kanskje=kɑnʃə|kɑnʃɛ nesten=nɛstən nettopp=nɛtɔp|nɛtʊp sammen=sɑmːən tilbake=tɪlbɑːkə omtrent=ɔmtɾɛnt mindre=mɪndɾə
 minst=mɪnst større=stœɾːə størst=stœʂt største=stœʂtə bedre=beːdɾə|bɛdɾə best=bɛst beste=bɛstə eldre=ɛldɾə lenger=lɛŋːəɾ
-verre=værːə verst=væʂt verste=væʂtə gode=ɡuːə|ɡuːdə god=ɡuː|ɡuːd godt=ɡɔt gutt=ɡʉt ung=ʊŋ unge=ʊŋːə tung=tʊŋ tunge=tʊŋːə
+verre=væɾə verst=væʂt verste=væʂtə gode=ɡuːə|ɡuːdə god=ɡuː|ɡuːd godt=ɡɔt gutt=ɡʉt ung=ʊŋ unge=ʊŋːə tung=tʊŋ tunge=tʊŋːə
 kom=kɔm komme=kɔmːə kommer=kɔmːəɾ kommet=kɔmːət tok=tuːk lot=luːt dro=dɾuː lo=luː slo=ʂluː|sluː tro=tɾuː tror=tɾuːɾ
 trodde=tɾʊdːə bodde=bʊdːə bor=buːɾ bo=buː ord=uːɾ vet=veːt vite=viːtə visste=vɪstə las=lɑːs la=lɑː legge=lɛɡːə lagt=lɑkt
 sin=siːn|sɪn burde=bʉɖə|bʉːɾdə bør=bœɾ|bøːɾ tør=tœɾ|tøːɾ hvorvidt=vʊɾvɪt hvorav=vʊɾɑːv hvorpå=vʊɾpoː hvite=viːtə
@@ -109,7 +121,7 @@ grad=ɡɾɑːd kvadrat=kvɑdɾɑːt celsius=sɛlsiʉs minutt=mɪnʉt minutter=m�
 sekunder=sekʉndəɾ hotell=hʊtɛl hoteller=hʊtɛlːəɾ hotellet=hʊtɛlːə modell=mʊdɛl modeller=mʊdɛlːəɾ milepæl=miːləpæːl
 sykdom=syːkdɔm sykdommen=syːkdɔmːən sykdommer=syːkdɔmːəɾ rikdom=ɾiːkdɔm kristendom=kɾɪstəndɔm død=døː|døːd døde=døːdə
 døden=døːdən drept=dɾɛpt mulig=mʉːli mulighet=mʉːliheːt nødvendig=nødvɛndi nødvendige=nødvɛndiə
-fortsatt=fɔʈsɑt fortsette=fɔʈsɛtːə fortsetter=fɔʈsɛtːəɾ fortsatte=fɔʈsɑtːə fortelle=fɔʈɛlːə forteller=fɔʈɛlːəɾ fortalte=fɔʈɑltə
+fortsatt=fɔʈsɑt fortsette=fɔʈsɛtːə fortsetter=fɔʈsɛtːəɾ fortsatte=fɔʈsɑtːə fortelle=fɔʈɛlːə forteller=fɔʈɛlːəɾ fortalte=fɔʈɑːltə
 allerede=ɑləɾeːdə imidlertid=imɪdləʈiːd|imɪdləɾtiːd likeledes=liːkəleːdəs spesielt=spesiɛlt spesiell=spesiɛl spesielle=spesiɛlːə
 særlig=sæːɭi|sæːɾli ulike=ʉːliːkə ulik=ʉːliːk ulikt=ʉːliːkt utenfor=ʉːtənfɔɾ innenfor=ɪnənfɔɾ istedenfor=isteːdənfɔɾ
 istedet=isteːdə foran=fɔɾɑn forbi=fɔɾbiː overfor=oːvəɾfɔɾ ovenpå=oːvənpɔ ettersom=ɛtːəʂɔm selvom=sɛlɔm såkalte=soːkɑltə såkalt=soːkɑlt
@@ -125,11 +137,24 @@ fly=flyː flyet=flyːə by=byː byen=byːən byer=byːəɾ byene=byːənə byens
 drevet=dɾeːvət skrevet=skɾeːvət blå=bloː grå=ɡɾoː skjer=ʃeːɾ skje=ʃeː skjedde=ʃɛdːə skjedd=ʃɛd skjønner=ʃœnːəɾ
 seier=sæɪəɾ seieren=sæɪəɾən eier=æɪəɾ leder=leːdəɾ ledere=leːdəɾə lederen=leːdəɾən leger=leːɡəɾ lege=leːɡə legen=leːɡən
 regel=ɾeːɡəl regler=ɾeːɡləɾ reglene=ɾeːɡlənə nivå=nivoː nivået=nivoːə nivåer=nivoːəɾ allikevel=ɑliːkəvɛl trafikk=tɾɑfɪk
+medlem=meːdlɛm medlemmer=meːdlɛməɾ medlemmene=meːdlɛmənə medlemmet=meːdlɛmə medlemmers=meːdlɛməʂ
+storbritannia=stuːɾbɾitɑːniɑ diabetes=diɑbeːtəs fakultet=fɑkʉlteːt fakultetet=fɑkʉlteːtə majestet=mɑjesteːt potet=pʊteːt poteter=pʊteːtəɾ
+sikkert=sɪkːəʈ kikkert=çɪkːəʈ vinters=vɪntəʂ konsert=kʊnsæʈ konserter=kʊnsæʈəɾ ekspert=ɛkspæʈ eksperter=ɛkspæʈəɾ robert=ɾɔbəʈ albert=ɑlbəʈ desserter=dɛsæːɾəɾ
+fortalt=fɔʈɑːlt europeere=æʉɾʊpeːəɾə europeer=æʉɾʊpeːəɾ europeerne=æʉɾʊpeːəɳə ørering=øːɾəɾɪŋ forberede=fɔɾbəɾeːdə forbereder=fɔɾbəɾeːdəɾ forberedt=fɔɾbəɾeːt forberedelse=fɔɾbəɾeːdəlsə forberedelser=fɔɾbəɾeːdəlsəɾ forberedelsen=fɔɾbəɾeːdəlsən
+underlig=ʉndəɭi underlige=ʉndəɭiə verdensomspennende=væɖənsɔmspɛnːənə internett=ɪntəɳɛt internettet=ɪntəɳɛtːə nyttig=nʏti nyttige=nʏtiə
+anerkjent=ɑneɾçɛnt anerkjenner=ɑneɾçɛnːəɾ anerkjenne=ɑneɾçɛnːə anerkjennelse=ɑneɾçɛnːəlsə anser=ɑnseːɾ anses=ɑnseːs anse=ɑnseː samarbeide=sɑmɑɾbæɪdə
+forskjellig=fɔʂɛli forskjellige=fɔʂɛliə forskjell=fɔʂɛl forskjeller=fɔʂɛlːəɾ forskjellen=fɔʂɛlːən motorsykkel=muːtʊʂʏkːəl
+nabo=nɑːbu naboer=nɑːbuəɾ belgia=bɛlɡiɑ belgisk=bɛlɡɪsk beijing=bæɪdʒɪŋ angola=ɑŋɡuːlɑ medisin=medɪsiːn medisinen=medɪsiːnən medisiner=medɪsiːnəɾ medisinsk=medɪsiːnsk medisinske=medɪsiːnskə
+billett=bɪlɛt billetter=bɪlɛtːəɾ billettene=bɪlɛtːənə billetten=bɪlɛtːən animasjon=ɑnimɑʃuːn overnatte=oːvəɳɑtːə biolog=biuloːɡ biologi=biuluɡiː biologiske=biuloːɡɪskə biologisk=biuloːɡɪsk
+nyåret=nyːoːɾə nyttår=nʏtoːɾ angående=ɑnɡoːənə uteksaminert=ʉːtɛksɑmineːʈ protestere=pɾʊtɛsteːɾə
 egypt=eɡʏpt egypten=eɡʏptən israel=ɪsɾɑəl irak=iɾɑːk iran=iɾɑːn tyrkia=tʏɾkiɑ hellas=hɛlːɑs roma=ɾuːmɑ romerske=ɾuːməʂkə
 """)
 
 # Stems with a reading of their own; the endings are regular. A stem also counts as a part of compounds.
 STEMS = _table("""
+forsk=fɔʂk hjerne=jæːɳə kjerne=çæːɳə fremmed=fɾɛmːəd erobr=eɾuːbɾ jordisk=juːɾdɪsk bevar=bevɑːɾ beholder=behɔləɾ skraper=skɾɑːpəɾ tilgjengelig=tɪljɛŋəli utilgjengelig=ʉːtɪljɛŋəli benytt=benʏt bekreft=bekɾɛft beskytt=beʂʏt bestem=bestɛm bestemm=bestɛm bestill=bestɪl bestilling=bestɪlːɪŋ
+skjelv=ʃɛlv fugl=fʉːl stikk=stɪk samarbeid=sɑmɑɾbæɪd undersøk=ʉnːəʂøːk undersøkelse=ʉnːəʂøːkəlsə nyttår=nʏtoːɾ forfatter=fɔɾfɑtːəɾ medisin=medɪsiːn billett=bɪlɛt ekspert=ɛkspæʈ område=ɔmɾoːdə
+anbefal=ɑnbəfɑːl anbefaling=ɑnbəfɑːlɪŋ berøm=bəɾœm berømm=bəɾœm beregn=beɾæɪn begrens=beɡɾɛns lagr=lɑːɡɾ arrangement=ɑɾɑŋʃəmɑŋ departement=depɑʈəmɑŋ
 rengjør=reːnjøːr epost=eːpɔst gård=ɡoːɾ hard=hɑːɾ jord=juːɾ nord=nuːɾ ord=uːɾ bord=buːɾ fjord=fjuːɾ ferd=fæːɾ sverd=sværd|svæːɾ verd=værd barn=bɑːɳ jern=jæːɳ stjern=stjæːɳ|ʃæːɳ
 fjern=fjæːɳ bjørn=bjøːɳ|bjœːɳ gjern=jæːɳ hjørn=jœːɳ|jøːɳ kvern=kvæːɳ farlig=fɑːɾli|fɑːɭi perl=pæːɭ gård=ɡoːɾ vær=væːɾ
 hjem=jɛm rom=ɾʊm romm=ɾʊmː lam=lɑm dom=dɔm domm=dɔmː dommer=dɔmːəɾ sommer=sɔmːəɾ som=sɔm klubb=klʉb kropp=kɾɔp kort=kɔʈ sport=spɔʈ
@@ -200,16 +225,26 @@ _TAIL = {"het": "heːt", "heten": "heːtən", "heter": "heːtəɾ", "hetene": "h
          "løs": "løːs", "løst": "løːst", "løse": "løːsə", "full": "fʉl", "fullt": "fʉlt", "fulle": "fʉlːə", "som": "sɔm", "somt": "sɔmt", "somme": "sɔmːə",
          "bar": "bɑːɾ", "bart": "bɑːʈ", "bare": "bɑːɾə", "messig": "mɛsi", "messige": "mɛsiə", "aktig": "ɑkti", "aktige": "ɑktiə",
          "dom": "dɔm", "dommen": "dɔmːən", "dommer": "dɔmːəɾ", "vis": "viːs", "vise": "viːsə", "vern": "væɾn"}
+# Short words after a prefix or a preposition (opp-nå, til-bud, bi-dra): stressed there, so their vowel keeps its length.
+_AFTER = _table("""
+nå=noː når=noːɾ nås=noːs nådd=nɔd nådde=nɔdːə slå=ʂloː slår=ʂloːɾ slås=ʂloːs slo=ʂluː slått=ʂlɔt slag=ʂlɑːɡ dra=dɾɑː drar=dɾɑːɾ dras=dɾɑːs dro=dɾuː dratt=dɾɑt drag=dɾɑːɡ
+ta=tɑː tar=tɑːɾ tas=tɑːs tok=tuːk tatt=tɑt tak=tɑːk byr=byːɾ by=byː bys=byːs bud=bʉːd budt=bʉt valgt=vɑlkt latt=lɑt bød=bøːd valg=vɑlɡ gir=jiːɾ gi=jiː gis=jiːs ga=ɡɑː gitt=jɪt ser=seːɾ se=seː ses=seːs så=soː sett=sɛt
+syn=syːn lå=loː stå=stoː står=stoːɾ sto=stuː stod=stuː stått=stɔt gå=ɡoː går=ɡoːɾ gås=ɡoːs gått=ɡɔt gikk=jɪk lot=luːt lat=lɑːt løp=løːp lov=loːv kom=kɔm legg=lɛɡ lagt=lɑkt bli=bliː blir=bliːɾ ble=bleː blitt=blɪt
+slipp=ʂlɪp styr=styːɾ dørs=dœʂ lands=lɑns tid=tiːd kjør=çøːɾ gjør=jøːɾ gjort=juːʈ trekk=tɾɛk trykk=tɾʏk spill=spɪl skudd=skʉd svar=svɑːɾ sats=sɑts satt=sɑt satte=sɑtːə stilt=stɪlt hold=hɔl holdt=hɔlt
+kast=kɑst sikt=sɪkt takt=tɑkt vei=væɪ lag=lɑːɡ laget=lɑːɡə rop=ɾuːp vik=viːk vis=viːs vist=vɪst løst=løːst ført=føːʈ hør=høːɾ før=føːɾ lyst=lyːst drev=dɾeːv skrev=skɾeːv grep=ɡɾeːp brøt=bɾøːt brudd=bɾʉd
+trakk=tɾɑk falt=fɑlt delt=deːlt talt=tɑːlt tale=tɑːlə bakt=bɑkt far=fɑːɾ fant=fɑnt funn=fʉn
+""")
 _NO_PART = frozenset("ene ens ere inne ende else este ing ingen inger ingene eren lig isk este ert elig enes endes elt ut et er en".split())
 _TAILS = sorted(_TAIL, key=len, reverse=True)
 _ENDINGS = {"": "", "e": "ə", "en": "ən", "et": "ə(t)", "er": "əɾ", "ene": "ənə", "ens": "əns", "ets": "əts", "enes": "ənəs", "ers": "əʂ", "s": "s",
             "a": "ɑ", "ere": "əɾə", "erne": "əɳə", "est": "əst", "este": "əstə", "t": "t", "te": "tə", "ig": "i", "ige": "iə", "lig": "li", "lige": "liə", "lig": "li",
             "ligere": "liəɾə", "ligste": "lɪkstə", "ligst": "lɪkst", "ing": "ɪŋ", "ingen": "ɪŋən", "inger": "ɪŋəɾ", "ingene": "ɪŋənə", "ning": "nɪŋ", "isk": "ɪsk", "iske": "ɪskə",
-            "ende": "ənə", "el": "əl", "elen": "ələn", "eres": "əɾəs", "es": "əs", "ede": "ədə", "eren": "əɾən"}
+            "ende": "ənə", "el": "əl", "elen": "ələn", "eres": "əɾəs", "es": "əs", "ede": "ədə", "eren": "əɾən",
+            "else": "əlsə", "elsen": "əlsən", "elser": "əlsəɾ", "elsene": "əlsənə", "elses": "əlsəs"}
 
 # Endings of loanwords that carry the stress: letters before the stressed vowel, the vowel, the rest of the word.
 _LOAN_STRESS = tuple("""
-sjonalist sjonell sjonal sjon isme ist itet tet ikk ell elt ess ett ant ent ans ens ur ør ær iv oid gram graf log nom fon krat skop ment tek ese ose ine asje at al ator
+sjonalist sjonell sjonal sjon isme ist itet ikk ell elt ess ett ant ent ans ens ur ør ær iv oid gram graf log nom fon krat skop ment ept ekt flikt strikt tek ese ose ine asje at al ator
 """.split())
 _LOAN_END = ("", "en", "et", "er", "ene", "e", "s", "t", "ens", "ets", "enes", "ers", "lig", "elt")
 _PREFIX = ("be", "ge", "er", "for")
@@ -231,7 +266,7 @@ _RETRO = {"t": "ʈ", "d": "ɖ", "n": "ɳ", "l": "ɭ", "s": "ʂ"}
 HEARD = {
     "ɾ": "r ɾ", "ə": "ə e ɛ", "ɪ": "ɪ i", "ɔ": "ɔ o", "ʊ": "ʊ u o", "ʉ": "ʉ y", "ʉː": "ʉː yː y", "eː": "eː e ɛ", "iː": "iː i", "oː": "oː o", "uː": "uː u",
     "ɑː": "ɑː ɑ a", "ɑ": "ɑ a", "æː": "æː a aː", "æ": "æ a ɛ", "øː": "øː œ œː", "œ": "œ ø ɛ", "yː": "yː y", "ʏ": "ʏ y", "ɛ": "ɛ e",
-    "sl": "sl ʂl ʃl", "u": "u o", "ʈ": "ʈ t", "ɖ": "ɖ d", "ɳ": "ɳ n", "ɭ": "ɭ l", "ʂ": "ʂ ʃ s", "ç": "ç ʃ", "æɪ": "æj aj ɛj", "ɛɪ": "ɛj æj", "œʏ": "œj øj ɔj", "æʉ": "æʊ̯ aʊ̯ ɑʊ̯", "ɑɪ": "ɑj aj", "ɔʏ": "ɔj oj"}
+    "sl": "sl ʂl ʃl", "u": "u o", "ʈ": "ʈ t", "ɖ": "ɖ d", "ɳ": "ɳ n", "ɭ": "ɭ l", "ʂ": "ʂ ʃ s", "ç": "ç ʃ", "æɪ": "æj aj ɛj", "ɛɪ": "ɛj æj", "œʏ": "œj øj ɔj", "æʉ": "æʊ̯ aʊ̯ ɑʊ̯", "ɑɪ": "ɑj aj", "ɔʏ": "ɔj oj", "ɔʊ": "ɔʊ̯ oʊ̯"}
 _SOUND = re.compile("|".join(sorted(HEARD, key=len, reverse=True)))
 
 
@@ -247,7 +282,13 @@ _WEAK = frozenset("""ende endes erne ernes else elses elser elsen elsene elsens 
 enhet enheten elsesverdig erlig erlige entlig entlige elig elige elsk elske ernt""".split())
 
 
-_PAIR = {("f", "eks"): "for", ("f", "eksempel"): "for", ("bl", "a"): "blant", ("bl", "a", ""): "annet", ("m", "m"): "med", ("m", "m", ""): "mer"}
+_PAIR = {("f", "kroner"): "før", ("f", "kroner", ""): "kristus", ("e", "kroner"): "etter", ("e", "kroner", ""): "kristus", ("f", "eks"): "for", ("f", "eksempel"): "for", ("bl", "a"): "blant", ("bl", "a", ""): "annet", ("m", "m"): "med", ("m", "m", ""): "mer"}
+
+
+_BEFORE = re.compile("(gjennom|gjen|over|under|etter|fram|frem|fore|fast|inn|unn|opp|til|mot|med|sam|del|mis|an|av|på|ut|om|bi|be|for)(.{2,7})$")
+_BEFORE_SAID = {"gjennom": "jɛnːɔm", "gjen": "jɛn", "fram": "fɾɑm", "frem": "fɾɛm", "fore": "foːɾə", "fast": "fɑst", "unn": "ʉn", "opp": "ɔp", "til": "tɪl", "med": "meː(d)",
+                "sam": "sɑm", "del": "deːl", "mis": "mɪs", "an": "ɑn", "bi": "biː", "be": "be", "for": "fɔɾ"}
+_APART = re.compile("(?:opp|ut|inn|til(?!t$)|under|over|etter|jord|bi(?=drag)|an(?=legg|svar)|frem|sam|lands|hoved|bil(?!de))[^aeiouyæøå]..")
 
 
 def _units(s: str) -> list[tuple[str, bool]]:
@@ -382,10 +423,13 @@ def _stressed(units: list[tuple[str, bool]], s: str) -> int:
         return n - 2
     if re.search(r"[^aeiouyæøå](?:i|e)$", s) and s.endswith(("ogi", "afi", "omi", "eri", "osofi", "oni", "ati", "eki", "ori", "etri", "oné", "é")):
         return n - 1
-    m = re.search(r"er(ende|erende|ere|ingene|ingens|ingen|inger|ing|erer|er|es|te|e|t|s)$", s)
-    if m and n >= 3 and (m[1] in ("te", "er", "es", "t", "ing", "ingen", "inger", "ingene") and sum(v for _, v in _units(s[:m.start()])) >= 1 and s[m.start() - 1] not in "gdæøå" or _verb(s)):
+    m = _ER.fullmatch(s)
+    if m and _verb(s):
         return n - {"t": 1, "te": 2, "e": 2, "er": 2, "es": 2, "s": 1, "ing": 2, "ingen": 3, "inger": 3, "ingene": 4, "ende": 3}.get(m[1], 2)
-    if re.search(r"i(?:sk|ske|ker|kere|keren|kerne)$", s) and n >= 3:
+    m = re.search(r"(?:an|ien)er(e|ne|en|s|es|nes|ens)?$", s)          # amerikanere, italiener
+    if m and n >= (4 if m[1] in ("e", "ne", "en", "es", "nes", "ens") else 3):
+        return n - (3 if m[1] in ("e", "ne", "en", "es", "nes", "ens") else 2)
+    if re.search(r"i(?:sk|ske|ker|kere|keren|kerne)$", s) and n >= (3 if s.endswith(("isk", "iske", "iker")) else 4):
         return n - (2 if s.endswith("isk") else 3 if s.endswith(("iske", "iker")) else 4)
     for p in _PREFIX:
         if s.startswith(p) and len(s) > len(p) + 2 and not _NOT_PREFIX.match(s) and s[len(p)] not in _V:
@@ -393,21 +437,52 @@ def _stressed(units: list[tuple[str, bool]], s: str) -> int:
     return 0
 
 
+# Loan verbs in -ere whose stem has one syllable, and native stems of longer words in -er(e): people and comparatives.
+_LOAN_VERB = frozenset("""stud fung plass park mark lans rang pass bas sit dikt krypt sentr lev dat kur form norm sort not kopi send fiks frustr migr spas pos rot serv blokk marsj suppl summ spand skiss kass mont sign grad
+kod klass filtr vurd turn garn sond eks regl test duell fris kontr akt spill port donn dress rekr sler inform formul""".split()) - {"test", "spill", "lev"}
+_IGERE = re.compile("(?:korr|red|dir|nav|obl|irr|kastr|delj?|invest|fat)ig$")
+_NATIVE = re.compile("""(?:bygg|arbeid|øv|forsk|fatt|hold|handl|obr|løp|gjeng|gynn|tak|skriv|skrap|spill|vokt|søk|jeg|gjet|sov|hav|bevar|sett|hør|elsk|kjemp|titt|fisk|sørg|vandr|vinn|bær|før|kjør|bruk|leg|læs|les
+|bo|byg|and|snekk|arv|mål|danse?|hopp|svømm|jakt|hog|lag|tenk|lytt|trekk|løs|virk|kjenn|hent|høy|dypp?|breg|lev|tett|lett|sterk|svak|rask|rik|varm|lav|billig|lig|som|full|løst|del|hjelp|skap|bak|dykk|klatr|smugl|plyndr
+|borg|angrip|send|heng|bytt|flytt|spis|drikk|røyk|vask|mur|sag|slip|strikk|rød|hvit|sang|dømm|eig|skyt|kast|utgiv|lån|rådgiv|giv)$""".replace("\n", ""))
+_ER = re.compile("(?:.+)er(ende|ingene|ingens|ingen|inger|ing|er|es|te|e|t|s)")
+
+
+def _stem(s: str) -> str:
+    """studer-er -> stud; the word itself when it has no such ending."""
+    m = _ER.fullmatch(s)
+    return s[:m.start(1) - 2] if m else s
+
+
 def _verb(s: str) -> bool:
-    """-ere at the end of a loan verb (studere), not of a comparative or a person (større, lærere)."""
-    stem = re.sub(r"er(?:e|er|te|t|es|ing|inger|ingen|ingene|ende)$", "", s)
-    return len(stem) >= 3 and bool(re.search(r"(?:[aeiouy][^aeiouyæøå]+|[iu])$", stem)) and not stem.endswith(("ig", "ll", "nn", "ed", "ng", "nk", "st", "mm", "ek", "lt", "ndr")) \
-        or stem.endswith(("ntr", "nstr", "ant", "ust", "ist", "sent", "ment", "esent", "nst", "pt", "kt", "nn", "ll", "ss")) and len(stem) > 4
+    """-ere at the end of a loan verb (studere, plassert), not of a comparative or a person (større, lærere)."""
+    stem = _stem(s)
+    if stem == s or s.endswith("ers"):
+        return False
+    if stem in _LOAN_VERB or _IGERE.search(stem) or stem == "lev" and not s.endswith("ere"):
+        return True
+    if sum(v for _, v in _units(stem)) < 2 or _NATIVE.search(stem) or not s.endswith(("ert", "erte")) and re.search("(?:[ae]n|ien|[^dbr]ik)$", stem):
+        return False
+    return stem[-1] not in "gæøå" or stem.endswith("eng")
 
 
 _ORDINAL = dict(enumerate("""første andre tredje fjerde femte sjette sjuende åttende niende tiende ellevte tolvte trettende
 fjortende femtende sekstende syttende attende nittende tjuende""".split(), 1)) | {30: "trettiende"}
 
 
+_AFTER_LETTERS = frozenset("s en et er ene ens ets".split())
+_UNITS = {"km": "kilometer", "km2": "kvadratkilometer", "m2": "kvadratmeter", "kg": "kilo", "cm": "centimeter", "mm": "millimeter", "m": "meter", "kilometer": "kilometer", "mbit": "megabit", "mb": "megabyte", "gbit": "gigabit", "miles": "miles", "mi": "miles", "l": "liter"}
+_PER = {"t": "i timen", "h": "i timen", "time": "i timen", "s": "i sekundet", "sek": "i sekundet", "min": "i minuttet"}
+# English sounds in the mouth of a Norwegian.
+_ENGLISH = {"ɹ": "ɾ", "l̴": "l", "ɜ˞": "øːɾ", "ə˞": "əɾ", "eɪ": "ɛɪ", "oʊ": "ɔʊ", "aɪ": "ɑɪ", "aʊ": "æʉ", "ɔɪ": "ɔʏ", "i": "iː", "u": "uː", "w": "v", "z": "s", "ʒ": "ʃ", "θ": "t", "ð": "d",
+            "g": "ɡ", "a": "ɑ", "o": "ɔ", "əa": "ɑ", "əo": "ɔ", "əi": "ɪ", "əu": "œ", "ʌ": "œ"}
+
+
 class Norwegian(RuleG2P):
     lang = "nb"
     SHORT = {"ca": "cirka", "kr": "kroner", "mrd": "milliarder", "mill": "millioner", "pga": "på grunn av", "dvs": "det vil si", "evt": "eventuelt",
              "hhv": "henholdsvis", "jf": "jamfør", "mm": "med mer", "mfl": "med flere", "st": "sankt", "eks": "eksempel"}
+    UNIT = {"mi": "miles", "mph": "miles i timen", "USD": "dollar", "mi2": "kvadratmiles", "mm2": "kvadratmillimeter", "cm2": "kvadratcentimeter"}
+    SIGN = {"&": "og", "=": "er", "+": "pluss", "¥": "yen"}
 
     def number(self, digits: str) -> list[str] | None:
         n = super().number
@@ -424,8 +499,12 @@ class Norwegian(RuleG2P):
             if t.isdigit() and 0 < int(t) < 40 and len(t) < 3 and re.match(r"\. ?[a-zæøå]", text[span[1]:]):    # 21. mars
                 n = int(t)
                 ps = [_ORDINAL[n]] if n in _ORDINAL else [("tjue" if n < 30 else "tretti") + _ORDINAL[n % 10]]
+            elif out and names.roman(t):                                                        # Elizabeth II
+                n = names.roman(t)
+                ps = ["den", _ORDINAL[n]] if n in _ORDINAL else ps
             out.append((t, span, ps))
-        return out
+        out = names.rates(out, text, _UNITS, _PER, "ganger", {"1/2": "en halv", "1/3": "en tredjedels", "1/4": "en fjerdedels", "1/5": "en femtedels", "2/3": "to tredjedeler", "3/4": "tre fjerdedeler"})
+        return names.marked(out, text, lambda w: w in WORDS or w in STEMS or w in ROOTS, _AFTER_LETTERS, frozenset())
 
     def _letters(self, s: str) -> str:
         """One part of a word (no compound) by the letter rules."""
@@ -510,7 +589,7 @@ class Norwegian(RuleG2P):
         return None
 
     def _known(self, s: str) -> bool:
-        if s in STEMS or s in ROOTS or s in _TAIL or s in WORDS and len(s) > 3:
+        if s in STEMS or _stem(s) in ("rapport", "transport", "eksport", "import", "produs", "kontroll", "organis") or s in ROOTS or s in _TAIL or s in WORDS and len(s) > 3:
             return True
         for k in range(1, min(5, len(s) - 2)):
             stem, end = s[:-k], s[-k:]
@@ -529,7 +608,7 @@ class Norwegian(RuleG2P):
                 onset = re.match(r"[^aeiouyæøå]*", b).group()
                 if onset and onset not in _ONSETS or not any(ch in _V for ch in b):
                     continue
-                if has(a) == linked:
+                if has(a) == linked or a[-1] == "e" and re.match("ring(en|er|ene|s)?$", b):          # plasse-ring is plasser-ing
                     continue
                 if linked and not (a[-1] in "se" and len(a) > 3 and has(a[:-1]) or a.endswith("er") and len(a) > 3 and has(a[:-2])):
                     continue
@@ -539,6 +618,10 @@ class Norwegian(RuleG2P):
                     best = (a, b)
         return best
 
+    @functools.cached_property
+    def _lex(self):
+        return C.load_lexicon("nb.tsv.gz")[0]
+
     @functools.lru_cache(maxsize=20000)
     def _read(self, s: str) -> tuple[str, ...]:
         """The pronunciations of a word on its own."""
@@ -546,10 +629,24 @@ class Norwegian(RuleG2P):
             return WORDS[s]
         if s in _TAIL:
             return (_TAIL[s],)
+        r = self._lex.get(s)
+        if r or len(s) > 4 and s[-1] == "s" and self._lex.get(s[:-1]):       # listed, or the genitive of a listed word
+            return (r or self._lex.get(s[:-1]) + "s",)
         r = self._part(s)
         if r:
             return r
-        if s not in ROOTS:
+        m = re.match("for(?=andr|urens|utse|utsatt|enkl|ent|ener|elsk|eld)(.+)", s)          # for- before a vowel is a syllable of its own
+        if m and not s.startswith("foreldre"):
+            return tuple("fɔɾ." + x for x in self._read(m[1]))
+        m = re.match(r"(uten|innen|sammen)(?=[^aeiouyæøå]|om)(.{4,})", s)
+        if m and s not in ROOTS:
+            return tuple({"uten": "ʉːtən", "innen": "ɪnən", "sammen": "sɑmən"}[m[1]] + "." + x for x in self._read(m[2]))
+        m = _BEFORE.match(s)
+        for k in range(len(m[2]) - 1 if m else -1, 1, -1):          # opp-nå, be-står; also with an ending: til-bud-et
+            r, e = m[2][:k + 1], m[2][k + 1:]
+            if r in _AFTER and (not e or e in _ENDINGS and _AFTER[r][0][-1] not in "ːɾ" and len(r) > 2):
+                return (_BEFORE_SAID.get(m[1], WORDS.get(m[1], ("",))[0]) + "." + _AFTER[r][0] + _ENDINGS[e],)
+        if s not in ROOTS or _APART.match(s):
             m = _LINKED.match(s)
             p = m.groups() if m and re.match(r"[^aeiouyæøå]*", m[2]).group() in _ONSETS | {""} else self._split(s)
             if p:
@@ -559,11 +656,15 @@ class Norwegian(RuleG2P):
             for t in _TAILS:
                 if s.endswith(t) and len(s) > len(t) + 2 and any(ch in _V for ch in s[:-len(t)]) and s[-len(t) - 1] != t[0]:
                     return tuple(x + "." + _TAIL[t] for x in self._read(s[:-len(t)]))
-            m = re.match(r"(gjennom|gjen|over|under|etter|fram|frem|fore|hoved|selv|inter|super|inn|opp|til|mot|med|sam|van|ned|mis|for|an|av|på|ut|om|bi|u)(?=[^aeiouyæøå])(.{4,})", s)
+            m = re.match(r"(gjennom|gjen|over|under|etter|fram|frem|fore|hoved|selv|fast|unn|inter|super|inn|opp|til|mot|med|sam|van|ned|mis|for|an|av|på|ut|om|bi|u)(?=[^aeiouyæøå])(.{4,})", s)
             if m and re.match(r"[^aeiouyæøå]*", m[2]).group() in _ONSETS and m[1] not in ("for", "om", "an", "mis", "van", "bi", "sam", "med", "u") or m and m[1] in ("u", "an", "om", "mis", "sam", "med") and self._known(m[2]):
-                a = {"u": "ʉː", "an": "ɑn", "mis": "mɪs", "van": "vɑn", "bi": "biː", "sam": "sɑm", "fore": "fɔɾə", "inter": "ɪntəɾ", "super": "sʉːpəɾ", "gjennom": "jɛnːɔm"}.get(m[1])
+                a = {"u": "ʉː", "an": "ɑn", "mis": "mɪs", "van": "vɑn", "bi": "biː", "sam": "sɑm", "fore": "foːɾə", "inter": "ɪntəɾ", "super": "sʉːpəɾ", "gjennom": "jɛnːɔm"}.get(m[1])
                 return tuple((a or x) + "." + y for x in self._read(m[1])[:1] for y in self._read(m[2])[:3])
         return (self._ending(s),)
+
+    def plain(self, s: str) -> list[str]:
+        """The readings of a word on its own, for the build of the word list."""
+        return [self._finish(x) for x in self._read(s)]
 
     @staticmethod
     def _finish(ipa: str) -> str:
@@ -575,11 +676,19 @@ class Norwegian(RuleG2P):
         return ipa
 
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
+        before = before.rstrip("~=")
+        if word[-1:] == "~":                                         # an English name
+            ipa = self._finish(names.said(word[:-1], _ENGLISH))
+            return list(dict.fromkeys(_heard(ipa, k) for k in range(4)))
+        if "=" in word:                                              # letters: "tv=en"
+            a, _, e = word.partition("=")
+            ipa = ".".join("veː" if a == "bmw" and c == "w" else self._letter_names.get(c) or _VOWEL[c][0] for c in a) + ("." if e[:1] == "e" else "") + _ENDINGS.get(e, "")
+            return list(dict.fromkeys(_heard(ipa, k) for k in range(4)))
         s = re.sub(r"[^a-zæøå]", "", word.replace("é", "é").translate(_FOLD).replace("é", "e"))
         if not s:
             return []
         s = _PAIR.get((s, after), _PAIR.get((before, s, ""), s))       # f.eks. and the like come as two words
-        r = self._read(s) if any(ch in _V for ch in s) else (".".join(self._letter_names[ch] for ch in s),)
+        r = self._read(s) if any(ch in _V for ch in s) or s in WORDS else (".".join(self._letter_names[ch] for ch in s),)
         r = [self._finish(x) for x in r]
         if after[:1] in ("t", "d", "n", "l", "s"):                  # har du: one retroflex sound instead of r + d
             r = [x[:-1] + "(ɾ)" if x.endswith("ɾ") else x for x in r]
