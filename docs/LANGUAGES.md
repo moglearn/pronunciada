@@ -6,7 +6,7 @@ how much Pronunciada knows about the language around it.
 | tier | languages | where the expected sounds come from | models | scores |
 |---|---|---|---|---|
 | core | the ten below | the language's own dictionary and sound rules | its own adapter, native statistics and calibration; tone, stress or length where the language has them | calibrated and benchmarked for the language |
-| extended | the 25 below | spelling rules written for the language; Danish and Hebrew also have a word list | the universal models and the second scoring network, which was also trained on native speech in these languages; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
+| extended | the 25 below | spelling rules written for the language; Danish, Hebrew, Norwegian and Swedish also have a word list | the universal models and the second scoring network, which was also trained on native speech in these languages; no tone or length scores | tested on native speech with planted mistakes, no rated learners |
 | IPA | any language | you write the pronunciation in IPA | the universal models, nothing fitted to the language | as good as your transcription; not checked per language |
 
 `result.tier` says which one produced a result: `"core"`, `"extended"` or `"ipa"`. `pronunciada langs` and
@@ -44,15 +44,16 @@ Arabic `ar`, Bulgarian `bg`, Catalan `ca`, Croatian `hr`, Czech `cs`, Danish `da
 Hebrew `he`, Hindi `hi`, Hungarian `hu`, Indonesian `id`, Malay `ms`, Norwegian Bokmål `nb`, Polish `pl`, Romanian `ro`, Slovak `sk`,
 Swahili `sw`, Swedish `sv`, Thai `th`, Turkish `tr`, Ukrainian `uk`, Vietnamese `vi`.
 
-These are read by spelling rules. Danish and Hebrew look words up in a list first, because their spelling leaves too much
-out. A foreign name or an irregular word can get the wrong expected sounds, and then a right
+These are read by spelling rules. Danish, Hebrew, Norwegian and Swedish look words up in a list first, because their spelling
+leaves too much out. A foreign name or an irregular word can get the wrong expected sounds, and then a right
 word scores low. Each language had to catch at least 83 % of planted mistakes in native speech while flagging at
-most 5 % of the right words. They catch 84 to 96 % ([results/extended_languages.md](../results/extended_languages.md)).
+most 5 % of the right words. They catch 85 to 98 % ([results/extended_languages.md](../results/extended_languages.md)).
 Nobody has rated learners of these languages for us, so how closely the scores follow a teacher is not known. Tones in
 Thai and Vietnamese and vowel length are not scored.
 
-Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark in 1.5.0 and were marked experimental. Since 1.6.0 they have
-a scoring network of their own and pass with 85 to 94 %. In Arabic and Hebrew, written vowels are used when the text has
+Arabic, Danish, Hebrew, Romanian and Vietnamese missed the mark in 1.5.0 and were marked experimental. Since 1.6.0 they
+pass with 85 to 94 %. All of these languages except Swahili now have a second scoring network of their own or one shared with a
+few others. In Arabic and Hebrew, written vowels are used when the text has
 them. Keep Latin letters out of prompts in these two: many readers took such sentences in another order than the text.
 
 ## Another text, and single words

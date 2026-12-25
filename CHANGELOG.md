@@ -7,9 +7,15 @@ Each release has full notes, with the measurements behind every change, on the
 
 - Arabic, Danish, Hebrew, Romanian and Vietnamese are no longer experimental (#21). On native recordings no version had
   scored, they catch 85 to 94 % of the changed words, and 1.5.0 caught 68 to 85 % of the same ones. No more right words are
-  flagged. They have a second scoring network of their own (3.8 MB), Danish and Hebrew are looked up in word lists, and
-  Vietnamese and Romanian read numbers, dates and foreign names better (`results/extended_languages.md`). The other 30
-  languages score exactly as before.
+  flagged. They have a second scoring network of their own, Danish and Hebrew are looked up in word lists, and
+  Vietnamese and Romanian read numbers, dates and foreign names better (`results/extended_languages.md`).
+- The other added languages catch more wrong words, and most flag fewer right ones. On native recordings no version had scored,
+  Dutch goes from 91 to 98 %, Norwegian from 86 to 94 %, Finnish from 83 to 93 %, Polish from 82 to 91 %, Hungarian from 79 to
+  90 %, and so on for 19 of the 20. Swahili keeps the network it had (`results/extended_languages.md`, round 4). Norwegian
+  and Swedish are looked up in word lists. The networks are 3.8 MB each, one per two to five languages, and only the one
+  a language needs is loaded.
+- Codes, units, version numbers, amounts like "$2.3 million" and words in another script are read the way people say them, in all
+  35 languages. Fewer words are skipped in Japanese, Korean, Mandarin and Russian.
 - `tier` is now `core`, `extended` or `ipa`. `languages("experimental")` returns an empty list, and so does `EXPERIMENTAL` in
   the npm package.
 

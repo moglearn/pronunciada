@@ -100,7 +100,7 @@ used only to pick between candidates. Datasets that only appear in benchmark tab
 | `data/carrier/{en,de,es,it,ru,ja,zh}.npz` (about 290 kB each) | `bench/shortword/carriers.py build` | **redistributed audio, CC BY 4.0**: the first 1.4-1.7 s of six FLEURS train recordings per language (ids in `data/carrier/ATTRIBUTION.txt`), cut at a word end, level-normalised, int16; chosen by the French rule (the first recordings by id whose opening words score as clean native speech) before they were tried. Used only with `PRONUNCIADA_CARRIER=1`. Which languages ship was decided on FLEURS validation (isolated words cut from sentences: selection; `results/shortword_carriers.md`). |
 | `data/timing/transitions.onnx` | research code, not in the repository | LibriSpeech, AISHELL-3, FLEURS train, NB Tale (CC0) and the CC BY 4.0 part of 27 DoReCo languages (training; credits in [results/timings.md](../results/timings.md#training-data-and-credits)). Read by `timings` only. |
 | `data/judge/judge.onnx` | research code, not in the repository | FLEURS train, Common Voice, AISHELL-3 train, the speechocean762 training half and the OMPAL development half ([results/judge.md](../results/judge.md)). |
-| `data/judge/added.onnx` | research code, not in the repository | `judge.onnx` taught on with more FLEURS train and Common Voice recordings of Arabic, Danish, Hebrew, Romanian and Vietnamese ([results/extended_languages.md](../results/extended_languages.md)). |
+| `data/judge/added.onnx`, `added2.onnx` to `added7.onnx` | research code, not in the repository | `judge.onnx` taught on with more FLEURS train and Common Voice recordings of 24 added languages, two to five per file ([results/extended_languages.md](../results/extended_languages.md)). |
 | `data/lex/*` | `scripts/build_da_lexicon.py`, `build_he_lexicon.py`, `pronunciada/text/_eu_build.py`, `bench/calib/ru_stress_lex.py`, `ru_round8.py` | see §5. |
 
 Checked against the non-commercial corpora: after the refit, no fit or selection script that
@@ -154,6 +154,7 @@ benchmark tables.
 | `lex/ru.tsv.gz`, `ru_stress.tsv.gz` | WikiPron `rus_cyrl_narrow` (`ru_stress` is a suffix table learned from it, an adaptation) | **CC BY-SA** |
 | `lex/ru_stress_extra.tsv.gz` | silero-stress 1.5 (MIT) predictions, offline, on FLEURS-ru (CC BY 4.0) and Common Voice ru (CC0) text | project; silero-stress is not a runtime dependency |
 | `lex/da.tsv.gz` | NST lexicon for Danish, Språkbanken resource sbr-26 | CC0 |
+| `lex/nb.tsv.gz`, `sv.tsv.gz` | NST lexicons for Norwegian Bokmål and Swedish, Språkbanken resources sbr-23 and sbr-22 | CC0 |
 | `lex/he.tsv.gz`, `he_lts.tsv.gz` | web text (FineWeb-2, ODC-BY 1.0) given its vowels by Dicta's DictaBERT-large-char-menaked | CC BY 4.0, attribution: Dicta |
 | `lex/ru_vowels.json` | measured on FLEURS-ru with the acoustic model | project |
 

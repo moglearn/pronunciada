@@ -1,7 +1,8 @@
 # The languages read by spelling rules
 
-25 languages besides the first ten are read by spelling rules. Danish and Hebrew also have a word list. This page says how
-well each one tells a right word from a wrong one. All 25 pass the test, five of them since 1.6.0.
+25 languages besides the first ten are read by spelling rules. Danish, Hebrew, Norwegian and Swedish also have a word list. This
+page says how well each one tells a right word from a wrong one. All 25 pass the test, five of them since 1.6.0. The latest
+numbers are in rounds 3 and 4.
 
 ## The test
 
@@ -85,6 +86,42 @@ languages in the test split are used now.
 Single words are harder. On 171 single words read by 115 Arabic speakers (Common Voice, also used to set the pass line for one-word
 prompts), 1.6.0 passes 91 % of the right ones and catches 79 % of those with one sound changed. 1.5.0 passed 88 % and caught 74 %.
 The other four have no such recordings.
+
+## Round 4: the other twenty, again
+
+For 1.6.0 these languages were worked on too. Each group of about four has a second scoring network of its own, made the same
+way as the one in round 3. Norwegian and Swedish are looked up in word lists first (the NST lexicons, CC0). All of them
+read numbers, dates, units and foreign names better.
+
+Round 4 uses up to 100 recordings per language that no version had scored. The rule was written down first: a language gets its new
+network only if that catches more on these recordings and flags at most 2.0 % of right words. Each group was frozen and then
+run once, with 1.5.0 on the same recordings.
+
+| language | 1.5.0 caught | new network caught | right words flagged, 1.5.0 | new network | words |
+|---|---|---|---|---|---|
+| Catalan `ca` | 95.2 % | **98.4 %** | 1.1 % | 0.4 % | 2028 |
+| Slovak `sk` | 94.3 % | **98.1 %** | 1.1 % | 0.5 % | 1602 |
+| Dutch `nl` | 91.3 % | **98.1 %** | 1.0 % | 0.5 % | 2021 |
+| Hindi `hi` | 92.0 % | **98.1 %** | 1.3 % | 0.8 % | 1966 |
+| Thai `th` | 89.3 % | **97.1 %** | 1.4 % | 0.8 % | 2260 |
+| Swahili `sw` | 97.4 % | 96.2 % | 2.0 % | 2.0 % | 150 |
+| Croatian `hr` | 92.5 % | **95.8 %** | 1.2 % | 1.0 % | 1673 |
+| Czech `cs` | 88.0 % | **95.8 %** | 1.7 % | 0.6 % | 1566 |
+| Ukrainian `uk` | 91.1 % | **95.1 %** | 1.0 % | 1.0 % | 1577 |
+| Indonesian `id` | 88.6 % | **94.8 %** | 0.7 % | 1.4 % | 1601 |
+| Bulgarian `bg` | 91.9 % | **94.8 %** | 1.1 % | 0.6 % | 1802 |
+| Filipino `fil` | 86.3 % | **94.6 %** | 0.8 % | 1.5 % | 615 |
+| Malay `ms` | 85.4 % | **94.0 %** | 0.6 % | 0.4 % | 1646 |
+| Norwegian Bokmål `nb` | 85.5 % | **93.7 %** | 2.3 % | 1.2 % | 1749 |
+| Swedish `sv` | 84.9 % | **93.3 %** | 0.8 % | 0.4 % | 1674 |
+| Greek `el` | 84.3 % | **93.1 %** | 1.5 % | 1.0 % | 2066 |
+| Finnish `fi` | 83.2 % | **92.9 %** | 1.9 % | 0.9 % | 1269 |
+| Turkish `tr` | 88.9 % | **92.0 %** | 0.9 % | 1.6 % | 1407 |
+| Polish `pl` | 82.2 % | **91.3 %** | 2.0 % | 1.0 % | 1828 |
+| Hungarian `hu` | 79.3 % | **89.7 %** | 1.9 % | 1.4 % | 1551 |
+
+Swahili had only 10 recordings left. The new network caught a little less there, so by the rule Swahili keeps the network it had in
+1.5.0. Filipino had 36 recordings. All recordings of these languages in the test split are used now.
 
 ## The first ten on the same test
 

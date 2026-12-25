@@ -31,6 +31,8 @@ Shipped data files with their own licenses (pronunciada/data/lex; per-file list 
             offline silero-stress readings; treated as part of ru.tsv.gz (CC BY-SA 4.0).
   da.tsv.gz  the NST pronunciation lexicon for Danish (Nordisk Språkteknologi; Språkbanken, National Library of Norway,
             resource sbr-26, CC0), sounds rewritten (scripts/build_da_lexicon.py).
+  nb.tsv.gz, sv.tsv.gz  the NST pronunciation lexicons for Norwegian Bokmål and Swedish (same source, resources sbr-23 and
+            sbr-22, CC0), sounds rewritten (scripts/build_nordic_lexicon.py).
   he.tsv.gz, he_lts.tsv.gz  Hebrew words with the vowels that DictaBERT-large-char-menaked (Dicta, the Israel Center for
             Text Analysis, CC BY 4.0, huggingface.co/dicta-il/dictabert-large-char-menaked) gave them in web text from
             FineWeb-2 (Hugging Face, ODC-BY 1.0; Common Crawl terms of use), turned into sounds
@@ -74,8 +76,8 @@ Models trained for this project (pronunciada/data; details per file in docs/LICE
 
   Second scoring network (data/judge): FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache
   License 2.0), speechocean762 train (CC BY 4.0), OMPAL dev (CC BY 4.0). Trained on references from the
-  shipped lexicons, so the same open question applies to it. added.onnx is the same network, taught on with more FLEURS
-  train and Common Voice recordings of Arabic, Danish, Hebrew, Romanian and Vietnamese.
+  shipped lexicons, so the same open question applies to it. added.onnx and added2.onnx to added7.onnx are the
+  same network, taught on with more FLEURS train and Common Voice recordings of 24 added languages.
   Timing networks (data/timing, read by timings() only): LibriSpeech (Panayotov et al., CC BY 4.0), AISHELL-3
   train (Apache License 2.0), FLEURS train (CC BY 4.0), NB Tale (National Library of Norway, CC0) and the
   CC BY 4.0 recordings of 27 DoReCo languages (Seifart, Paschen and Stave, doreco.huma-num.fr; credits
