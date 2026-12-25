@@ -42,7 +42,7 @@ Baseline scored 14454 records over 11304 audio files, 17.15 h of audio (speechoc
 | OMPAL | word: tone-only error | 8156 | ROC AUC | 0.893 [0.865, 0.921] | 0.552 [0.506, 0.592] | 0.541 [0.509, 0.569] | +0.341 [+0.310, +0.389] | < 0.001 | ahead (significant) |
 | OMPAL | word: consonant / vowel error | 8156 | ROC AUC | 0.882 [0.846, 0.916] | 0.839 [0.787, 0.882] | 0.823 [0.770, 0.863] | +0.043 [+0.016, +0.084] | 0.004 | ahead (significant) |
 | OMPAL | sentence accuracy | 663 | Pearson | 0.696 [0.551, 0.785] | 0.302 [0.086, 0.426] | 0.270 [0.091, 0.356] | +0.394 [+0.275, +0.539] | < 0.001 | ahead (significant) |
-| swap benchmark | en far AUC | 150 | AUC | 0.997 [0.996, 0.999] | 0.995 [0.992, 0.997] | 0.984 [0.979, 0.988] | +0.002 [+0.001, +0.004] | 0.002 | ahead (significant) |
+| swap benchmark | en far AUC | 150 | AUC | 0.997 [0.996, 0.999] | 0.995 [0.992, 0.997] | 0.984 [0.979, 0.988] | +0.002 [+0.001, +0.004] | 0.004 | ahead (significant) |
 | swap benchmark | en near AUC | 150 | AUC | 0.991 [0.983, 0.996] | 0.963 [0.953, 0.972] | 0.885 [0.868, 0.901] | +0.028 [+0.020, +0.036] | 0.002 | ahead (significant) |
 | swap benchmark | en near hit@5 % | 150 | % | 0.980 [0.947, 1.000] | 0.853 [0.767, 0.907] | 0.082 [0.043, 0.129] | +0.127 [+0.073, +0.200] | 0.002 | ahead (significant) |
 | swap benchmark | zh far AUC | 150 | AUC | 0.994 [0.992, 0.996] | 0.993 [0.990, 0.995] | 0.977 [0.971, 0.983] | +0.002 [-0.001, +0.004] | 0.16 | ahead (not significant) |
@@ -150,7 +150,7 @@ GOP scores are unbounded log-posteriors with a floor, so Pearson could understat
  "OMPAL": {
   "baseline_words_unplaced": 0,
   "units": 8156,
-  "ours_cache": "tone_zh_v3z-c0168a11__dc5a90f70f287514"
+  "ours_cache": "tone_zh_v3z-c0168a11__2529bb97cbcdbc13"
  },
  "swap benchmark": {
   "tone_records": 150,
@@ -197,7 +197,7 @@ GOP scores are unbounded log-posteriors with a floor, so Pearson could understat
   }
  },
  "cv-real": {
-  "ours_fingerprint": "dc5a90f70f287514",
+  "ours_fingerprint": "2529bb97cbcdbc13",
   "en/A": {
    "n": 400,
    "baseline_failed": 0,

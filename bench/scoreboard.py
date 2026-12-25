@@ -382,12 +382,12 @@ def speed(L):
                         f"{a['latency']['median_s']:.2f} s ({a['latency']['mean_audio_s']:.1f} s) |")
     if rows:
         L += ["", "Longer clips next to Azure (not a controlled comparison: different clip sets of similar length; ours = "
-              "FLEURS test, 3 processes with 1 thread each in parallel; Azure = REST round trip to westus incl. upload, "
+              "FLEURS test, one process with 1 thread, nothing else running; Azure = REST round trip to westus incl. upload, "
               "fleurs-swap clips):", "", "| lang | Pronunciada median (median audio) | Azure median (mean audio) |",
               "|---|---|---|"] + rows
     L += ["", "What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first "
-          "model download, no audio leaves the device). Shipped package data ≈ 47 MB (word-check models ≈ 13 MB; second network ≈ 4 MB; "
-          "pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). "
+          "model download, no audio leaves the device). Shipped package data ≈ 77 MB for 35 languages (second networks ≈ 27 MB; word-check models ≈ 13 MB; "
+          "pronunciation dictionaries ≈ 18 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). "
           "There is no packaged phone library; the C++ core was timed in a test app on an iPhone (docs/CPP_PHONE_MEASUREMENT.md).", ""]
 
 

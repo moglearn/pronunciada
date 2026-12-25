@@ -740,9 +740,9 @@
    "test": "en far AUC",
    "n": 150,
    "pronunciada": {
-    "value": 0.9973242937853107,
+    "value": 0.9973220338983051,
     "ci": [
-     0.9955885349423604,
+     0.9955817095925424,
      0.998591932734884
     ]
    },
@@ -760,15 +760,15 @@
      0.9880309102110334
     ]
    },
-   "delta": 0.002185310734463264,
-   "p": 0.001998001998001998,
+   "delta": 0.002183050847457624,
+   "p": 0.003996003996003996,
    "unit": "AUC",
    "delta_ci": [
-    0.0007094813232752406,
-    0.004009681724071626
+    0.000706990021052864,
+    0.004005700765838263
    ],
    "lang": "en",
-   "pronunciada_table": 0.9973242937853107,
+   "pronunciada_table": 0.9973220338983051,
    "pronunciada_matches_table": true,
    "verdict": "ahead (significant)"
   },
@@ -2404,7 +2404,7 @@
   "OMPAL": {
    "baseline_words_unplaced": 0,
    "units": 8156,
-   "ours_cache": "tone_zh_v3z-c0168a11__dc5a90f70f287514"
+   "ours_cache": "tone_zh_v3z-c0168a11__2529bb97cbcdbc13"
   },
   "swap benchmark": {
    "tone_records": 150,
@@ -2451,7 +2451,7 @@
    }
   },
   "cv-real": {
-   "ours_fingerprint": "dc5a90f70f287514",
+   "ours_fingerprint": "2529bb97cbcdbc13",
    "en/A": {
     "n": 400,
     "baseline_failed": 0,

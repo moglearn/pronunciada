@@ -126,7 +126,7 @@ Size on disk is everything a system needs. For Pronunciada that is the 52 MB spe
 - With one CPU thread the same sentences take 73 ms.
 - In an app on an iPhone 17 Pro Max an earlier version took 84 ms per sentence, 39 times faster than real time ([how it was measured](https://github.com/moglearn/pronunciada/blob/main/docs/CPP_PHONE_MEASUREMENT.md)).
 - An 11-second recording took half a second in a phone's browser.
-- A request to Azure for a nine-second sentence took 2.34 seconds. Pronunciada scored a sentence of that length in 0.24 seconds on one CPU thread.
+- A request to Azure for a nine-second sentence took 2.34 seconds. Pronunciada scored a sentence of that length in 0.23 seconds on one CPU thread.
 - The 52 MB model is a compressed copy of the 260 MB ZIPA model and scored the same when it was made, 0.831 against 0.830 ([how it was made and tested](https://github.com/moglearn/pronunciada/blob/main/results/small_model_2026-11-29.md)).
 
 ## How it works

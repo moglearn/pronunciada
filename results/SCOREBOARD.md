@@ -99,7 +99,7 @@ Pronunciada vs gop over 60 rows: significantly ahead 56, not different 4, signif
 
 | lang | far AUC | near AUC | near hit@5 % |
 |---|---|---|---|
-| en | 0.997 / 0.995 / 0.984, +0.002 **ahead** (0.002) | 0.991 / 0.963 / 0.885, +0.028 **ahead** (0.002) | 0.980 / 0.853 / 0.082, +0.127 **ahead** (0.002) |
+| en | 0.997 / 0.995 / 0.984, +0.002 **ahead** (0.004) | 0.991 / 0.963 / 0.885, +0.028 **ahead** (0.002) | 0.980 / 0.853 / 0.082, +0.127 **ahead** (0.002) |
 | zh | 0.994 / 0.993 / 0.977, +0.002 ahead, n.s. (0.16) | 0.989 / 0.961 / 0.911, +0.028 **ahead** (0.002) | 0.967 / 0.827 / 0.354, +0.140 **ahead** (0.002) |
 | ja | 0.998 / 0.986 / 0.949, +0.012 **ahead** (0.002) | 0.978 / 0.898 / 0.732, +0.080 **ahead** (0.002) | 0.907 / 0.367 / 0.049, +0.540 **ahead** (0.002) |
 | es | 0.999 / 0.998 / 0.989, +0.002 **ahead** (0.002) | 0.998 / 0.916 / 0.812, +0.082 **ahead** (0.002) | 1.000 / 0.380 / 0.092, +0.620 **ahead** (0.002) |
@@ -426,20 +426,20 @@ Learners, before → after: English (speechocean762 test) utterances with an exp
 ## Speed, size, and what runs where
 
 
-Longer clips next to Azure (not a controlled comparison: different clip sets of similar length; ours = FLEURS test, 3 processes with 1 thread each in parallel; Azure = REST round trip to westus incl. upload, fleurs-swap clips):
+Longer clips next to Azure (not a controlled comparison: different clip sets of similar length; ours = FLEURS test, one process with 1 thread, nothing else running; Azure = REST round trip to westus incl. upload, fleurs-swap clips):
 
 | lang | Pronunciada median (median audio) | Azure median (mean audio) |
 |---|---|---|
-| en | 391 ms (9.4 s) | 2.34 s (9.4 s) |
-| zh | 343 ms (10.7 s) | 1.82 s (10.6 s) |
-| ja | 388 ms (12.4 s) | 2.22 s (12.0 s) |
-| es | 374 ms (11.6 s) | 1.94 s (11.6 s) |
-| fr | 304 ms (10.2 s) | 2.18 s (10.4 s) |
-| de | 407 ms (11.4 s) | 2.49 s (12.0 s) |
-| it | 431 ms (13.9 s) | 2.95 s (13.3 s) |
-| pt | 430 ms (12.1 s) | 2.17 s (12.2 s) |
-| ru | 320 ms (11.1 s) | 2.25 s (10.9 s) |
-| ko | 363 ms (12.3 s) | 1.82 s (11.7 s) |
+| en | 232 ms (9.4 s) | 2.34 s (9.4 s) |
+| zh | 254 ms (10.7 s) | 1.82 s (10.6 s) |
+| ja | 291 ms (12.4 s) | 2.22 s (12.0 s) |
+| es | 274 ms (11.6 s) | 1.94 s (11.6 s) |
+| fr | 223 ms (10.2 s) | 2.18 s (10.4 s) |
+| de | 289 ms (11.4 s) | 2.49 s (12.0 s) |
+| it | 318 ms (13.9 s) | 2.95 s (13.3 s) |
+| pt | 294 ms (12.1 s) | 2.17 s (12.2 s) |
+| ru | 277 ms (11.1 s) | 2.25 s (10.9 s) |
+| ko | 282 ms (12.3 s) | 1.82 s (11.7 s) |
 
-What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first model download, no audio leaves the device). Shipped package data ≈ 47 MB (word-check models ≈ 13 MB; second network ≈ 4 MB; pronunciation dictionaries ≈ 10 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). There is no packaged phone library; the C++ core was timed in a test app on an iPhone (docs/CPP_PHONE_MEASUREMENT.md).
+What runs where: everything runs on the device (numpy + ONNX Runtime, no network after the first model download, no audio leaves the device). Shipped package data ≈ 77 MB for 35 languages (second networks ≈ 27 MB; word-check models ≈ 13 MB; pronunciation dictionaries ≈ 18 MB; adapters, calibrators, tone / stress models ≈ 13 MB; the rest ≈ 6 MB). There is no packaged phone library; the C++ core was timed in a test app on an iPhone (docs/CPP_PHONE_MEASUREMENT.md).
 

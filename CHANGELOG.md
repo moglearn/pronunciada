@@ -3,7 +3,7 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
-## Unreleased
+## 1.6.0 (2026-12-25)
 
 - Arabic, Danish, Hebrew, Romanian and Vietnamese are no longer experimental (#21). On native recordings no version had
   scored, they catch 85 to 94 % of the changed words, and 1.5.0 caught 68 to 85 % of the same ones. No more right words are
@@ -24,6 +24,8 @@ Each release has full notes, with the measurements behind every change, on the
   35 languages. Fewer words are skipped in Japanese, Korean, Mandarin and Russian.
 - `tier` is now `core`, `extended` or `ipa`. `languages("experimental")` returns an empty list, and so does `EXPERIMENTAL` in
   the npm package.
+- The installed package grows by 30 MB because of the added networks and word lists. Speed and memory are the same
+  (`results/speed_2026-12-25.md`).
 
 ## 1.5.0 (2026-12-24)
 
