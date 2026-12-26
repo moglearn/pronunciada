@@ -125,7 +125,7 @@ words: that is the job of the learned variant layer.
 |---|---|---|---|
 | en.tsv.gz, en_lts.tsv.gz | CMUdict (github.com/cmusphinx/cmudict) | BSD-2-Clause style | 0.86 MB + 0.09 MB |
 | de.tsv.gz, de_lts.tsv.gz | ipa-dict `de` (github.com/open-dict-data/ipa-dict) | MIT | 4.2 MB + 0.04 MB |
-| fr.tsv.gz, fr_lts.tsv.gz | ipa-dict `fr_FR` | MIT | 1.1 MB + 0.02 MB |
+| fr.tsv.gz | ipa-dict `fr_FR` | MIT | 1.1 MB |
 | es_words.txt.gz | ipa-dict `es_MX` word list only | MIT | 1.4 MB |
 | it.tsv.gz, it_lts.tsv.gz | WikiPron `ita_latn_broad` (Wiktionary) | **CC BY-SA** | 0.57 MB + 0.03 MB |
 | pt.tsv.gz | WikiPron `por_latn_bz_broad` (word list + open-vowel flags) | **CC BY-SA** | 0.18 MB |

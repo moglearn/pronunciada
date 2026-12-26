@@ -6,7 +6,7 @@ en.tsv.gz, en_lts.tsv.gz
   University, BSD-2-Clause-style licence. Converted to ZIPA IPA tokens; letter-to-sound table
   learned from it.
 de.tsv.gz, de_lts.tsv.gz      ipa-dict "de"     (github.com/open-dict-data/ipa-dict), MIT licence.
-fr.tsv.gz, fr_lts.tsv.gz      ipa-dict "fr_FR"  (github.com/open-dict-data/ipa-dict), MIT licence.
+fr.tsv.gz      ipa-dict "fr_FR"  (github.com/open-dict-data/ipa-dict), MIT licence.
 es_words.txt.gz               word list of ipa-dict "es_MX" (MIT licence); pronunciations are rules.
 it.tsv.gz, it_lts.tsv.gz      WikiPron "ita_latn_broad" (github.com/CUNY-CL/wikipron, data scraped
                               from English Wiktionary): CC BY-SA 3.0/4.0, attribution: Wiktionary

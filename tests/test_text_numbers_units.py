@@ -50,7 +50,7 @@ def test_numbers_that_stay_apart():
     ("fr", "Une surface de 50 km².", "km²", "kilɔmɛtʁkaʁe"),
     ("fr", "Ils viennent.", "viennent", "vjɛn"),
     ("fr", "Le coeur.", "coeur", "kœʁ"),
-    ("fr", "Un Samsung.", "Samsung", "samsyiŋ"),
+    ("fr", "Un Samsung.", "Samsung", "samsuŋg"),
     ("de", "Wie geht's?", "geht's", "geːts"),
     ("it", "Lui negoziò.", "negoziò", "negotsjo"),
     ("de", "Am 3. Oktober.", "3", "dʀɪtən"),

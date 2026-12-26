@@ -32,15 +32,16 @@ LANGS = ("en", "de", "es", "fr", "it", "ja", "ko", "pt", "ru", "zh")
 PYODIDE_VERSION = "314.0.8"
 RUNTIME = ("pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json")
 # Dictionaries each language reads (German falls back to the English one for English words).
+_EN = ("en.tsv.gz", "en_lts.tsv.gz", "en_names.tsv")       # the others look English words up in it
 LEX = {
-    "en": ("en.tsv.gz", "en_lts.tsv.gz"),
-    "de": ("de.tsv.gz", "de_lts.tsv.gz", "en.tsv.gz", "en_lts.tsv.gz"),
-    "es": ("es_words.txt.gz",),
-    "fr": ("fr.tsv.gz", "fr_lts.tsv.gz"),
-    "it": ("it.tsv.gz", "it_lts.tsv.gz"),
-    "pt": ("pt.tsv.gz",),
-    "ru": ("ru.tsv.gz", "ru_stress.tsv.gz", "ru_stress_extra.tsv.gz", "ru_stress_fix.tsv.gz", "ru_vowels.json"),
-    "ja": (), "ko": (), "zh": (),
+    "en": _EN,
+    "de": ("de.tsv.gz", "de_lts.tsv.gz", "de_names.tsv", *_EN),
+    "es": ("es_words.txt.gz", "es_names.tsv", *_EN),
+    "fr": ("fr.tsv.gz", "fr_names.tsv", *_EN),
+    "it": ("it.tsv.gz", "it_lts.tsv.gz", "it_names.tsv", *_EN),
+    "pt": ("pt.tsv.gz", "pt_names.tsv", *_EN),
+    "ru": ("ru.tsv.gz", "ru_stress.tsv.gz", "ru_stress_extra.tsv.gz", "ru_stress_fix.tsv.gz", "ru_vowels.json", *_EN),
+    "ja": ("ja_towns.txt",), "ko": (), "zh": (),
 }
 # Pyodide packages loaded by name (they come from pyodide/ with the files they need).
 PACKAGES = {lang: ["numpy"] for lang in LANGS}

@@ -9,7 +9,8 @@ file                     source                                            licen
 -----------------------  ------------------------------------------------  ------------------------
 en.tsv.gz, en_lts.tsv.gz CMUdict, (C) 1993-2015 Carnegie Mellon University BSD-2-Clause-style
 de.tsv.gz, de_lts.tsv.gz ipa-dict "de" (open-dict-data/ipa-dict)           MIT
-fr.tsv.gz, fr_lts.tsv.gz ipa-dict "fr_FR"                                  MIT
+fr.tsv.gz ipa-dict "fr_FR"                                  MIT
+{de,en,es,fr,it,pt}_names.tsv  written for Pronunciada      Apache-2.0
 es_words.txt.gz          ipa-dict "es_MX" word list                        MIT
 it.tsv.gz, it_lts.tsv.gz WikiPron "ita_latn_broad" (English Wiktionary)    CC BY-SA 4.0 (*)
 pt.tsv.gz                WikiPron "por_latn_bz_broad" (Wiktionary)         CC BY-SA 4.0 (*)

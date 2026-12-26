@@ -26,13 +26,13 @@ _ALONE = {("手", "シュ"): "テ", ("紙", "シ"): "カミ", ("上", "ジョー
 # the same after 昨年, 今日: 来年国へ帰る
 _WHEN = frozenset("昨年 今年 去年 来年 再来年 さ来年 今日 昨日 明日 今朝 今夜 毎日 毎朝 先日 最近 先週 今週 来週 先月 今月 来月".split())
 _LATER = frozenset(("は", "が", "も")) | _END
-_FORMER = re.compile("大統領|首相|総理|社長|会長|市長|知事|監督|議員|大臣|世紀|年度|政権|近代|科学|代表|夫|妻|職|作")
+_FORMER = re.compile("大統領|首相|総理|社長|会長|市長|知事|監督|議員|大臣|世紀|年度|政権|近代|科学|代表|夫|妻|職|作|王|皇")
 
 # word: reading, wherever it stands
 _ALWAYS = {"金星": "キンセー", "荒野": "コーヤ", "叩き": "タタキ", "月頃": "ガツゴロ", "国ご": "クニゴ", "明後日": "アサッテ", "お米": "オコメ",
            "静か": "シズカ", "歯が": "ハガ", "目と": "メト", "山や": "ヤマヤ", "星や": "ホシヤ", "前や": "マエヤ", "上や": "ウエヤ", "林や": "ハヤシヤ",
            "朝や": "アサヤ", "母や": "ハハヤ", "床や": "ユカヤ", "昼や": "ヒルヤ", "緑や": "ミドリヤ", "質や": "シツヤ", "姉や": "アネヤ", "後や": "アトヤ",
-           "一歩": "イッポ", "背負わ": "セオワ", "背負い投げ": "セオイナゲ", "汚れる": "ヨゴレル", "汚す": "ヨゴス", "風邪薬": "カゼグスリ"}
+           "一歩": "イッポ", "背負わ": "セオワ", "背負い投げ": "セオイナゲ", "汚れる": "ヨゴレル", "汚す": "ヨゴス", "風邪薬": "カゼグスリ", "棟": "トー"}
 
 
 def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str | None:
@@ -77,7 +77,7 @@ def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str |
         return "ソー"
     if w == "生" and now == "セー" and b in _PARTICLE and not _KANJI.fullmatch(a[-1:]):
         return "ナマ"
-    if w == "方" and now == "カタ" and b == "が" and not a.endswith(("の", "な")):
+    if w == "方" and now == "カタ" and b == "が" and a.endswith(tuple("るたいうくすむぶぐつぬだ")):
         return "ホー"
     if w == "方" and now == "ホー" and a in ("ない", "する", "いる", "た") and b == "の" and b2 in ("ため", "為"):
         return "カタ"
@@ -149,6 +149,18 @@ def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str |
         return _ALONE[w, now]
     if (w, now) in _ALONE and b in _PARTICLE - _END and (not a or a in _END or "ぁ" <= a[-1] <= "ん"):
         return _ALONE[w, now]
+    if w == "形相" and not re.search("鬼|必死|すさまじ|怒|恐ろし", "".join(words)):
+        return "ケーソー"
+    if w == "軒" and now == "ノキ" and _KANJI.fullmatch(a[-1:]):
+        return "ケン"
+    if w == "他" and now == "ホカ" and b == "を":
+        return "タ"
+    if w == "人" and now == "ジン" and "ぁ" <= a[-1:] <= "ん":
+        return "ヒト"
+    if w == "縁" and now == "エン" and (a.endswith("い") or b == "の" and b2 in ("高さ", "部分", "欠け")):
+        return "フチ"
+    if w == "良い" and b in ("ん", "けど", "よ", "ね", "な", "じゃ", "じゃない", "か", "わ", "ぞ", "かな"):
+        return "イイ"
     if w == "陸海" and b == "軍":
         return "リクカイ"
     return None

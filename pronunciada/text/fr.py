@@ -1,6 +1,6 @@
 """French text front-end (no word stress: RefSyllable.stress = None).
 
-Lexicon: ipa-dict fr_FR (MIT). OOV: learned letter-context table. Elided clitics (l' d' qu' ...)
+Lexicon: ipa-dict fr_FR (MIT), names in fr_names.tsv. Other words: spelling rules (_fr_spelling). Elided clitics (l' d' qu' ...)
 are part of the following word. Liaison: obligatory contexts in the canonical form, optional ones
 as a liaison consonant with a "" alternative; schwa elision as "" alternatives.
 """
@@ -10,7 +10,9 @@ import re
 
 from . import _eu_common as C
 from ._es_fr_it_pt import CodeG2P
+from ._borrowed import adapted
 from ._eu_base import roman_value
+from ._fr_spelling import say
 
 ELIDED = {"l": "l", "d": "d", "j": "ʒ", "m": "m", "t": "t", "s": "s", "n": "n", "c": "s", "ç": "s",
           "qu": "k", "jusqu": "ʒ y s k", "lorsqu": "l ɔ ʁ s k", "puisqu": "p ɥ i s k", "quoiqu": "k w a k",
@@ -30,11 +32,11 @@ OBLIGATORY = {"les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "
 OPTIONAL = {"est", "sont", "ont", "était", "étaient", "avait", "avaient", "sera", "seront", "pas", "plus",
             "mais", "toujours", "jamais", "après", "avant", "depuis", "assez", "trop", "beaucoup", "souvent",
             "peu", "font", "vont", "doit", "peut", "fait", "étant", "comment", "alors", "pendant", "devant"}
-H_ASPIRE = {"haut", "haute", "hauts", "hautes", "héros", "hibou", "hache", "haine", "hall", "hameau", "hamster",
-            "hanche", "handicap", "hangar", "hareng", "haricot", "hasard", "hâte", "hausse", "hollande",
-            "hongrois", "honte", "hors", "huit", "huitième", "hurler", "hockey", "hiérarchie", "hamac", "harpe",
-            "hérisson", "héron", "hêtre", "hibou", "homard", "hublot", "huer", "hutte", "hongrie", "hauteur",
-            "hollandais", "halte", "hareng", "honteux", "haïr", "harceler", "hardi"}
+# no liaison before these: les haricots
+H_ASPIRE = re.compile("""h(?:ach[eiu]|agard|aie|ain|aï[rs]|alag|all(?:s?$|e)|alo(?:s$|$)|alte(?:s$|$)|amac|amburg|ameau|ammam|ampe|amster|anch|and|angar|
+anne|ant|app|arangu|aras|arc[eè]l|ard|arem|areng|argn|aricot|arnai|arp|asard|auss|aut|avre|ayon|eaume|enni|éraut|ériss|erni|éron|éros$|erse|eurt|ibou|
+ideu|iérarch|ip-|ippie|iss|obby|och|ockey|olland|omard|ongr|ont|oquet|orde|ors|ott|oubl|oue|ouill|oul|oupp|ousse|oux|ublot|uche|uée|uer|uguenot|uit$|
+uiti|ulott|une$|upp|url|urra|ussard|utte)|hâ|hêtr""".replace("\n", ""))
 LETTER_PRON = {"#a": "a", "#bé": "b e", "#cé": "s e", "#dé": "d e", "#e": "ə", "#effe": "ɛ f", "#gé": "ʒ e",
                "#ache": "a ʃ", "#i": "i", "#ji": "ʒ i", "#ka": "k a", "#elle": "ɛ l", "#emme": "ɛ m", "#enne": "ɛ n",
                "#o": "o", "#pé": "p e", "#qu": "k y", "#erre": "ɛ ʁ", "#esse": "ɛ s", "#té": "t e", "#u": "y",
@@ -46,10 +48,11 @@ VOWEL_LETTERS = set("aeiouyéèêëàâîïôûùœæ")
 
 class French(CodeG2P):
     lang = "fr"
-    native = "éèêëàâîïôûùüÿœæç"
+    native = "éèêëàâîïôöûùüÿœæç"
     foreign = {"š": "ch", "ş": "ch", "ș": "ch", "č": "tch", "ć": "tch", "ž": "j", "ñ": "gn", "ä": "è",
-               "ø": "œ", "ú": "ou", "ū": "ou", "ő": "œ", "ű": "u", "ã": "an", "õ": "on"}
+               "ø": "ö", "ú": "ou", "ū": "ou", "ő": "ö", "ű": "u", "ã": "an", "õ": "on"}
     lex_name = "fr"
+    use_lts = False
     default_stress = None
     decimal_comma = True
     thousand_space = True
@@ -82,6 +85,10 @@ class French(CodeG2P):
            "selfie": "s ɛ l f i", "android": "ɑ̃ d ʁ ɔ i d", "tesla": "t ɛ s l a", "chatgpt": "tʃ a t ʒ e p e t e", "com": "k ɔ m", "org": "ɔ ʁ g",
            "x-ray": "i k s ʁ ɛ", "d-day": "d i d ɛ", "sim": "s i m", "led": "l ɛ d", "latam": "l a t a m", "versus": "v ɛ ʁ s y s",
            "megahertz": "m e g a ɛ ʁ t s", "gigahertz": "ʒ i g a ɛ ʁ t s"}
+    # English sound -> French sound, and the spellings that mark an English word (French names must not match)
+    loan = {"æ": "a", "ʌ": "œ", "ɪ": "i", "ʊ": "u", "ɑ": "ɔ", "ɔ": "ɔ", "oʊ": "o", "eɪ": "ɛ", "aɪ": "a j", "aʊ": "a w",
+            "ɔɪ": "ɔ j", "ə˞": "œ ʁ", "ɜ˞": "œ ʁ", "ə": "ə", "ŋ": "ŋ", "θ": "s", "ð": "z", "ɹ": "ʁ", "l̴": "l", "h": "", "le": "œ", "s_z": "s"}
+    loan_spelling = re.compile("^(?:wh|kn|wr|sh)|oo|ee|ck|ght|sh$|w|[^aeious]son$|[lxmpswgr]ton$|(?:ing|ham|ford|field|man)$")
     after_km = {"h": "heure"}
     times = "fois"
     regnal = ("premier", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize",
@@ -160,19 +167,51 @@ class French(CodeG2P):
             prons = [p[:-1] + ["y", "n"] if p and p[-1] in ("œ̃", "ɛ̃") else p for p in prons]
         return prons
 
+    def borrowed(self, w):
+        """Boston, Wood: an English word with French sounds (no stress)."""
+        if not self.loan_spelling.search(w):
+            return None
+        ph = adapted(w, self.loan)
+        ph = [p.rstrip("012") for p in ph or []]
+        if w.endswith("er") and ph[-2:] == ["e", "ʁ"]:
+            ph[-2] = "œ"
+        return (ph[:-1] if ph[-2:] == ["ŋ", "g"] else ph) or None
+
+    def lookup_compound(self, w):
+        pieces = [p for p in re.split("[-']", w) if p]
+        if len(pieces) > 1 and "'" not in w and all(self.lookup(p) for p in pieces):
+            return self._joined(pieces)
+        return None if w.endswith("'s") else super().lookup_compound(w)
+
     def oov(self, w):
-        ph = super().oov(re.sub("oe(?=[ui])", "œ", w))
-        if ph[:1] == ["z"] and w[0] in "sS":        # Samsung, Sarkozy: the letter model takes the liaison's z
-            ph = ["s"] + ph[1:]
-        low = w.lower()
-        if low[:2] == "sh" and ph[:1] == ["s"]:     # sherpa, Shri
-            ph = ["ʃ"] + ph[1:]
-        if len(low) > 3 and low.endswith("og") and ph[-3:] == ["ɔ", "i", "ŋ"]:                          # blog, vlog
-            ph = ph[:-2] + ["g"]
-        elif len(low) > 3 and low.endswith("ong") and ph[-2:] != ["ɔ̃", "g"]:                         # Kong, Hong
-            keep = next((k for k, p in enumerate(ph) if p[:1] in "ɔo"), None)
-            ph = ph if keep is None else ph[:keep] + ["ɔ̃", "g"]
-        return ph
+        return self._joined([p for p in re.split("[-']", w.replace("c'h", "k")) if p])           # Plomarc'h
+
+    def _joined(self, pieces):
+        """The parts of a hyphenated word one after the other, with the liaisons that are always made."""
+        out: list[str] = []
+        for k, p in enumerate(pieces):
+            if p in ELIDED and k + 1 < len(pieces):                       # Villeneuve-d'Ascq
+                out += ELIDED[p].split()
+                continue
+            ph = ["s"] if p == "s" and k else self._piece(p)              # Edward's
+            last = pieces[k - 1] if k else ""
+            if ph and C.is_nucleus_ipa(ph[0]) and not H_ASPIRE.match(p):
+                if p in ("il", "elle", "on", "ils", "elles") and last[-1:] in ("t", "d") or last == "saint":
+                    out += ["t"] if out[-1:] != ["t"] else []            # disait-il, Saint-Aignan
+                elif last == "en":
+                    out.append("n")                                      # Saint-Germain-en-Auxois
+                elif last in ("les", "aux", "des") or p in ("y", "en") and k + 1 == len(pieces) and last[-1:] in ("s", "z"):
+                    out.append("z")                                      # allez-y
+            out += ph
+        return out
+
+    def _piece(self, p):
+        known = self.lookup(p) or (self.lookup(p[:-1]) if len(p) > 3 and re.search("[^aious]s$", p) else None)
+        if known:
+            return known[0]
+        if len(p) < 5 and not re.search("[aeiouyà-öù-ÿœ]", p):                     # tv, rnb
+            return [x for ch in p for name in self.letters.get(ch, "").split() for x in self.lookup(name)[0]]
+        return self.borrowed(p) or say(p, self.lex.__contains__)
 
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)
@@ -239,10 +278,10 @@ class French(CodeG2P):
             if not latent or w.info.get("figure") and nx.info.get("figure"):         # 2:1 has no liaison
                 continue
             first_item = (nx.info.get("items") or [""])[0]
-            if first_item in H_ASPIRE or not first_item:
+            if not first_item or H_ASPIRE.match(first_item):
                 continue
             f0 = nx.phones[0]
-            starts_v = f0.nucleus or (f0.ipa in ("j", "w", "ɥ") and first_item[:1] in VOWEL_LETTERS)
+            starts_v = f0.nucleus or (f0.ipa in ("j", "w", "ɥ") and first_item[:1] in VOWEL_LETTERS) or (f0.ipa == "ɥ" and first_item[0] == "h")
             if not starts_v or first_item[:1] in ("y",) and f0.ipa == "j" and first_item != "y":
                 continue
             word = w.info.get("last_item", "")

@@ -150,7 +150,7 @@ benchmark tables.
 | shipped file | source | license |
 |---|---|---|
 | `lex/en.tsv.gz`, `en_lts.tsv.gz` | CMUdict | BSD-2-Clause-style, (C) Carnegie Mellon University |
-| `lex/de.tsv.gz`, `de_lts.tsv.gz`, `fr.tsv.gz`, `fr_lts.tsv.gz`, `es_words.txt.gz` | ipa-dict | MIT |
+| `lex/de.tsv.gz`, `de_lts.tsv.gz`, `fr.tsv.gz`, `es_words.txt.gz` | ipa-dict | MIT |
 | `lex/it.tsv.gz`, `it_lts.tsv.gz` | WikiPron `ita_latn_broad` (Wiktionary) | **CC BY-SA** |
 | `lex/pt.tsv.gz` | WikiPron `por_latn_bz_broad` | **CC BY-SA** |
 | `lex/ru.tsv.gz`, `ru_stress.tsv.gz` | WikiPron `rus_cyrl_narrow` (`ru_stress` is a suffix table learned from it, an adaptation) | **CC BY-SA** |

@@ -28,6 +28,12 @@ def primary_stress(pron: list[str]) -> int | None:
     marks = [st for ipa, st in map(C.parse_phone, pron) if C.is_nucleus_ipa(ipa)]
     return marks.index(1) if 1 in marks else None
 
+@functools.lru_cache(maxsize=1)
+def _english():
+    from .en import build
+    return build()
+
+
 FOREIGN = {"ł": "l", "ø": "o", "đ": "d", "ð": "d", "þ": "t", "ß": "ss", "æ": "e", "œ": "e", "ı": "i", "å": "o", "ə": "e"}
 
 
@@ -67,6 +73,9 @@ class EuG2P(G2P):
         self.lex, meta = C.load_lexicon(f"{self.lex_name}.tsv.gz") if self.lex_name else ({}, {})
         if not self.onsets and "onsets" in meta:
             self.onsets = C.parse_onsets(meta["onsets"])
+        path = C.lex_path(f"{self.lang}_names.tsv")          # names and loanwords, before the word list
+        self.names = {} if not path.exists() else dict(
+            x.split("\t", 1) for x in path.read_text(encoding="utf-8").splitlines() if x and x[0] != "#")
         self.lts = None
         if self.use_lts and self.lex_name:
             with C.lex_path(f"{self.lex_name}_lts.tsv.gz").open("rb") as f:
@@ -92,8 +101,15 @@ class EuG2P(G2P):
         return unicodedata.normalize("NFC", C.fold_apos(w)).lower()
 
     def lookup(self, w: str) -> list[list[str]] | None:
-        raw = self.own.get(w) or self.lex.get(w)
+        raw = self.own.get(w) or self.names.get(w) or self.lex.get(w)
         return C.split_prons(raw) if raw is not None else None
+
+    loan: dict[str, str] = {}    # English sound -> sound(s) here, for English words the word list does not have
+    loan_spelling: re.Pattern | None = None      # letters that mark a word as English
+
+    def borrowed(self, w: str) -> list[str] | None:
+        """An English word (Broadway, school) said with the sounds of this language, with stress digits, or None."""
+        return None
 
     def oov(self, w: str) -> list[str]:
         return self.lts.predict(w) if self.lts else []
@@ -171,6 +187,9 @@ class EuG2P(G2P):
             prons = self.split_compound(norm)
             if prons:
                 return (tuple(self.rewrite(prons, norm)),), False, "split"
+        ph = self.borrowed(norm)
+        if ph:
+            return (tuple(self.rewrite(ph, norm)),), True, "english"
         ph = self.oov(norm)
         ph = [p for p in ph if p and C.is_valid(C.parse_phone(p)[0])]
         if not ph:

@@ -5,10 +5,13 @@ OOV: learned letter-context table trained on the same lexicon (pronunciada/text/
 """
 from __future__ import annotations
 
+import functools
+import re
 import unicodedata
 
 from . import _eu_common as C
 from ._en_codes import codes
+from ._en_derive import PREFIXES as HYPHENED, Derived, american, plural
 from ._eu_base import EuG2P
 
 LETTERS = {
@@ -83,6 +86,9 @@ SONORANT_CODA = {"ɹ", "ɜ˞", "l", "l̴", "n"}
 ELIDED = {"o'er": "ɔ1 ɹ", "e'er": "ɛ1 ɹ", "e'en": "i1 n", "ta'en": "t eɪ1 n", "th'": "ð ə", "o'": "ə", "i'": "ɪ"}
 VOICELESS = ("p", "k", "f", "θ", "s", "ʃ", "tʃ")
 PREFIXES = (("un", "ʌ2 n"), ("mis", "m ɪ2 s"), ("non", "n ɑ2 n"), ("out", "aʊ2 t"), ("over", "oʊ2 v ə˞"), ("under", "ʌ2 n d ə˞"))
+SHIRE = {"shire": "ʃ ə˞", "borough": "b ə˞ oʊ", "brough": "b ɹ ə"}
+FOREIGN_PART = "# names of other languages"      # the line of en_names.tsv they start after
+SPLIT_OFF = {k: v for k, v in HYPHENED.items() if k in ("re", "de", "pre", "co", "semi", "anti", "multi", "un", "sub")}
 LIGATURES = {"æ": "ae", "œ": "oe"}
 
 
@@ -100,7 +106,7 @@ class English(EuG2P):
                "=": "equals", "¥": "yen", "@": "at", "°": "degrees", "§": "section"}
     abbrev = {"mr": "mister", "mrs": "missus", "ms": "miz", "dr": "doctor", "st": "saint", "vs": "versus",
               "etc": "et cetera", "jr": "junior", "sr": "senior", "prof": "professor", "mt": "mount",
-              "no": "number", "approx": "approximately", "e.g": "for example", "i.e": "that is",
+              "no": "number", "rd": "road", "approx": "approximately", "e.g": "for example", "i.e": "that is",
               "km": "kilometers", "kg": "kilograms", "cm": "centimeters", "mm": "millimeters",
               "a.m": "a. m.", "p.m": "p. m."}
     after_num = {"am": "a. m."}
@@ -201,8 +207,29 @@ class English(EuG2P):
                     return ph.split() + r
         return None
 
+    def __init__(self) -> None:
+        super().__init__()
+        self.derived = functools.lru_cache(maxsize=20000)(Derived(self._listed))
+        path = C.lex_path("en_names.tsv")
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        # names of other languages: not for the readers that borrow English words from here
+        self._abroad = frozenset(x.split("\t")[0] for x in text.partition(FOREIGN_PART)[2].splitlines() if x and x[0] != "#")
+
+    def _listed(self, w: str):
+        """The readings the list has for a word, also under its American spelling."""
+        r = EuG2P.lookup(self, w)
+        if r is None and len(w) > 4 and w.isalpha():
+            r = next((x for x in (EuG2P.lookup(self, a) for a in american(w)) if x), None)
+        return r
+
+    def _pron_uncached(self, norm: str):
+        prons, oov, how = super()._pron_uncached(norm)
+        if how == "inflected" and len(both := self.derived(norm) or ()) > 1:
+            prons = tuple(tuple(self.rewrite(p, norm)) for p in both)
+        return prons, oov, "name" if how == "lex" and norm in self._abroad else how
+
     def lookup_compound(self, w: str):
-        if w.endswith("'d"):                     # never "…" + the letter d; unknown stems go to the letter rules
+        if w.endswith("'d") or w.split("-")[0] in SPLIT_OFF:                     # never "…" + the letter d; unknown stems go to the letter rules
             return None
         return super().lookup_compound(w)
 
@@ -211,18 +238,43 @@ class English(EuG2P):
             r = EuG2P.lookup(self, w[1:])
             if r:
                 return list(r[0])
-        return super().lookup_inflected(w)
+        if w.endswith("'s") or "-" in w:                # Hertfordshire's, a colour-coded map: every part is known
+            parts = [x for x in w.removesuffix("'s").split("-") if x]
+            parts = [[SPLIT_OFF[x]] if x in SPLIT_OFF and k == 0 < len(parts) - 1 else self.lookup(x) or self.derived(x)
+                     for k, x in enumerate(parts)]                 # re-elected: not the note
+            if parts and all(parts):
+                out = [p for x in parts for p in x[0]]
+                return plural(out) if w.endswith("'s") else out
+            return None
+        if 1 < len(w) < 6 and w.isalpha() and w.isascii() and not re.search("[aeiouy]", w):       # plc, rsvp
+            said = [EuG2P.lookup(self, self.letters[c])[0] for c in w]
+            return [p[:-1] + "2" if p[-1] == "1" and k < len(w) - 1 else p for k, x in enumerate(said) for p in x]
+        r = self.derived(w)
+        return list(r[0]) if r else super().lookup_inflected(w)
+
+    def _guess(self, w: str) -> list[str]:
+        """A part of an unknown word: known, or by the letter rules."""
+        r = self.lookup(w) or self.derived(w)
+        return list(r[0]) if r else super().oov(w)
 
     def oov(self, w: str):
         if w.endswith("'d") and len(w) > 4:          # an unknown stem: its letter rules, then the past ending
             base = super().oov(w[:-2].replace("'", ""))
             return self._past(list(base)) if base else base
+        if w.endswith("'s") and len(w) > 4:
+            base = self.oov(w[:-2])
+            return plural(base) if base else base
+        if "-" in w.strip("-"):
+            return [p for x in w.split("-") if x for p in self._guess(x)]
+        for tail, ph in SHIRE.items():               # Pembrokeshire
+            if w.endswith(tail) and len(w) > len(tail) + 2:
+                return self._guess(w[:-len(tail)]) + ph.split()
         return super().oov(w)
 
     def lookup(self, w: str):
         if w in WEAK:
             return [WEAK[w][0][0].split()]
-        r = super().lookup(w)
+        r = self._listed(w)
         if r is None and not w.isascii():                          # café, naïve, façade: as without the accents
             plain = "".join(c for c in unicodedata.normalize("NFD", w) if not unicodedata.combining(c))
             if plain != w:
@@ -243,7 +295,7 @@ class English(EuG2P):
                 if b and w.count("'") == 1:
                     return [list(b[0])]
         if r is None and w.endswith("'s") and len(w) > 2:
-            b = super().lookup(w[:-2])
+            b = super().lookup(w[:-2]) or self._listed(w[:-2])
             if b:
                 last = C.parse_phone(b[0][-1])[0]
                 suf = ["ɪ", "z"] if last in ("s", "z", "ʃ", "ʒ", "tʃ", "dʒ") else (

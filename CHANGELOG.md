@@ -14,6 +14,15 @@ Each release has full notes, with the measurements behind every change, on the
   浴衣（ゆかた）, is said once and always followed, and some fifty words the dictionary took apart are fixed (立ち上る, 床板, 互に).
   On 822 native recordings with such words that Common Voice's voters had accepted, 12 % fail (47 % in 1.6.0)
   (`results/shortword_real.md`, Japanese town names).
+- Names, foreign words and derived words are read far better in English, German, French, Italian, Spanish and Portuguese.
+  French read Laurent as "lor", German read James with German letters, and English guessed British spellings (organised,
+  colourful) and places (Gloucestershire). Spelling rules, compound rules and tables of 750 to 2,250 names per language replace
+  most of the guessing. On native recordings the changed words fail 40 to 70 % less often, and names swapped for a similar one
+  are caught more often in all six (`results/reader_words.md`).
+- Mandarin: 为 is wéi or wèi by its sentence (it was always wèi), 率, 藏, 茄, 佛, 朝鲜 and about sixty other readings are fixed,
+  and 为 is no longer glued to the word beside it. Japanese: about ninety more words read by context (店, 種, 灯り, 所謂).
+  Russian: -его and -ого keep their г where they should (строго, много), and X-нибудь, X-либо, кое-X are one word.
+- Letters of other languages (Yōko, Łódź, Şahin) are read as the nearest letter. They used to be dropped.
 
 ## 1.6.0 (2026-12-25)
 

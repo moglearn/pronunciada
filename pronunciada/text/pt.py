@@ -13,6 +13,7 @@ import re
 import unicodedata
 
 from . import _eu_common as C
+from ._borrowed import adapted, as_spelled, flat_a, soft_ends
 from ._es_fr_it_pt import CodeG2P
 
 V_ACUTE = {"á": "a", "é": "ɛ", "í": "i", "ó": "ɔ", "ú": "u", "à": "a"}
@@ -66,7 +67,7 @@ def _units(w: str):
         if c == "ç":
             out.append(["C", "s", c]); i += 1; continue
         if c == "c":
-            out.append(["C", "s" if nx in ("e", "i", "é", "í", "ê") else "k", c]); i += 1; continue
+            out.append(["C", "s" if nx in ("e", "i", "y", "é", "í", "ê") else "k", c]); i += 1; continue
         if c == "g":
             out.append(["C", "ʒ" if nx in ("e", "i", "é", "í", "ê") else "g", c]); i += 1; continue
         if c == "q":
@@ -76,7 +77,7 @@ def _units(w: str):
         if c == "j":
             out.append(["C", "ʒ", c]); i += 1; continue
         if c == "x":
-            if i > 0 and w[:i] in ("e", "ê", "ine", "he") and nx in VOWEL_LETTERS:
+            if i > 0 and w[:i] in ("e", "ê", "ine", "he", "ree", "pree", "coe") and nx in VOWEL_LETTERS:
                 out.append(["C", "z", c])          # exame, exemplo, inexato
             elif i > 0 and nx in VOWEL_LETTERS and any(m.start() <= i < m.end() for m in X_S.finditer(w)):
                 out.append(["C", "s", c])          # próximo, trouxe
@@ -88,6 +89,8 @@ def _units(w: str):
                 out.append(["C", "ʃ", c])
             i += 1
             continue
+        if c in "mn" and nx == c:                      # Anna, Emma
+            i += 1; continue
         if c in "mn":
             # coda nasal: before a consonant (not h) or at the end -> nasalises the vowel
             if out and out[-1][0] == "V" and (i == n - 1 or (nx not in VOWEL_LETTERS and nx != "h")):
@@ -99,8 +102,12 @@ def _units(w: str):
         if c == "s":
             between = out and out[-1][0] in ("V",) and nx in VOWEL_LETTERS
             out.append(["C", "z" if between else "s", c]); i += 1; continue
+        if c2 == "zz" and at(i + 2) in VOWEL_LETTERS:  # pizza
+            out += [["C", "t", c], ["C", "s", c]]; i += 2; continue
         if c == "z":
             out.append(["C", "z", c]); i += 1; continue
+        if c == "y" and nx in VOWEL_LETTERS and (i == 0 or at(i - 1) in VOWEL_LETTERS):     # Yuri, Mayara
+            out.append(["C", "j", c]); i += 1; continue
         m = {"b": "b", "d": "d", "f": "f", "k": "k", "l": "l", "p": "p", "t": "t", "v": "v", "w": "w", "y": "i"}.get(c)
         if m == "i":
             out.append(["V", "i", c]); i += 1; continue
@@ -117,7 +124,7 @@ QU_W = ("frequen", "frequên", "sequen", "sequên", "sequestr", "cinquen", "tran
         "equestr", "equino", "guidade", "iniquidade", "ubiquidade", "sagui")
 # x between vowels is ʃ (caixa, luxo) except in these stems
 X_KS = re.compile(r"sex(?=[aãoiuê])|taxi|táxi|t[oó]xi|[oó]xi(?=[gdc])|fix|flex|nex(?=[aoãõ])|plex|flux|galáx|galax|sax(?=[oãõ])"
-                  r"|texa|ortodox|paradox|lexic|léxic|hexa|axila|maxil|box(?=e)|marx|x$")
+                  r"|texa[ns]|ortodox|paradox|lex(?=[ie]m|ic)|léxic|hexa|axila|maxil|box(?=[eií])|marx|[ck]onvex|index|toxo|taxon|paralax|p[íi]xel|(?:dr|rb|am|lf|nz|et)oxil|x$")
 X_S = re.compile(r"próxim|proxim|máxim|maxim|auxíli|auxili|troux|sintax")
 # foreign words, and names of things said as a word
 OWN = {"ex": "e s", "e-mail": "i m ej1 l", "e-mails": "i m ej1 l s", "email": "i m ej1 l", "covid": "k o1 v i dʒ i", "fifa": "f i1 f a", "nasa": "n a1 z a", "unesco": "u n ɛ1 s k o", "unicef": "u n i s ɛ1 f i",
@@ -143,6 +150,18 @@ MASCULINE = frozenset("""litro quilo dia ano mês minuto segundo dólar euro rea
     miligrama galão ponto gol século passo país homem menino livro jogo problema programa sistema mapa tema planeta idioma acre pé
     centavo limão dente ovo pacote atleta""".split())
 _NOT_COUNTED = frozenset("das nas mas elas umas duas apenas las suas".split())
+
+
+# names from other lands: Wilson, Anderson, Kelly are not stressed on their last vowel
+_SON = re.compile("(?:[^aeiou]|[aeiou][iu]|[aeiou])[st]on$")
+_ANTE = re.compile("(?:(?:er|ing)[st]|lint)on$")
+_LY = re.compile("(?:(?:ll?|nn|nd)y|ll?yn|ing)$")
+# endings with an open vowel in names: Gabriela, Gabrielle, Rafael, Barbosa, Isadora, Gilberto
+_OPEN_E = re.compile("(?:ell?[aey]s?|el|elli|etes?|ert[oa]s?|erras?|estes?)$")
+_OPEN_O = re.compile("(?:[^g]ol|osas?|[^dst]oras?|otas?|otes?|ortes?|ocas?)$")
+# an i is said before these: Scott, Stanley
+_S_FIRST = re.compile("s(?:[bdfgklmnpqtvw]|c[^eiéí])")
+_STOPS = frozenset(("p", "b", "t", "d", "k", "g", "f", "v", "ʃ", "tʃ", "dʒ"))
 
 
 def rules(w: str, open_vowel: str | None = None) -> list[str]:
@@ -190,7 +209,11 @@ def rules(w: str, open_vowel: str | None = None) -> list[str]:
         sg = 0
     else:
         e = w
-        if e.endswith(("a", "e", "o", "as", "es", "os", "am", "em", "ens")):
+        if _ANTE.search(e) and len(groups) > 2:
+            sg = len(groups) - 3
+        elif _SON.search(e) or _LY.search(e):
+            sg = len(groups) - 2
+        elif e.endswith(("a", "e", "o", "as", "es", "os", "am", "em", "ens")):
             sg = len(groups) - 2
         else:
             sg = len(groups) - 1
@@ -386,6 +409,8 @@ class Portuguese(CodeG2P):
             return [WEAK[w][0].split()]
         if w in OWN:
             return [OWN[w].split()]
+        if w in self.names:
+            return C.split_prons(self.names[w])
         v = self.known.get(w)
         if v is None:
             # inflected forms: plural / feminine of a listed word (only affects the oov flag
@@ -412,8 +437,51 @@ class Portuguese(CodeG2P):
             return super().lookup_compound(w)
         return [x for p in parts for x in (self.lookup(p) or [self.oov(p)])[0]]
 
+    # English sounds as said in Brazil
+    loan = {"æ": "ɛ", "ʌ": "a", "ɪ": "i", "ʊ": "u", "ɑ": "ɔ", "ɔ": "ɔ", "ə": "e", "eɪ": "ej", "oʊ": "ow", "aɪ": "aj", "aʊ": "aw",
+            "ɔɪ": "oj", "ə˞": "e ɾ", "ɜ˞": "e ɾ", "θ": "t", "ð": "d", "ŋ": "n", "ɹ": "ɾ", "l̴": "l", "h": "ʁ", "s_z": "s", "le": "o"}
+    # letters and endings Portuguese does not have
+    loan_spelling = re.compile(r"^[a-z]+$(?<=[bcdfghjkptvwy])|^(?=[a-z]+$).*(?:[kwy]|sh|th|ph|gh|([bcdfglmnptz])\1|oo|ee|ea[a-z]$"
+                               r"|(?:er|on|in|en)$|[^aeiou]s$)")
+
+    def as_loan(self, w, loan):
+        ph = adapted(w, loan) or []
+        out: list[str] = []
+        for i, t in enumerate(ph):
+            nx = ph[i + 1].rstrip("1") if i + 1 < len(ph) else ""
+            coda = not C.is_nucleus_ipa(nx) if nx else True
+            if t in ("t", "d") and nx == "i":
+                t = {"t": "tʃ", "d": "dʒ"}[t]
+            elif t == "ɾ" and coda and i:
+                t = "r"
+            elif t == "m" and coda and nx not in ("p", "b"):
+                t = "n" if nx not in ("j", "w", "ɾ", "l") else t
+            out.append(t)
+        if out[-2:] == ["n", "g"] and not out[-3].endswith("1"):          # shopping, marketing
+            out.pop()
+        return out or None
+
+    def borrowed(self, w):
+        return self.as_loan(w, self.loan) if self.loan_spelling.search(w) else None
+
+    def english_word(self, w):
+        return self.as_loan(w, self.loan)
+
+    def rewrite(self, phones, word):
+        """Scott, Facebook: an i before s + consonant and after a last stop."""
+        phones = list(phones)
+        if len(phones) > 2 and phones[0] == "s" and _S_FIRST.match(word) and not C.is_nucleus_ipa(phones[1].rstrip("1")) \
+                and any(C.is_nucleus_ipa(p.rstrip("1")) for p in phones):
+            phones = ["i", "z" if phones[1][0] in VOICED else "s", *phones[1:]]
+        if word.endswith("ing") and phones[-2:] == ["n", "g"] and sum(C.is_nucleus_ipa(p.rstrip("1")) for p in phones) > 1:
+            phones.pop()                                                       # doping, camping
+        if phones and phones[-1] in _STOPS and any(C.is_nucleus_ipa(p.rstrip("1")) for p in phones):
+            phones[-1] = {"t": "tʃ", "d": "dʒ"}.get(phones[-1], phones[-1])
+            phones.append("i")
+        return phones
+
     def oov(self, w):
-        return rules(w)
+        return rules(w, "ɛ" if _OPEN_E.search(w) else "ɔ" if _OPEN_O.search(w) else None)
 
     def fix_stress(self, phones, word=""):
         return phones
@@ -444,7 +512,18 @@ class Portuguese(CodeG2P):
         if len(items) == 1 and items[0] in WEAK:
             for alt, prior in WEAK[items[0]][1]:
                 C.add_word_variant(w, alt.split(), prior)
+        if len(items) == 1:
+            flat_a(self, w, items[0])
+            soft_ends(w)
+            as_spelled(self, w, items[0], self.rewrite(rules(items[0]), items[0]))
         ph = w.phones
+        if len(items) == 1 and len(ph) > 2:
+            if ph[0].ipa == "i" and _S_FIRST.match(items[0]):
+                ph[0].add_alt("", C.P_COMMON)
+            end = items[0][-1]
+            if ph[-1].ipa == "i" and ph[-2].ipa in _STOPS and end not in "iyí" and (
+                    end not in VOWEL_LETTERS or items[0] in self.names or self._cache(items[0])[2] == "english"):
+                ph[-1].add_alt("", C.P_COMMON)
         last_syl_stress = w.syls[-1][2]
         n = len(ph)
         for k, p in enumerate(ph):

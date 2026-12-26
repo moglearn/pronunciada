@@ -70,7 +70,7 @@ def test_text_path_loads_only_its_own_layer_two(lang):
         if other != lang:
             assert not mods & set(pkgs), (other, sorted(mods & set(pkgs)))
     langs_loaded = {m.split(".")[2] for m in rep["pron"] if m.count(".") == 2} - {
-        "base", "ipa", "_cjk_common", "_ja_context", "_eu_common", "_eu_base", "_eu_lts", "numbers"}
+        "base", "ipa", "_cjk_common", "_ja_context", "_eu_common", "_eu_base", "_eu_lts", "_borrowed", "numbers"}
     own = {lang} | ({"en"} if lang == "de" else set())
     helpers = {m for m in langs_loaded if m.startswith("_") and own & set(m.split("_"))}         # _es_fr_it_pt, _ru_latin
     assert langs_loaded - helpers <= own, langs_loaded
@@ -123,3 +123,25 @@ print(json.dumps({"words": len(res.words), "err": err}))
     assert r.returncode == 0, r.stderr[-2000:]
     rep = json.loads(r.stdout.strip().splitlines()[-1])
     assert rep["words"] == 2 and 'pronunciada[ja]' in rep["err"]
+
+
+FOREIGN = {"en": "He organised a trip to Leicestershire with Yoshihiro.", "de": "Die Schoolband spielt am Broadway in Göhrde.",
+           "es": "Vimos Broadway con Whitney y Xabier.", "fr": "Le Broadway de Whitney à Perpignan.",
+           "it": "Il Broadway di Whitney a Domodossola.", "pt": "O Broadway de Whitney em Xangai.",
+           "ru": "Мы поехали в Гарвард с Whitney.", "ja": "金武町の店で浴衣（ゆかた）を買う。", "ko": "Whitney가 왔어요.",
+           "zh": "他率大军来救。"}
+
+
+@pytest.mark.parametrize("lang", list(PROMPTS))
+def test_browser_bundle_has_every_file_the_reader_opens(lang):
+    if lang in LAYER2:
+        pytest.importorskip(LAYER2[lang][0])
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_text_bundle", ROOT / "scripts/make_text_bundle.py")
+    bundle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bundle)
+    r = subprocess.run([sys.executable, "-c", _CHILD, lang, "", FOREIGN[lang]], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    assert r.returncode == 0, r.stderr[-2000:]
+    opened = {Path(p).name for p in json.loads(r.stdout.strip().splitlines()[-1])["opened"] if "/data/lex/" in p.replace("\\", "/")}
+    assert opened <= set(bundle.LEX[lang]), opened - set(bundle.LEX[lang])
+    assert all((ROOT / "pronunciada/data/lex" / f).exists() for f in bundle.LEX[lang])

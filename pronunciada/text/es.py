@@ -10,8 +10,10 @@ from __future__ import annotations
 import re
 
 from . import _eu_common as C
+from ._borrowed import adapted, as_spelled, soft_ends
 from ._es_fr_it_pt import CodeG2P
 
+_S_FIRST = re.compile("s(?:[bdfgklmnpqrtvz]|c(?![eiéí]))")
 STRONG = set("aeoáéíóú")
 VOW = set("aeiouáéíóúü")
 ACC = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u"}
@@ -71,7 +73,9 @@ def _letters_to_segments(w: str):
             continue
         if c2 == "ph" and n > 2:                                  # Sophia, Philips
             out.append(("C", "f")); i += 2; continue
-        if c2 == "sc" and nxt(i + 2) == "h":            # Schubert
+        if c2 == "sh" and w[:i] not in ("de", "tra"):   # Shakira, Kobayashi; not deshojar, trashumante
+            out.append(("C", "ʃ")); i += 2; continue
+        if c2 == "sc" and nxt(i + 2) == "h" and w[:i] != "de":     # Schubert; not deschavetar
             out.append(("C", "s")); i += 3; continue
         if c2 == "ch" and nxt(i + 2) in ("r", "l"):     # Christian, Chloe
             out.append(("C", "k")); i += 2; continue
@@ -139,6 +143,8 @@ def rules(w: str) -> list[str]:
         sg = acc[-1]
     elif len(groups) == 1:
         sg = 0
+    elif w[-1] == "y" and seg[-2][0] == "C":         # Kathy, Rony: not a Spanish ending, read like -i
+        sg = len(groups) - 2
     else:
         last = w[-1]
         sg = len(groups) - 2 if (last in VOW or last in "ns") else len(groups) - 1
@@ -180,6 +186,12 @@ class Spanish(CodeG2P):
     lang = "es"
     native = "áéíóúüñ"
     foreign = {"š": "s", "ş": "s", "ș": "s", "č": "ch", "ć": "ch", "ç": "s", "ž": "y", "ř": "r"}
+    loan = {"æ": "a", "ʌ": "a", "ɪ": "i", "ʊ": "u", "ɑ": "o", "ɔ": "o", "ɛ": "e", "ə": "e", "eɪ": "ei", "oʊ": "o", "ow": "ou",
+            "aɪ": "ai", "aʊ": "au", "ɔɪ": "oi", "ə˞": "e ɾ", "ɜ˞": "e ɾ", "θ": "t", "ð": "d", "ŋ": "n", "ɹ": "ɾ", "l̴": "l",
+            "h": "x", "v": "b", "z": "s", "ʒ": "ʃ", "dʒ": "j", "le": "e"}
+    # letters and endings Spanish does not have
+    loan_spelling = re.compile(r"^[a-z]+$(?<=[bcfgkmptvwh])|^(?=[a-z]+$).*(?:w|sh|th|ph|ck|gh|([bdfgjkmpstvz])\1|nn|oo|ee|[^aeiou]y$|ey$"
+                               r"|[^aeiou]s$|ea[a-z]$|ll$)")
     lex_name = ""          # pronunciation by rules; word list only for OOV detection
     use_lts = False
     thousand_space = True
@@ -253,11 +265,19 @@ class Spanish(CodeG2P):
     def lookup(self, w):
         if w in EXCEPT:
             return [EXCEPT[w].split()]
+        if w in self.names:
+            return C.split_prons(self.names[w])
         if w in ACRONYMS:
             return [rules(w)]
         if w in self.words_known or len(w) == 1:
             return [rules(w)]
         return None
+
+    def borrowed(self, w):
+        said = adapted(w, self.loan) if self.loan_spelling.search(w) else None
+        if said and said[0] == "ɾ":                     # Robert: a trill, as in every word that starts with r
+            said[0] = "r"
+        return said
 
     def oov(self, w):
         return rules(w)
@@ -271,6 +291,8 @@ class Spanish(CodeG2P):
 
     def rewrite(self, phones, word):
         """ZIPA convention on FLEURS es_419: the tap is written r (86 %) and the trill ɾ (71 %)."""
+        if _S_FIRST.match(word) and phones[0] == "s" and len(phones) > 2 and not C.is_nucleus_ipa(C.parse_phone(phones[1])[0]):       # Scott, Stanley: said with an e before it
+            phones = ["e", *phones]
         return [{"ɾ": "r", "r": "ɾ"}.get(p, p) for p in phones]
 
     def fix_stress(self, phones, word=""):
@@ -302,6 +324,11 @@ class Spanish(CodeG2P):
 
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)
+        soft_ends(w)
+        if len(items) == 1:
+            as_spelled(self, w, items[0], self.rewrite(rules(items[0]), items[0]))
+        if len(items) == 1 and _S_FIRST.match(items[0]) and w.phones and w.phones[0].ipa == "e":
+            w.phones[0].add_alt("", C.P_COMMON)
         if "uve" in items and self.normalise_word(tok.text) != "uve":        # v is "uve" or "ve", w "doble uve" or "doble ve"
             at = 0
             for it in items:

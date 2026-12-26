@@ -51,7 +51,7 @@ def test_accents_and_joined_letters():
 
 
 def test_french_and_portuguese_words():
-    assert said("fasse blog Kong sherpa", "fr") == ["fas", "blɔg", "kɔ̃g", "ʃəʁpa"]
+    assert said("fasse blog Kong sherpa", "fr") == ["fas", "blɔg", "kɔ̃g", "ʃɛʁpa"]
     assert said("pirâmides", "pt")[0].startswith("piɾam")
 
 

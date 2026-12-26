@@ -6,8 +6,12 @@ words (~90 % on words of known stress). OOV: learned letter-context table + the 
 """
 from __future__ import annotations
 
+import re
+
 from . import _eu_common as C
+from ._borrowed import adapted, flat_a, soft_ends
 from ._es_fr_it_pt import CodeG2P
+from ._eu_lts import LADDER, _key
 
 # elided clitics (written with an apostrophe) -> phones
 ELIDED = {
@@ -42,6 +46,10 @@ PENULT_EXCEPT = {"amico", "amica", "amici", "amiche", "antico", "antica", "antic
                  "chimico", "arrivederci", "dieci", "felice", "radice", "provincia", "provincie",
                  "nemico", "nemica", "nemici", "nemiche", "tedesco", "ventidue", "ventitré"}
 ANTEPENULT_EXCEPT = {"panico", "chimico"}
+# cercavano, vennero, potrebbero, trattandosi, ritiratosi: always the third from the end
+ANTEPENULT_VERB = re.compile(r"[aei]vano$|(?:bb|cqu|dd|nn|pp|rr|ss|tt|[aeiou]s|[lnr]s)ero$|(?:[ae]ndo|[aiu]t[oaie])(?:si|gli)$|[ae]ndo(?:[lmtvc][oaie]|ne)$")
+_PERSON_ONO = re.compile(r"(?:suon|tuon|perd|abband|ton|son|bu|cor|tr)ono$|[^aeiou]?ono$(?<=^.{4})")       # perdono, abbandono
+ACUTE = dict(zip("áéíóúý", "aeioui"))                   # Spanish and Czech accents: María, González
 
 
 def stress_from_end(word: str, n_nuclei: int) -> int:
@@ -53,6 +61,8 @@ def stress_from_end(word: str, n_nuclei: int) -> int:
         return 2
     if word in PENULT_EXCEPT:
         return 1
+    if n_nuclei >= 3 and (ANTEPENULT_VERB.search(word) or word.endswith("ono") and not _PERSON_ONO.search(word)):
+        return 2
     if n_nuclei >= 3:
         for suf in ANTEPENULT_SUFFIXES:
             if word.endswith(suf):
@@ -116,6 +126,11 @@ class Italian(CodeG2P):
     lang = "it"
     native = "àèéìíîòóùúüöøčšłćžş"
     foreign = {"ä": "e", "ç": "s", "ñ": "gn", "ș": "š", "ő": "ö", "ű": "ü"}
+    loan = {"æ": "ɛ", "ʌ": "a", "ɪ": "i", "ʊ": "u", "ɑ": "o", "ɔ": "o", "ə": "e", "eɪ": "e j", "oʊ": "o", "ow": "o w", "aɪ": "a j",
+            "aʊ": "a w", "ɔɪ": "o j", "ə˞": "e r", "ɜ˞": "e r", "θ": "t", "ð": "d", "ŋ": "n", "ɹ": "r", "l̴": "l", "h": "", "ʒ": "dʒ",
+            "s_z": "s", "le": "o"}
+    # letters Italian does not use, and words that end in a consonant
+    loan_spelling = re.compile(r"^[a-z]+$(?<=[bcdfghjklmnpqrstvwxyz])|^(?=[a-z]+$).*(?:[jkwxy]|sh|th|ph|oo|ee|ght)")
     measured_mid = False           # round 16: see the open / close mid vowels in build_word
     lex_name = "it"
     decimal_comma = True
@@ -197,9 +212,13 @@ class Italian(CodeG2P):
     inflect_phones = {"a": ["a"], "o": ["o"], "e": ["e"], "i": ["i"], "he": ["e"], "hi": ["i"]}
 
     def fix_stress(self, phones, word=""):
+        if any(p[-1] == "1" for p in phones) and set(word) & set(ACUTE):
+            return phones                        # the accent has set it
         out = [C.parse_phone(p)[0] for p in phones]
         nuc = [i for i, p in enumerate(out) if C.is_nucleus_ipa(p)]
-        if nuc:
+        if nuc and word.endswith("ano") and len(nuc) > 2 and (word[:-2] + "re" in self.lex or word[:-3] + "iare" in self.lex):
+            out[nuc[-3]] += "1"                  # trovano from trovare
+        elif nuc:
             out[nuc[len(nuc) - 1 - min(len(nuc) - 1, stress_from_end(word, len(nuc)))]] += "1"
         return out
 
@@ -219,6 +238,8 @@ class Italian(CodeG2P):
         return out
 
     def lookup(self, w):
+        if w[-1:] in ("í", "ú", "á", "ó") and w not in self.names:       # cosí, piú typed with the other accent
+            w = w[:-1] + dict(zip("íúáó", "ìùàò"))[w[-1]]
         if w in FUNC_PRON:
             return [FUNC_PRON[w].split()]
         if w == "usa":                               # the verb; the country goes through `abbrev`
@@ -238,6 +259,14 @@ class Italian(CodeG2P):
             return None
         return super().lookup(w)
 
+    def borrowed(self, w):
+        if not self.loan_spelling.search(w) or w[-1] in "lmnr" and any(w + v in self.lex for v in "eoi"):       # signor, minor, final
+            return None
+        return self.as_loan(w, self.loan)
+
+    def as_loan(self, w, loan):
+        return adapted(w, loan, double=True)
+
     def oov(self, w):
         if w.endswith("ò") and len(w) > 4:          # negoziò from negozio: the stress moves to the ending
             for v in "oa":
@@ -246,7 +275,37 @@ class Italian(CodeG2P):
                     ph = [C.parse_phone(x)[0] for x in r[0]]
                     if C.is_nucleus_ipa(ph[-1]):
                         return [{"ɔ": "o", "ɛ": "e"}.get(x, x) for x in ph[:-1]] + ["o1"]
-        return super().oov(w)
+        k = next((i for i, ch in enumerate(w) if ch in ACUTE), -1)
+        if k < 0:
+            return self.letter_sounds(w)
+        plain = "".join(ACUTE.get(ch, ch) for ch in w)
+        if w[k] in "íú" and plain[k + 1:k + 2] in tuple("aeo"):      # María: the i is a vowel of its own
+            a, b = self.letter_sounds(plain[:k + 1]), self.letter_sounds(plain[k + 1:])
+        else:
+            a, b = self.letter_sounds(plain), []
+            before = len(self.letter_sounds(plain[:k + 1]))
+            a, b = a[:before], a[before:]
+        a, b = ([C.parse_phone(p)[0] for p in x] for x in (a, b))
+        i = next((i for i in range(len(a) - 1, -1, -1) if C.is_nucleus_ipa(a[i])), -1)
+        if i >= 0:
+            a[i] += "1"
+        return a + b
+
+    def letter_sounds(self, w):
+        """The learned table, letter by letter, with the letters it gets wrong set right."""
+        padded = "^" + w + "$"
+        out = [next((v for v in (self.lts.table.get(_key(padded, i, k, m)) for k, m in reversed(LADDER)) if v is not None), "")
+               for i in range(1, len(padded) - 1)]
+        for m in re.finditer("z+", w):                       # always an affricate
+            i, j = m.span()
+            if not {"ts", "dz"} & set("_".join(out[i:j + 1]).split("_")):
+                out[i:j] = [""] * (j - i - 1) + ["ts" if i else "dz"]
+        for m in re.finditer("sc(?=[eiìèé])", w):            # uscì like uscire
+            if out[m.start()] == "s" and out[m.start() + 1] == "tʃ":
+                out[m.start()], out[m.start() + 1] = "", "ʃ"
+        if len(w) > 2 and w[-1] in "jy" and w[-2] in "aeiou" and not out[-1]:       # Nikolaj, Sergej
+            out[-1] = "j"
+        return [p for x in out if x for p in x.split("_")]
 
     def build_word(self, tok, items, warnings):
         w = super().build_word(tok, items, warnings)
@@ -254,6 +313,9 @@ class Italian(CodeG2P):
             return w
         if len(items) == 1 and items[0] in FUNC and len(w.syls) == 1:
             w.syls = [(a, b, 0) for a, b, _ in w.syls]
+        soft_ends(w)
+        if len(items) == 1:
+            flat_a(self, w, items[0])
         ph = w.phones
         stressed = set()
         for a, b, st in w.syls:

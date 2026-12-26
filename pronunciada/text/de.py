@@ -1,16 +1,20 @@
 """German text front-end.
 
 Lexicon: ipa-dict de (MIT), stress from its ˈ/ˌ marks (monosyllabic content words: primary).
-OOV: compound splitting into lexicon words (with linking -s-/-es-/-n-/-en-), else the learned
-letter-context table.
+Other words, in this order: the table of names, English words by the English list (_de_loan),
+compounds cut into listed words (_de_split), German spelling rules (_de_rules).
 """
 from __future__ import annotations
 
+import functools
 import os
 import re
 
+from . import _de_loan as LOAN
+from . import _de_rules as RULES
 from . import _eu_common as C
 from ._de_counted import counting
+from ._de_split import Splitter
 from ._eu_base import EuG2P
 
 # Round 19 text handling (hyphen pieces, English readings of unknown words); 0 = round-18 front-end
@@ -53,7 +57,14 @@ LEX_FIX = {
     "tun": ["t uː1 n"], "daten": ["d aː1 t n̩"], "beamte": ["b ə ʔ a1 m t ə"], "beamten": ["b ə ʔ a1 m t n̩"], "sir": ["z øː1 ɐ", "s œː1 ɐ"],
     "fakt": ["f a1 k t"], "fakten": ["f a1 k t n̩"], "time": ["t aɪ1 m"], "unicef": ["uː1 n i ts ɛ f"],
     "email": ["iː1 m eː l"], "emails": ["iː1 m eː l s"], "e-mail": ["iː1 m eː l"], "e-mails": ["iː1 m eː l s"],
-    "mails": ["m eː1 l s"], "china": ["ç iː1 n a", "k iː1 n a"], "chile": ["ç iː1 l ə", "tʃ iː1 l ə"],
+    "mails": ["m eː1 l s"], "fonds": ["f ɔ̃ː1"], "marien": ["m a ʁ iː1 ə n"], "jahr": ["j ɑː1 ʁ"], "jahrs": ["j ɑː1 ʁ s"],
+    "flucht": ["f l ʊ1 x t"], "pest": ["p ɛ1 s t"], "mappen": ["m a1 p n̩"], "mappe": ["m a1 p ə"], "lust": ["l ʊ1 s t"], "posten": ["p ɔ1 s t n̩"], "kurt": ["k ʊ1 ʁ t"],
+    "urteil": ["ʊ1 ʁ t aɪ2 l"], "herzog": ["h ɛ1 ʁ ts oː2 k"], "wolga": ["v ɔ1 l g a"], "brut": ["b ʁ uː1 t"], "brüche": ["b ʁ ʏ1 ç ə"],
+    "bingen": ["b ɪ1 ŋ ə n"], "bing": ["b ɪ1 ŋ"], "abel": ["aː1 b l̩"], "heidi": ["h aɪ1 d i"], "beate": ["b e aː1 t ə"], "roma": ["ʁ oː1 m a"],
+    "schema": ["ʃ eː1 m a"], "putten": ["p ʊ1 t n̩"], "iren": ["iː1 ʁ ə n"], "juno": ["j uː1 n o"], "anna": ["a1 n a"], "game": ["g ɛɪ1 m"],
+    "frame": ["f ʁ ɛɪ1 m"], "groove": ["g ʁ uː1 f"], "like": ["l aɪ1 k"], "style": ["s t aɪ1 l"], "challenge": ["tʃ ɛ1 l ɪ n tʃ"],
+    "jean": ["ʒ ɑ̃ː1", "dʒ iː1 n"], "stefan": ["ʃ t ɛ1 f a n"], "china": ["ç iː1 n a", "k iː1 n a"], "chile": ["ç iː1 l ə", "tʃ iː1 l ə"], "chili": ["tʃ iː1 l i"], "darum": ["d a ʁ ʊ1 m"],
+    "jazz": ["dʒ ɛ1 s"], "sechs": ["z ɛ1 k s"], "orchester": ["ɔ ʁ k ɛ1 s t ɐ", "ɔ ʁ ç ɛ1 s t ɐ"],
 }
 
 # names and web words the word list lacks or spells out by letter: said much as in English
@@ -96,7 +107,9 @@ class German(EuG2P):
               "bzw": "beziehungsweise", "ca": "circa", "dr": "doktor", "nr": "nummer", "km": "kilometer",
               "kg": "kilogramm", "cm": "zentimeter", "mio": "millionen", "mrd": "milliarden", "st": "sankt",
               "prof": "professor", "hr": "herr", "fr": "frau", "evtl": "eventuell", "ggf": "gegebenenfalls",
-              "chr": "christus", "jh": "jahrhundert", "inkl": "inklusive", "vgl": "vergleiche", "tel": "telefon"}
+              "chr": "christus", "jh": "jahrhundert", "inkl": "inklusive", "vgl": "vergleiche", "tel": "telefon",
+              "bspw": "beispielsweise", "geb": "geboren", "gebr": "gebrüder", "jr": "junior", "sr": "senior", "mr": "mister", "mrs": "missis",
+              "etc": "et cetera", "kgl": "königlich", "ehem": "ehemals", "resp": "respektive", "bzgl": "bezüglich", "ltd": "limited", "hl": "heilige"}
     after_num = {"h": "uhr"}
     units = {"km": "kilometer", "kg": "kilogramm", "cm": "zentimeter", "mm": "millimeter", "m": "meter",
              "g": "gramm", "l": "liter",
@@ -155,6 +168,9 @@ class German(EuG2P):
             if ipa == "ɐ":
                 out += ["ə" + sd, "ʀ"]
                 continue
+            if ipa == "aːɐ" and out and out[-1] == "j":      # Jahr: natives' r is heard apart
+                out += ["ɑː" + sd, "ʀ"]
+                continue
             if len(ipa) > 1 and ipa.endswith("ɐ") and ipa[0] in "aeiouyøɛɪʊɔʏœ":
                 if "ː" in ipa:                       # long vowel + ɐ stays (deːɐ, vaːɐ)
                     out.append(ipa.replace("aː", "aː") + sd)
@@ -180,6 +196,8 @@ class German(EuG2P):
         if w in FUNC_PRON:
             return [FUNC_PRON[w][0].split()]
         r = super().lookup(w)
+        if r and w[:2] == "um" and r[0][0][0] == "u" and w[2:3] in "bgz":        # umgebaut, listed with a long u
+            r = [["ʊ" + r[0][0][1:]] + r[0][1:]]
         if r is None and len(w) == 1 and w in self.letters:
             r = super().lookup(self.letters[w])
         return r
@@ -207,7 +225,44 @@ class German(EuG2P):
                     oov |= o
                 else:
                     return (tuple(out),), oov, "pieces"
+        if norm not in self._number_words and self.lookup(norm) is None and self.respell(norm) == norm and self.lookup_compound(norm) is None:
+            how, prons = self.unknown(norm)
+            if prons:
+                return tuple(tuple(self.rewrite(p, norm)) for p in prons), how in ("rules", "english"), how
         return super()._pron_uncached(norm)
+
+    def unknown(self, w):
+        """A word the list does not have: another spelling of one it has, English by its letters, a compound, else read by rule."""
+        for a, b in (("ss", "ß"), ("ß", "ss"), ("ae", "ä"), ("oe", "ö"), ("ue", "ü")):       # heisst, muß, Fuehrer
+            for v in {w.replace(a, b), w.replace(a, b, 1)} - {w} if a in w else ():
+                r = self.lookup(v)
+                if r:
+                    return "respelled", r
+        if LOAN.is_english(w):
+            en = self._english()
+            prons, oov, how = en._cache(en.normalise_word(w))
+            if prons and not oov and how == "lex":
+                return "english", LOAN.said(prons[0], w)
+        cut = self.splitter.split(w)
+        if cut:
+            return "split", [cut[1]]
+        return "rules", [self.oov(w)]
+
+    @functools.cached_property
+    def splitter(self):
+        return Splitter(self.lex, {**{k: v for k, v in self.names.items() if len(k) > 4}, **{k: "\t".join(v) for k, v in LEX_FIX.items()}})
+
+    def oov(self, w):
+        said = RULES.read(w)
+        if not said:                         # no vowel in it (PH, MHD): letter by letter
+            for c in w:
+                r = self.lookup(self.letters.get(c, c))
+                said += [x.rstrip("12") for x in r[0]] if r else []
+            for i in range(len(said) - 1, -1, -1):
+                if C.is_nucleus_ipa(said[i]):
+                    said[i] += "1"
+                    break
+        return said
 
     def _english(self):
         if self._en is None:
@@ -225,7 +280,7 @@ class German(EuG2P):
         if not TEXT_R19 or len(items) != 1:
             return None
         hows = [self._cache(p)[2] for p in [items[0]]]
-        if items[0] not in NAMES and not any(h in ("rules", "split", "pieces") for h in hows):
+        if items[0] not in NAMES and items[0] not in self.names and not any(h in ("rules", "split", "pieces", "english") for h in hows):
             return None
         en = self._english()
         norm = en.normalise_word(tok_text.strip(".,;:!?\"'„“”»«()"))
@@ -292,11 +347,15 @@ class German(EuG2P):
                 C.add_word_variant(w, alt.split(), C.P_COMMON)
         ph = w.phones
         n = len(ph)
+        lip_n = single and re.search(r"[bpfvw]en", items[0]) is not None and re.search(r"[bpfvw]em", items[0]) is None
         for k, p in enumerate(ph):
             nxt = ph[k + 1] if k + 1 < n else None
             # -en / -em / -el: schwa + sonorant ~ syllabic sonorant
             if p.ipa == "ə" and nxt is not None and nxt.ipa in ("n", "m", "l") and (k + 2 == n or not ph[k + 2].nucleus):
                 p.add_alt("", C.P_COMMON)
+            # haben as haːbm̩: written -en, so n is as good
+            if p.ipa == "m" and k > 1 and ph[k - 1].ipa == "ə" and ph[k - 2].ipa in ("b", "p", "pf", "f", "v", "m") and lip_n:
+                p.add_alt("n", C.P_COMMON)
             # r: uvular trill / fricative / tap; vocalised (ɐ) or lost after a vowel
             if p.ipa == "ʀ":
                 for a in ("ʁ", "ɾ", "r"):

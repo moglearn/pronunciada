@@ -169,12 +169,16 @@ _WORDS = {w: r.split() for w, r in (x.split("=") for x in """
 勤朴=qin2 pu3|还款=huan2 kuan3|摊还=tan1 huan2|饱和点=bao3 he2 dian3|少不了=shao3 bu5 liao3|马尾=ma3 wei3|豆角儿=dou4 jiao3 er2
 流血=liu2 xue4|出血=chu1 xue4|献血=xian4 xue4|换血=huan4 xue4|放血=fang4 xue4|相片=xiang4 pian4|褪色=tui4 se4|暴晒=bao4 shai4
 房脊=fang2 ji3|沤肥=ou4 fei2|轻徭薄赋=qing1 yao2 bo2 fu4|相扑=xiang4 pu1|大相扑=da4 xiang4 pu1|应天府=ying4 tian1 fu3
+率兵=shuai4 bing1|率军=shuai4 jun1|率部=shuai4 bu4|率众=shuai4 zhong4|玄参=xuan2 shen1|玄参科=xuan2 shen1 ke1|重整=chong2 zheng3|伺服=si4 fu2|伺服器=si4 fu2 qi4|上行=shang4 xing2|下行=xia4 xing2
+丽水=li2 shui3|解元=jie4 yuan2|八剌=ba1 la4|剌=la4
 藏传=zang4 chuan2|藏传佛教=zang4 chuan2 fo2 jiao4|藏语=zang4 yu3|藏文=zang4 wen2|藏民=zang4 min2|藏人=zang4 ren2|藏区=zang4 qu1|藏獒=zang4 ao2
 藏南=zang4 nan2|藏北=zang4 bei3|藏东=zang4 dong1|藏书=cang2 shu1|朝鲜=chao2 xian3|北朝鲜=bei3 chao2 xian3|朝鲜人=chao2 xian3 ren2
 朝鲜半岛=chao2 xian3 ban4 dao3|朝鲜战争=chao2 xian3 zhan4 zheng1|朝鲜语=chao2 xian3 yu3|朝鲜王朝=chao2 xian3 wang2 chao2
 葛根=ge2 gen1|葛布=ge2 bu4|葛城=ge2 cheng2|僧伽=seng1 qie2|僧伽罗=seng1 qie2 luo2|甸=dian4|似=si4|佛=fo2|勒=le4|帖=tie3|尽=jin4|葛=ge3|伽=jia1|茄=qie2|泊=bo2|萎=wei3|椎=zhui1|脊=ji3|肋=lei4|囤=tun2|龈=yin2|耶=ye1|靓=liang4""".replace("\n", "|").split("|") if x)}
 _GET = frozenset("彼得 乍得 塞得 圣彼得 亚得 哈得 汉得 免得了 取得 获得 赢得 难得 心得 博得 求得 夺得 应得 只得 不得 自得 贪得 摘得 荣获得 赚得 "
                  "喜得 购得 习得".split())                  # 得 is dé here
+_FOR = frozenset("能 能够 必须 专 专门 曾 曾经 可 可以 会 要 将 来 并 并且 还 而 是 就 特 特地 都 也 又 去 想 愿 愿意 只 一直 正在 在 主要".split())
+_GIVE = re.compile("提供|服务|准备|设计|创[造作]|做出|作出|工作|辩护|增添|着想|祈|演出|献|争取|撰|拍摄|进行|寻找|开展|举行|带来|留下|赢得|命名|打造|建造|担[忧心]|高兴|骄傲|报仇|配音|作[曲词序]|而")
 _MUST = frozenset("我你他她它们您谁总都也还就必须又可才非人家")    # 你得去: děi
 
 
@@ -227,7 +231,8 @@ class ZhG2P(G2P):
         for w in self.neutral:              # register neutral-tone words with jieba so they stay whole
             if w not in self._freq:
                 jieba.add_word(w, 50)
-        jieba.add_word("应天府", 50)
+        for w in ("应天府", "长臂蟹", "玄参科", "八剌"):
+            jieba.add_word(w, 50)
         self("你好，今天天氣很好。我們一起去公園吧！2019年")   # warm-up
 
     # ----------------------------------------------------------------- helpers
@@ -258,7 +263,10 @@ class ZhG2P(G2P):
             if (len(w) > 1 and w[0] in "地的" and out and len(out[-1]) >= 2 and out[-1][-1] == out[-1][-2]):
                 out.append(w[0])
                 w = w[1:]
-            out.append(w)
+            if len(w) > 1 and ("为" in w or w[1:] == "率") and w not in self._freq and w not in _WORDS:    # 蕨为, 他率: not words
+                out += [x for x in re.split("([为率])", w) if x]
+            else:
+                out.append(w)
         return out
 
     def _read(self, words: list[str]) -> list[str]:
@@ -446,7 +454,7 @@ class ZhG2P(G2P):
         """Characters with several readings that the words around them decide."""
         for i, s in enumerate(S):
             c, w = s["ch"], s["word"]
-            if c not in "得地率勒什塞长教朝":
+            if c not in "得地率藏勒什塞长教朝为":
                 continue
             p, x = S[i - 1]["ch"] if i else "", S[i + 1]["ch"] if i + 1 < len(S) else ""
             r = None
@@ -462,8 +470,19 @@ class ZhG2P(G2P):
                 more = p == "多" and i > 1 and S[i - 2]["ch"] in "越更许"
                 if x not in "的上下里中是很有" and (more or p not in "场源目等这块那此各两多本外当某产片陆异"):
                     r = ("de", 5)                                  # 高兴地说
-            elif c == "率" and s["wl"] == 1 and i and x and x in "领先军队部团众兵师其代两三四五六七八九十":
+            elif c == "率" and s["wl"] == 1 and i and x and x not in "为是达高低较约超和与的最在也不及等降上下仅只可会将比有过已就都又还以偏很近变提":
                 r = ("shuai", 4)                                   # 率军
+            elif c == "为" and s["wl"] == 1:
+                rest = "".join(y["ch"] for y in S[i + 1:i + 22])
+                if x and x in "你我他她它您谁了何什此":                # 为你
+                    r = ("wei", 4)
+                elif not i or S[i - 1]["word"] in _FOR or _GIVE.search(rest):
+                    s["alts"].append(2)                            # 为市民提供; 为 (is) cannot be ruled out
+                    r = ("wei", 4)
+                else:
+                    r = ("wei", 2)                                 # 年代为清代
+            elif c == "藏" and s["wl"] == 1 and x and x in "汉族区文语医历民地北南东獒香羌":
+                r = ("zang", 4)                                    # 藏汉语
             elif c == "勒" and x not in tuple("紧死住脖索令"):
                 r = ("le", 4)                                      # 加勒比
             elif c == "什" and x not in ("么", "麼"):
