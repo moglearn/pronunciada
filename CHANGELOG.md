@@ -19,6 +19,10 @@ Each release has full notes, with the measurements behind every change, on the
   colourful) and places (Gloucestershire). Spelling rules, compound rules and tables of 750 to 2,250 names per language replace
   most of the guessing. On native recordings the changed words fail 40 to 70 % less often, and names swapped for a similar one
   are caught more often in all six (`results/reader_words.md`).
+- Ukrainian and Bulgarian words typed with Latin letters that look the same ("вiн" with a Latin i) are read as the words they are;
+  native speakers failed 24 % of them before and 1 % now. Greek cut-off words (σ' αγαπώ) are no longer read by the name of the
+  letter, Turkish names soften their last consonant before an ending (Zonguldak'a), and about seventy words are corrected in
+  twelve other languages (`results/reader_words.md`).
 - Mandarin: 为 is wéi or wèi by its sentence (it was always wèi), 率, 藏, 茄, 佛, 朝鲜 and about sixty other readings are fixed,
   and 为 is no longer glued to the word beside it. Japanese: about ninety more words read by context (店, 種, 灯り, 所謂).
   Russian: -его and -ого keep their г where they should (строго, много), and X-нибудь, X-либо, кое-X are one word.

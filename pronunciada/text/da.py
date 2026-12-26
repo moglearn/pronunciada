@@ -313,6 +313,9 @@ _IN_NUMBERS = {"(hundrede)": ["(h)(u)(n)(ɐ)(ð)", "(h)(u)(n)(ɐ)(l)"], "(og)": 
                "(1)": ["en", "ɪd", "ɛt"]}
 
 
+_TRUE_AA = re.compile("kana?an|baal|isaa[ck]|saab|maas|transvaal|salaam|afrika|haag$|aaron|israa|kaaba|aachen|saar")
+
+
 class Danish(RuleG2P):
     lang = "da"
     SHORT = {"ca": "cirka", "kr": "kroner", "mia": "milliarder", "mio": "millioner", "pga": "på grund af", "dvs": "det vil sige", "evt": "eventuelt",
@@ -723,6 +726,8 @@ class Danish(RuleG2P):
         if word in WORDS and word[0] == "(":
             return list(WORDS[word])
         s = re.sub(r"[^a-zæøå]", "", word.translate(_FOLD))
+        if "aa" in s and s not in WORDS and s not in self._lex and not _TRUE_AA.search(s):       # the spelling before 1948: paa, gaar
+            s = s.replace("aa", "å")
         s = _PAIR.get((s, after), _PAIR.get((before, s, ""), s))
         if not s:
             return []

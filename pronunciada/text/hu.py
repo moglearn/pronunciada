@@ -47,7 +47,10 @@ SOUND = {
 }
 # names and loans said their own way; also with an ending
 NAMES = {
-    "alonso": "alonszó", "anderson": "enderszon", "angeles": "andzselesz", "arias": "áriász", "boston": "boszton",
+    "alonso": "alonszó", "bowl": "ból", "bowling": "bóling", "casablanca": "kaszablanka", "choice": "csojsz", "city": "sziti", "daniel": "deniel", "drew": "drú", "excalibur": "ekszkalibur",
+    "gettysburg": "getiszburg", "glück": "glükk", "jaime": "hájme", "lily": "lili", "nigel": "najdzsel", "philadelphia": "filadelfia", "shakespeare": "sékszpír",
+    "teen": "tín", "team": "tím", "william": "viliam", "smart": "szmárt", "weekend": "víkend", "show": "só", "shop": "sop", "design": "dizájn", "email": "ímél", "e-mail": "ímél",
+    "anderson": "enderszon", "angeles": "andzselesz", "arias": "áriász", "boston": "boszton",
     "chambers": "csémbersz", "charles": "csárlsz", "chicago": "csikágó", "chile": "csíle", "disney": "diznej", "facebook": "fészbuk",
     "francisco": "franciszkó", "george": "dzsordzs", "google": "gúgel", "iphone": "ájfon", "jack": "dzsek", "james": "dzsémsz",
     "jerry": "dzseri", "jobs": "dzsobsz", "joe": "dzsó", "john": "dzson", "jon": "dzson", "jones": "dzsónsz",
@@ -88,7 +91,7 @@ MONTH = "január február március április május június július augusztus sze
 def letters(word: str) -> tuple[str, ...]:
     """The sounds of the letters, a long consonant as two, "-" kept at a seam."""
     w = word
-    for n in range(min(len(w), 10), 2, -1):
+    for n in range(min(len(w), 12), 2, -1):
         if w[:n] in NAMES and (n == len(w) or n > 3):
             w = NAMES[w[:n]] + w[n:]
             break
@@ -175,7 +178,7 @@ class Hungarian(RuleG2P):
     UNIT = {"g": "gramm", "mg": "milligramm", "l": "liter", "dl": "deciliter", "ml": "milliliter", "Ft": "forint",
             "perc": "perc", "mp": "másodperc", "Hz": "herc", "GHz": "gigaherc", "MHz": "megaherc", "GB": "gigabájt",
             "MB": "megabájt", "kW": "kilovatt", "db": "darab"}
-    SHORT = {"ill": "illetve", "ún": "úgynevezett", "kb": "körülbelül", "prof": "professzor", "id": "idősebb", "ifj": "ifjabb",
+    SHORT = {"db": "darab", "ill": "illetve", "ún": "úgynevezett", "kb": "körülbelül", "prof": "professzor", "id": "idősebb", "ifj": "ifjabb",
              "u": "utca", "sz": "század", "vö": "vesd össze", "max": "maximum", "min": "minimum", "st": "szent"}
     WORDS = frozenset(("id", "ill", "u", "sz", "max", "min"))
 

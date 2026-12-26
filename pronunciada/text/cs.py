@@ -54,7 +54,7 @@ dalhousie delhauzí;dallas dalas;david dejvid;days dejs;design dyzajn;deutsche d
 dominicana dominykana;dream drím;dreamer drímr;drive drajv;e-mail ímejl;earthquake érskvejk;east íst;economic ekonomik;
 economy ekonomy;education edžukejšn;einstein ajnštajn;electric elektrik;ellis elis;email ímejl;facebook fejsbuk;
 fair fér;falls fóls;fallujah faludža;fe fé;feedback fídbek;fields fílds;fire fajr;flyer flajer;fonseca fonseka;
-football fudbal;francisca fransiska;francisco fransisko;frequent fríkvent;freud frojd;game gejm;garcia garsia;
+football fudbal;minecraft majnkraft;minecraftu majnkraftu;francisca fransiska;francisco fransisko;frequent fríkvent;freud frojd;game gejm;garcia garsia;
 gates gejts;geological džiolodžikl;george džordž;georgia džordžia;glory glóry;google gúgl;gore gór;grand grend;
 green grín;group grúp;gymnastics džimnestyks;hale hejl;hall hól;hamburger hamburgr;hampshire hempšr;harbor harbr;
 harbour harbr;hardware hardvér;harry hery;hersh herš;hobby hoby;hollywood holivud;house hauz;houston hjústn;
@@ -217,7 +217,7 @@ def by_name(w: str, endings: tuple[str, ...] = ENDINGS) -> str | None:
 
 # the letter groups of English and other names; od|had, polo|ostrov, vědec|tví and Němec|kem only look like them
 DH = r"(?<!o)(?<!na)(?<!ná)(?<!ře)(?<!re)dh"
-OO = r"(?<!z)(?!(?<=k)oo[pr])oo(?!(?:sob|st|t(?:ev|o[čv]|v)|bs|p[re]|rg|d[hets]|hl|č|b[jě]|br|kř))"
+OO = r"(?<!z)(?!(?<=k)oo[pr])oo(?!(?:sob|st|t(?:ev|o[čv]|v)|bs|p[re]|rg|d[hets]|hl|č|b[jězr]|bed|kř))"
 CK = r"ck(?=$|[bdfghilmnpstvwz]|e[rty])"
 CT = r"(?<=[aei])ct(?![inív])"
 SCH = r"^sch(?=m|w|nei|nit|rod|red|les|oss)|sch$"

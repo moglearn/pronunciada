@@ -1,7 +1,7 @@
 # Words the text readers got wrong
 
 A score is only as good as the sounds it expects. When the reader turns a word into the wrong sounds, a native speaker who says
-it right is marked wrong. In December 2026 we looked for such words in the first ten languages except Korean: recordings of Common Voice 15
+it right is marked wrong. In December 2026 we looked for such words in the first ten languages except Korean, and then in 21 of the later ones: recordings of Common Voice 15
 that two or more voters accepted and none rejected, by speakers of the half used for development, and the words several of
 them failed.
 
@@ -74,6 +74,21 @@ Voted recordings, test half, 633 of 4,396 scored again. AUC of the sentence scor
 
 The other languages moved by 0.001 or less and keep their result, except the small Korean test on weaker labels (0.793 to 0.784, level). Learner tests in German, Spanish, French and Italian: 17 of 46 rows moved,
 none by more than 0.004. The L3HK recordings (German, French, Spanish) are not part of this.
+
+## The languages added in 1.5.0
+
+The same search in 21 of the 25 later languages (Common Voice 15 has no Croatian, Norwegian, Malay or Filipino): 490 to 1,000 recordings
+each. Native speakers fail between 0.5 and 2.2 % of the words there, so little was wrong; for Hebrew there were only 12
+recordings (3.6 %). Three faults were systematic, and the table has only speakers nobody had looked at before the fix:
+
+| | recordings | speakers | changed words | fail, before | fail, now |
+|---|---|---|---|---|---|
+| Ukrainian words typed with a Latin i ("вiн") | 69 | 18 | 161 | 23.6 % | 1.2 % |
+| Greek cut-off words (σ' αγαπώ, τ' άλλα) | 32 | 20 | 33 | 36.4 % | 0.0 % |
+| Turkish names with an ending (Zonguldak'a) | 9 | 9 | 9 | 11.1 % | 0.0 % |
+
+The other changes are some seventy words and spellings in Danish (paa, gaar), Catalan, Dutch, Hungarian, Thai, Arabic, Polish, Czech,
+Slovak, Indonesian, Swahili and Vietnamese. They are too rare in the recordings of other speakers to give a number.
 
 ## Still open
 

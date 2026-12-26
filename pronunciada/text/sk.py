@@ -25,7 +25,7 @@ HARD_I = re.compile(
     r"škandin|sardin|vitam|tím(?!to)|erotik|edi[ct]|audi|kardin|etióp|destin|entit|inuit|haiti|tahiti|taxi)"
     r"|centi|ceremoni|koloni|kolóni|komod[ií]|homin|konštant|kontin|techn[ií]|klini[kc]|graffiti|etni[ck]|diagn|(?:médi|štúdi|rádi|pódi|stadi|štadi|téni|normandi|stimul|ventil|študij|organi|mister|satelit)|[óé]di[aeiu]|[óúá]ni[aeu]|rni[aeu]|[dt]í(?:ci|zi)|ní?ci[aeu]|[dtn]ív|[dtn]ii|ti(?:k(?!a[jť])|ck|v|z|sm|st)|di(?:k|ck|sm|st(?!v))|(?:[oaeiy]|ch|t)ni(?:k[aou]|ck)|ni(?:zá|zo|zu|zm|st)|"
     r"[tdn]it(?:a|y|u|ou|ami|ách)$")
-HARD_LONG_I = re.compile(r"[dtn]íci[aeiuo]|[aeiou]n?k?tív|latín|[dt]íz[ln]|[^aeiou]tíl(?!ie)")                 # tradícia, aktívny, latínsky
+HARD_LONG_I = re.compile(r"legitím|[dtn]íci[aeiuo]|[aeiou]n?k?tív|latín|[dt]íz[ln]|[^aeiou]tíl(?!ie)")                 # tradícia, aktívny, latínsky
 SOFT_I = re.compile(r"tis[kíi]|^(?:ne)?(?:pre|za|v|pô)?(?:pro|vy|vz|za|do|ú|u|v)nik(?!á)|[aeuí]ni(?:e|a|u|am|ami|ach|í|ím)$|[dtn](?:iť|il[aoi]?|í|ím|ími|ích|iaci\w*)$|nikd|nikt|divad|div[oáýé]|stredis|č[tn]in|štin|(?:b|h|ch|st)ráni|hostí|chytiv|svietiv|starostl|chamtiv|citliv")
 # ia ie iu are two syllables in borrowed words: história, Austrália, polícia; elsewhere one
 LOAN_IA = re.compile(r"[áéíóúnkp]ci[aeu]|[oe]ci[aá]l|asoci|[áígóé]li[aeu]|[óéáú]ri[aeu]|[áíéóúnr]zi[aeu]|(?:mi|ku|fe|re|pa|n)si[aeu](?!c|t|h)|[gf]i[aeu]|"
@@ -34,7 +34,7 @@ LOAN_IA = re.compile(r"[áéíóúnkp]ci[aeu]|[oe]ci[aá]l|asoci|[áígóé]li[a
 HARD_E = re.compile(
     r"^(?:ne)?(?:de(?:mon|mok|mog|leg|term|fin|cem|kan|kl|kor|kr|pr[ei]|po[nrz]|tail|tekt|sig|bat|bak|but|cen|cib|št|str|vi|zert|ze|fe|riv)|te(?:l[eo][fvgkpn]|rén|rč|mp|le$|ch[nt]|ór|or|r[moíaá]|rap|rit|nis|nor|nden|mpl|mpo|mat|st|xt|nt[oa]|"
     r"n$|da$|raz|j|n[tž])|ne(?:rv|ur(?!ob|č|á)|ut|ol|ap|pál|on|ga|bras))|^(?:od|po)?vtedy|^doteraz|matem|minist|termál|tele(?:sk|o)|skener|kalder|orchid|^(?:ni|ne|ani|na|z)?jeden|žiaden|tamten|"
-    r"inter|iden[tc]|uden[tc]|mode[lr]|vide[oaá]|feder|liter|mater(?!in|sk)|septem|kateg|protes|poten|konzist|hypot|antén|gener|ener[gv]|miner|kompone|benef|tunel|panel|magnet|plane[td]|"
+    r"inter|^ester|iden[tc]|uden[tc]|mode[lr]|vide[oaá]|feder|liter|mater(?!in|sk)|septem|kateg|protes|poten|konzist|hypot|antén|gener|ener[gv]|miner|kompone|benef|tunel|panel|magnet|plane[td]|"
     r"kabinet|syst|tenden|ment|akadem|epidem|altern|konkuren|abstin|sekret|konte|(?<!š)test|hotel|hostel|kartel|pastel|cintor|teror|orchest|met(?:er|re)|amatér|kritér|bakt|arter|charakt|"
     r"elekt|archite|estet|syntet|atlet|sezón|atent|dizert|kader|indexx?|konfer|rezer|kompet|koncen|strateg|mysté|antické|kade[rt]|rakete|etiket|interne|leader|oxid|juden|tenis|steroid|[dtn]en(?:t|c|z)|dest|betes|satel|delta|encefal|alexander|stereo|meteo|"
     r"proteín|vitam|kole[gk]|panteó|ateis|asten|kontajn|partner|trén|menež|manaž|onedr|energe|zapate|podneste|australop|valett|montez|montev|nintend|aleiska|johan|disne|wade|templ|genet|inde(?:x|p)")

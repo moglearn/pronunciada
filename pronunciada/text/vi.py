@@ -135,7 +135,7 @@ def _value(digits: str) -> float:
 
 class VietnameseG2P(RuleG2P):
     lang = "vi"
-    SHORT = {"tp": "thành phố", "ts": "tiến sĩ", "gs": "giáo sư", "pgs": "phó giáo sư", "ths": "thạc sĩ", "vn": "việt nam", "hcm": "hồ chí minh",
+    SHORT = {"đc": "được", "ko": "không", "tp": "thành phố", "ts": "tiến sĩ", "gs": "giáo sư", "pgs": "phó giáo sư", "ths": "thạc sĩ", "vn": "việt nam", "hcm": "hồ chí minh",
              "tphcm": "thành phố hồ chí minh", "tcn": "trước công nguyên", "scn": "sau công nguyên", "ubnd": "ủy ban nhân dân", "clb": "câu lạc bộ",
              "hlv": "huấn luyện viên", "đh": "đại học", "jr": "junior"}
     WORDS = frozenset(("ts",))

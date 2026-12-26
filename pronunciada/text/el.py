@@ -317,6 +317,9 @@ class Greek(RuleG2P):
         out, toks = [], super()._tokens(text)
         plain = list(toks)
         for k, (t, span, words) in enumerate(plain):
+            if len(t) < 3 and text[span[1] - 1] in "'’" and t.lower().strip("'’") in _CUT and re.match("\\s*[αεηιουωάέήίόύώ]", text[span[1]:].lower()):     # σ' αγαπώ, στ' αλήθεια: said as one sound, not by its name
+                toks[k] = (t, span, [t.lower().strip("'’") + "'"])
+                continue
             if t[0].isdigit() and words:
                 form = self._noun(plain, k, text)
                 clock = re.fullmatch(r"([01]?\d|2[0-4])\.([0-5]\d)", t) and k and plain[k - 1][0].lower() in ("στις", "τις")
@@ -407,7 +410,7 @@ class Greek(RuleG2P):
         L = _letters(w)
         if len(L) == 1 and L[0][0] not in _V and word == w:
             return _NAMES.get(L[0][0], "")
-        if len(L) > 1 and not any(x in _V for x, _, _ in L):
+        if len(L) > 1 and not any(x in _V for x, _, _ in L) and word == w:
             return "".join(_NAMES.get(x, "") for x, _, _ in L)
         e = EXCEPT.get(w)
         if e and not isinstance(e, str):
@@ -433,6 +436,9 @@ class Greek(RuleG2P):
             if v and L[0][0] in "πτκψξ" and isinstance(s[0], str):
                 s[0] = (f, v)
         return ways(s)
+
+
+_CUT = frozenset("σ στ κ μ τ θ ν γι απ".split())
 
 
 def _split(ipa: str) -> list[str]:

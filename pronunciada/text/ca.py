@@ -32,7 +32,7 @@ EXCEPT = {
     "amb": "əm(b)", "i": "i", "o": ["o", "ɔ"], "ho": "u", "hi": "i", "això": "əʃɔ", "allò": "əʎɔ", "aquest": ["əkɛt", "əket"], "aquests": ["əkɛts", "əkes"],
     "gairebé": "gajɾəbe", "dues": "duəs", "tots": "tot͡s", "molts": ["mols", "mɔls"], "molt": ["mol", "mɔl"], "vint": "bin", "cinc": "siŋ", "sis": "sis",
     "setmana": "səmanə", "setmanes": "səmanəs", "sang": "saŋ", "fang": "faŋ", "blanc": "blaŋ",
-    "banc": "baŋ", "york": "jɔɾk", "new": "nju", "washington": "waʃiŋton", "john": "d͡ʒon", "web": "wɛb", "hores": "ɔɾəs",
+    "banc": "baŋ", "york": "jɔɾk", "new": "nju", "washington": "waʃiŋton", "john": "d͡ʒon", "jesus": "ʒəzus", "web": "wɛb", "hores": "ɔɾəs",
     "hora": "ɔɾə", "poder": "pudɛ", "altre": "altɾə", "john's": "d͡ʒons", "geòrgia": "ʒəɔɾʒiə", "internet": "intəɾnɛt", "microsoft": "mikɾosɔft", "whatsapp": "wat͡sap", "netflix": "nɛtfliks", "email": "imejl", "iphone": "ajfon", "facebook": "fejsbuk", "google": "gugəl",
     "ambdós": "əmdos", "los": "los", "h": "ak", "the": "də", "of": "of", "and": "ən", "hockey": "xɔkej", "online": "onlajn",
 }
@@ -321,12 +321,17 @@ def _begins(after: str) -> str:
     return "D" if c in "bdgjlmnrvwz" else "T"
 
 
+_VERB_ER = re.compile("(?:[èé]ixer|córrer|vèncer|témer|prémer|gémer|t[òó]rcer|[èéàí]nyer|^ésser)$")
+
+
 def ending(s: list, w: str, nxt: str, clitic: bool) -> list:
     """Final consonants: lost after another consonant, devoiced, and voiced again by what follows."""
     if not s or _is_vowel(s[-1]):
         return s
     # a final r
     if w.endswith("r") and not clitic and len(w) > 2 and s[-1] == "ɾ":
+        if _VERB_ER.search(w):                          # conèixer, córrer, vèncer: verbs lose the r, càncer and líder keep it
+            return s[:-1] + ["(ɾ)"]
         if not _R_SAID.match(w):
             return s[:-1] + ["(ɾ)"]
         if _R_MAY.match(w):

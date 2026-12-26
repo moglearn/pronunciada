@@ -25,7 +25,7 @@ maalum salaam salam takriban hususan rais bin binti kwamba inshallah alhamdulill
 
 
 # arobaini and arubaini are both in the dictionaries
-WAYS_OF = {"arobaini": ("arobaini", "arubaini"), "(na)": ("(na)",), "st": ("seint",), "co": ("ko",), "youtube": ("yutub",)}
+WAYS_OF = {"arobaini": ("arobaini", "arubaini"), "(na)": ("(na)",), "st": ("seint",), "chad": ("chad",), "george": ("joji",), "co": ("ko",), "youtube": ("yutub",)}
 
 
 class Swahili(LoanG2P):

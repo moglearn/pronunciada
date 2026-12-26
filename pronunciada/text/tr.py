@@ -169,6 +169,10 @@ class Turkish(RuleG2P):
     # ------------------------------------------------------------------ sounds
     def say(self, word: str, before: str = "", after: str = "") -> list[str]:
         head, *tail = re.split("['’ʼ`´‘ʻ·״׳\u200c\u200d]", word)
+        if tail and tail[0][:1] in tuple(VOWEL) and head[-1:] in _SOFT and head[-2:-1] in tuple(VOWEL) and head not in _KEEPS and len(re.findall(f"[{VOWEL}]", head)) > 1:
+            # Zonguldak'a: written with k, said Zonguldağa; both ways are heard
+            plain, soft = (self.say(h + "".join(tail)) for h in (WORDS.get(head, head), head[:-1] + _SOFT[head[-1]]))
+            return list(dict.fromkeys(x for p in zip(soft, plain) for x in p))[:4]
         w = WORDS.get(head, head) + "".join(tail)
         for a, b in HARD_C if head not in WORDS else ():
             w = re.sub(a, b, w)
@@ -241,6 +245,10 @@ class Turkish(RuleG2P):
                 s = ("d", "t")
             out.append(s)
         return out
+
+
+_KEEPS = frozenset("ırak nato".split())
+_SOFT = {"k": "ğ", "ç": "c", "t": "d", "p": "b"}
 
 
 def long(sound: tuple) -> tuple:

@@ -17,7 +17,7 @@ import unicodedata
 
 from . import _count
 from ._pl_counted import codes
-from ._rules import RuleG2P, shouted
+from ._rules import RuleG2P, cyrillic, shouted
 from ._uk_counted import counting
 
 CONSONANTS = {"б": "b", "в": "v", "г": "ɦ", "ґ": "g", "д": "d", "ж": "ʒ", "з": "z", "й": "j", "к": "k", "л": "l", "м": "m",
@@ -310,6 +310,7 @@ class UkrainianG2P(SlavicG2P):
 
     def _tokens(self, text: str):
         """The shared reading, then queens, spelled abbreviations and the forms of numbers."""
+        text = cyrillic(text, "iaoyIAOY")
         shown = re.sub(r"\b[ІХVXI]{2,}\b", lambda m: m[0].translate(CYRILLIC_ROMAN), text)        # ІІ in Cyrillic letters
         out, shout = [], shouted(shown)
         for k, (t, span, parts) in enumerate(super()._tokens(shown)):

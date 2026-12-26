@@ -11,6 +11,7 @@ import re
 
 from . import _count
 from ._bg_codes import codes
+from ._rules import cyrillic
 from .uk import ROMAN, SlavicG2P, foreign, sounds
 
 CONSONANTS = {"б": "b", "в": "v", "г": "g", "д": "d", "ж": "ʒ", "з": "z", "й": "j", "к": "k", "л": "l", "м": "m", "н": "n",
@@ -168,6 +169,7 @@ class BulgarianG2P(SlavicG2P):
         return w[:-1] + [w[-1] + "те"]
 
     def _tokens(self, text: str):
+        text = cyrillic(text, "aceoyACEOY")
         # "16 - ти век" is 16-ти; the spaces go behind, so that places in the text stay the same
         plain_text = re.sub(r"(?<=\d)( ?)[-–]( ?)(%s|ма)\b" % "|".join(sorted(self.ENDING, key=len, reverse=True)),
                             lambda m: "-" + m[3] + m[1] + m[2], text)

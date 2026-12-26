@@ -12,7 +12,7 @@ min+a fI EalY 'ilY Ean+i 'an+i 'aw+i mA lA qad+i laqad+i maE+a lam+i lan hal+i b
 'illA kamA bimA mimmA EammA fImA kullamA rubbamA baynamA EindamA HInamA HayvumA 'aynamA mahmA TAlamA 'innamA lammA
 sawf+a naEam+i kallA balY yA 'ayyuhA 'ayyatuhA huw+a hiy+a hum+u hunn+a humA 'anA naHn+u 'ant+ai 'antum+u 'antunn+a 'antumA
 هذا=hA*A هذه=hA*ih+i ذلك=*Alik+a ذاك=*Ak+a تلك=tilk+a هؤلاء=hA'ulA'+i أولئك='ulA'ik+a اولئك='ulA'ik+a هذان=hA*An+i هذين=hA*ayn+i هاتان=hAtAn+i هاتين=hAtayn+i هكذا=hAka*A كذلك=ka*Alik+a لذلك=li*Alik+a بذلك=bi*Alik+a وذلك=wa*Alik+a كذا=ka*A لهذا=lihA*A
-هنا=hunA هناك=hunAk+a هنالك=hunAlik+a لذا=li*A
+المبلغ=almablag+uai مبلغ=mablag+uai خذني=xu*nI اسمعني='ismaEnI حالكم=HAlukum+u هنا=hunA هناك=hunAk+a هنالك=hunAlik+a لذا=li*A
 الذي=alla*I التي=allatI الذين=alla*In+a اللذان=alla*An+i اللذين=alla*ayn+i اللتان=allatAn+i اللتين=allatayn+i اللاتي=allAtI اللواتي=allawAtI للذين=lilla*In+a للذي=lilla*I للتي=lillatI
 الله=allAh+uia والله=wallAh+i لله=lillAh+i بالله=billAh+i اللهم=allAhumm+a إله='ilAh الإله=al'ilAh آلهة='Alihap الآلهة=al'Alihap إلهي='ilAhI الرحمن=arraHmAn+i لكن=lAkin,lAkinn+a ولكن=walAkin,walAkinn+a لكنه=lAkinnah+u لكنها=lAkinnahA لكنهم=lAkinnahum+u لكني=lAkinnI لكنني=lAkinnanI لكننا=lAkinnanA لكنك=lAkinnak+a ولكنه=walAkinnah+u ولكنها=walAkinnahA ولكنهم=walAkinnahum+u
 طه=TAhA ابن=ibn داود=dAwUd طاوس=TAwUs مائة=mi'ap المائة=almi'ap بالمائة=bilmi'ap مائتين=mi'atayn+i مائتان=mi'atAn+i وو=waw

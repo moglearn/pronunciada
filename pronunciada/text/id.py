@@ -256,7 +256,7 @@ class Malayic(LoanG2P):
     WHOLE: dict[str, list[str]] = {}
     SCALE = frozenset("ratus ribu juta miliar milyar triliun bilion trilion million billion".split())
     # short forms read as words, and names that the letters misread
-    NAMES = {"unesco": ["unesko"], "acta": ["akta"], "acma": ["akma"], "opec": ["opek"], "meti": ["meti"], "el": ["el"], "co": ["ko"], "com": ["kom"]}
+    NAMES = {"unesco": ["unesko"], "rabies": ["rabiés", "rabis"], "series": ["seri", "seriés"], "film": ["film", "filem"], "handphone": ["hénfon", "hénpon"], "allah": ["allah", "alloh"], "acta": ["akta"], "acma": ["akma"], "opec": ["opek"], "meti": ["meti"], "el": ["el"], "co": ["ko"], "com": ["kom"]}
 
     def _tokens(self, text: str):
         names = named(self.SPELL)

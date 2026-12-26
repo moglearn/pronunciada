@@ -93,6 +93,25 @@ def _letter(ch: str) -> bool:
     return unicodedata.category(ch)[0] in "LM"
 
 
+_LOOK = str.maketrans("aeiopcxyABEIKMHOPCTX", "аеіорсхуАВЕІКМНОРСТХ")          # Latin letters typed for Cyrillic ones
+
+
+def cyrillic(text: str, alone: str = "") -> str:
+    """Latin letters inside Cyrillic words ("вiн"), and those of `alone` standing as a word between Cyrillic ones, made Cyrillic."""
+    if not re.search("[a-zA-Z]", text) or not re.search("[а-яіїєґ]", text):
+        return text
+
+    def one(m):
+        w = m[0]
+        t = w.translate(_LOOK) if re.search("[Ѐ-ӿ]", w) else w
+        return w if re.search("[A-Za-z]", t) else t
+
+    text = re.sub(r"[^\W\d_]+", one, text)
+    if alone:
+        text = re.sub(rf"(?:(?<=[Ѐ-ӿ] )|(?<=[Ѐ-ӿ][,;:—–-] )|(?<=[—–] )|^|(?<=[.!?] ))[{alone}](?= [Ѐ-ӿ])", lambda m: m[0].translate(_LOOK), text)
+    return text
+
+
 def tokens(text: str) -> list[tuple[str, tuple[int, int], str]]:
     """(token, span, "word", "num" or "sign"). A joiner (apostrophe, hyphen) stays only between letters."""
     out, i, n = [], 0, len(text)

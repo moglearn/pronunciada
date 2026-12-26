@@ -96,7 +96,7 @@ MUTE_E = frozenset(("google", "apple", "iphone", "youtube", "blake", "smartphone
 WORDS = {
     "jabłko": ["japko"], "jabłka": ["japka"], "wszystko": ["fszystko", "szystko"], "wziąć": ["wziąć", "wziąść"],
     "bóg": ["buk", "buh"], "unesco": ["unesko"], "nato": ["nato"],
-    "tsunami": ["cunami"], "pizza": ["pica"], "pizzy": ["picy"], "pizzę": ["picę"], "mozzarella": ["mocarela"], "jury": ["żiri"], "menu": ["meni", "menu"],
+    "tsunami": ["cunami"], "pizza": ["pica"], "pizzy": ["picy"], "pizzę": ["picę"], "mozzarella": ["mocarela"], "jury": ["żiri"], "jacuzzi": ["dżakuzi", "jakuzi"], "menu": ["meni", "menu"],
     "acta": ["akta"], "cappuccino": ["kapuczino"], "covid": ["kowid", "kowit"], "bonjour": ["bążur"], "quiz": ["kłis"], "whisky": ["łiski"], "blues": ["blus"],
 }
 
@@ -384,7 +384,7 @@ class PolishG2P(RuleG2P):
             ahead = text[span[1]:toks[k + 1][1][0]] if k + 1 < len(toks) else ""
             said = out[-1][2] or [] if out else []
             nominal = re.sub(r"\D", "", t) if t[:1].isdigit() else str(_roman(t.lower())) if re.fullmatch(r"X{0,3}(?:I[VX]|VI{0,3}|I{2,3}|X)|X{1,3}I{0,3}|I", t) else ""
-            if len(t) == 1 and t in "IVX" and not (after in OF_ORDINAL and ahead == " " or after.startswith("wojn") or t != "I" and back[:1].isupper() and behind == " "):
+            if len(t) == 1 and t in "IVX" and not (after in OF_ORDINAL and ahead == " " and not (after == "w" and text[toks[k + 1][1][1]:][:1] != ".") or after.startswith("wojn") or t != "I" and back[:1].isupper() and behind == " "):
                 nominal = ""                                    # a letter, or "i" at the start
             if nominal and (t[0] in "IVX" or (len(nominal) < 5 and nominal == t and after in OF_ORDINAL and not (after == "w" and text[toks[k + 1][1][1]:][:1] != "."))):
                 parts = self.ordinal(int(nominal), "a" if after == "wojna" else "ej" if after in ("wojny", "wojnie") else "ą" if after == "wojną"
