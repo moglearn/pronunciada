@@ -58,6 +58,10 @@ class Judge {
   // with the strictness.
   double Mix(double prob, double judged, double shift = 0.0) const;
 
+  // The same for a word: a prompt of one word has a network and a weight of
+  // its own in some languages.
+  double MixWord(double prob, double judged, double shift, int32_t num_words) const;
+
   // The 0-1 sentence grade of `kind` ("accuracy", ...) averaged with the
   // network's; unchanged for a language or kind it was not taught.
   double Grade(const std::string &kind, double released,
@@ -72,6 +76,7 @@ class Judge {
 
  private:
   Judge();
+  static double MixAt(double w, double prob, double judged, double shift);
   class Impl;
   std::unique_ptr<Impl> impl_;
 };

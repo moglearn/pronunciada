@@ -7,7 +7,8 @@ sounds and Mandarin tones, and for the sentence grades in English and Mandarin. 
 are unchanged.
 
 Since 1.6.0 Mandarin has a file of its own, `mandarin.onnx` (7.6 MB), and 24 of the 25 added languages use networks of their
-own ([extended_languages.md](extended_languages.md)). `judge.onnx` serves the other nine of the first ten, and Swahili.
+own ([extended_languages.md](extended_languages.md)). `judge.onnx` serves the other nine of the first ten, and Swahili. In those nine a prompt of one word reads `single.onnx`
+(2.2 MB, [Single words](#single-words)).
 
 It was trained on native recordings in 35 languages, with the right text and with texts that have one mistake planted,
 and on rated learners: the training half of speechocean762 and the development half of OMPAL. One in five speakers or
@@ -131,6 +132,32 @@ half, seven languages, both versions on the same recordings and texts.
 | another word: caught | 98.5 % | 98.1 % |
 
 English is the weakest: 6.9 % of the right words fail and half of the changed sounds are caught.
+
+### A network for single words (not released yet)
+
+`single.onnx` is `judge.onnx` taught on with single words only: about 15,000 Common Voice recordings of one word, words cut out of
+FLEURS train sentences, and learners' words cut out of the speechocean762 training half with their experts' grades. It answers for
+prompts of one word in the first ten languages except Mandarin, and counts for 0.7 of the mean instead of half. The same test, by
+speakers none of the networks has heard:
+
+| | 1.6.0 | with `single.onnx` | change, 95 % range |
+|---|---|---|---|
+| right words failed | 4.0 % | 3.7 % | -1.5 to +0.9 |
+| one sound changed for a near one: caught | 64.8 % | 68.8 % | +1.9 to +6.2 |
+| a sound in the text that was not said: caught | 77.8 % | 86.0 % | +5.7 to +10.8 |
+| another word: caught | 98.1 % | 98.4 % | -0.3 to +0.9 |
+
+German catches slightly fewer changed sounds (74.7 %, 77.1 % before) and missing sounds (86.7 %, 89.2 % before), two of its 83
+recordings each. The other six languages catch more of both.
+
+Learners gain more. In 2,210 words cut out of test sentences of speechocean762 (a fifth of them), 4.7 % of the 1,925 words with
+full marks fail (8.1 % before), and 52.8 % of the 212 words graded 5 or lower are caught (45.8 % before).
+
+A sound the speaker added is the mistake that was missed most. On practice recordings of the seven languages, kept out of the
+training, about 60 % are now caught (24 % before). That was not measured on the test speakers.
+
+The pass lines were set per language on those practice recordings. The test had been run once before with one line for all
+languages (3.2 %, 64.8 %, 82.9 % and 98.2 % in the order of the table), so it is not a first look.
 
 ## Reading along (`Scorer.live`)
 

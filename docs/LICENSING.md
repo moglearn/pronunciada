@@ -101,6 +101,7 @@ used only to pick between candidates. Datasets that only appear in benchmark tab
 | `data/timing/transitions.onnx` | research code, not in the repository | LibriSpeech, AISHELL-3, FLEURS train, NB Tale (CC0) and the CC BY 4.0 part of 27 DoReCo languages (training; credits in [results/timings.md](../results/timings.md#training-data-and-credits)). Read by `timings` only. |
 | `data/judge/judge.onnx` | research code, not in the repository | FLEURS train, Common Voice, AISHELL-3 train, the speechocean762 training half and the OMPAL development half ([results/judge.md](../results/judge.md)). |
 | `data/judge/mandarin.onnx` | research code, not in the repository | The networks of `judge.onnx`, and those of version 1.5.0 for the sentence grades; the same recordings. Read for Mandarin only. |
+| `data/judge/single.onnx` | research code, not in the repository | `judge.onnx` taught on with single words: Common Voice recordings of one word, and words cut out of FLEURS train and speechocean762 training sentences. Read for prompts of one word in nine languages ([results/judge.md](../results/judge.md#single-words)). |
 | `data/judge/added.onnx`, `added2.onnx` to `added7.onnx` | research code, not in the repository | `judge.onnx` taught on with more FLEURS train and Common Voice recordings of 24 added languages, two to five per file ([results/extended_languages.md](../results/extended_languages.md)). |
 | `data/lex/*` | `scripts/build_da_lexicon.py`, `build_he_lexicon.py`, `pronunciada/text/_eu_build.py`, `bench/calib/ru_stress_lex.py`, `ru_round8.py` | see §5. |
 

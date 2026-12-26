@@ -1232,7 +1232,8 @@ class Scorer:
                 # the judge has not been taught what a skipped word looks like, so it is read more strictly there
                 less = _J.stricter("word", self.lang, self.tier, len(ref.words)) + (_J.SKIPPED if om else 0.0)
                 prob = float(_J.mix(prob, jd["word"][wi] - less,
-                                    (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi]), _J.weight(self.lang)))
+                                    (s - 0.5) * (min(c["w_zs"][wi], c["w_zl"][wi]) - c["w_zl"][wi]),
+                                    _J.weight(self.lang, len(ref.words))))
             if other is not None:
                 prob = _MM.lower(prob, other[1])
             words.append(WordResult(w.text, prob, st, en, ph, syls, sounds_prob=sounds,

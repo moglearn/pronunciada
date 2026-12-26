@@ -6,7 +6,8 @@ loudness), so it sees how a sound was said and not only which symbol won. It was
 recordings with the right text and with texts where one sound, tone, stress or word is wrong, on
 single words, and on rated learners. Two networks trained apart are averaged in one file,
 data/judge/judge.onnx (3.8 MB). Mandarin reads mandarin.onnx, the same networks with the sentence
-grades of version 1.5.0. The added languages read files of their own (OWN, 2.2 MB each), the same
+grades of version 1.5.0. In the other nine of the first ten languages a prompt of one word reads
+single.onnx (2.2 MB). The added languages read files of their own (OWN, 2.2 MB each), the same
 networks taught on with more speech of theirs.
 
 The probabilities of words, sounds and Mandarin tones are the mean of the calibrators' and the
@@ -38,6 +39,9 @@ OWN_WEIGHT = 0.9
 # In English that held. In Mandarin the accuracy grade agreed slightly less with the teachers, so Mandarin's file also
 # holds the networks of 1.5.0 and takes the sentence grades from them (results/judge.md).
 SHARED = {"zh": "mandarin.onnx"}
+# A prompt of one word has a network of its own, the same one taught on with single words only: real one-word
+# recordings, words cut out of sentences, and learners' words with their experts' grades (results/judge.md, One word).
+SINGLE = dict.fromkeys(("en", "de", "es", "fr", "it", "pt", "ru", "ja", "ko"), 0.7)
 SKIPPED = 2.0         # taken off the judge's log-odds for a word that looks left out
 # languages with a network of their own that needs nothing taken off
 _OWN_LINE = ("ar", "bg", "ca", "cs", "el", "fi", "fil", "he", "hi", "hr", "hu", "id", "ms", "nb", "nl", "pl", "ro", "sk", "sv",
@@ -52,6 +56,9 @@ STRICTER = {"word": {"core": 2.15, "en": 2.55, "zh": 2.1, "pt": 1.4, "ru": 1.4, 
             "tone": {"core": 3.0, "extended": 3.0}}       # Mandarin (results/judge.md, Tones)
 # the same for a prompt of one word, set on single recorded words in six languages (Common Voice)
 ONE_WORD = -0.75
+# with the network for single words: about as many right words fail as in 1.6.0 on kept-out practice recordings of each
+# language (at most one more; Italian and Korean have too few and take the middle of the others)
+SINGLE_ONE_WORD = {"en": -0.9, "de": -1.4, "es": -1.4, "fr": -0.6, "pt": -0.6, "ru": -1.2, "ja": -0.3, "it": -1.2, "ko": -1.2}
 OWN_ONE_WORD = -3.0           # languages with a network of their own: set on 171 recorded Arabic words (Common Voice)
 # inner layers, and the size each is divided by to bring them to a common range
 LAYERS = (("enc0", 1.05), ("enc1", 0.62), ("enc5", 0.094))
@@ -72,12 +79,16 @@ def enabled() -> bool:
     return os.environ.get("PRONUNCIADA_JUDGE", "1").strip().lower() not in ("0", "off", "false", "no")
 
 
-def network(lang: str) -> str:
-    """The file in data/judge that judges a language."""
+def network(lang: str, words: int = 2) -> str:
+    """The file in data/judge that judges a prompt of so many words in a language."""
+    if words == 1 and lang in SINGLE:
+        return "single.onnx"
     return OWN.get(lang) or SHARED.get(lang, "judge.onnx")
 
 
-def weight(lang: str) -> float:
+def weight(lang: str, words: int = 2) -> float:
+    if words == 1 and lang in SINGLE:
+        return SINGLE[lang]
     return OWN_WEIGHT if lang in OWN else WEIGHT
 
 
@@ -167,7 +178,7 @@ def sentence(prob: float, sounds, tones=(), less: float = 0.0) -> float:
 
 def stricter(kind: str, lang: str, tier: str, words: int = 2) -> float:
     if kind == "word" and words == 1:
-        return OWN_ONE_WORD if lang in OWN else ONE_WORD
+        return OWN_ONE_WORD if lang in OWN else SINGLE_ONE_WORD.get(lang, ONE_WORD)
     t = STRICTER[kind]
     return t.get(lang, t[tier])
 
@@ -177,7 +188,8 @@ def judge(lp, emb: dict, track, ref, dur: float, threads: int = 1) -> dict | Non
     The grades are on the judge's own scales (see GRADES). None when there is nothing to judge."""
     if not ref.phones or len(lp) < 2 or any(k not in emb for k, _ in LAYERS):
         return None
-    sound, word, sentence = session(threads, network(ref.lang)).run(None, inputs(lp, emb, track, ref, dur))
+    sound, word, sentence = session(threads, network(ref.lang, len(ref.words))).run(
+        None, inputs(lp, emb, track, ref, dur))
     sound = sound.astype(np.float64)
     return {"word": -word[:, 1].astype(np.float64), "sound": -sound[:, 3], "tone": -sound[:, 4],
             "sentence": sentence}

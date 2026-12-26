@@ -3,6 +3,13 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
+## Unreleased
+
+- Prompts of one word have a scoring network of their own in the first ten languages except Mandarin. On recordings by speakers it has
+  not heard, 86 % of the missing sounds are caught (78 % in 1.6.0) and 69 % of the changed ones (65 %), and no more right words fail.
+  English learners' words with full marks fail less often (4.7 %, 8.1 % before), and more of the badly graded ones are caught
+  (53 %, 46 % before). The file is 2.2 MB and is loaded for one-word prompts only (`results/judge.md`, Single words).
+
 ## 1.6.0 (2026-12-25)
 
 - Arabic, Danish, Hebrew, Romanian and Vietnamese are no longer experimental (#21). On native recordings no version had

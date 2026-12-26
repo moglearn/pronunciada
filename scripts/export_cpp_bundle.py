@@ -285,6 +285,9 @@ def add_judge(b: Bundle, lang: str, tier: str, data: Path) -> None:
     from pronunciada import judge as J
 
     b.array("judge/onnx", np.frombuffer((data / "judge" / J.network(lang)).read_bytes(), np.uint8))
+    if J.network(lang, 1) != J.network(lang):
+        b.array("judge/single_onnx", np.frombuffer((data / "judge" / J.network(lang, 1)).read_bytes(), np.uint8))
+        b.scalar("judge/single_weight", J.weight(lang, 1))
     b.lines("judge/layers", [A.ALL_LAYER_OUTPUTS[k] for k, _ in J.LAYERS])
     b.array("judge/scales", np.asarray([v for _, v in J.LAYERS], np.float64))
     b.lines("judge/columns", list(J.COLUMNS))

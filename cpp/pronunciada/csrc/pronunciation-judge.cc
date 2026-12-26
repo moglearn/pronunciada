@@ -59,6 +59,10 @@ class Judge::Impl {
     size_t n = 0;
     const uint8_t *onnx = b.Bytes("judge/onnx", &n);
     sess_ = std::make_unique<Ort::Session>(env_, onnx, n, so);
+    if (b.Has("judge/single_onnx")) {
+      const uint8_t *single = b.Bytes("judge/single_onnx", &n);
+      single_ = std::make_unique<Ort::Session>(env_, single, n, so);
+    }
     layers_ = b.Lines("judge/layers");
     scales_ = b.Doubles("judge/scales");
     columns_ = b.Lines("judge/columns");
@@ -66,6 +70,7 @@ class Judge::Impl {
       throw std::runtime_error("bundle entries 'judge/layers' and 'judge/scales' differ in length");
     }
     weight_ = b.Scalar("judge/weight");
+    single_weight_ = single_ ? b.Scalar("judge/single_weight") : weight_;
     word_ = b.Scalar("judge/word_shift");
     one_word_ = b.Scalar("judge/one_word_shift");
     skipped_ = b.Scalar("judge/skipped_shift");
@@ -195,7 +200,8 @@ class Judge::Impl {
     addf("words", words.data(), words.size(), {nw, n});
     addf("clip", clip.data(), clip.size(), {5});
     const char *outs[] = {"sound", "word", "sentence"};
-    auto res = sess_->Run(Ort::RunOptions{nullptr}, names.data(), in.data(), in.size(), outs, 3);
+    Ort::Session *net = nw == 1 && single_ ? single_.get() : sess_.get();
+    auto res = net->Run(Ort::RunOptions{nullptr}, names.data(), in.data(), in.size(), outs, 3);
     const float *s = res[0].GetTensorData<float>();
     const float *w = res[1].GetTensorData<float>();
     const float *g = res[2].GetTensorData<float>();
@@ -213,9 +219,10 @@ class Judge::Impl {
 
   Ort::Env env_;
   std::unique_ptr<Ort::Session> sess_;
+  std::unique_ptr<Ort::Session> single_;  // reads prompts of one word; may be missing
   std::vector<std::string> layers_, columns_;
   std::vector<double> scales_;
-  double weight_ = 0.5;
+  double weight_ = 0.5, single_weight_ = 0.5;
   double word_ = 0.0, one_word_ = 0.0, skipped_ = 0.0, sound_ = 0.0, tone_ = 0.0;
   // kind -> index in the output, mean and spread of the released grade, mean
   // and spread of the network's
@@ -257,7 +264,14 @@ double Judge::WordShift(int32_t num_words, bool omitted) const {
 }
 
 double Judge::Mix(double prob, double judged, double shift) const {
-  double w = impl_->weight_;
+  return MixAt(impl_->weight_, prob, judged, shift);
+}
+
+double Judge::MixWord(double prob, double judged, double shift, int32_t num_words) const {
+  return MixAt(num_words == 1 ? impl_->single_weight_ : impl_->weight_, prob, judged, shift);
+}
+
+double Judge::MixAt(double w, double prob, double judged, double shift) {
   double p = Clip(prob, 1e-5, 1 - 1e-5);
   double j = Clip(judged, -11.5, 11.5) + shift;
   return 1.0 / (1.0 + std::exp(-((1 - w) * std::log(p / (1 - p)) + w * j)));

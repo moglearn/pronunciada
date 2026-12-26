@@ -78,6 +78,8 @@ Models trained for this project (pronunciada/data; details per file in docs/LICE
   License 2.0), speechocean762 train (CC BY 4.0), OMPAL dev (CC BY 4.0). Trained on references from the
   shipped lexicons, so the same open question applies to it. added.onnx and added2.onnx to added7.onnx are the
   same network, taught on with more FLEURS train and Common Voice recordings of 24 added languages.
+  single.onnx is the same network, taught on with single words from Common Voice, FLEURS train and
+  speechocean762 train.
   Timing networks (data/timing, read by timings() only): LibriSpeech (Panayotov et al., CC BY 4.0), AISHELL-3
   train (Apache License 2.0), FLEURS train (CC BY 4.0), NB Tale (National Library of Norway, CC0) and the
   CC BY 4.0 recordings of 27 DoReCo languages (Seifart, Paschen and Stave, doreco.huma-num.fr; credits

@@ -65,3 +65,23 @@ def test_switch(tts, monkeypatch):
     sc = pronunciada.Scorer("en", threads=2)
     res = sc.score(tts(TEXT), TEXT)
     assert res._pronunciada.get("judge") is None and "judge" not in res.timing_ms
+
+
+def test_prompts_of_one_word_have_a_network_of_their_own():
+    for lang in J.SINGLE:
+        assert J.network(lang, 1) == "single.onnx" != J.network(lang, 2)
+        assert J.weight(lang, 1) == J.SINGLE[lang] and J.weight(lang, 2) == J.WEIGHT
+        assert J.stricter("word", lang, "core", 1) == J.SINGLE_ONE_WORD[lang]
+    assert J.network("zh", 1) == J.network("zh") and J.network("nl", 1) == J.network("nl")
+    assert J.stricter("word", "zh", "core", 1) == J.ONE_WORD
+
+
+@pytest.mark.model
+def test_a_single_word_is_read_by_the_single_word_network(tts, monkeypatch):
+    seen = []
+    session = J.session
+    monkeypatch.setattr(J, "session", lambda threads=1, name="judge.onnx": seen.append(name) or session(threads, name))
+    sc = pronunciada.Scorer("en", threads=2)
+    assert sc.score(tts("Water."), "Water").words[0].prob > 0.5
+    assert sc.score(tts(TEXT), TEXT)
+    assert seen == ["single.onnx", "judge.onnx"]

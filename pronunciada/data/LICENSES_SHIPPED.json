@@ -127,6 +127,14 @@
    "share_alike_question": true
   },
   {
+   "path": "judge/single.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), speechocean762 train (CC BY 4.0); started from judge.onnx",
+   "basis": "results/judge.md",
+   "notes": "judge.onnx taught on with single words; read for prompts of one word in nine languages. Trained on references from the shipped lexicons.",
+   "share_alike_question": true
+  },
+  {
    "path": "timing/refiner_knf.onnx",
    "licence": "Apache-2.0",
    "source": "LibriSpeech (CC BY 4.0), AISHELL-3 (Apache-2.0) and FLEURS (CC BY 4.0) train, with forced-aligner times as the teacher",
@@ -2794,6 +2802,14 @@
    "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), AISHELL-3 train (Apache-2.0), speechocean762 train (CC BY 4.0), OMPAL development half (CC BY 4.0)",
    "basis": "results/judge.md",
    "notes": "Trained on references from the shipped lexicons.",
+   "share_alike_question": true
+  },
+  "judge/single.onnx": {
+   "path": "judge/single.onnx",
+   "licence": "Apache-2.0",
+   "source": "FLEURS train (CC BY 4.0), Common Voice (CC0), speechocean762 train (CC BY 4.0); started from judge.onnx",
+   "basis": "results/judge.md",
+   "notes": "judge.onnx taught on with single words; read for prompts of one word in nine languages. Trained on references from the shipped lexicons.",
    "share_alike_question": true
   },
   "judge/mandarin.onnx": {
