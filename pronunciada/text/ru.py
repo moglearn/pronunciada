@@ -129,8 +129,10 @@ def rules(word: str, stress: int | None, zipa: bool = False) -> list[str]:
             continue
         # consonant
         ph = CONS[c]
-        if c == "г" and i + 2 <= n and w.endswith(("ого", "его")) and i == n - 2:
+        if c == "г" and i + 2 <= n and w.endswith(("ого", "его")) and i == n - 2 and not HARD_G.fullmatch(w):
             ph = "v"                                     # -ого / -его genitive
+        elif c == "г" and (i == n - 4 and n > 6 and w.endswith(("огося", "егося")) or w.startswith("сегодн")):
+            ph = "v"                                     # оставшегося, сегодняшний
         elif c == "г" and x_for_g and nxt and nxt in "кч":
             ph = "x"
         soft = False
@@ -207,6 +209,10 @@ CHN_STRICT = {"конечно", "скучно", "нарочно"}
 # Both stresses are standard, so neither is demanded: одновре́менно and одновреме́нно
 TWO_STRESSES = re.compile("одновременн|творог|маркетинг|симметри[яиюе]|металлурги[яиюе]|кулинари[яиюе]|"
                           "(иначе|обеспечени[еяию]|баржа|петля|ржаветь|тефтели)$")
+
+
+HARD_G = re.compile("(не|на|пре|о)?(стро|доро|мно|убо|отло)го|(ле|дие|оте|виле|лоте)го")      # г is said here
+PARTICLE = re.compile("(([а-яё]+)-(нибудь|либо|то)|кое-([а-яё]+))")
 
 
 def written_out(word: str, v: str) -> list[str]:
@@ -476,6 +482,13 @@ class Russian(EuG2P):
             self._src[w] = "clitic"
             return [rules(w[1:], -1, True)]
         w2, marked = self._strip_accent(w)
+        m = PARTICLE.fullmatch(w2) if marked is None and w2 not in EXC_WORD else None
+        if m:                                           # каким-либо, кое-что: one word and an unstressed particle
+            main = m[2] or m[4]
+            alone = main in CLITICS and main != "что"             # как, так: stressed before -то
+            said = rules(main, 0, True) if alone else (self.lookup(main) or [self.oov(main)])[0]
+            self._src[w] = "mono" if alone else self._src[main]
+            return [rules("кое", -1, True) + said if m[4] else said + rules(m[3], -1, True)]
         v = self.stress.get(w2)
         v = EXC_WORD.get(w2, v)
         self._src[w] = "lex" if v is not None else "stem"

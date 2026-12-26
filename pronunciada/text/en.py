@@ -88,6 +88,8 @@ LIGATURES = {"æ": "ae", "œ": "oe"}
 
 class English(EuG2P):
     lang = "en"
+    native = "é"
+    foreign = {"š": "sh", "ş": "sh", "ș": "sh", "č": "ch", "ć": "ch", "ž": "z", "ř": "r", "ñ": "ny", "ç": "s"}
     lex_name = "en"
     decimal_comma = False
     thousand_space = False

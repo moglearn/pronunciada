@@ -48,8 +48,16 @@ def _units(w: str):
             out.append(["C", "k" if c == "q" else "g", c]); out.append(["C", "w", "u"]); i += 2; continue
         if c in "qg" and nx == "ü":
             out.append(["C", "k" if c == "q" else "g", c]); out.append(["C", "w", "u"]); i += 2; continue
+        if c2 == "sc" and at(i + 2) == "h":            # Schubert
+            out.append(["C", "ʃ", "sch"]); i += 3; continue
+        if c2 == "ch" and at(i + 2) in ("r", "l"):     # Christian, Chloe
+            out.append(["C", "k", c2]); i += 2; continue
         if c2 in ("ch", "lh", "nh"):
             out.append(["C", {"ch": "ʃ", "lh": "ʎ", "nh": "ɲ"}[c2], c2]); i += 2; continue
+        if c2 == "sh":                                 # shopping
+            out.append(["C", "ʃ", c2]); i += 2; continue
+        if c2 == "ph" and n > 2:                                 # Sophia, Raphael
+            out.append(["C", "f", c2]); i += 2; continue
         if c2 == "rr":
             out.append(["C", "R", c2]); i += 2; continue
         if c2 in ("ss", "sç") or (c2 == "sc" and at(i + 2) in ("e", "i", "é", "í", "ê")) \
@@ -297,6 +305,9 @@ WEAK = {
 
 class Portuguese(CodeG2P):
     lang = "pt"
+    native = "áéíóúâêôãõàüç"
+    foreign = {"š": "ch", "ş": "ch", "ș": "ch", "č": "tch", "ć": "tch", "ž": "j",
+               "ñ": "nh", "è": "é", "ë": "e", "ò": "ó"}
     measured_nasal = True          # round 16 (adopted): see the nasal coda in build_word
     lex_name = ""
     use_lts = False

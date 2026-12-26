@@ -28,6 +28,8 @@ def primary_stress(pron: list[str]) -> int | None:
     marks = [st for ipa, st in map(C.parse_phone, pron) if C.is_nucleus_ipa(ipa)]
     return marks.index(1) if 1 in marks else None
 
+FOREIGN = {"ł": "l", "ø": "o", "đ": "d", "ð": "d", "þ": "t", "ß": "ss", "æ": "e", "œ": "e", "ı": "i", "å": "o", "ə": "e"}
+
 
 class EuG2P(G2P):
     lang = ""
@@ -96,6 +98,22 @@ class EuG2P(G2P):
     def oov(self, w: str) -> list[str]:
         return self.lts.predict(w) if self.lts else []
 
+    native: str = ""             # accented letters the spelling rules know; "" reads every word as written
+    foreign: dict[str, str] = {}  # letters of other languages, as this one would spell the sound
+
+    def respell(self, w: str) -> str:
+        """Yōko, Łódź, Björk: a letter the rules do not know becomes the nearest one, where it used to be dropped."""
+        if not self.native or w.isascii():
+            return w
+        out = ""
+        for ch in w:
+            if ch.isascii() or ch in self.native or not unicodedata.name(ch, "").startswith("LATIN"):
+                out += ch
+            else:
+                plain = "".join(c for c in unicodedata.normalize("NFD", ch) if not unicodedata.combining(c))
+                out += self.foreign.get(ch) or FOREIGN.get(ch) or FOREIGN.get(plain, plain)
+        return out
+
     def rewrite(self, phones: list[str], word: str) -> list[str]:
         """ZIPA-convention fixes on one word (phones carry stress digits)."""
         return phones
@@ -140,6 +158,9 @@ class EuG2P(G2P):
         prons = self.lookup(norm)
         if prons:
             return tuple(tuple(self.rewrite(p, norm)) for p in prons), False, "lex"
+        plain = self.respell(norm)
+        if plain != norm:
+            return self._pron_uncached(plain)
         prons = self.lookup_compound(norm)
         if prons:
             return (tuple(self.rewrite(prons, norm)),), False, "compound"

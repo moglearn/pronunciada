@@ -69,6 +69,12 @@ def _letters_to_segments(w: str):
                 out.append(("C", "j"))
             i += 1
             continue
+        if c2 == "ph" and n > 2:                                  # Sophia, Philips
+            out.append(("C", "f")); i += 2; continue
+        if c2 == "sc" and nxt(i + 2) == "h":            # Schubert
+            out.append(("C", "s")); i += 3; continue
+        if c2 == "ch" and nxt(i + 2) in ("r", "l"):     # Christian, Chloe
+            out.append(("C", "k")); i += 2; continue
         if c2 == "ch":
             out.append(("C", "tʃ")); i += 2; continue
         if c2 == "ll":
@@ -83,6 +89,8 @@ def _letters_to_segments(w: str):
             out.append(("C", "x" if nxt(i + 1) in ("e", "i", "é", "í") else "g")); i += 1; continue
         if c == "h":
             i += 1; continue
+        if c == "x" and i == 0:                         # xilófono, Xavier
+            out.append(("C", "s")); i += 1; continue
         if c == "x":
             out.append(("C", "k")); out.append(("C", "s")); i += 1; continue
         if c == "r":
@@ -170,6 +178,8 @@ VOICED_STOP_WEAK = {"b": "β", "d": "ð", "g": "ɣ"}
 
 class Spanish(CodeG2P):
     lang = "es"
+    native = "áéíóúüñ"
+    foreign = {"š": "s", "ş": "s", "ș": "s", "č": "ch", "ć": "ch", "ç": "s", "ž": "y", "ř": "r"}
     lex_name = ""          # pronunciation by rules; word list only for OOV detection
     use_lts = False
     thousand_space = True
@@ -298,6 +308,8 @@ class Spanish(CodeG2P):
                 if it == "uve":
                     w.phones[at].add_alt("", C.P_COMMON)
                 at += len(self._cache(it)[0][0])
+        if len(items) == 1 and items[0][:2] in ("ps", "pt", "gn", "mn") and len(w.phones) > 2:
+            w.phones[0].add_alt("", C.P_COMMON)                                                     # psicología, sicología
         if len(items) == 1 and len(w.syls) == 1 and items[0] in FUNC:
             w.syls = [(a, b, 0) for a, b, _ in w.syls]
         return w

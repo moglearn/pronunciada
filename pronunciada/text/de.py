@@ -73,6 +73,9 @@ LETTER_PRON = {"#aa": "ɑː1", "#ee": "eː1", "#ii": "iː1", "#oo": "oː1", "#uu
 
 class German(EuG2P):
     lang = "de"
+    native = "äöüß"
+    foreign = {"š": "sch", "ş": "sch", "ș": "sch", "č": "tsch", "ć": "tsch", "ž": "sch", "ř": "rsch", "ñ": "nj", "ç": "ss",
+               "ø": "ö", "ő": "ö", "ű": "ü", "œ": "ö", "æ": "ä", "è": "ä", "ê": "ä"}
     lex_name = "de"
     decimal_comma = True
     thousand_space = True

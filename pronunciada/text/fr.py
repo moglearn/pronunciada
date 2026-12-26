@@ -46,6 +46,9 @@ VOWEL_LETTERS = set("aeiouyéèêëàâîïôûùœæ")
 
 class French(CodeG2P):
     lang = "fr"
+    native = "éèêëàâîïôûùüÿœæç"
+    foreign = {"š": "ch", "ş": "ch", "ș": "ch", "č": "tch", "ć": "tch", "ž": "j", "ñ": "gn", "ä": "è",
+               "ø": "œ", "ú": "ou", "ū": "ou", "ő": "œ", "ű": "u", "ã": "an", "õ": "on"}
     lex_name = "fr"
     default_stress = None
     decimal_comma = True

@@ -143,7 +143,7 @@ def _signs(text: str) -> dict[int, tuple[int, str]]:
 
 # --------------------------------------------------------------------------- tone tables
 
-_ZI_FULL = set("原电分质中离光粒量因孔老庄孟荀墨韩君男女天太王弟学游才赤甲臣公仙骄棋种瓜莲")  # X子 with full tone 3
+_ZI_FULL = set("原电分质中离光粒量因孔老庄孟荀墨韩君男女天太王弟学有丙戊庚壬游才赤甲臣公仙骄棋种瓜莲")  # X子 with full tone 3
 _ZHU = {"著名", "著作", "显著", "著称", "著述", "卓著", "土著", "编著", "名著", "原著", "巨著", "专著", "论著",
         "著者", "昭著", "著录", "拙著", "遗著", "新著", "译著", "合著", "所著", "大著",
         "彰著", "撰著", "杰著", "近著", "著译"}
@@ -164,7 +164,15 @@ _WORDS = {w: r.split() for w, r in (x.split("=") for x in """
 势在必得=shi4 zai4 bi4 de2|第一场=di4 yi1 chang3|下一场=xia4 yi1 chang3|上一场=shang4 yi1 chang3|第一通=di4 yi1 tong1
 脑出血=nao3 chu1 xue4|出血热=chu1 xue4 re4|出血点=chu1 xue4 dian3|出血性=chu1 xue4 xing4|出血病=chu1 xue4 bing4
 工作坊=gong1 zuo4 fang1|漯河=luo4 he2|漯河市=luo4 he2 shi4|没着没落=mei2 zhao2 mei2 luo4|运转=yun4 zhuan3|旋转=xuan2 zhuan3
-所得=suo3 de2|非法所得=fei1 fa3 suo3 de2""".replace("\n", "|").split("|") if x)}
+所得=suo3 de2|非法所得=fei1 fa3 suo3 de2
+质朴=zhi4 pu3|古朴=gu3 pu3|简朴=jian3 pu3|纯朴=chun2 pu3|素朴=su4 pu3|诚朴=cheng2 pu3|浑朴=hun2 pu3|拙朴=zhuo1 pu3|敦朴=dun1 pu3|醇朴=chun2 pu3
+勤朴=qin2 pu3|还款=huan2 kuan3|摊还=tan1 huan2|饱和点=bao3 he2 dian3|少不了=shao3 bu5 liao3|马尾=ma3 wei3|豆角儿=dou4 jiao3 er2
+流血=liu2 xue4|出血=chu1 xue4|献血=xian4 xue4|换血=huan4 xue4|放血=fang4 xue4|相片=xiang4 pian4|褪色=tui4 se4|暴晒=bao4 shai4
+房脊=fang2 ji3|沤肥=ou4 fei2|轻徭薄赋=qing1 yao2 bo2 fu4|相扑=xiang4 pu1|大相扑=da4 xiang4 pu1|应天府=ying4 tian1 fu3
+藏传=zang4 chuan2|藏传佛教=zang4 chuan2 fo2 jiao4|藏语=zang4 yu3|藏文=zang4 wen2|藏民=zang4 min2|藏人=zang4 ren2|藏区=zang4 qu1|藏獒=zang4 ao2
+藏南=zang4 nan2|藏北=zang4 bei3|藏东=zang4 dong1|藏书=cang2 shu1|朝鲜=chao2 xian3|北朝鲜=bei3 chao2 xian3|朝鲜人=chao2 xian3 ren2
+朝鲜半岛=chao2 xian3 ban4 dao3|朝鲜战争=chao2 xian3 zhan4 zheng1|朝鲜语=chao2 xian3 yu3|朝鲜王朝=chao2 xian3 wang2 chao2
+葛根=ge2 gen1|葛布=ge2 bu4|葛城=ge2 cheng2|僧伽=seng1 qie2|僧伽罗=seng1 qie2 luo2|甸=dian4|似=si4|佛=fo2|勒=le4|帖=tie3|尽=jin4|葛=ge3|伽=jia1|茄=qie2|泊=bo2|萎=wei3|椎=zhui1|脊=ji3|肋=lei4|囤=tun2|龈=yin2|耶=ye1|靓=liang4""".replace("\n", "|").split("|") if x)}
 _GET = frozenset("彼得 乍得 塞得 圣彼得 亚得 哈得 汉得 免得了 取得 获得 赢得 难得 心得 博得 求得 夺得 应得 只得 不得 自得 贪得 摘得 荣获得 赚得 "
                  "喜得 购得 习得".split())                  # 得 is dé here
 _MUST = frozenset("我你他她它们您谁总都也还就必须又可才非人家")    # 你得去: děi
@@ -219,6 +227,7 @@ class ZhG2P(G2P):
         for w in self.neutral:              # register neutral-tone words with jieba so they stay whole
             if w not in self._freq:
                 jieba.add_word(w, 50)
+        jieba.add_word("应天府", 50)
         self("你好，今天天氣很好。我們一起去公園吧！2019年")   # warm-up
 
     # ----------------------------------------------------------------- helpers
@@ -260,8 +269,9 @@ class ZhG2P(G2P):
         out: list[str] = []
         for w in words:
             for p in [w] if len(w) < 3 or w in known or w in _WORDS else self._split(w, known):
-                out += _WORDS[p] if p in _WORDS else self._lazy(
-                    [p], style=self._style, neutral_tone_with_five=True, errors=lambda x: ["?"] * len(x))
+                for q in [p] if p in _WORDS or p in known else p:           # 缅甸 is in neither table: 缅 + 甸
+                    out += _WORDS[q] if q in _WORDS else self._lazy(
+                        [q], style=self._style, neutral_tone_with_five=True, errors=lambda x: ["?"] * len(x))
         return out
 
     def _split(self, w: str, known) -> list[str]:
@@ -436,7 +446,7 @@ class ZhG2P(G2P):
         """Characters with several readings that the words around them decide."""
         for i, s in enumerate(S):
             c, w = s["ch"], s["word"]
-            if c not in "得地率勒什塞长教":
+            if c not in "得地率勒什塞长教朝":
                 continue
             p, x = S[i - 1]["ch"] if i else "", S[i + 1]["ch"] if i + 1 < len(S) else ""
             r = None
@@ -463,6 +473,8 @@ class ZhG2P(G2P):
             elif c == "长" and s["wl"] == 1:
                 grow = x and x in "着出了得大满成高" and not (x == "了" and i and S[i - 1]["wl"] > 1)
                 r = ("zhang", 3) if grow or p and p in "队部校院局厅科班组船馆厂社团连排村镇乡县区州" else ("chang", 2)
+            elif w == "朝阳" and c == "朝" and i + 2 < len(S) and S[i + 2]["ch"] not in "升初下照洒东般光里的似映正刚已" and p not in tuple("着向迎在的轮"):
+                r = ("chao", 2)                                    # 朝阳轮胎; 迎着朝阳 is the morning sun
             elif c == "教" and s["wl"] == 1:
                 r = ("jiao", 1)
             if r:
@@ -539,7 +551,15 @@ class ZhG2P(G2P):
                 chars = wl[wi][1]
                 span = (min(c[0] for c in chars), max(c[1] for c in chars))
                 spans[wi] = (span, text[span[0]:span[1]])
-        return build_words(S, spans)
+        out = build_words(S, spans)
+        for w in out:                                       # 丹佛, 佛罗里达: many say fu in foreign names
+            for i, y in enumerate(w.syls):
+                near = w.syls[i - 1].text if i else "", w.syls[i + 1].text if i + 1 < len(w.syls) else ""
+                if y.text == "佛" and any(near) and near[0] not in tuple("大活拜成念信礼仿") \
+                        and near[1] not in tuple("教经祖学像法寺门道家徒心山塔音堂珠说") and len(y.phones) == 3:
+                    y.phones[1].alt("", -0.7)
+                    y.phones[2].alt("u", -0.7)
+        return out
 
 def build() -> G2P:
     return ZhG2P()

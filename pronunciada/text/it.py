@@ -114,6 +114,8 @@ MASCULINE = frozenset("""litro chilo giorno anno mese minuto secondo euro bicchi
 
 class Italian(CodeG2P):
     lang = "it"
+    native = "àèéìíîòóùúüöøčšłćžş"
+    foreign = {"ä": "e", "ç": "s", "ñ": "gn", "ș": "š", "ő": "ö", "ű": "ü"}
     measured_mid = False           # round 16: see the open / close mid vowels in build_word
     lex_name = "it"
     decimal_comma = True
