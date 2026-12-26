@@ -55,7 +55,25 @@ sounds away or more).
 516 recordings of the development half of the main benchmark have a changed reading. How well the sentence score separates
 accepted from rejected ones did not change beyond chance in any language. Italian and Mandarin went up a little (0.751 to 0.765, 0.784
 to 0.831), and French and German down a little (0.719 to 0.698, 0.892 to 0.871). In the rejected French recordings that gained most, the
-old reader expected wrong sounds for names such as Leipzig and Saint-Didier. The test half has not been scored again yet.
+old reader expected wrong sounds for names such as Leipzig and Saint-Didier.
+
+## On the main benchmarks
+
+Every recording whose reading changed since 1.6.0 was scored again, together with the one-word prompts. The full benchmarks will be
+run again before the next release.
+
+Voted recordings, test half, 633 of 4,396 scored again. AUC of the sentence score:
+
+| | 1.6.0 | now | Azure | against Azure |
+|---|---|---|---|---|
+| German | 0.828 | 0.836 | 0.782 | better (was level) |
+| French | 0.806 | 0.820 | 0.732 | better |
+| Spanish | 0.781 | 0.783 | 0.726 | better |
+| Mandarin | 0.767 | 0.763 | 0.764 | level |
+| Portuguese | 0.753 | 0.756 | 0.760 | level |
+
+The other languages moved by 0.001 or less and keep their result, except the small Korean test on weaker labels (0.793 to 0.784, level). Learner tests in German, Spanish, French and Italian: 17 of 46 rows moved,
+none by more than 0.004. The L3HK recordings (German, French, Spanish) are not part of this.
 
 ## Still open
 
