@@ -154,7 +154,7 @@ class Splitter:
     @staticmethod
     def join(parts) -> list[str]:
         out: list[str] = []
-        main = 1
+        main, before = 1, ""                  # before: the letters of the part in front
         for kind, letters, ph in parts:
             ph = list(ph)
             if kind in ("end", "link"):
