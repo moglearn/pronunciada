@@ -29,6 +29,8 @@ Shipped data files with their own licenses (pronunciada/data/lex; per-file list 
             (bench/calib/ru_stress_lex.py). silero-stress is not a runtime dependency.
   ru_stress_fix.tsv.gz  stress corrections for 1 444 word forms of ru.tsv.gz (issues #6, #23), from the same
             offline silero-stress readings; treated as part of ru.tsv.gz (CC BY-SA 4.0).
+  ja_towns.txt  readings of Japanese cities, towns and villages from the postal code data of Japan Post, which claims no
+            copyright on it (scripts/build_ja_towns.py).
   da.tsv.gz  the NST pronunciation lexicon for Danish (Nordisk Språkteknologi; Språkbanken, National Library of Norway,
             resource sbr-26, CC0), sounds rewritten (scripts/build_da_lexicon.py).
   nb.tsv.gz, sv.tsv.gz  the NST pronunciation lexicons for Norwegian Bokmål and Swedish (same source, resources sbr-23 and

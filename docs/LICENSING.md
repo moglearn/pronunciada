@@ -158,6 +158,7 @@ benchmark tables.
 | `lex/da.tsv.gz` | NST lexicon for Danish, Språkbanken resource sbr-26 | CC0 |
 | `lex/nb.tsv.gz`, `sv.tsv.gz` | NST lexicons for Norwegian Bokmål and Swedish, Språkbanken resources sbr-23 and sbr-22 | CC0 |
 | `lex/he.tsv.gz`, `he_lts.tsv.gz` | web text (FineWeb-2, ODC-BY 1.0) given its vowels by Dicta's DictaBERT-large-char-menaked | CC BY 4.0, attribution: Dicta |
+| `lex/ja_towns.txt` | postal code data of Japan Post, which claims no copyright on it and lets anyone distribute it | no restriction |
 | `lex/ru_vowels.json` | measured on FLEURS-ru with the acoustic model | project |
 
 | `adapters/it.npz`, `pt.npz`, `ru.npz` | trained (FLEURS train audio, CTC) towards references built from the it / pt / ru lexicons | **CC BY-SA 4.0** (treated as adaptations; owner decision) |

@@ -23,8 +23,9 @@ from ..reading.ja import SMALL as _SMALL  # noqa: F401
 from ..types import Reference
 from . import _zh_ja_ko_latin as SIGN
 from ._cjk_common import Wd, assemble, is_latin
-from ._ja_context import fix_readings
+from ._ja_context import fix_readings, say
 from ._ja_latin import readings as latin_readings
+from ._ja_names import said as names_said
 from .base import G2P
 
 _LAB = re.compile(r"\^(.+?)-(.+?)\+(.+?)=")
@@ -166,7 +167,7 @@ def _signs(text: str) -> list[tuple[int, int, str]]:
     return out
 
 
-def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
+def _spelled_out(text: str, last_word, given: dict[str, str]) -> tuple[str, list[int], list[int]]:
     """Clock times, units, signs and Latin letters as words (9:30 -> 9時30分, 5 km -> 5キロメートル, USB -> ユーエスビー),
     with the place in the written text where each character starts and ends."""
     out, start, end, i = [], [], [], 0
@@ -178,10 +179,9 @@ def _spelled_out(text: str) -> tuple[str, list[int], list[int]]:
             end.append(b if whole else a + k + 1)
 
     edits: list = [(*m.span(), m) for m in _WRITTEN.finditer(text)]
-    if not _PLAIN.fullmatch(text):
-        for new in (_signs(text), latin_readings(text)):
-            edits += [x for x in new if not any(a < x[1] and x[0] < b for a, b, _ in edits)]
-        edits.sort(key=lambda x: x[0])
+    for new in (names_said(text, last_word, given), *(() if _PLAIN.fullmatch(text) else (_signs(text), latin_readings(text)))):
+        edits += [x for x in new if not any(a < x[1] and x[0] < b for a, b, _ in edits)]
+    edits.sort(key=lambda x: x[0])
     for a, b, m in edits:
         put(text[i:a], i, a)
         if isinstance(m, str):
@@ -240,15 +240,23 @@ class JaG2P(G2P):
     def __call__(self, text: str) -> Reference:
         warnings: list[str] = []
         words: list[Wd] = []
-        said, start, end = _spelled_out(_modern(text))
+        given: dict[str, str] = {}
+        said, start, end = _spelled_out(_modern(text), self._last_word, given)
         for seg_start, seg in self._segments(said, warnings):
-            words.extend(self._segment(seg, seg_start, text, start, end, warnings))
+            words.extend(self._segment(seg, seg_start, text, start, end, warnings, given))
         for w in words:
             if w.text in _UNITS:                                      # キロ(メートル): the rest may be left out
                 for syl in w.syls[_UNITS[w.text][1]:]:
                     for p in syl.phones:
                         p.alt("", -0.3)
         return assemble("ja", text, words, warnings)
+
+    def _last_word(self, kanji: str) -> tuple[str, str]:
+        """The last word of a run of kanji, and its hiragana."""
+        with self._lock:
+            njd = [x for x in self.run_frontend(kanji) if x["mora_size"] > 0]
+        read = njd[-1]["read"].replace("’", "") if njd else ""
+        return njd[-1]["string"] if njd else "", "".join(chr(ord(c) - 96) if "ァ" <= c <= "ン" else c for c in read)
 
     @staticmethod
     def _segments(text: str, warnings: list[str]):
@@ -268,11 +276,15 @@ class JaG2P(G2P):
         if start < n:
             yield start, text[start:n]
 
-    def _segment(self, seg: str, off: int, text: str, start: list[int], end: list[int], warnings: list[str]) -> list[Wd]:
+    def _segment(self, seg: str, off: int, text: str, start: list[int], end: list[int], warnings: list[str],
+                 given: dict[str, str]) -> list[Wd]:
         if not seg.strip():
             return []
         with self._lock:
             njd = self.run_frontend(seg)
+            for x in njd:
+                if x["string"] in given:
+                    say(x, given[x["string"]])
             labels = self._pj.make_label(njd) if any(x["mora_size"] > 0 for x in njd) else []
         # --- moras from the labels: (consonant, vowel/N/cl, a1, a2, devoiced)
         lab_moras: list[list] = []

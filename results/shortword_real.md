@@ -115,6 +115,25 @@ Japanese is the one language where a correct lone word still fails often. Three 
   adopted. It is kept on a branch.
 - **One low sound.** In the remaining failures a single slightly low sound pulls the word down.
 
+## Japanese town names
+
+Open JTalk's dictionary misreads 599 of the 1,892 Japanese cities, wards, towns and villages, mostly because 町 is always
+"machi" there and many towns say "chō". Since 1.6.0 the reader knows them from Japan Post's postal code table
+(`scripts/build_ja_towns.py`). A name two prefectures read differently (松前町) follows the prefecture written before it.
+The same change follows readings given in brackets and fixes some fifty words.
+
+Checked on every recording of Common Voice 15 (Japanese, `validated`, the half of the speakers used for development) whose
+reading changed: 822 clips by 224 speakers, all accepted by the voters.
+
+| | clips | fail, 1.6.0 | fail, now | clips with a word under 0.5, 1.6.0 | now |
+|---|---|---|---|---|---|
+| town names | 731 | 51.7 % | 13.1 % | 85.5 % | 33.7 % |
+| other sentences | 91 | 7.7 % | 4.4 % | 95.6 % | 40.7 % |
+| all | 822 | 46.8 % | 12.2 % | 86.6 % | 34.4 % |
+
+99 clips score lower than before, all of them town names. Some of their readers may say "machi" where the town says "chō";
+nobody has listened to them to check. How many wrong readings are caught was not measured here.
+
 ## Reproduce
 
     python bench/shortword/cv_scan.py en,de,es,fr,pt,ru,ja        # which clips are single words

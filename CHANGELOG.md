@@ -9,6 +9,11 @@ Each release has full notes, with the measurements behind every change, on the
   not heard, 86 % of the missing sounds are caught (78 % in 1.6.0) and 69 % of the changed ones (65 %), and no more right words fail.
   English learners' words with full marks fail less often (4.7 %, 8.1 % before), and more of the badly graded ones are caught
   (53 %, 46 % before). The file is 2.2 MB and is loaded for one-word prompts only (`results/judge.md`, Single words).
+- Japanese town names are read the way each town says its own: 金武町 is Kin-chō, not "Kanatake-machi", and 熊本市南区 is no
+  longer read "ichi-nanku". 599 of the 1,892 cities, wards, towns and villages were misread. A reading given in brackets,
+  浴衣（ゆかた）, is said once and always followed, and some fifty words the dictionary took apart are fixed (立ち上る, 床板, 互に).
+  On 822 native recordings with such words that Common Voice's voters had accepted, 12 % fail (47 % in 1.6.0)
+  (`results/shortword_real.md`, Japanese town names).
 
 ## 1.6.0 (2026-12-25)
 

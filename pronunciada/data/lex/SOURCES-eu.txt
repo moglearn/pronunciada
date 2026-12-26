@@ -24,5 +24,7 @@ sv.tsv.gz                     scripts/build_nordic_lexicon.py, from the NST lexi
                               nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-22
 he.tsv.gz, he_lts.tsv.gz      scripts/build_he_lexicon.py, from web text (FineWeb-2, heb_Hebr shard 005_00000,
                               ODC-BY 1.0) with its vowels from dicta-il/dictabert-large-char-menaked (CC BY 4.0).
+ja_towns.txt                  scripts/build_ja_towns.py, from the postal code data of Japan Post (no copyright claimed, free to
+                              distribute), www.post.japanpost.jp/service/search/zipcode/download
 The CC BY-SA files are share-alike data: redistributions of these files (or adaptations of them)
 must keep the CC BY-SA licence and the attribution above.

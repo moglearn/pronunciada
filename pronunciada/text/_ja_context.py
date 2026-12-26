@@ -14,9 +14,13 @@ _STOMACH = ("お腹", "おなか", "腹")
 _END = frozenset(("", "。", "、", "！", "？", "."))
 _PARTICLE = _END | frozenset("は が を に で の も と へ や から".split())
 
+# before a particle and not after a noun: 紙の有効活用, but ステージ上に
+_ALONE = {("手", "シュ"): "テ", ("紙", "シ"): "カミ", ("上", "ジョー"): "ウエ", ("外", "ガイ"): "ソト", ("後", "コー"): "アト",
+          ("考", "コー"): "カンガエ"}
+
 # word: reading, wherever it stands
 _ALWAYS = {"金星": "キンセー", "荒野": "コーヤ", "叩き": "タタキ", "月頃": "ガツゴロ", "国ご": "クニゴ", "明後日": "アサッテ", "お米": "オコメ",
-           "静か": "シズカ", "汚れる": "ヨゴレル", "汚す": "ヨゴス", "風邪薬": "カゼグスリ"}
+           "静か": "シズカ", "歯が": "ハガ", "目と": "メト", "山や": "ヤマヤ", "星や": "ホシヤ", "背負わ": "セオワ", "背負い投げ": "セオイナゲ", "汚れる": "ヨゴレル", "汚す": "ヨゴス", "風邪薬": "カゼグスリ"}
 
 
 def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str | None:
@@ -97,9 +101,31 @@ def _reading(w: str, now: str, i: int, words: list[str], numeral: bool) -> str |
         return "ト"
     if w == "小" and b == "砂利":
         return "コ"
+    if w == "物" and now == "ブツ" and a[-1:] in tuple("りきいべしえけせみ") and a not in _PARTICLE:
+        return "モノ"
+    if w == "ある日" and b == "曜日":
+        return "アルニチ"
+    if w == "露" and now == "アラワ" and b == "に" and b2.startswith("濡"):
+        return "ツユ"
+    if w == "間" and now == "アイダ" and (a2, a) == ("知ら", "ぬ"):
+        return "マ"
+    if w == "間" and now == "カン" and a.endswith(("もの", "の")):
+        return "アイダ"
+    if w == "降り" and now == "オリ" and a2 in ("雨", "雪"):
+        return "フリ"
+    if (w, now) in _ALONE and b in _PARTICLE - _END and (not a or a in _END or "ぁ" <= a[-1] <= "ん"):
+        return _ALONE[w, now]
     if w == "陸海" and b == "軍":
         return "リクカイ"
     return None
+
+
+def say(x: dict, kana: str) -> None:
+    """Give a word of the analyser another reading."""
+    if kana != x["pron"].replace("’", ""):
+        x["pron"], x["read"], x["mora_size"] = kana, kana, len(kana_moras(kana))
+        if x.get("acc", 0) > x["mora_size"]:
+            x["acc"] = 0
 
 
 def fix_readings(njd: list[dict]) -> list[dict]:
@@ -108,8 +134,6 @@ def fix_readings(njd: list[dict]) -> list[dict]:
     for i, x in enumerate(njd):
         now = x["pron"].replace("’", "")
         said = _reading(x["string"], now, i, words, i > 1 and njd[i - 2].get("pos_group1") == "数")
-        if said and said != now:
-            x["pron"], x["read"], x["mora_size"] = said, said, len(kana_moras(said))
-            if x.get("acc", 0) > x["mora_size"]:
-                x["acc"] = 0
+        if said:
+            say(x, said)
     return njd
