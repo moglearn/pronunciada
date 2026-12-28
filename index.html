@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pronunciada: state-of-the-art pronunciation assessment in a 20 MB model</title>
-<meta name="description" content="Open-source pronunciation scoring for 35 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 128 and worse in none. The 20 MB model scores a sentence in about 40 ms on a laptop CPU.">
-<meta property="og:title" content="Pronunciada: state-of-the-art pronunciation assessment in a 20 MB model">
-<meta property="og:description" content="Open-source pronunciation scoring for 35 languages. The 20 MB model scores a sentence in about 40 ms on a laptop CPU. It has 128 significant wins and no loss against Azure and four other systems.">
+<title>Pronunciada: state-of-the-art pronunciation assessment in a 30 MB model</title>
+<meta name="description" content="Open-source pronunciation scoring for 35 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 128 and worse in none. The 30 MB model scores a sentence in about 40 ms on a laptop CPU.">
+<meta property="og:title" content="Pronunciada: state-of-the-art pronunciation assessment in a 30 MB model">
+<meta property="og:description" content="Open-source pronunciation scoring for 35 languages. The 30 MB model scores a sentence in about 40 ms on a laptop CPU. It has 128 significant wins and no loss against Azure and four other systems.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pronunciada.dev/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-52mb.jpg">
@@ -336,7 +336,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 
 <main>
 <section class="hero">
-<h1><span class="nb">State-of-the-art</span> pronunciation assessment <span class="nb">in a 20 MB model.</span></h1>
+<h1><span class="nb">State-of-the-art</span> pronunciation assessment <span class="nb">in a 30 MB model.</span></h1>
 <p class="lead">Pronunciada scores each sound, each word and the whole sentence a language learner says, on the learner's own device.</p>
 <div class="pills">
   <a class="pill dark" href="https://pronunciada.dev/demo/">Try it in your browser</a>
@@ -400,7 +400,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <section>
 <div class="intro">
 <h2>On the device</h2>
-<p>Scoring needs no network connection and no GPU, so the recording never leaves the device. The speech model is 20 MB and comes with the package, so nothing is downloaded later.</p>
+<p>Scoring needs no network connection and no GPU, so the recording never leaves the device. The speech model is 30 MB and comes with the package, so nothing is downloaded later.</p>
 </div>
 <!-- gen:runs -->
 <div class="runs"><div><b>0.38<small> GB</small></b><span>of memory while it scores</span></div><div><b>39<small> ×</small></b><span>faster than real time in an app on an iPhone</span></div><div><b>0<small> bytes</small></b><span>of audio leave the device</span></div></div>
@@ -418,7 +418,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <section id="how">
 <div class="intro">
 <h2>How it works</h2>
-<p>Pronunciada is built on <a href="https://ciada.dev/">Ciada</a>, our forced aligner. Ciada finds the time of every word and sound, and its speech model is used unchanged. A small add-on reads what Ciada heard and works out how each sound was said. The add-on learned that from <a href="https://github.com/lingjzhu/zipa">ZIPA</a>, a larger open speech model. Pronunciada is significantly better than ZIPA alone on 56 of 60 tests.</p>
+<p>Pronunciada is built on <a href="https://ciada.dev/">Ciada</a>, our forced aligner. Ciada finds the time of every word and sound, and its speech model is used unchanged. A 20 MB add-on goes on from what Ciada heard and works out how each sound was said. It is made from the later layers of <a href="https://github.com/lingjzhu/zipa">ZIPA</a>, an open speech model. Pronunciada is significantly better than ZIPA alone on 56 of 60 tests.</p>
 </div>
 <img class="wide-img" src="assets/pipeline-line-4.jpg" width="1840" height="800" alt="Audio goes to Ciada's speech model, which is used unchanged, then through Pronunciada's add-on, lattice scoring and calibration to the scores. The text goes through a lexicon into the lattice scoring, and prosody heads read from the add-on into the calibration.">
 <ol class="steps">
@@ -427,7 +427,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <li>Models fitted on expert-scored speech turn that evidence into the probability that a human rater would accept each sound, each word and the sentence.</li>
 </ol>
 <!-- gen:breakthroughs -->
-<details class="fold"><summary>Our breakthroughs<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><ol class="ideas"><li><b>One speech model does two jobs.</b>Ciada was made to place sounds in time. A 10 MB add-on reads the same output to tell how each sound was said, and Ciada's own weights stay as they are. One pair of files serves every language.</li><li><b>The text side runs on rules.</b>A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.</li><li><b>Every sound gets three explanations.</b>The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. On the overall test of real learner speech, ZIPA with the standard method scores 0.621 and Pronunciada 0.840.</li><li><b>A second network checks every sound.</b>It is 2 to 8 MB depending on the language, reads the speech model's output around the sound together with pitch and loudness, and its answer is averaged with the first one. Since version 1.5.0 it finds more wrong words in all ten languages that have their own models.</li><li><b>Known mistakes are planted in native speech.</b>Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.</li><li><b>Tone and stress come from a model that has no symbols for them.</b>The speech model only writes down sounds. Small models read tone, stress and length from its inner layers and from the pitch of the voice.</li><li><b>The speech model went from 260 MB to 20 MB.</b>Version 1.1.5 stored ZIPA in 52 MB by keeping its weights in 4 and 8 bits. Now the add-on gives ZIPA's answers from what Ciada hears. It was taught on open recordings in all ten core languages.</li></ol></details>
+<details class="fold"><summary>Our breakthroughs<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><ol class="ideas"><li><b>One speech model does two jobs.</b>Ciada was made to place sounds in time. A 20 MB add-on goes on from the same layers to tell how each sound was said, and Ciada's own weights stay as they are. One pair of files serves every language.</li><li><b>The text side runs on rules.</b>A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.</li><li><b>Every sound gets three explanations.</b>The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. On the overall test of real learner speech, ZIPA with the standard method scores 0.621 and Pronunciada 0.840.</li><li><b>A second network checks every sound.</b>It is 2 to 8 MB depending on the language, reads the speech model's output around the sound together with pitch and loudness, and its answer is averaged with the first one. Since version 1.5.0 it finds more wrong words in all ten languages that have their own models.</li><li><b>Known mistakes are planted in native speech.</b>Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.</li><li><b>Tone and stress come from a model that has no symbols for them.</b>The speech model only writes down sounds. Small models read tone, stress and length from its inner layers and from the pitch of the voice.</li><li><b>The speech model went from 260 MB to 30 MB.</b>Version 1.1.5 stored ZIPA in 52 MB by keeping its weights in 4 and 8 bits. Now Ciada and the 20 MB add-on take its place.</li></ol></details>
 <!-- /gen:breakthroughs -->
 </section>
 
