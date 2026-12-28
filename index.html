@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pronunciada: state-of-the-art pronunciation assessment in a 31 MB model</title>
-<meta name="description" content="Open-source pronunciation scoring for 35 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 120 and worse in none. The 31 MB model scores a sentence in about 40 ms on a laptop CPU.">
+<meta name="description" content="Open-source pronunciation scoring for 35 languages that runs on the device. In 163 comparisons with Azure, OpenPronounce, Lingolix, TonePerfect and Chivox on recordings of real learners it is significantly better in 119 and worse in none. The 31 MB model scores a sentence in 34 ms on a laptop CPU.">
 <meta property="og:title" content="Pronunciada: state-of-the-art pronunciation assessment in a 31 MB model">
-<meta property="og:description" content="Open-source pronunciation scoring for 35 languages. The 31 MB model scores a sentence in about 40 ms on a laptop CPU. It has 120 significant wins and no loss against Azure and four other systems.">
+<meta property="og:description" content="Open-source pronunciation scoring for 35 languages. The 31 MB model scores a sentence in 34 ms on a laptop CPU. It has 119 significant wins and no loss against Azure and four other systems.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pronunciada.dev/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-52mb.jpg">
@@ -364,7 +364,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <section id="benchmarks">
 <div class="intro">
 <h2>Accuracy</h2>
-<p>The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the ratings of experts and teachers or, in tests without ratings, with whether the speaker is a native or a learner. Of the 163 comparisons, Pronunciada is significantly better in 120, level in 43 and worse in none.</p>
+<p>The same recordings of language learners were scored by Pronunciada and by Microsoft Azure Pronunciation Assessment, OpenPronounce, Lingolix, TonePerfect and Chivox. Each system's scores were compared with the ratings of experts and teachers or, in tests without ratings, with whether the speaker is a native or a learner. Of the 163 comparisons, Pronunciada is significantly better in 119, level in 44 and worse in none.</p>
 <p class="more"><a href="benchmarks/">See every test and what the tests do not show →</a></p>
 </div>
 <div class="two">
@@ -380,7 +380,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <section>
 <div class="intro">
 <h2>Ahead of Azure in ten languages</h2>
-<p>Most language-learning apps get their pronunciation scores from Microsoft Azure. Pronunciada and Azure were given the same recordings and text in 84 public tests across the ten languages Pronunciada has its own models for. Pronunciada is significantly better in 66 and Azure in none.</p>
+<p>Most language-learning apps get their pronunciation scores from Microsoft Azure. Pronunciada and Azure were given the same recordings and text in 84 public tests across the ten languages Pronunciada has its own models for. Pronunciada is significantly better in 64 and Azure in none.</p>
 </div>
 <div class="two">
 <div class="langs">
@@ -418,7 +418,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <section id="how">
 <div class="intro">
 <h2>How it works</h2>
-<p>Pronunciada is built on <a href="https://ciada.dev/">Ciada</a>, our forced aligner. Ciada finds the time of every word and sound, and its speech model is used unchanged. A 20 MB add-on goes on from what Ciada heard and works out how each sound was said. It is made from the later layers of <a href="https://github.com/lingjzhu/zipa">ZIPA</a>, an open speech model. Pronunciada is significantly better than ZIPA alone on 56 of 60 tests.</p>
+<p>Pronunciada is built on <a href="https://ciada.dev/">Ciada</a>, our forced aligner. Ciada finds the time of every word and sound, and its speech model is used unchanged. A 20 MB add-on goes on from what Ciada heard and works out how each sound was said. It is made from the later layers of <a href="https://github.com/lingjzhu/zipa">ZIPA</a>, an open speech model. Pronunciada is significantly better than ZIPA alone on 51 of 60 tests and never significantly worse.</p>
 </div>
 <img class="wide-img" src="assets/pipeline-line-4.jpg" width="1840" height="800" alt="Audio goes to Ciada's speech model, which is used unchanged, then through Pronunciada's add-on, lattice scoring and calibration to the scores. The text goes through a lexicon into the lattice scoring, and prosody heads read from the add-on into the calibration.">
 <ol class="steps">
@@ -427,7 +427,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <li>Models fitted on expert-scored speech turn that evidence into the probability that a human rater would accept each sound, each word and the sentence.</li>
 </ol>
 <!-- gen:breakthroughs -->
-<details class="fold"><summary>Our breakthroughs<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><ol class="ideas"><li><b>One speech model does two jobs.</b>Ciada was made to place sounds in time. A 20 MB add-on goes on from the same layers to tell how each sound was said, and Ciada's own weights stay as they are. One pair of files serves every language.</li><li><b>The text side runs on rules.</b>A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.</li><li><b>Every sound gets three explanations.</b>The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. On the overall test of real learner speech, ZIPA with the standard method scores 0.621 and Pronunciada 0.844.</li><li><b>A second network checks every sound.</b>It is about 2 MB, reads the speech model's output around the sound together with pitch and loudness, and its answer is averaged with the first one. Since version 1.5.0 it finds more wrong words in all ten languages that have their own models.</li><li><b>Known mistakes are planted in native speech.</b>Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.</li><li><b>Tone and stress come from a model that has no symbols for them.</b>The speech model only writes down sounds. Small models read tone, stress and length from its inner layers and from the pitch of the voice.</li><li><b>The speech model went from 260 MB to 31 MB.</b>Version 1.1.5 stored ZIPA in 52 MB by keeping its weights in 4 and 8 bits. Now Ciada and the 20 MB add-on take its place.</li></ol></details>
+<details class="fold"><summary>Our breakthroughs<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><ol class="ideas"><li><b>One speech model does two jobs.</b>Ciada was made to place sounds in time. A 20 MB add-on goes on from the same layers to tell how each sound was said, and Ciada's own weights stay as they are. One pair of files serves every language.</li><li><b>The text side runs on rules.</b>A dictionary and the sound rules of each language say which sounds a sentence calls for and which alternatives a native speaker may use. No neural network is involved, so every expected sound can be traced to a dictionary entry or a rule.</li><li><b>Every sound gets three explanations.</b>The standard method only asks how well the expected sound fits. Pronunciada also asks whether another sound fits better and whether the sound is missing. On the overall test of real learner speech, ZIPA with the standard method scores 0.621 and Pronunciada 0.843.</li><li><b>A second network checks every sound.</b>It is about 2 MB, reads the speech model's output around the sound together with pitch and loudness, and its answer is averaged with the first one. Since version 1.5.0 it finds more wrong words in all ten languages that have their own models.</li><li><b>Known mistakes are planted in native speech.</b>Recordings of learners marked by experts exist for only a few languages. For the other languages a native recording is scored against a text with one word changed, so the place of the mistake is known. That made it possible to fit and test the languages nobody has marked.</li><li><b>Tone and stress come from a model that has no symbols for them.</b>The speech model only writes down sounds. Small models read tone, stress and length from its inner layers and from the pitch of the voice.</li><li><b>The speech model went from 260 MB to 31 MB.</b>Version 1.1.5 stored ZIPA in 52 MB by keeping its weights in 4 and 8 bits. Now Ciada and the 20 MB add-on take its place.</li></ol></details>
 <!-- /gen:breakthroughs -->
 </section>
 
@@ -437,7 +437,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 </div>
 <ul class="limits">
 <li>The text being read is required. For free speech, transcribe first.</li>
-<li>Tests on real learners cover six languages. Japanese, Korean, Portuguese and Russian rest on native speech with altered text, and so do the 20 languages read by spelling rules.</li>
+<li>Tests on real learners cover six languages. Japanese, Korean, Portuguese and Russian rest on native speech with altered text, and so do the 25 languages read by spelling rules.</li>
 <li>Other commercial services, such as SpeechSuper, Speechace and ELSA, were not tested.</li>
 <li>Italian double consonants and Portuguese nasal vowels are detected poorly, and Japanese pitch accent is not scored.</li>
 <li>There are no packaged iOS or Android libraries yet.</li>
@@ -448,7 +448,7 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 <div class="cta" id="start">
   <div>
     <h2>Get started</h2>
-    <p>It installs with one command and needs no account or key. The model is downloaded on first use.</p>
+    <p>It installs with one command and needs no account or key. The model comes with the package.</p>
     <div class="pills">
       <a class="pill light" href="docs/">Read the docs</a>
       <a class="pill light" href="https://github.com/moglearn/pronunciada">Source on GitHub</a>
