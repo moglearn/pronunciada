@@ -1,0 +1,21 @@
+In at 60 fps,Out (exclusive),First frame,Frames,Chapter,Animation source
+00:00:00:00,00:00:01:11,0,71,Can you hear what’s missing?,Film/src/listener.py
+00:00:01:11,00:00:02:52,71,101,The recording,Film/src/listener.py
+00:00:02:52,00:00:05:08,172,136,Word scores,Film/src/listener.py
+00:00:05:08,00:00:08:38,308,210,The missing L,Film/src/listener.py
+00:00:08:38,00:00:09:59,518,81,The gap becomes the mark,Film/src/listener.py
+00:00:09:59,00:00:13:35,599,216,Pronunciada,Film/src/product.py
+00:00:13:35,00:00:15:21,815,106,Spanish,Film/src/product.py
+00:00:15:21,00:00:16:51,921,90,Japanese,Film/src/product.py
+00:00:16:51,00:00:18:15,1011,84,Korean,Film/src/product.py
+00:00:18:15,00:00:20:31,1095,136,52 MB in ten languages,Film/src/product.py
+00:00:20:31,00:00:23:37,1231,186,Airplane mode,Film/src/product.py
+00:00:23:37,00:00:28:59,1417,322,Phone and laptop speed,Film/src/product.py
+00:00:28:59,00:00:34:09,1739,310,The matchup,Film/src/competition.py
+00:00:34:09,00:00:40:49,2049,400,163 comparisons,Film/src/competition.py
+00:00:40:49,00:00:45:42,2449,293,119–0,Film/src/competition.py
+00:00:45:42,00:00:49:18,2742,216,Install,Film/src/release.py
+00:00:49:18,00:00:53:19,2958,241,PyPI downloads,Film/src/release.py
+00:00:53:19,00:00:57:07,3199,228,Three apps,Film/src/release.py
+00:00:57:07,00:00:59:57,3427,170,The L returns,Film/src/release.py
+00:00:59:57,00:01:06:00,3597,363,Moglearn and source link,Film/src/release.py

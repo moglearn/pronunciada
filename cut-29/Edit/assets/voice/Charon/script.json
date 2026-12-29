@@ -1,0 +1,167 @@
+[
+  {
+    "take": "listen",
+    "captions": [
+      {
+        "start": 0.101,
+        "stop": 1.787,
+        "text": "Listen to the last word."
+      }
+    ]
+  },
+  {
+    "take": "missing",
+    "captions": [
+      {
+        "start": 6.774,
+        "stop": 9.385,
+        "text": "If you heard an L,\nyour brain filled it in."
+      }
+    ]
+  },
+  {
+    "take": "detail",
+    "captions": [
+      {
+        "start": 9.902,
+        "stop": 13.612,
+        "text": "When you say a word,\nPronunciada scores each sound."
+      }
+    ]
+  },
+  {
+    "take": "compact",
+    "captions": [
+      {
+        "start": 18.435,
+        "stop": 20.915,
+        "text": "You can practice in 35 languages"
+      },
+      {
+        "start": 20.98,
+        "stop": 23.6,
+        "text": "without sending a single recording\nto the cloud."
+      }
+    ]
+  },
+  {
+    "take": "speed",
+    "captions": [
+      {
+        "start": 24.35,
+        "stop": 26.97,
+        "text": "A laptop scores\nan hour of speech"
+      },
+      {
+        "start": 27.03,
+        "stop": 28.25,
+        "text": "in 11 seconds."
+      }
+    ]
+  },
+  {
+    "take": "ask",
+    "captions": [
+      {
+        "start": 29.052,
+        "stop": 31.667,
+        "text": "So how accurate is Pronunciada?"
+      }
+    ]
+  },
+  {
+    "take": "azure",
+    "captions": [
+      {
+        "start": 31.803,
+        "stop": 33.948,
+        "text": "We tested it against Microsoft Azure"
+      },
+      {
+        "start": 34.015,
+        "stop": 35.85,
+        "text": "and four other systems."
+      }
+    ]
+  },
+  {
+    "take": "pairs",
+    "captions": [
+      {
+        "start": 36.36,
+        "stop": 37.667,
+        "text": "For each comparison,"
+      },
+      {
+        "start": 37.734,
+        "stop": 40.855,
+        "text": "we gave both systems\nexactly the same recordings."
+      }
+    ]
+  },
+  {
+    "take": "question",
+    "captions": [
+      {
+        "start": 41.255,
+        "stop": 43.544,
+        "text": "And every time there was\na clear winner,"
+      }
+    ]
+  },
+  {
+    "take": "reveal",
+    "captions": [
+      {
+        "start": 43.937,
+        "stop": 45.673,
+        "text": "it was Pronunciada."
+      }
+    ]
+  },
+  {
+    "take": "open",
+    "captions": [
+      {
+        "start": 45.982,
+        "stop": 48.945,
+        "text": "It’s open source,\nso you can try it yourself."
+      }
+    ]
+  },
+  {
+    "take": "downloads",
+    "captions": [
+      {
+        "start": 49.35,
+        "stop": 52.55,
+        "text": "In six weeks, we’ve had\nover 20,000 downloads,"
+      },
+      {
+        "start": 52.9,
+        "stop": 55.25,
+        "text": "and it’s already live\nin three language apps."
+      }
+    ]
+  },
+  {
+    "take": "return",
+    "captions": [
+      {
+        "start": 56.901,
+        "stop": 58.488,
+        "text": "Now listen for that L."
+      }
+    ]
+  },
+  {
+    "take": "sign",
+    "captions": [
+      {
+        "start": 61.25,
+        "stop": 63.925,
+        "text": "Pronunciada.\nBy Moglearn."
+      }
+    ]
+  }
+]

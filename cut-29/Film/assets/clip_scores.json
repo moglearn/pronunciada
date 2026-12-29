@@ -1,0 +1,999 @@
+{
+  "engine": "pronunciada",
+  "version": "2.0.0",
+  "clips": {
+    "es": {
+      "start": 0.66,
+      "end": 1.498,
+      "phrase": "Los luchadores",
+      "output": {
+        "lang": "es",
+        "text": "Los luchadores compañeros de Luna también le rindieron homenaje.",
+        "prob": 0.9996298013677511,
+        "strictness": 0.5,
+        "words": [
+          {
+            "text": "Los",
+            "prob": 0.9984036367355823,
+            "start": 0.07,
+            "end": 0.21,
+            "phones": [
+              {
+                "ipa": "l",
+                "prob": 0.9986916094291132,
+                "start": 0.07,
+                "end": 0.09,
+                "features": {
+                  "llr_sub": -0.18187613542223602,
+                  "llr_del": 5.315085070257368,
+                  "z_llr_sub": 0.2994061212350967,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9883167147636414,
+                  "p_lenient": 0.999023247773094,
+                  "p_strict": 0.9909801836037103
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 1.0
+              },
+              {
+                "ipa": "o",
+                "prob": 0.9983544908061157,
+                "start": 0.11,
+                "end": 0.15,
+                "features": {
+                  "llr_sub": -0.21545068821909652,
+                  "llr_del": 6.75936364282029,
+                  "z_llr_sub": 0.12441243283477652,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9933003187179565,
+                  "p_lenient": 0.9986831756484797,
+                  "p_strict": 0.9909801836037103
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9969730008185811
+              },
+              {
+                "ipa": "s",
+                "prob": 0.9985007881937739,
+                "start": 0.17,
+                "end": 0.21,
+                "features": {
+                  "llr_sub": -0.5376837561611767,
+                  "llr_del": 5.551028910886517,
+                  "z_llr_sub": -0.08154067450830219,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9398238062858582,
+                  "p_lenient": 0.9989968681311209,
+                  "p_strict": 0.9909801836037103
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9809843980702444
+              }
+            ],
+            "syllables": [
+              {
+                "text": "",
+                "start": 0.73,
+                "end": 0.87,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": 0,
+                "stress_prob": null,
+                "prob": null
+              }
+            ],
+            "sounds_prob": 0.9939402161018156,
+            "stress_prob": null,
+            "tone_prob": null,
+            "present_prob": 0.9988473907404639,
+            "omitted": false,
+            "length_prob": null,
+            "contrast_prob": null,
+            "score": 0.9962627453253459
+          },
+          {
+            "text": "luchadores",
+            "prob": 0.9954834814284467,
+            "start": 0.21,
+            "end": 0.81,
+            "phones": [
+              {
+                "ipa": "l",
+                "prob": 0.998600345510212,
+                "start": 0.21,
+                "end": 0.25,
+                "features": {
+                  "llr_sub": -0.4936437521411041,
+                  "llr_del": 5.522324861873363,
+                  "z_llr_sub": 0.010727092912913171,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9834986329078674,
+                  "p_lenient": 0.999391730524517,
+                  "p_strict": 0.9588668752708726
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9986088437451135
+              },
+              {
+                "ipa": "u",
+                "prob": 0.9986951581038223,
+                "start": 0.27,
+                "end": 0.29,
+                "features": {
+                  "llr_sub": -0.046050464990458284,
+                  "llr_del": 6.546163347080514,
+                  "z_llr_sub": 0.3362451285695467,
+                  "n_frames": 1.0,
+                  "peak_post": 0.993564784526825,
+                  "p_lenient": 0.9995423397264213,
+                  "p_strict": 0.9760589538831593
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9953290241227355
+              },
+              {
+                "ipa": "tʃ",
+                "prob": 0.9983370107973423,
+                "start": 0.35,
+                "end": 0.39,
+                "features": {
+                  "llr_sub": -0.8834036142289892,
+                  "llr_del": 7.866059686185995,
+                  "z_llr_sub": 0.38987891820440274,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9834030270576477,
+                  "p_lenient": 0.9997385338090191,
+                  "p_strict": 0.7637209097561259
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 1.0
+              },
+              {
+                "ipa": "a",
+                "prob": 0.9965571472666896,
+                "start": 0.45,
+                "end": 0.47,
+                "features": {
+                  "llr_sub": -0.1537429651322233,
+                  "llr_del": 4.534409687879258,
+                  "z_llr_sub": 0.13869721988330036,
+                  "n_frames": 1.0,
+                  "peak_post": 0.897635281085968,
+                  "p_lenient": 0.9975057109139587,
+                  "p_strict": 0.8969502944027191
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9848401572691718
+              },
+              {
+                "ipa": "d",
+                "prob": 0.9985658477821394,
+                "start": 0.53,
+                "end": 0.57,
+                "features": {
+                  "llr_sub": -0.11083133111346966,
+                  "llr_del": 5.4856016090159425,
+                  "z_llr_sub": 0.40776805662921484,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9342482686042786,
+                  "p_lenient": 0.9984925460596867,
+                  "p_strict": 0.9760589538831593
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9944731789030461
+              },
+              {
+                "ipa": "o",
+                "prob": 0.9978679738640094,
+                "start": 0.59,
+                "end": 0.63,
+                "features": {
+                  "llr_sub": -0.06363968256006247,
+                  "llr_del": 6.573084104969244,
+                  "z_llr_sub": 0.2661001366807863,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9813373684883118,
+                  "p_lenient": 0.9988937741590738,
+                  "p_strict": 0.9524799204120311
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9973474521655239
+              },
+              {
+                "ipa": "r",
+                "prob": 0.9982272137292977,
+                "start": 0.69,
+                "end": 0.71,
+                "features": {
+                  "llr_sub": -0.477312443550705,
+                  "llr_del": 2.8356467427368113,
+                  "z_llr_sub": -0.05408653401852281,
+                  "n_frames": 1.0,
+                  "peak_post": 0.8845630884170532,
+                  "p_lenient": 0.99923480390006,
+                  "p_strict": 0.888398695383928
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9694460307161525
+              },
+              {
+                "ipa": "e",
+                "prob": 0.9967851252363944,
+                "start": 0.73,
+                "end": 0.77,
+                "features": {
+                  "llr_sub": -0.8973896456464372,
+                  "llr_del": 6.6127989038058725,
+                  "z_llr_sub": -0.3890517385234771,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9800472855567932,
+                  "p_lenient": 0.999143381787525,
+                  "p_strict": 0.9524799204120311
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9912495290044594
+              },
+              {
+                "ipa": "s",
+                "prob": 0.9987040209939262,
+                "start": 0.77,
+                "end": 0.81,
+                "features": {
+                  "llr_sub": -0.6131747845645097,
+                  "llr_del": 6.616348502851457,
+                  "z_llr_sub": -0.13961720910025438,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9892697930335999,
+                  "p_lenient": 0.99934798762654,
+                  "p_strict": 0.9909801836037103
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9803288136316828
+              }
+            ],
+            "syllables": [
+              {
+                "text": "",
+                "start": 0.87,
+                "end": 0.95,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": 0,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "",
+                "start": 1.01,
+                "end": 1.13,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": 0,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "",
+                "start": 1.19,
+                "end": 1.29,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": 1,
+                "stress_prob": 0.9697342411102031,
+                "prob": null
+              },
+              {
+                "text": "",
+                "start": 1.35,
+                "end": 1.47,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": 0,
+                "stress_prob": null,
+                "prob": null
+              }
+            ],
+            "sounds_prob": 0.980068928197579,
+            "stress_prob": 0.9984602155738483,
+            "tone_prob": null,
+            "present_prob": 0.9995807619550754,
+            "omitted": false,
+            "length_prob": null,
+            "contrast_prob": null,
+            "score": 0.984587047141356
+          }
+        ],
+        "fluency": 0.927976159493236,
+        "completeness": 1.0,
+        "warnings": [],
+        "scores": {
+          "accuracy": 0.9054360719375545,
+          "fluency": 0.927976159493236,
+          "prosodic": 0.8936349414566923,
+          "total": 0.921521077898743
+        },
+        "audio": {
+          "schema_version": 1,
+          "duration_s": 5.64,
+          "clipped_share": 0.0,
+          "peak_dbfs": -8.9131,
+          "noise_db": -68.981,
+          "speech_db": -26.6352,
+          "snr_db": 49.0486,
+          "snr_all_frames_db": 49.0486,
+          "speech_s": 3.6,
+          "speech_share": 0.6383,
+          "lead_sil_s": 0.7,
+          "trail_sil_s": 0.6,
+          "expected_s": 3.388,
+          "speech_ratio": 1.0626,
+          "issues": [],
+          "retry_recommended": false
+        },
+        "nativeness": 0.9002999131983095,
+        "tier": "core"
+      }
+    },
+    "ja": {
+      "start": 1.567,
+      "end": 2.323,
+      "phrase": "そのため",
+      "output": {
+        "lang": "ja",
+        "text": "そのため、単にラベルとして表記が追加されがちです。",
+        "prob": 0.9985938134459582,
+        "strictness": 0.5,
+        "words": [
+          {
+            "text": "そのため",
+            "prob": 0.9855557514134674,
+            "start": 0.103,
+            "end": 0.563,
+            "phones": [
+              {
+                "ipa": "s",
+                "prob": 0.9990005058061914,
+                "start": 0.103,
+                "end": 0.123,
+                "features": {
+                  "llr_sub": -0.01681508229862594,
+                  "llr_del": 5.321299441161859,
+                  "z_llr_sub": 0.2950895121004559,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9881522059440613,
+                  "p_lenient": 0.9996802357242739,
+                  "p_strict": 0.9908343865656223
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9868553438311201
+              },
+              {
+                "ipa": "o",
+                "prob": 0.9978149560017501,
+                "start": 0.183,
+                "end": 0.203,
+                "features": {
+                  "llr_sub": -0.17757771002571054,
+                  "llr_del": 6.000960700499057,
+                  "z_llr_sub": 0.15792587992903917,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9235931634902954,
+                  "p_lenient": 0.9981540953011501,
+                  "p_strict": 0.9815320283552817
+                },
+                "length_expected": "short",
+                "length_prob": 0.9903001863334978,
+                "score": 0.9874679600836307
+              },
+              {
+                "ipa": "n",
+                "prob": 0.9989569258060315,
+                "start": 0.223,
+                "end": 0.243,
+                "features": {
+                  "llr_sub": -0.09141163729325186,
+                  "llr_del": 5.033707415933129,
+                  "z_llr_sub": 0.24155992632346468,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9867908358573914,
+                  "p_lenient": 0.9988664985617718,
+                  "p_strict": 0.9908343865656223
+                },
+                "length_expected": "short",
+                "length_prob": 0.9986879262462296,
+                "score": 0.9940986677478454
+              },
+              {
+                "ipa": "o",
+                "prob": 0.9989175030743357,
+                "start": 0.283,
+                "end": 0.303,
+                "features": {
+                  "llr_sub": -0.08374726941931065,
+                  "llr_del": 7.53339492335423,
+                  "z_llr_sub": 0.2564667219901391,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9979338645935059,
+                  "p_lenient": 0.9995701092515842,
+                  "p_strict": 0.9965791194974923
+                },
+                "length_expected": "short",
+                "length_prob": 0.9551309241146011,
+                "score": 0.9943921180287238
+              },
+              {
+                "ipa": "t",
+                "prob": 0.9990995463817424,
+                "start": 0.343,
+                "end": 0.363,
+                "features": {
+                  "llr_sub": -0.033687119521147224,
+                  "llr_del": 5.101885664678374,
+                  "z_llr_sub": 0.2548329666710286,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9869194626808167,
+                  "p_lenient": 0.999277703785242,
+                  "p_strict": 0.9945057588375502
+                },
+                "length_expected": "short",
+                "length_prob": 0.9958287541789081,
+                "score": 0.981908492146214
+              },
+              {
+                "ipa": "a",
+                "prob": 0.9990109455068192,
+                "start": 0.403,
+                "end": 0.423,
+                "features": {
+                  "llr_sub": -0.01828044057926448,
+                  "llr_del": 7.037315620751322,
+                  "z_llr_sub": 0.20543871485252926,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9952955842018127,
+                  "p_lenient": 0.9995802945555486,
+                  "p_strict": 0.9945057588375502
+                },
+                "length_expected": "short",
+                "length_prob": 0.9873544215467165,
+                "score": 0.9861156490585008
+              },
+              {
+                "ipa": "m",
+                "prob": 0.950943059466752,
+                "start": 0.483,
+                "end": 0.503,
+                "features": {
+                  "llr_sub": -2.4461326164609876,
+                  "llr_del": 0.3421505607023736,
+                  "z_llr_sub": -1.6832225983701166,
+                  "n_frames": 1.0,
+                  "peak_post": 0.09531381726264954,
+                  "p_lenient": 0.9149296800099694,
+                  "p_strict": 0.8617616624830976
+                },
+                "length_expected": "short",
+                "length_prob": 0.9987974947484988,
+                "score": 0.9059111678983063
+              },
+              {
+                "ipa": "e",
+                "prob": 0.9770157846627741,
+                "start": 0.543,
+                "end": 0.563,
+                "features": {
+                  "llr_sub": -0.09946684007757511,
+                  "llr_del": 3.2847537353468255,
+                  "z_llr_sub": 0.2756451454990526,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9348078966140747,
+                  "p_lenient": 0.989164634163856,
+                  "p_strict": 0.9391073665872475
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9649929595482936
+              }
+            ],
+            "syllables": [
+              {
+                "text": "ソ",
+                "start": 1.67,
+                "end": 1.77,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "ノ",
+                "start": 1.79,
+                "end": 1.87,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "タ",
+                "start": 1.91,
+                "end": 1.99,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "メ",
+                "start": 2.05,
+                "end": 2.13,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              }
+            ],
+            "sounds_prob": 0.968899668161988,
+            "stress_prob": null,
+            "tone_prob": null,
+            "present_prob": 0.9994317773754297,
+            "omitted": false,
+            "length_prob": 1.0,
+            "contrast_prob": null,
+            "score": 0.9160069660040404
+          }
+        ],
+        "fluency": 0.9477970151142223,
+        "completeness": 1.0,
+        "warnings": [],
+        "scores": {
+          "accuracy": 0.9115562321435554,
+          "fluency": 0.9477970151142223,
+          "prosodic": 0.8967289812133078,
+          "total": 0.8811123877364491
+        },
+        "audio": {
+          "schema_version": 1,
+          "duration_s": 7.14,
+          "clipped_share": 0.0,
+          "peak_dbfs": -4.4321,
+          "noise_db": -36.2018,
+          "speech_db": -24.0034,
+          "snr_db": 18.9894,
+          "snr_all_frames_db": 18.9894,
+          "speech_s": 2.98,
+          "speech_share": 0.4174,
+          "lead_sil_s": 0.86,
+          "trail_sil_s": 0.98,
+          "expected_s": 3.05,
+          "speech_ratio": 0.977,
+          "issues": [],
+          "retry_recommended": false
+        },
+        "nativeness": 0.9591969410058654,
+        "tier": "core"
+      }
+    },
+    "ko": {
+      "start": 0.589,
+      "end": 1.461,
+      "phrase": "하지만 여전히",
+      "output": {
+        "lang": "ko",
+        "text": "하지만 여전히 새에는 공룡처럼 보이게 하는 것들이 많습니다.",
+        "prob": 0.9961937548907485,
+        "strictness": 0.5,
+        "words": [
+          {
+            "text": "하지만",
+            "prob": 0.9917044389337277,
+            "start": 0.081,
+            "end": 0.481,
+            "phones": [
+              {
+                "ipa": "h",
+                "prob": 0.9984534617541223,
+                "start": 0.081,
+                "end": 0.101,
+                "features": {
+                  "llr_sub": -0.09209991752462088,
+                  "llr_del": 2.9043341740249815,
+                  "z_llr_sub": 0.6024715393849892,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9249813556671143,
+                  "p_lenient": 0.999205598159971,
+                  "p_strict": 0.98909319525451
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.995261698604178
+              },
+              {
+                "ipa": "a",
+                "prob": 0.9989034363581266,
+                "start": 0.141,
+                "end": 0.161,
+                "features": {
+                  "llr_sub": -0.1320359999471563,
+                  "llr_del": 5.422211113548464,
+                  "z_llr_sub": 0.35304297936787377,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9846003651618958,
+                  "p_lenient": 0.9991841814245831,
+                  "p_strict": 0.994607899580765
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9901232823410842
+              },
+              {
+                "ipa": "tʃ",
+                "prob": 0.9941630704275225,
+                "start": 0.181,
+                "end": 0.241,
+                "features": {
+                  "llr_sub": -0.9563804200874557,
+                  "llr_del": 9.044879749275694,
+                  "z_llr_sub": 0.14964109324721664,
+                  "n_frames": 3.0,
+                  "peak_post": 0.8419077396392822,
+                  "p_lenient": 0.9719428198109438,
+                  "p_strict": 0.9719428198109438
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9923402978018989
+              },
+              {
+                "ipa": "i",
+                "prob": 0.9939125834289484,
+                "start": 0.281,
+                "end": 0.301,
+                "features": {
+                  "llr_sub": -0.8101517820064927,
+                  "llr_del": 5.023796233743582,
+                  "z_llr_sub": -0.30178676567144574,
+                  "n_frames": 1.0,
+                  "peak_post": 0.607567310333252,
+                  "p_lenient": 0.9979555512033947,
+                  "p_strict": 0.9752356495605718
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9685768583442032
+              },
+              {
+                "ipa": "m",
+                "prob": 0.9981423150854039,
+                "start": 0.341,
+                "end": 0.361,
+                "features": {
+                  "llr_sub": -0.21173508804574226,
+                  "llr_del": 5.7382805742106555,
+                  "z_llr_sub": 0.36939635000017257,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9249798655509949,
+                  "p_lenient": 0.9993011182659867,
+                  "p_strict": 0.98909319525451
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.99434541495766
+              },
+              {
+                "ipa": "a",
+                "prob": 0.9981417484873698,
+                "start": 0.401,
+                "end": 0.421,
+                "features": {
+                  "llr_sub": -0.15671971885819147,
+                  "llr_del": 4.5722586754137495,
+                  "z_llr_sub": 0.3271739387242853,
+                  "n_frames": 1.0,
+                  "peak_post": 0.946310818195343,
+                  "p_lenient": 0.9992324463191766,
+                  "p_strict": 0.98909319525451
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9842371673436892
+              },
+              {
+                "ipa": "n",
+                "prob": 0.9920737447174751,
+                "start": 0.461,
+                "end": 0.481,
+                "features": {
+                  "llr_sub": -1.2879920044899293,
+                  "llr_del": 1.223744306085642,
+                  "z_llr_sub": -0.7956107162692024,
+                  "n_frames": 1.0,
+                  "peak_post": 0.6194241046905518,
+                  "p_lenient": 0.9942271392909289,
+                  "p_strict": 0.9237203492582707
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9533427599450979
+              }
+            ],
+            "syllables": [
+              {
+                "text": "하",
+                "start": 0.67,
+                "end": 0.75,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "지",
+                "start": 0.77,
+                "end": 0.89,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "만",
+                "start": 0.93,
+                "end": 1.07,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              }
+            ],
+            "sounds_prob": 0.9786618638097645,
+            "stress_prob": null,
+            "tone_prob": null,
+            "present_prob": 0.9998573093321159,
+            "omitted": false,
+            "length_prob": null,
+            "contrast_prob": 1.0202352621295858,
+            "score": 0.9937774236056226
+          },
+          {
+            "text": "여전히",
+            "prob": 0.9496712640803425,
+            "start": 0.481,
+            "end": 0.821,
+            "phones": [
+              {
+                "ipa": "j",
+                "prob": 0.9987176737267964,
+                "start": 0.481,
+                "end": 0.521,
+                "features": {
+                  "llr_sub": -0.301751227677272,
+                  "llr_del": 5.3029669424022,
+                  "z_llr_sub": 0.34484899785244066,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9513870477676392,
+                  "p_lenient": 0.9995605198390144,
+                  "p_strict": 0.9967726791576849
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9989368781177281
+              },
+              {
+                "ipa": "ɔ",
+                "prob": 0.9971302858998291,
+                "start": 0.541,
+                "end": 0.561,
+                "features": {
+                  "llr_sub": -0.17451099439986706,
+                  "llr_del": 6.627398475493031,
+                  "z_llr_sub": 0.5000954276088534,
+                  "n_frames": 1.0,
+                  "peak_post": 0.9312231540679932,
+                  "p_lenient": 0.9992485710519099,
+                  "p_strict": 0.994607899580765
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9906254591148345
+              },
+              {
+                "ipa": "tʃ",
+                "prob": 0.9925934014395745,
+                "start": 0.621,
+                "end": 0.661,
+                "features": {
+                  "llr_sub": -0.6556428645645695,
+                  "llr_del": 5.929157675425756,
+                  "z_llr_sub": 0.36881163185349286,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9466966390609741,
+                  "p_lenient": 0.9905329026764612,
+                  "p_strict": 0.9774666323582317
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9950008892580049
+              },
+              {
+                "ipa": "ɔ",
+                "prob": 0.9971212574243613,
+                "start": 0.681,
+                "end": 0.701,
+                "features": {
+                  "llr_sub": -0.22137218252458268,
+                  "llr_del": 5.732915884954664,
+                  "z_llr_sub": 0.455349250931663,
+                  "n_frames": 1.0,
+                  "peak_post": 0.8149097561836243,
+                  "p_lenient": 0.9983920635075431,
+                  "p_strict": 0.9843042796891636
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9799568349442997
+              },
+              {
+                "ipa": "n",
+                "prob": 0.9989083698391376,
+                "start": 0.741,
+                "end": 0.781,
+                "features": {
+                  "llr_sub": -0.07959721367802075,
+                  "llr_del": 5.177371851549907,
+                  "z_llr_sub": 0.44024958410032644,
+                  "n_frames": 2.0,
+                  "peak_post": 0.9715151786804199,
+                  "p_lenient": 0.9996153322776271,
+                  "p_strict": 0.98909319525451
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.9906137212735293
+              },
+              {
+                "ipa": "h",
+                "prob": 0.9859167063571378,
+                "start": 0.801,
+                "end": 0.801,
+                "features": {
+                  "llr_sub": -1.0764697492533841,
+                  "llr_del": -0.4394312749477223,
+                  "z_llr_sub": -0.4206072666671392,
+                  "n_frames": 0.0,
+                  "peak_post": 0.0,
+                  "p_lenient": 0.9887104945416407,
+                  "p_strict": 0.8741095802970653
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.918898369381292
+              },
+              {
+                "ipa": "i",
+                "prob": 0.9797329654753787,
+                "start": 0.801,
+                "end": 0.821,
+                "features": {
+                  "llr_sub": -0.43887429288304247,
+                  "llr_del": 4.102148257459419,
+                  "z_llr_sub": 0.4687422094077148,
+                  "n_frames": 1.0,
+                  "peak_post": 0.7322726845741272,
+                  "p_lenient": 0.9944685371159158,
+                  "p_strict": 0.9448994375936811
+                },
+                "length_expected": null,
+                "length_prob": null,
+                "score": 0.961834326069219
+              }
+            ],
+            "syllables": [
+              {
+                "text": "여",
+                "start": 1.07,
+                "end": 1.15,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "전",
+                "start": 1.21,
+                "end": 1.37,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              },
+              {
+                "text": "히",
+                "start": 1.39,
+                "end": 1.41,
+                "tone_expected": null,
+                "tone_heard": null,
+                "tone_prob": null,
+                "stress_expected": null,
+                "stress_prob": null,
+                "prob": null
+              }
+            ],
+            "sounds_prob": 0.979729884155464,
+            "stress_prob": null,
+            "tone_prob": null,
+            "present_prob": 0.9986997413359381,
+            "omitted": false,
+            "length_prob": null,
+            "contrast_prob": 1.0,
+            "score": 0.985737545459831
+          }
+        ],
+        "fluency": 0.9039906297394943,
+        "completeness": 1.0,
+        "warnings": [],
+        "scores": {
+          "accuracy": 0.8721780813985951,
+          "fluency": 0.9039906297394943,
+          "prosodic": 0.8626725864307065,
+          "total": 0.8279358189491187
+        },
+        "audio": {
+          "schema_version": 1,
+          "duration_s": 4.68,
+          "clipped_share": 0.0,
+          "peak_dbfs": -0.0386,
+          "noise_db": -44.724,
+          "speech_db": -12.4557,
+          "snr_db": 39.1342,
+          "snr_all_frames_db": 39.1342,
+          "speech_s": 3.24,
+          "speech_share": 0.6923,
+          "lead_sil_s": 0.7,
+          "trail_sil_s": 0.74,
+          "expected_s": 4.175,
+          "speech_ratio": 0.776,
+          "issues": [],
+          "retry_recommended": false
+        },
+        "nativeness": 0.8392701297316353,
+        "tier": "core"
+      }
+    }
+  }
+}

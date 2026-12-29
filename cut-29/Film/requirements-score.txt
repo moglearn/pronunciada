@@ -1,0 +1,3 @@
+-r requirements.txt
+pronunciada[ja]==2.0.0
+pyopenjtalk-plus==0.4.1.post10
