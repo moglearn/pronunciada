@@ -48,7 +48,7 @@
   pages.set(path, first);
   if (session) history.scrollRestoration = 'manual';
 
-  // Prepare the lightweight practice UI after the current page has loaded.
+  // Prepare the lightweight practice UI once someone points at a link to it.
   // Reuse the same pending request if the visitor clicks during startup.
   let pendingDemo;
   function load(next) {
@@ -81,13 +81,10 @@
   }
 
   if (!session) {
-    window.addEventListener('load', () => {
-      if (window.requestIdleCallback) requestIdleCallback(warmDemo, {timeout: 1000});
-      else setTimeout(warmDemo, 100);
-    }, {once: true});
-    const link = document.querySelector('header a[href$="/demo/"]');
-    link?.addEventListener('pointerenter', warmDemo, {once: true});
-    link?.addEventListener('focus', warmDemo, {once: true});
+    // The demo is a page of its own in a frame. Loading it unasked slowed every page down.
+    document.querySelectorAll('a[href$="/demo/"]').forEach((link) => {
+      for (const sign of ['pointerenter', 'touchstart', 'focus']) link.addEventListener(sign, warmDemo, {once: true, passive: true});
+    });
   }
 
   function leave(page) {

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarks on real learner speech · Pronunciada</title>
-<meta name="description" content="Pronunciada, OpenPronounce, Azure Pronunciation Assessment, Lingolix, TonePerfect and Chivox scored on the same recordings of language learners in English, Mandarin, Spanish, German, French and Italian. Pronunciada is significantly better in 119 of 163 comparisons and significantly worse in 0.">
+<meta name="description" content="Pronunciada, OpenPronounce, Azure Pronunciation Assessment, Lingolix, TonePerfect and Chivox scored on the same recordings of language learners in English, Mandarin, Spanish, German, French and Italian. Pronunciada is significantly better in 122 of 163 comparisons and significantly worse in 0.">
 <meta property="og:title" content="Benchmarks on real learner speech · Pronunciada">
-<meta property="og:description" content="Pronunciada, OpenPronounce, Azure Pronunciation Assessment, Lingolix, TonePerfect and Chivox scored on the same recordings of language learners in English, Mandarin, Spanish, German, French and Italian. Pronunciada is significantly better in 119 of 163 comparisons and significantly worse in 0.">
+<meta property="og:description" content="Pronunciada, OpenPronounce, Azure Pronunciation Assessment, Lingolix, TonePerfect and Chivox scored on the same recordings of language learners in English, Mandarin, Spanish, German, French and Italian. Pronunciada is significantly better in 122 of 163 comparisons and significantly worse in 0.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://pronunciada.dev/benchmarks/">
 <meta property="og:image" content="https://pronunciada.dev/assets/social-31mb.jpg">
@@ -16,15 +16,20 @@
 <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/geist-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-1.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Geist";src:url(../assets/fonts/geist-1.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:"Inter";src:url(../assets/fonts/inter-1.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Inter";src:url(../assets/fonts/inter-more-1.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0100-017F,U+0370-045F,U+1E00-1EFF}
+@font-face{font-family:"Geist Mono";src:url(../assets/fonts/geist-mono-1.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Geist stand-in";src:local("Arial");size-adjust:103.85%;ascent-override:96.78%;descent-override:28.41%;line-gap-override:0%}
+@font-face{font-family:"Inter stand-in";src:local("Arial");size-adjust:104.58%;ascent-override:92.63%;descent-override:23.07%;line-gap-override:0%}
 :root{
   --text:#000; --soft:#59544f; --faint:#8c8782; --rule:rgba(0,0,0,.09); --page:#fdfcfc; --card:#fff; --pale:#e6e2de;
   --accent:linear-gradient(90deg,#1d4ed8,#0ea5a0);
-  --display:"Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --display:"Geist", "Geist stand-in", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans:"Inter", "Inter stand-in", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 *{box-sizing:border-box}
@@ -34,8 +39,8 @@ a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.28);
 a:hover{text-decoration-color:#000}
 
 /* top bar and buttons */
-.top{position:sticky;top:0;z-index:5;background:rgba(253,252,252,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rule)}
-.top .in{max-width:1200px;margin:0 auto;padding:0 28px;height:62px;display:flex;align-items:center}
+.top{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--rule)}
+.top .in{max-width:1160px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center}
 .top .name img{height:19px;display:block}
 .nav{display:flex;align-items:center;gap:28px;margin-left:44px}
 .nav .link{font-size:14.5px;line-height:20px;color:var(--soft);text-decoration:none;white-space:nowrap}
@@ -51,7 +56,7 @@ a:hover{text-decoration-color:#000}
   .nav{margin-left:32px;gap:22px}
 }
 @media (max-width:780px){
-  .top .in{height:auto;flex-wrap:wrap;padding:12px 28px 0}
+  .top .in{height:auto;flex-wrap:wrap;padding:12px 20px 0}
   .nav{order:3;width:100%;margin:0;gap:26px;overflow-x:auto;padding:13px 0 13px}
 }
 @media (max-width:420px){
@@ -211,6 +216,34 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
 .two + .note,.runs + .two{margin-top:24px}
 .note.wide{max-width:680px;margin:28px 0 0}
 
+/* the opener: the ribbon on the gradient, edge to edge */
+html{overflow-x:clip}
+main:has(>.hero){padding-top:0}
+.hero{position:relative;overflow:hidden;margin:0 calc(50% - 50vw);color:#fff;background:radial-gradient(ellipse 36% 84% at 103% 66%,#1fe3b5,#12b9a6 34%,#0d6f8a88 68%,transparent),radial-gradient(ellipse 38% 86% at 72% 96%,#1469e0,transparent 82%),radial-gradient(ellipse 56% 78% at 66% -8%,#1845e6,transparent 95%),radial-gradient(ellipse 66% 120% at 22% -30%,#142d78,transparent 76%),#050911}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 24%,rgba(0,0,0,.55) 46%,#000 68%);mask-image:linear-gradient(90deg,transparent 24%,rgba(0,0,0,.55) 46%,#000 68%)}
+.hero-in{position:relative;max-width:1160px;margin:0 auto;padding:104px 20px 60px}
+.hero h1{font-size:min(80px,calc((100vw - 40px)/12.4));line-height:1.02;max-width:12.4em;margin:0 0 28px;color:#fff;text-wrap:balance}
+.hero .lead{max-width:560px;margin:0 0 34px;color:rgba(255,255,255,.86)}
+.hero .stats{padding-top:84px}
+.hero .stats span{color:rgba(255,255,255,.78)}
+.hero .stats small{color:rgba(255,255,255,.78)}
+.pill.glass{background:rgba(5,9,17,.5);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.pill.glass:hover{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.hero + section{margin-top:104px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.why>div{border-top:1px solid var(--rule);padding-top:24px}
+.why h3{font-family:var(--display);font-weight:400;font-size:25px;line-height:31px;letter-spacing:-.025em;margin:0 0 12px}
+.why p{margin:0;font-size:16.5px;line-height:28px;color:var(--soft)}
+.what .hero-card{margin-top:44px}
+.what .more{margin:26px 0 0}
+.hw-sounds li{margin:0}
+.hw-sounds{display:flex;align-items:center;gap:18px;font-size:15px;line-height:22px;color:rgba(255,255,255,.8)}
+.hw-sounds ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.hw-sounds li{display:flex;align-items:baseline;gap:9px;padding:9px 14px;border-radius:10px;background:rgba(4,6,10,.5)}
+.hw-sounds b{font-weight:500;font-size:17px;color:#fff}
+.hw-sounds li span{font-family:var(--mono);font-size:14px}
+.hw-sounds .low b,.hw-sounds .low span{color:#8fc2ff}
+
 /* the opener: the scored recording on the gradient */
 .hero-card{margin:64px 0 0;border-radius:28px;padding:64px 56px 40px;color:#fff;background:linear-gradient(rgba(4,6,10,.34),rgba(4,6,10,.34)),#06080c url(../assets/gradient.jpg) center/cover;overflow:hidden}
 .hero-card svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
@@ -297,6 +330,18 @@ h2{font-size:46px;line-height:50px;letter-spacing:-.03em;margin:0 0 22px}
   h1{font-size:42px;line-height:44px;margin-bottom:22px}
   h2,.cta h2{font-size:32px;line-height:36px;margin:0 0 18px}
   .hero .lead{font-size:18px;line-height:29px}
+  .hero-in{padding:56px 20px 44px}
+  .hero h1{font-size:min(44px,calc((100vw - 40px)/7.7));line-height:1.05;margin-bottom:20px}
+  .hero{background:radial-gradient(ellipse 90% 34% at 108% 92%,#1fe3b5,#12b9a6 34%,#0d6f8a88 68%,transparent),radial-gradient(ellipse 110% 44% at 30% 104%,#1469e0,transparent 82%),radial-gradient(ellipse 150% 46% at 84% -4%,#1845e6,transparent 95%),#050911}
+  .hero .art{top:auto;bottom:0;height:62%;width:170%;left:-70%;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+  .hero .stats{padding-top:52px}
+  .hero + section{margin-top:72px}
+  .why{grid-template-columns:1fr;gap:32px}
+  .why>div{padding-top:20px}
+  .hw-sounds{flex-direction:column;align-items:flex-start;gap:10px}
+  .hw-sounds{width:100%}
+  .hw-sounds ul{width:100%;gap:6px}
+  .hw-sounds li{flex:1;flex-direction:column;align-items:center;gap:0;padding:8px 4px}
   .hero-card{margin-top:44px;padding:36px 18px 24px;border-radius:18px}
   .hero-card svg.wide{display:none}
   .hero-card svg.narrow{display:block}
@@ -401,15 +446,15 @@ main.bench .tw{margin:28px 0 30px}
 <p class="lead">Pronunciada, OpenPronounce, Azure Pronunciation Assessment, Lingolix, TonePerfect and Chivox scored the same recordings of language learners in English, Mandarin, Spanish, German, French and Italian. No synthetic speech is used on this page.</p>
 <p>The comparison covers complete pronunciation-assessment systems. Each is a library, app or API that takes a recording and the text that was read and returns scores for sounds, words and the sentence. OpenPronounce is the other open-source system of that kind. Azure, Lingolix, TonePerfect and Chivox are commercial cloud services. Every system received the same audio and text.</p>
 <nav class="tabs" aria-label="Benchmark pages"><a href="./" aria-current="page">Summary</a><a href="languages/">By language</a><a href="device/">On the device</a><a href="method/">Method and limits</a></nav>
-<div class="runs verdict"><div><b>119</b><span>comparisons where Pronunciada is significantly better</span></div><div><b>44</b><span>with no significant difference</span></div><div><b>0</b><span>where another system is significantly better</span></div></div>
+<div class="runs verdict"><div><b>122</b><span>comparisons where Pronunciada is significantly better</span></div><div><b>41</b><span>with no significant difference</span></div><div><b>0</b><span>where another system is significantly better</span></div></div>
 
 <h2>System by system</h2>
-<p>The full tables compare Pronunciada with Azure, both OpenPronounce 1.1 models, Lingolix, TonePerfect and Chivox 163 times. Pronunciada is significantly better in 119 of these comparisons and significantly worse in 0. The other 44 show no significant difference.</p><figure class="chart"><div class="ch-head stack"><figcaption>Every comparison, by system</figcaption><div class="ch-key"><span><i class="own"></i>Pronunciada significantly better</span><span><i class="same"></i>No significant difference</span><span><i class="behind"></i>Other system significantly better</span></div></div><div class="tl sys"><div class="tl-row"><span class="tl-name">OpenPronounce</span><span class="tl-bar"><i class="own" style="width:63.79%">37</i><i class="same" style="width:36.21%">21</i></span><span class="tl-n">of 58</span></div><div class="tl-row"><span class="tl-name">Azure</span><span class="tl-bar"><i class="own" style="width:37.93%">22</i><i class="same" style="width:12.07%">7</i></span><span class="tl-n">of 29</span></div><div class="tl-row"><span class="tl-name">TonePerfect</span><span class="tl-bar"><i class="own" style="width:31.03%">18</i><i class="same" style="width:1.72%">1</i></span><span class="tl-n">of 19</span></div><div class="tl-row"><span class="tl-name">Chivox</span><span class="tl-bar"><i class="own" style="width:29.31%">17</i><i class="same" style="width:1.72%">1</i></span><span class="tl-n">of 18</span></div><div class="tl-row"><span class="tl-name">OpenPronounce distilled</span><span class="tl-bar"><i class="own" style="width:27.59%">16</i><i class="same" style="width:18.97%">11</i></span><span class="tl-n">of 27</span></div><div class="tl-row"><span class="tl-name">Lingolix</span><span class="tl-bar"><i class="own" style="width:15.52%">9</i><i class="same" style="width:5.17%">3</i></span><span class="tl-n">of 12</span></div></div><p class="ch-foot">A comparison is one test on which Pronunciada and the other system both have a score. Significance is from paired tests over speakers at p &lt; 0.05.</p></figure><p>No system scores significantly higher than Pronunciada in any row.</p><p>In 2 further rows another system's figure is higher without a significant difference. They are listed in the <a href="https://github.com/moglearn/pronunciada/blob/main/results/learner_benchmark.md">full tables</a>.</p>
+<p>The full tables compare Pronunciada with Azure, both OpenPronounce 1.1 models, Lingolix, TonePerfect and Chivox 163 times. Pronunciada is significantly better in 122 of these comparisons and significantly worse in 0. The other 41 show no significant difference.</p><figure class="chart"><div class="ch-head stack"><figcaption>Every comparison, by system</figcaption><div class="ch-key"><span><i class="own"></i>Pronunciada significantly better</span><span><i class="same"></i>No significant difference</span><span><i class="behind"></i>Other system significantly better</span></div></div><div class="tl sys"><div class="tl-row"><span class="tl-name">OpenPronounce</span><span class="tl-bar"><i class="own" style="width:65.52%">38</i><i class="same" style="width:34.48%">20</i></span><span class="tl-n">of 58</span></div><div class="tl-row"><span class="tl-name">Azure</span><span class="tl-bar"><i class="own" style="width:39.66%">23</i><i class="same" style="width:10.34%">6</i></span><span class="tl-n">of 29</span></div><div class="tl-row"><span class="tl-name">TonePerfect</span><span class="tl-bar"><i class="own" style="width:31.03%">18</i><i class="same" style="width:1.72%">1</i></span><span class="tl-n">of 19</span></div><div class="tl-row"><span class="tl-name">OpenPronounce distilled</span><span class="tl-bar"><i class="own" style="width:29.31%">17</i><i class="same" style="width:17.24%">10</i></span><span class="tl-n">of 27</span></div><div class="tl-row"><span class="tl-name">Chivox</span><span class="tl-bar"><i class="own" style="width:29.31%">17</i><i class="same" style="width:1.72%">1</i></span><span class="tl-n">of 18</span></div><div class="tl-row"><span class="tl-name">Lingolix</span><span class="tl-bar"><i class="own" style="width:15.52%">9</i><i class="same" style="width:5.17%">3</i></span><span class="tl-n">of 12</span></div></div><p class="ch-foot">A comparison is one test on which Pronunciada and the other system both have a score. Significance is from paired tests over speakers at p &lt; 0.05.</p></figure><p>No system scores significantly higher than Pronunciada in any row.</p><p>In 3 further rows another system's figure is higher without a significant difference. They are listed in the <a href="https://github.com/moglearn/pronunciada/blob/main/results/learner_benchmark.md">full tables</a>.</p>
 
 <h2>Overall multilingual score</h2>
 <p>Each system gets one number that says how closely its scores follow human judgement. It is averaged over English, Mandarin, Spanish, German, French and Italian. In English and Mandarin the judges are experts who graded the pronunciation accuracy of each recording. In the other four languages they are native speakers, and a system should score their recordings above the learners' recordings of the same text or story. Spanish has two such tests and counts their mean. The number is the share of pairs of recordings that a system puts in the same order as the judges. A value of 0.5 is chance and 1 is perfect agreement. Each system is compared with Pronunciada on the languages and tests both of them have.</p>
-<div class="tw"><table class="bt fit"><thead><tr><th>Compared with</th><th>Pronunciada</th><th>Other</th><th>Difference</th></tr></thead><tbody><tr><td>Azure<small>cloud · English, Mandarin, Spanish</small></td><td class=own>0.799</td><td>0.681</td><td>+0.119<small>p &lt; 0.001</small></td></tr><tr><td>Lingolix<small>cloud · English, Spanish</small></td><td class=own>0.797</td><td>0.682</td><td>+0.115<small>p &lt; 0.001</small></td></tr><tr><td>TonePerfect<small>cloud · English, Mandarin, Spanish; English on 2,496 recordings</small></td><td class=own>0.799</td><td>0.693</td><td>+0.107<small>p &lt; 0.001</small></td></tr><tr><td>Chivox<small>cloud · English, Mandarin</small></td><td class=own>0.832</td><td>0.676</td><td>+0.156<small>p &lt; 0.001</small></td></tr><tr><td>OpenPronounce<small>on the device · English, Spanish, German, French, Italian</small></td><td class=own>0.851</td><td>0.674</td><td>+0.177<small>p &lt; 0.001</small></td></tr><tr><td>OpenPronounce distilled<small>on the device · English</small></td><td class=own>0.860</td><td>0.828</td><td>+0.032<small>p &lt; 0.001</small></td></tr><tr><td>ZIPA alone<small>on the device · English, Mandarin, Spanish, German, French, Italian</small></td><td class=own>0.843</td><td>0.621</td><td>+0.223<small>p &lt; 0.001</small></td></tr></tbody></table></div>
-<p>Pronunciada has a higher overall multilingual score than every other system, and the difference is significant against Azure, Lingolix, TonePerfect, Chivox, OpenPronounce, OpenPronounce distilled and ZIPA alone. Over all 6 languages Pronunciada's overall multilingual score is 0.843.</p><p class="note">The result holds when the score is built in other ways. Weighting the languages by their number of speakers, or scoring every level the judges marked (sounds, words, sentences, marked sounds, Mandarin characters), keeps Pronunciada ahead of every system, and the difference is significant in every version (<a href="https://github.com/moglearn/pronunciada/blob/main/results/tables/learner_benchmark_combined_variants.json">all versions</a>). Pronunciada used the training parts of speechocean762 and OMPAL for its own fitting.</p><p class="note">The score was fixed in writing before the run with three more tests in it. They are the L3HK tests of French, German and Spanish, in which listeners rated how native each learner sounds. They were taken out after the results were seen, because no system is far from chance on them (the highest figure of any system is 0.595). With them, as first fixed, the difference to OpenPronounce is +0.065 (0.730 against 0.665, p &lt; 0.001) where the table above has +0.177, and Pronunciada's score over five languages is 0.744. The commercial systems were not run on L3HK, so their rows are the same either way. The L3HK results are on the page with the results by language.</p>
+<div class="tw"><table class="bt fit"><thead><tr><th>Compared with</th><th>Pronunciada</th><th>Other</th><th>Difference</th></tr></thead><tbody><tr><td>Azure<small>cloud · English, Mandarin, Spanish</small></td><td class=own>0.798</td><td>0.681</td><td>+0.117<small>p &lt; 0.001</small></td></tr><tr><td>Lingolix<small>cloud · English, Spanish</small></td><td class=own>0.795</td><td>0.682</td><td>+0.112<small>p &lt; 0.001</small></td></tr><tr><td>TonePerfect<small>cloud · English, Mandarin, Spanish; English on 2,496 recordings</small></td><td class=own>0.797</td><td>0.693</td><td>+0.105<small>p &lt; 0.001</small></td></tr><tr><td>Chivox<small>cloud · English, Mandarin</small></td><td class=own>0.831</td><td>0.676</td><td>+0.155<small>p &lt; 0.001</small></td></tr><tr><td>OpenPronounce<small>on the device · English, Spanish, German, French, Italian</small></td><td class=own>0.852</td><td>0.674</td><td>+0.178<small>p &lt; 0.001</small></td></tr><tr><td>OpenPronounce distilled<small>on the device · English</small></td><td class=own>0.860</td><td>0.828</td><td>+0.032<small>p &lt; 0.001</small></td></tr><tr><td>ZIPA alone<small>on the device · English, Mandarin, Spanish, German, French, Italian</small></td><td class=own>0.844</td><td>0.621</td><td>+0.223<small>p &lt; 0.001</small></td></tr></tbody></table></div>
+<p>Pronunciada has a higher overall multilingual score than every other system, and the difference is significant against Azure, Lingolix, TonePerfect, Chivox, OpenPronounce, OpenPronounce distilled and ZIPA alone. Over all 6 languages Pronunciada's overall multilingual score is 0.844.</p><p class="note">The result holds when the score is built in other ways. Weighting the languages by their number of speakers, or scoring every level the judges marked (sounds, words, sentences, marked sounds, Mandarin characters), keeps Pronunciada ahead of every system, and the difference is significant in every version (<a href="https://github.com/moglearn/pronunciada/blob/main/results/tables/learner_benchmark_combined_variants.json">all versions</a>). Pronunciada used the training parts of speechocean762 and OMPAL for its own fitting.</p><p class="note">The score was fixed in writing before the run with three more tests in it. They are the L3HK tests of French, German and Spanish, in which listeners rated how native each learner sounds. They were taken out after the results were seen, because no system is far from chance on them (the highest figure of any system is 0.604). With them, as first fixed, the difference to OpenPronounce is +0.067 (0.732 against 0.665, p &lt; 0.001) where the table above has +0.178, and Pronunciada's score over five languages is 0.746. The commercial systems were not run on L3HK, so their rows are the same either way. The L3HK results are on the page with the results by language.</p>
 <p class="next"><a href="languages/">Next: by language <span aria-hidden="true">→</span></a></p>
 <footer>
   <div class="f-top">
@@ -419,6 +464,7 @@ main.bench .tw{margin:28px 0 30px}
       <a href="../samples/">Samples</a>
       <a href="../docs/">Docs</a>
       <a href="https://pronunciada.dev/demo/">Browser demo</a>
+      <a href="https://ciada.dev/">Ciada</a>
       <a href="https://github.com/moglearn/pronunciada">GitHub</a>
       <a href="https://pypi.org/project/pronunciada/">PyPI</a>
       <a href="https://huggingface.co/kimitonatsu/pronunciada">Hugging Face</a>
@@ -429,6 +475,8 @@ main.bench .tw{margin:28px 0 30px}
 </footer>
 </main>
 
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/demo/*"}},{"selector_matches":"header a,.pills a,.tabs a,.more a,.hw-foot a"}]},"eagerness":"moderate"}]}</script>
+<script>addEventListener("load",()=>setTimeout(()=>{if(!navigator.connection?.saveData&&!document.prerendering)document.querySelectorAll("header .nav a:not([aria-current])").forEach(a=>fetch(new URL(a.href).pathname,{priority:"low"}).catch(()=>{}))},400))</script>
 <script defer src="/assets/navigation.js"></script>
 </body>
 </html>
