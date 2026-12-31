@@ -1,0 +1,1185 @@
+[
+  {
+    "name": "Microsoft Azure",
+    "id": "azure",
+    "source": "results",
+    "tests": [
+      {
+        "set": "speechocean762 test",
+        "unit": "sound",
+        "metric": "Pearson",
+        "difference": 0.203761,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sound",
+        "metric": "Spearman",
+        "difference": 0.15882,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Pearson",
+        "difference": 0.134975,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Spearman",
+        "difference": 0.028171,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Pearson",
+        "difference": 0.036093,
+        "p": 0.0032
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Spearman",
+        "difference": 0.021483,
+        "p": 0.010199
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.144283,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.111879,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence fluency",
+        "metric": "Pearson",
+        "difference": 0.134435,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence fluency",
+        "metric": "Spearman",
+        "difference": 0.19664,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence prosodic",
+        "metric": "Pearson",
+        "difference": 0.005452,
+        "p": 0.635536
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence prosodic",
+        "metric": "Spearman",
+        "difference": 0.020862,
+        "p": 0.015998
+      },
+      {
+        "set": "L2-ARCTIC test",
+        "unit": "sound",
+        "metric": "AUC",
+        "difference": 0.121335,
+        "p": 0.0002
+      },
+      {
+        "set": "EpaDB test",
+        "unit": "sound",
+        "metric": "AUC",
+        "difference": 0.160851,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test (Mandarin, French L1)",
+        "unit": "word (character): any error",
+        "metric": "AUC",
+        "difference": 0.19701,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test (Mandarin, French L1)",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.353179,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test (Mandarin, French L1)",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.296753,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test: sentence total (experts)",
+        "unit": "en/speechocean762",
+        "metric": "C",
+        "difference": 0.011871,
+        "p": 0.010799
+      },
+      {
+        "set": "OMPAL test learners: teacher sentence accuracy",
+        "unit": "zh/ompal",
+        "metric": "C",
+        "difference": 0.064291,
+        "p": 0.0004
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "AUC",
+        "difference": 0.148975,
+        "p": 0.0736
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "speaker_AUC",
+        "difference": 0.325,
+        "p": 0.09599
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "AUC",
+        "difference": 0.117788,
+        "p": 0.111389
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "speaker_AUC",
+        "difference": 0.260526,
+        "p": 0.025997
+      },
+      {
+        "set": "Speech Accent Archive (<= 30 s): native vs learner, same paragraph",
+        "unit": "en/saa",
+        "metric": "AUC",
+        "difference": 0.114767,
+        "p": 0.0004
+      },
+      {
+        "set": "Speech Accent Archive (<= 30 s): native vs learner, same paragraph",
+        "unit": "en/saa",
+        "metric": "speaker_AUC",
+        "difference": 0.114767,
+        "p": 0.0004
+      },
+      {
+        "set": "OMPAL test: native vs learner, prompt-matched",
+        "unit": "zh/ompal_nl",
+        "metric": "AUC",
+        "difference": 0.00905,
+        "p": 0.730934
+      },
+      {
+        "set": "OMPAL test: native vs learner, prompt-matched",
+        "unit": "zh/ompal_nl",
+        "metric": "speaker_AUC",
+        "difference": 0.0,
+        "p": 1.0
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.064958,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test (Mandarin, French L1)",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.137068,
+        "p": 0.0002
+      }
+    ]
+  },
+  {
+    "name": "Chivox",
+    "id": "chivox",
+    "source": "sample",
+    "tests": [
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "word",
+        "metric": "Pearson",
+        "difference": 0.230355,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "word",
+        "metric": "Spearman",
+        "difference": 0.064823,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence total",
+        "metric": "Pearson",
+        "difference": 0.177305,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence total",
+        "metric": "Spearman",
+        "difference": 0.220827,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.329243,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.353379,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence fluency",
+        "metric": "Pearson",
+        "difference": 0.205353,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence fluency",
+        "metric": "Spearman",
+        "difference": 0.237032,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence prosodic",
+        "metric": "Pearson",
+        "difference": 0.355593,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence prosodic",
+        "metric": "Spearman",
+        "difference": 0.366586,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "word (character): any error",
+        "metric": "AUC",
+        "difference": 0.206945,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "word (character): consonant or vowel error",
+        "metric": "AUC",
+        "difference": 0.042165,
+        "p": 0.016798
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "word (character): tone-only error",
+        "metric": "AUC",
+        "difference": 0.241602,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.291709,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.277901,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "sentence fluency",
+        "metric": "Pearson",
+        "difference": 0.022079,
+        "p": 0.465353
+      },
+      {
+        "set": "speechocean762 test, Chivox (2500 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.180962,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, Chivox (745 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.129936,
+        "p": 0.0002
+      }
+    ]
+  },
+  {
+    "name": "TonePerfect",
+    "id": "toneperfect",
+    "source": "sample_toneperfect",
+    "tests": [
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sound",
+        "metric": "Pearson",
+        "difference": 0.179945,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sound",
+        "metric": "Spearman",
+        "difference": 0.197187,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "word",
+        "metric": "Pearson",
+        "difference": 0.068568,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "word",
+        "metric": "Spearman",
+        "difference": 0.016866,
+        "p": 0.0004
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sentence total",
+        "metric": "Pearson",
+        "difference": 0.12709,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sentence total",
+        "metric": "Spearman",
+        "difference": 0.104307,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.140233,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.110727,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, TonePerfect (745 recordings)",
+        "unit": "word (character): any error",
+        "metric": "AUC",
+        "difference": 0.056095,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, TonePerfect (745 recordings)",
+        "unit": "word (character): consonant or vowel error",
+        "metric": "AUC",
+        "difference": 0.07566,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, TonePerfect (745 recordings)",
+        "unit": "word (character): tone-only error",
+        "metric": "AUC",
+        "difference": 0.05198,
+        "p": 0.0006
+      },
+      {
+        "set": "OMPAL test, TonePerfect (745 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.330991,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, TonePerfect (745 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.320251,
+        "p": 0.0002
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "AUC",
+        "difference": 0.104946,
+        "p": 0.021398
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "speaker_AUC",
+        "difference": 0.125,
+        "p": 0.3152
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "AUC",
+        "difference": 0.135989,
+        "p": 0.0008
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "speaker_AUC",
+        "difference": 0.326316,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test, TonePerfect sample (2496 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.060587,
+        "p": 0.0002
+      },
+      {
+        "set": "OMPAL test, TonePerfect (745 recordings)",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.14863,
+        "p": 0.0002
+      }
+    ]
+  },
+  {
+    "name": "Lingolix",
+    "id": "lingolix",
+    "source": "results",
+    "tests": [
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Pearson",
+        "difference": 0.234089,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Spearman",
+        "difference": 0.001694,
+        "p": 0.845315
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Pearson",
+        "difference": 0.163883,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Spearman",
+        "difference": 0.144136,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.245067,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.175952,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test: sentence total (experts)",
+        "unit": "en/speechocean762",
+        "metric": "C",
+        "difference": 0.080734,
+        "p": 0.0002
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "AUC",
+        "difference": 0.127262,
+        "p": 0.0138
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "speaker_AUC",
+        "difference": 0.0375,
+        "p": 0.822918
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "AUC",
+        "difference": 0.118819,
+        "p": 0.008399
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "speaker_AUC",
+        "difference": 0.157895,
+        "p": 0.10079
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.097661,
+        "p": 0.0002
+      }
+    ]
+  },
+  {
+    "name": "OpenPronounce",
+    "id": "openpronounce-1.1.0",
+    "source": "results",
+    "tests": [
+      {
+        "set": "speechocean762 test",
+        "unit": "sound",
+        "metric": "Pearson",
+        "difference": 0.207478,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sound",
+        "metric": "Spearman",
+        "difference": 0.015294,
+        "p": 0.0004
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Pearson",
+        "difference": 0.155297,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Spearman",
+        "difference": 0.057458,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Pearson",
+        "difference": 0.041865,
+        "p": 0.006799
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Spearman",
+        "difference": 0.05681,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.073938,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.071117,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence fluency",
+        "metric": "Pearson",
+        "difference": 0.01607,
+        "p": 0.415558
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence fluency",
+        "metric": "Spearman",
+        "difference": 0.039544,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence prosodic",
+        "metric": "Pearson",
+        "difference": 0.024878,
+        "p": 0.259774
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence prosodic",
+        "metric": "Spearman",
+        "difference": 0.053696,
+        "p": 0.0002
+      },
+      {
+        "set": "L2-ARCTIC test",
+        "unit": "sound",
+        "metric": "AUC",
+        "difference": 0.009153,
+        "p": 0.237976
+      },
+      {
+        "set": "EpaDB test",
+        "unit": "sound",
+        "metric": "AUC",
+        "difference": 0.00675,
+        "p": 0.068393
+      },
+      {
+        "set": "speechocean762 test: sentence total (experts)",
+        "unit": "en/speechocean762",
+        "metric": "C",
+        "difference": 0.032122,
+        "p": 0.0002
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "AUC",
+        "difference": 0.142943,
+        "p": 0.3202
+      },
+      {
+        "set": "Heroico USMA: native vs learner, prompt-matched",
+        "unit": "es/heroico",
+        "metric": "speaker_AUC",
+        "difference": 0.2875,
+        "p": 0.117988
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "AUC",
+        "difference": 0.056662,
+        "p": 0.653535
+      },
+      {
+        "set": "Heroico: learners vs USMA + HEROICO natives, prompt-matched",
+        "unit": "es/heroico+heroico_natives",
+        "metric": "speaker_AUC",
+        "difference": 0.060526,
+        "p": 0.583742
+      },
+      {
+        "set": "Speech Accent Archive (<= 30 s): native vs learner, same paragraph",
+        "unit": "en/saa",
+        "metric": "AUC",
+        "difference": 0.132618,
+        "p": 0.0002
+      },
+      {
+        "set": "Speech Accent Archive (<= 30 s): native vs learner, same paragraph",
+        "unit": "en/saa",
+        "metric": "speaker_AUC",
+        "difference": 0.132618,
+        "p": 0.0002
+      },
+      {
+        "set": "Speech Accent Archive, all clips (ours only)",
+        "unit": "en/saa_all",
+        "metric": "AUC",
+        "difference": 0.07735,
+        "p": 0.0002
+      },
+      {
+        "set": "Speech Accent Archive, all clips (ours only)",
+        "unit": "en/saa_all",
+        "metric": "speaker_AUC",
+        "difference": 0.07735,
+        "p": 0.0002
+      },
+      {
+        "set": "LeaP de read stories: native vs learner, prompt-matched",
+        "unit": "de/leap",
+        "metric": "AUC",
+        "difference": 0.199495,
+        "p": 0.0002
+      },
+      {
+        "set": "LeaP de read stories: native vs learner, prompt-matched",
+        "unit": "de/leap",
+        "metric": "speaker_AUC",
+        "difference": 0.149068,
+        "p": 0.021208
+      },
+      {
+        "set": "LeaP de read stories: native vs learner, prompt-matched",
+        "unit": "de/leap",
+        "metric": "macro_AUC",
+        "difference": 0.219498,
+        "p": 0.0002
+      },
+      {
+        "set": "LeaP de: items read exactly as printed",
+        "unit": "de/leap_exact",
+        "metric": "AUC",
+        "difference": 0.211153,
+        "p": 0.0002
+      },
+      {
+        "set": "LeaP de: items read exactly as printed",
+        "unit": "de/leap_exact",
+        "metric": "speaker_AUC",
+        "difference": 0.26087,
+        "p": 0.015808
+      },
+      {
+        "set": "LeaP de: items read exactly as printed",
+        "unit": "de/leap_exact",
+        "metric": "macro_AUC",
+        "difference": 0.230997,
+        "p": 0.0002
+      },
+      {
+        "set": "LeaP de story B only",
+        "unit": "de/leap_storyB",
+        "metric": "AUC",
+        "difference": 0.288835,
+        "p": 0.000404
+      },
+      {
+        "set": "LeaP de story B only",
+        "unit": "de/leap_storyB",
+        "metric": "speaker_AUC",
+        "difference": 0.275,
+        "p": 0.071241
+      },
+      {
+        "set": "LeaP de story B only",
+        "unit": "de/leap_storyB",
+        "metric": "macro_AUC",
+        "difference": 0.304842,
+        "p": 0.000202
+      },
+      {
+        "set": "LeaP de story C only",
+        "unit": "de/leap_storyC",
+        "metric": "AUC",
+        "difference": 0.161704,
+        "p": 0.000209
+      },
+      {
+        "set": "LeaP de story C only",
+        "unit": "de/leap_storyC",
+        "metric": "speaker_AUC",
+        "difference": 0.018519,
+        "p": 0.85553
+      },
+      {
+        "set": "LeaP de story C only",
+        "unit": "de/leap_storyC",
+        "metric": "macro_AUC",
+        "difference": 0.145792,
+        "p": 0.00021
+      },
+      {
+        "set": "LeaP de learners: superlearner vs other learners, prompt-matched",
+        "unit": "de/leap_superlearner",
+        "metric": "AUC",
+        "difference": 0.402751,
+        "p": 0.000804
+      },
+      {
+        "set": "LeaP en read stories: native vs learner, prompt-matched",
+        "unit": "en/leap",
+        "metric": "AUC",
+        "difference": 0.059941,
+        "p": 0.193391
+      },
+      {
+        "set": "LeaP en read stories: native vs learner, prompt-matched",
+        "unit": "en/leap",
+        "metric": "speaker_AUC",
+        "difference": 0.016304,
+        "p": 0.72875
+      },
+      {
+        "set": "LeaP en read stories: native vs learner, prompt-matched",
+        "unit": "en/leap",
+        "metric": "macro_AUC",
+        "difference": 0.039749,
+        "p": 0.376664
+      },
+      {
+        "set": "LeaP en: items read exactly as printed",
+        "unit": "en/leap_exact",
+        "metric": "AUC",
+        "difference": 0.070627,
+        "p": 0.187557
+      },
+      {
+        "set": "LeaP en: items read exactly as printed",
+        "unit": "en/leap_exact",
+        "metric": "speaker_AUC",
+        "difference": 0.016304,
+        "p": 0.861869
+      },
+      {
+        "set": "LeaP en: items read exactly as printed",
+        "unit": "en/leap_exact",
+        "metric": "macro_AUC",
+        "difference": 0.066007,
+        "p": 0.299278
+      },
+      {
+        "set": "LeaP en learners: superlearner vs other learners, prompt-matched",
+        "unit": "en/leap_superlearner",
+        "metric": "AUC",
+        "difference": 0.029527,
+        "p": 0.558279
+      },
+      {
+        "set": "SPLLOC2 picture stories: native vs learner, same story",
+        "unit": "es/splloc2",
+        "metric": "AUC",
+        "difference": 0.148114,
+        "p": 0.0002
+      },
+      {
+        "set": "SPLLOC2 picture stories: native vs learner, same story",
+        "unit": "es/splloc2",
+        "metric": "speaker_AUC",
+        "difference": 0.034444,
+        "p": 0.040396
+      },
+      {
+        "set": "SPLLOC2: native vs Year 10 learners",
+        "unit": "es/splloc2_10",
+        "metric": "AUC",
+        "difference": 0.105618,
+        "p": 0.0002
+      },
+      {
+        "set": "SPLLOC2: native vs Year 13 learners",
+        "unit": "es/splloc2_13",
+        "metric": "AUC",
+        "difference": 0.147984,
+        "p": 0.0002
+      },
+      {
+        "set": "SPLLOC2: native vs undergraduate learners",
+        "unit": "es/splloc2_ug",
+        "metric": "AUC",
+        "difference": 0.178164,
+        "p": 0.0002
+      },
+      {
+        "set": "SPLLOC2: native vs learner, learner audio not MP3-equalised",
+        "unit": "es/splloc2_unequalised",
+        "metric": "AUC",
+        "difference": 0.143275,
+        "p": 0.0002
+      },
+      {
+        "set": "L3HK French: learners' nativeness ratings",
+        "unit": "fr/l3hk",
+        "metric": "speaker_C",
+        "difference": -0.011056,
+        "p": 0.662534
+      },
+      {
+        "set": "L3HK French without Level-II learners",
+        "unit": "fr/l3hk_no_level2",
+        "metric": "speaker_C",
+        "difference": -0.003932,
+        "p": 0.929107
+      },
+      {
+        "set": "L3HK German: learners' nativeness ratings",
+        "unit": "de/l3hk",
+        "metric": "speaker_C",
+        "difference": 0.032937,
+        "p": 0.188381
+      },
+      {
+        "set": "L3HK Spanish: learners' nativeness ratings",
+        "unit": "es/l3hk",
+        "metric": "speaker_C",
+        "difference": 0.07978,
+        "p": 0.0008
+      },
+      {
+        "set": "L2FOC French read-aloud: native vs learner, same turn",
+        "unit": "fr/l2foc",
+        "metric": "AUC",
+        "difference": 0.230949,
+        "p": 0.0002
+      },
+      {
+        "set": "L2FOC French read-aloud: native vs learner, same turn",
+        "unit": "fr/l2foc",
+        "metric": "speaker_AUC",
+        "difference": 0.225309,
+        "p": 0.0004
+      },
+      {
+        "set": "L2FOC Italian read-aloud: native vs learner, same turn",
+        "unit": "it/l2foc",
+        "metric": "AUC",
+        "difference": 0.272901,
+        "p": 0.0002
+      },
+      {
+        "set": "L2FOC Italian read-aloud: native vs learner, same turn",
+        "unit": "it/l2foc",
+        "metric": "speaker_AUC",
+        "difference": 0.400794,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.040345,
+        "p": 0.0002
+      }
+    ]
+  },
+  {
+    "name": "OpenPronounce distilled",
+    "id": "openpronounce-1.1.0-student",
+    "source": "results",
+    "tests": [
+      {
+        "set": "speechocean762 test",
+        "unit": "sound",
+        "metric": "Pearson",
+        "difference": 0.179301,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sound",
+        "metric": "Spearman",
+        "difference": 0.001574,
+        "p": 0.674333
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Pearson",
+        "difference": 0.115274,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "word",
+        "metric": "Spearman",
+        "difference": 0.047533,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Pearson",
+        "difference": 0.030476,
+        "p": 0.012399
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence total",
+        "metric": "Spearman",
+        "difference": 0.054297,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Pearson",
+        "difference": 0.05147,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "Spearman",
+        "difference": 0.057085,
+        "p": 0.0002
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence fluency",
+        "metric": "Pearson",
+        "difference": 0.005817,
+        "p": 0.686331
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence fluency",
+        "metric": "Spearman",
+        "difference": 0.034317,
+        "p": 0.0008
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence prosodic",
+        "metric": "Pearson",
+        "difference": 0.01138,
+        "p": 0.514749
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence prosodic",
+        "metric": "Spearman",
+        "difference": 0.048758,
+        "p": 0.0002
+      },
+      {
+        "set": "L2-ARCTIC test",
+        "unit": "sound",
+        "metric": "AUC",
+        "difference": -0.000337,
+        "p": 0.808119
+      },
+      {
+        "set": "EpaDB test",
+        "unit": "sound",
+        "metric": "AUC",
+        "difference": 0.008032,
+        "p": 0.010199
+      },
+      {
+        "set": "speechocean762 test: sentence total (experts)",
+        "unit": "en/speechocean762",
+        "metric": "C",
+        "difference": 0.030237,
+        "p": 0.0002
+      },
+      {
+        "set": "Speech Accent Archive (<= 30 s): native vs learner, same paragraph",
+        "unit": "en/saa",
+        "metric": "AUC",
+        "difference": 0.095204,
+        "p": 0.0002
+      },
+      {
+        "set": "Speech Accent Archive (<= 30 s): native vs learner, same paragraph",
+        "unit": "en/saa",
+        "metric": "speaker_AUC",
+        "difference": 0.095204,
+        "p": 0.0002
+      },
+      {
+        "set": "Speech Accent Archive, all clips (ours only)",
+        "unit": "en/saa_all",
+        "metric": "AUC",
+        "difference": 0.05595,
+        "p": 0.0004
+      },
+      {
+        "set": "Speech Accent Archive, all clips (ours only)",
+        "unit": "en/saa_all",
+        "metric": "speaker_AUC",
+        "difference": 0.05595,
+        "p": 0.0002
+      },
+      {
+        "set": "LeaP en read stories: native vs learner, prompt-matched",
+        "unit": "en/leap",
+        "metric": "AUC",
+        "difference": 0.077448,
+        "p": 0.03507
+      },
+      {
+        "set": "LeaP en read stories: native vs learner, prompt-matched",
+        "unit": "en/leap",
+        "metric": "speaker_AUC",
+        "difference": 0.070652,
+        "p": 0.087133
+      },
+      {
+        "set": "LeaP en read stories: native vs learner, prompt-matched",
+        "unit": "en/leap",
+        "metric": "macro_AUC",
+        "difference": 0.057704,
+        "p": 0.065454
+      },
+      {
+        "set": "LeaP en: items read exactly as printed",
+        "unit": "en/leap_exact",
+        "metric": "AUC",
+        "difference": 0.060337,
+        "p": 0.209885
+      },
+      {
+        "set": "LeaP en: items read exactly as printed",
+        "unit": "en/leap_exact",
+        "metric": "speaker_AUC",
+        "difference": 0.048913,
+        "p": 0.383842
+      },
+      {
+        "set": "LeaP en: items read exactly as printed",
+        "unit": "en/leap_exact",
+        "metric": "macro_AUC",
+        "difference": 0.046908,
+        "p": 0.28159
+      },
+      {
+        "set": "LeaP en learners: superlearner vs other learners, prompt-matched",
+        "unit": "en/leap_superlearner",
+        "metric": "AUC",
+        "difference": 0.050645,
+        "p": 0.050825
+      },
+      {
+        "set": "speechocean762 test",
+        "unit": "sentence accuracy",
+        "metric": "C",
+        "difference": 0.032353,
+        "p": 0.0002
+      }
+    ]
+  }
+]

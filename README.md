@@ -2,17 +2,21 @@
 
 Moglearn’s production files live on the independent [media/films](https://github.com/moglearn/pronunciada/tree/media/films) branch. [Pronunciada’s software](https://github.com/moglearn/pronunciada/tree/main) lives on main.
 
-## Final launch film · Cut 29
+## Final launch film · Cut 30
 
-[![Watch One Missing L](cut-29/Premiere/Pronunciada-cover.png)](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada.mp4)
+[![Watch One Missing L](cut-30/Premiere/Pronunciada-cover.png)](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-30/Premiere/Pronunciada.mp4)
 
-[Watch in HD](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada.mp4) · [4K master](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada-4K.mp4) · [LinkedIn 4:5](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada-LinkedIn.mp4) · [GitHub version](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada-GitHub.mp4) · [English captions](cut-29/Premiere/Pronunciada.srt)
+[Watch in HD](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-30/Premiere/Pronunciada.mp4) · [LinkedIn 4:5](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-30/Premiere/Pronunciada-LinkedIn.mp4) · [GitHub version](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-30/Premiere/Pronunciada-GitHub.mp4) · [English captions](cut-30/Premiere/Pronunciada.srt)
 
-**One Missing L** covers Pronunciada 2.0 and opens with a listening test. Charon narrates the 66-second film, which runs at 60 fps.
+**One Missing L** covers Pronunciada 2.1 and opens with a listening test. Charon narrates the 66-second film, which runs at 60 fps.
 
-[Editing timeline](cut-29/Edit/) · [Source](cut-29/Film/) · [Premiere files](cut-29/Premiere/) · [Credits and benchmark sources](cut-29/Premiere/Notes.md)
+[Source](cut-30/Film/) · [Film files](cut-30/Premiere/) · [Credits and benchmark sources](cut-30/Premiere/Notes.md)
 
-## Previous launch film · Cut 28
+## Previous launch film · Cut 29
+
+[HD](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada.mp4) · [4K master](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada-4K.mp4) · [LinkedIn 4:5](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-29/Premiere/Pronunciada-LinkedIn.mp4) · [Captions](cut-29/Premiere/Pronunciada.srt) · [Editing timeline](cut-29/Edit/) · [Source](cut-29/Film/)
+
+## Earlier launch film · Cut 28
 
 [HD](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada.mp4) · [4K master](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada-4K.mp4) · [LinkedIn 4:5](https://raw.githubusercontent.com/moglearn/pronunciada/refs/heads/media/films/cut-28/Premiere/Pronunciada-LinkedIn.mp4) · [Captions](cut-28/Premiere/Pronunciada.srt) · [Source](cut-28/Film/)
 
@@ -27,7 +31,7 @@ Moglearn’s production files live on the independent [media/films](https://gith
 ```sh
 git clone --branch media/films --single-branch --depth 1 https://github.com/moglearn/pronunciada.git pronunciada-films
 cd pronunciada-films
-(cd cut-29 && sha256sum -c SHA256SUMS)
+(cd cut-30 && sha256sum -c SHA256SUMS)
 ```
 
 ## Pipecat walkthrough · 40 seconds

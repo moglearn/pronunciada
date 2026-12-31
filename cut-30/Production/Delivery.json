@@ -1,0 +1,53 @@
+{
+  "Pronunciada.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "seconds": 66,
+    "frames": 3960,
+    "bytes": 26988944,
+    "h264_level": 4.2,
+    "subtitle_cues": 27,
+    "colour": "Rec. 709",
+    "LUFS": -15.1,
+    "dBTP": -1.9,
+    "minimum_frame_standard_deviation": 4.275,
+    "largest_average_pixel_drift_on_chart": 0.0593,
+    "largest_average_pixel_drift_on_score": 0.0732,
+    "isolated_changes_for_review": []
+  },
+  "Pronunciada-LinkedIn.mp4": {
+    "width": 1080,
+    "height": 1350,
+    "fps": 60,
+    "seconds": 66,
+    "frames": 3960,
+    "bytes": 18064060,
+    "h264_level": 4.2,
+    "subtitle_cues": 0,
+    "colour": "Rec. 709",
+    "LUFS": -15.1,
+    "dBTP": -2.0,
+    "minimum_frame_standard_deviation": 4.469,
+    "largest_average_pixel_drift_on_chart": 0.1009,
+    "largest_average_pixel_drift_on_score": 0.0715,
+    "isolated_changes_for_review": []
+  },
+  "Pronunciada-GitHub.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "seconds": 66,
+    "frames": 3960,
+    "bytes": 9446743,
+    "h264_level": 4.2,
+    "subtitle_cues": 0,
+    "colour": "Rec. 709",
+    "LUFS": -15.1,
+    "dBTP": -1.9,
+    "minimum_frame_standard_deviation": 4.243,
+    "largest_average_pixel_drift_on_chart": 0.1425,
+    "largest_average_pixel_drift_on_score": 0.1804,
+    "isolated_changes_for_review": []
+  }
+}
