@@ -233,10 +233,6 @@ main:has(>.hero){padding-top:0}
 .pill.glass{background:rgba(5,9,17,.5);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 .pill.glass:hover{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .hero + section{margin-top:104px}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
-.why>div{border-top:1px solid var(--rule);padding-top:24px}
-.why h3{font-family:var(--display);font-weight:400;font-size:25px;line-height:31px;letter-spacing:-.025em;margin:0 0 12px}
-.why p{margin:0;font-size:16.5px;line-height:28px;color:var(--soft)}
 /* the films */
 .show{position:relative}
 .show button{position:absolute;left:50%;top:71%;transform:translate(-50%,-50%)}
@@ -321,9 +317,7 @@ main:has(>.hero){padding-top:0}
   .hero + section{margin-top:72px}
   .show button{top:73%;width:34px;height:34px;padding:0}
   .show button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .why{grid-template-columns:1fr;gap:32px}
-  .why>div{padding-top:20px}
-  .stats{padding-top:40px;grid-template-columns:1fr 1fr;gap:30px 20px}
+      .stats{padding-top:40px;grid-template-columns:1fr 1fr;gap:30px 20px}
   .stats b{font-size:48px;line-height:50px}
   .stats small{font-size:20px}
   .stats span{font-size:14.5px;line-height:21px}
@@ -374,7 +368,8 @@ main:has(>.hero){padding-top:0}
 <section class="what">
 <div class="intro">
 <h2>What it does</h2>
-<p>Pronunciada listens to someone read a sentence aloud, scores every sound and word, and shows which ones to practice.</p>
+<p>Pronunciada listens to someone read a sentence aloud, scores every sound and word, and shows which ones to practice. It is more accurate than every open-source and commercial tool we tested, including Microsoft Azure.</p>
+<p>It fits language-learning apps, pronunciation coaching, voice AI and speech research. In our case, we built it for learners on <a href="https://moglearn.com">Moglearn</a>.</p>
 </div>
 <div class="show">
 <video class="film" controls playsinline preload="none" poster="assets/film-opening.webp" aria-label="One Missing L, the 66-second Pronunciada film">
@@ -382,17 +377,6 @@ main:has(>.hero){padding-top:0}
 <track kind="captions" src="assets/film.vtt" srclang="en" label="English">
 </video>
 <button class="pill dark" type="button"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg><span>Play the film</span></button>
-</div>
-</section>
-
-<section>
-<div class="intro">
-<h2>Why it matters</h2>
-</div>
-<div class="why">
-<div><h3>It shows what to practice</h3><p>Speech recognition is built to understand people despite their accent, so it says little about how a word was pronounced. Pronunciada points to the sound that needs work.</p></div>
-<div><h3>Recordings stay private</h3><p>Cloud services need every recording uploaded. Pronunciada runs on a phone, on a laptop or in the browser, and it works offline.</p></div>
-<div><h3>It costs nothing to run</h3><p>There is no server and no fee per recording. In 84 tests against Microsoft Azure's paid service, it was significantly better in 63 and worse in none.</p></div>
 </div>
 </section>
 
