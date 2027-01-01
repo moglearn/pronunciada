@@ -1536,28 +1536,28 @@
   "fluency": 0.867466835447025,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.691,
-   "load": 1.342,
-   "audio_check": 0.488,
-   "fbank": 1.4,
-   "model": 36.244,
-   "adapter": 0.274,
-   "align": 14.627,
-   "features": 2.818,
-   "delivery": 2.093,
-   "calibrate": 2.402,
-   "judge": 1.305,
-   "assemble": 0.653,
-   "r20": 0.01,
+   "g2p": 0.819,
+   "load": 1.125,
+   "audio_check": 0.36,
+   "fbank": 1.285,
+   "model": 35.203,
+   "adapter": 0.265,
+   "align": 12.945,
+   "features": 2.729,
+   "delivery": 1.796,
+   "calibrate": 2.237,
+   "judge": 1.138,
+   "assemble": 0.591,
+   "r20": 0.011,
    "again": 0.006,
-   "total": 68.37
+   "total": 64.002
   },
   "warnings": [],
   "scores": {
    "accuracy": 0.8560292412186463,
    "fluency": 0.867466835447025,
    "prosodic": 0.8323898897636883,
-   "total": 0.7871788769422031
+   "total": 0.7900697860331122
   },
   "audio": {
    "schema_version": 1,

@@ -115,7 +115,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.9391797187146793,
+      "stress_prob": 0.9928756260332959,
       "prob": null
      },
      {
@@ -404,7 +404,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.44408664500940204,
+      "stress_prob": 0.8781907195613172,
       "prob": null
      }
     ],
@@ -624,7 +624,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.02024085006330151,
+      "stress_prob": 0.15714792175770756,
       "prob": null
      },
      {
@@ -663,22 +663,23 @@
   "fluency": 0.8574641520189339,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.255,
-   "load": 0.879,
-   "audio_check": 0.328,
-   "fbank": 0.903,
-   "model": 22.565,
-   "adapter": 0.114,
-   "align": 4.543,
-   "features": 2.197,
-   "delivery": 1.354,
-   "calibrate": 3.996,
-   "sentence_head": 1.363,
-   "prosody": 2.305,
-   "judge": 0.656,
-   "assemble": 0.46,
-   "again": 0.005,
-   "total": 42.804
+   "g2p": 0.29,
+   "load": 0.962,
+   "audio_check": 0.322,
+   "fbank": 0.922,
+   "model": 24.816,
+   "adapter": 0.133,
+   "align": 4.635,
+   "features": 2.514,
+   "delivery": 1.343,
+   "calibrate": 3.979,
+   "sentence_head": 1.413,
+   "prosody": 2.448,
+   "judge": 0.683,
+   "assemble": 0.523,
+   "r20": 0.019,
+   "again": 0.006,
+   "total": 45.917
   },
   "warnings": [],
   "scores": {

@@ -295,7 +295,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.9699836286024822,
+      "stress_prob": 0.996582886917499,
       "prob": null
      },
      {
@@ -537,7 +537,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.7469321055510921,
+      "stress_prob": 0.9638171546295444,
       "prob": null
      },
      {
@@ -714,7 +714,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.6979787546954717,
+      "stress_prob": 0.9542481402398263,
       "prob": null
      },
      {
@@ -873,7 +873,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.9120532886965991,
+      "stress_prob": 0.9894285160916432,
       "prob": null
      }
     ],
@@ -1122,7 +1122,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.9468199685326477,
+      "stress_prob": 0.9938150118241674,
       "prob": null
      },
      {
@@ -1310,7 +1310,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.8107823710601545,
+      "stress_prob": 0.9747929615738462,
       "prob": null
      },
      {
@@ -1338,22 +1338,22 @@
   "fluency": 0.9267092827919704,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.629,
-   "load": 1.33,
-   "audio_check": 0.413,
-   "fbank": 1.1,
-   "model": 31.486,
-   "adapter": 0.405,
-   "align": 17.205,
-   "features": 1.661,
-   "delivery": 3.051,
-   "calibrate": 1.987,
-   "prosody": 4.365,
-   "judge": 0.01,
-   "assemble": 0.905,
-   "r20": 0.004,
+   "g2p": 0.661,
+   "load": 1.377,
+   "audio_check": 0.405,
+   "fbank": 1.328,
+   "model": 32.053,
+   "adapter": 0.385,
+   "align": 16.703,
+   "features": 1.899,
+   "delivery": 2.778,
+   "calibrate": 2.042,
+   "prosody": 4.416,
+   "judge": 0.009,
+   "assemble": 0.934,
+   "r20": 0.003,
    "again": 0.005,
-   "total": 66.797
+   "total": 67.275
   },
   "warnings": [],
   "scores": {
