@@ -71,7 +71,7 @@ def md_footprint(F: dict) -> str:
     for lang, s in F["smallest_install"].items():
         c = s["by_category"]
         bb = sum(v for k, v in c.items() if k.startswith("backbone"))
-        other = s["data_bytes"] - bb - sum(c.get(k, 0) for k in ("adapter", "lexicon", "calibration", "coaching"))
+        other = s["data_bytes"] - bb - sum(c.get(k, 0) for k in ("adapter", "lexicon", "calibration", "sound heads"))
         L.append(f"| {lang} | {mb(s['code_bytes'])} | {mb(bb)} | {mb(c.get('adapter', 0))} | {mb(c.get('lexicon', 0))} | "
                  f"{mb(c.get('calibration', 0))} | {mb(c.get('coaching', 0))} | {mb(other)} | {mb(s['total_bytes'])} | "
                  f"{mb(s['third_party_bytes'])} |")

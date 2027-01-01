@@ -184,7 +184,7 @@ def test_a_number_keeps_its_readings_when_a_part_of_the_text_was_not_read():
 
 def test_the_times_of_other_speech_are_those_of_the_recording():
     """Silence may be added around the recording before it is heard."""
-    from pronunciada import delivery_coach as D
+    from pronunciada import findings_delivery as D
 
     assert D._own({"edge": None}, 100) == D._t(100)
     assert D._own({"edge": (1.5, 3.0)}, 100) == round(D._t(100) - 1.5, 3)

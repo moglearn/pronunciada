@@ -137,7 +137,7 @@ def coaching(base: Path, cand: Path) -> dict:
 
     from bench.coach.azure_yardstick import N_BOOT, azure_phones
     from bench.coach.fit_v2 import so762_rows
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     mdl = Co.model()
     sens = ("careful", "balanced", "eager")

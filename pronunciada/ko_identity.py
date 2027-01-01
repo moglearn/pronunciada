@@ -5,7 +5,7 @@ separate several phonemic contrasts. ZIPA writes ㅓ as ɔ, o or a, ㅗ as o or 
 stop series into plain stops, and an ㄴ / ㄹ / ㅁ / ㅇ swap inside a long eojeol moves the word
 probability very little. So 저기 for 자기, 곳 for 것, 대문에 for 때문에 or 그들은 for 그들을 pass as correct.
 
-What: one linear softmax (``data/coach/ko_identity.npz``) on the pooled enc1|enc3|enc5 vector of a
+What: one linear softmax (``data/sounds/ko_identity.npz``) on the pooled enc1|enc3|enc5 vector of a
 sound plus its neighbours' mean (the round-17 / 18 head input) predicts the Korean sound class that
 was said: the 7 vowel classes (a ʌ o u ɯ i e; ㅐ / ㅔ merged; ㅢ is not judged), the glides j w,
 18 onset consonants (lax / tense / aspirated distinct) and 7 codas. Fitted on FLEURS ko train natives
@@ -95,7 +95,7 @@ def classes(ref) -> list[str | None]:
 
 @lru_cache(maxsize=1)
 def _head():
-    p = resources.files("pronunciada").joinpath("data/coach/ko_identity.npz")
+    p = resources.files("pronunciada").joinpath("data/sounds/ko_identity.npz")
     try:
         with p.open("rb") as f:
             z = dict(np.load(f, allow_pickle=False))

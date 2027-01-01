@@ -1,6 +1,6 @@
 """Internal: word- and sound-level findings on one scored utterance.
 
-    from pronunciada.coach import coaching
+    from pronunciada.findings import coaching
     items = coaching(result)                          # sensitivity "balanced"
 
 Not part of the public API. The Azure layout (pronunciada.compat.azure) reads the word-level kinds
@@ -23,7 +23,7 @@ Every item is a plain JSON-serialisable dict with the same keys (SCHEMA_VERSION 
   diff_keys               articulatory features that differ (pronunciada.articulatory.diff);
                           ["tone"] / ["stress_position"]; [] when heard is None
   error_prob              coaching score: P(an expert would mark this sound / tone as an error),
-                          the model of pronunciada/data/coach/model.json (fitted on learner data)
+                          the model of pronunciada/data/sounds/model.json (fitted on learner data)
   prob                    the calibrated "acceptable?" probability (PhoneResult.prob,
                           SyllableResult.tone_prob / stress_prob, WordResult.present_prob)
   confidence              estimated precision of `heard` (sounds: exact or within one feature;
@@ -81,7 +81,7 @@ DEFAULT_GATE = {
 
 @lru_cache(maxsize=1)
 def _shipped_gate() -> dict:
-    p = resources.files("pronunciada").joinpath("data/coach/gate.json")
+    p = resources.files("pronunciada").joinpath("data/sounds/gate.json")
     try:
         g = json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, OSError):
@@ -96,7 +96,7 @@ def gate_params(**overrides) -> dict:
 
 @lru_cache(maxsize=None)
 def inventory(lang: str) -> tuple[str, ...]:
-    p = resources.files("pronunciada").joinpath("data/coach/inventory.json")
+    p = resources.files("pronunciada").joinpath("data/sounds/inventory.json")
     return tuple(json.loads(p.read_text(encoding="utf-8"))["phones"].get(lang, ()))
 
 
@@ -150,7 +150,7 @@ def _position(k: int, n: int) -> str:
 @lru_cache(maxsize=1)
 def model() -> dict:
     """The fitted coaching model (bench/coach/fit_v2.py); {} when not shipped."""
-    p = resources.files("pronunciada").joinpath("data/coach/model.json")
+    p = resources.files("pronunciada").joinpath("data/sounds/model.json")
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, OSError):
@@ -235,7 +235,7 @@ def error_prob(X: dict, mdl: dict | None = None, lang: str | None = None) -> np.
     M = mdl.get("by_lang", {}).get(lang, {}).get("sound_model", mdl["sound"])
     ep = _logistic(M, feature_matrix(X, M["features"]))
     if lang == "zh" and mdl.get("by_lang", {}).get("zh", {}).get("emb"):
-        from .coach_zh import error_prob as _zh   # round 12b: per-sound activations (OMPAL dev)
+        from .sound_zh import error_prob as _zh   # round 12b: per-sound activations (OMPAL dev)
 
         ep = _zh(X, ep)
     return ep
@@ -341,7 +341,7 @@ def coaching(result, max_items: int | None = None, sensitivity: str = "balanced"
     (by error_prob x (0.5 + 0.5 confidence)). sensitivity: "careful" | "balanced" | "eager".
     Keyword overrides: `threshold` (coaching-score bar for sounds), `tone_threshold`, and the
     stress / missing-word bars of DEFAULT_GATE. miscues / delivery add the word-level reading
-    miscues (mispronounced_word, extra_speech) and delivery flags (pronunciada.delivery_coach);
+    miscues (mispronounced_word, extra_speech) and delivery flags (pronunciada.findings_delivery);
     delivery="all" also reports the unvalidated slow / flat_pitch flags."""
     if sensitivity not in SENSITIVITIES:
         raise ValueError(f"sensitivity must be one of {SENSITIVITIES}")
@@ -350,7 +350,7 @@ def coaching(result, max_items: int | None = None, sensitivity: str = "balanced"
         raise ValueError("result has no cached evidence (was it produced by Scorer.score?)")
     mdl = model()
     if not mdl:
-        raise RuntimeError("pronunciada/data/coach/model.json is missing")
+        raise RuntimeError("pronunciada/data/sounds/model.json is missing")
     ref = c["ref"]
     lang = ref.lang
     g = gate_params(**{k: v for k, v in gate.items() if k in DEFAULT_GATE})
@@ -425,7 +425,7 @@ def coaching(result, max_items: int | None = None, sensitivity: str = "balanced"
                                    ipa=False))
     items += length_items(result, sensitivity, omitted)
     if miscues or delivery:
-        from . import delivery_coach as DC
+        from . import findings_delivery as DC
 
         if miscues:
             items += DC.miscue_items(result, items, mdl)
@@ -536,12 +536,12 @@ def attr_policy(mdl: dict, lang: str, sensitivity: str) -> tuple[dict, dict]:
 
 def _attach_features(result, items, rows, X, lang, mdl, sensitivity, eprob, enabled=True) -> None:
     """Round 4: feature-level claims of the attribute heads on flagged substitutions; with no
-    named sound they also fill diff_keys (pronunciada.coach_attr)."""
+    named sound they also fill diff_keys (pronunciada.findings_attr)."""
     A_ = mdl.get("attr")
     if not enabled or not rows or not A_:
         return
     from . import attr_heads as AH
-    from .coach_attr import claims_for, sound_vectors
+    from .findings_attr import claims_for, sound_vectors
 
     heads = AH.shipped()
     vc = sound_vectors(result) if heads is not None else None

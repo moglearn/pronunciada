@@ -24,7 +24,7 @@ def main(tag=""):
     # before: round-11 behaviour (sound_B everywhere, global coaching model); after: shipped default
     import copy
 
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     S = {"before": Scorer("en", threads=2, sound_model="sound_B", explain_away=False),
          "after": Scorer("en", threads=2, explain_away=False)}

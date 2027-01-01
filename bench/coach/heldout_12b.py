@@ -29,7 +29,7 @@ def main():
     from bench.calib.common import save_json
     from bench.coach.azure_yardstick import azure_phones
     from bench.coach.fit_v2 import so762_rows
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     root = os.path.expanduser(os.path.join(os.environ.get("PRONUNCIADA_CACHE", "~/.cache/pronunciada"), "azure",
                                            "speechocean762"))

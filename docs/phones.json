@@ -279,7 +279,7 @@
     "ʒ",
     "θ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [
      0,
@@ -442,7 +442,7 @@
     "ʒ",
     "ʔ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [
      0,
@@ -571,7 +571,7 @@
     "ɾ",
     "ʎ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [
      0,
@@ -701,7 +701,7 @@
     "ʃ",
     "ʒ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [],
     "tone_values": [],
@@ -817,7 +817,7 @@
     "ʃ",
     "ʎ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [
      0,
@@ -943,7 +943,7 @@
     "ʃ",
     "ʒ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [
      0,
@@ -1073,7 +1073,7 @@
     "ʒ",
     "ʝ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [
      0,
@@ -1188,7 +1188,7 @@
     "ʃ",
     "ʃʃ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [],
     "tone_values": [],
@@ -1291,7 +1291,7 @@
     "ɯi",
     "ʃ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [],
     "tone_values": [],
@@ -1398,7 +1398,7 @@
     "ʊ",
     "ʐ"
    ],
-   "inventory_source": "pronunciada/data/coach/inventory.json",
+   "inventory_source": "pronunciada/data/sounds/inventory.json",
    "marks": {
     "stress_values": [],
     "tone_values": [

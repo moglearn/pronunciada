@@ -240,7 +240,7 @@ def step_dev():
             rep["ja"]["length_test"] = ja_length(D)
             print("ja length", rep["ja"]["length_test"], flush=True)
     Path("results/tables/round17_dev.json").write_text(json.dumps(rep, indent=1, default=float))
-    out = Path(os.environ.get("R17_MODEL_OUT", "pronunciada/data/coach/contrast_heads.json"))
+    out = Path(os.environ.get("R17_MODEL_OUT", "pronunciada/data/sounds/contrast_heads.json"))
     out.write_text(json.dumps(model, indent=1))
 
 

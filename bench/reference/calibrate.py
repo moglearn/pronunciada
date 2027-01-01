@@ -1,7 +1,7 @@
 """Calibrators and the strictness rule (port of pronunciada/calibrate.py and of three small
 formulas of pronunciada/scorer.py).
 
-Level model file (<name>.npz, see pronunciada.reference.npz): member "meta" is UTF-8 JSON (bytes)
+Level model file (<name>.npz, see bench.reference.npz): member "meta" is UTF-8 JSON (bytes)
 with "num" (numeric input columns), "cat" (categorical columns), "vocab", "heads"
 ({head: {"kind": "prob" | "reg", "calib": {"kind": "platt" | "isotonic" | "none",
 "params": [a, b]}, "clip": [lo, hi]}}). Per head <h>, the tree arrays <h>/feature (int16,

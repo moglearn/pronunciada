@@ -1,4 +1,4 @@
-"""Calibration of the strict contrast score (pronunciada/data/coach/contrast.json).
+"""Calibration of the strict contrast score (pronunciada/data/sounds/contrast.json).
 
     python -m bench.sound_feedback.contrast_fit [--lang all]
 
@@ -24,7 +24,7 @@ import numpy as np
 from bench.sound_feedback import dump as D
 from bench.sound_feedback.common import logistic_fit, ndiff, open_margin, pair_samples
 
-OUT = Path(__file__).resolve().parents[2] / "pronunciada" / "data" / "coach" / "contrast.json"
+OUT = Path(__file__).resolve().parents[2] / "pronunciada" / "data" / "sounds" / "contrast.json"
 
 
 def samples(lang: str, set_: str = "fleurs-train"):

@@ -13,7 +13,7 @@ import os
 import numpy as np
 
 from bench.round19.collect import manifest
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 
 def run():

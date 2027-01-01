@@ -1,5 +1,5 @@
 """PRONUNCIADA_PERMISSIVE=1: Korean and Mandarin aspiration read the head fitted without share-alike data
-(data/coach/aspirated_head.npz, issue #14). Off by default, and the default entries stay as they were."""
+(data/sounds/aspirated_head.npz, issue #14). Off by default, and the default entries stay as they were."""
 import numpy as np
 import pytest
 

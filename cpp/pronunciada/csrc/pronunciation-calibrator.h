@@ -16,7 +16,7 @@
 namespace pronunciada {
 
 // Gradient-boosted tree ensembles with their calibration maps. A port of
-// pronunciada/reference/calibrate.py (TreeEnsemble, Head, LevelModel).
+// bench/reference/calibrate.py (TreeEnsemble, Head, LevelModel).
 
 // raw(x) = baseline + sum over trees of the leaf reached by x
 // (scikit-learn HistGradientBoosting semantics).

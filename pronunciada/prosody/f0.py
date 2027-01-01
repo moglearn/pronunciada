@@ -29,7 +29,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .._resample import resample_poly     # = scipy.signal.resample_poly, without importing scipy
+from ciada._resample import resample_poly     # = scipy.signal.resample_poly, without importing scipy
 
 SR = 16000
 HOP = 0.01

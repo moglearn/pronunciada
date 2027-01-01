@@ -638,7 +638,7 @@ class Scorer:
             self.sound_ctx.augment(tab, _pv(emb, ev, len(ref.phones)) if emb and len(ref.phones) else None)
         phone_vec = None
         if self.lang == "zh" and emb:            # round 12b: Mandarin consonant / vowel coaching
-            from . import coach_zh as _CZ
+            from . import sound_zh as _CZ
 
             if _CZ.params() is not None:
                 phone_vec = _pv(emb, ev, len(ref.phones))
@@ -748,7 +748,7 @@ class Scorer:
                 cache["identity_s"] = _ID.evidence(self.lang, ref, pv)
                 cache["identity_cls"] = _ID.classes(ref, _ID._cal(self.lang), _ID._head(self.lang))[0]
         cache.update(ref=ref, ev=ev, evs=evs, tab=tab)
-        cache.update(lpa=lpa, audio=aq)          # read by pronunciada.coach; no score uses them
+        cache.update(lpa=lpa, audio=aq)          # read by pronunciada.findings; no score uses them
         # a second listen: heard before. In digital silence the speech model may make up a vowel, so the sound decides
         nh = _rows is None and (silent or _not_heard(lpa, tab, len(ref.phones)))
         if nh and not silent and self._carriers(wav):

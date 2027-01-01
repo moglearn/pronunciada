@@ -1,14 +1,14 @@
 """Word-level reading miscues and delivery flags for coaching (round 3). numpy only; reads the
 evidence cached on a SentenceResult, changes no score.
 
-Inputs (one implementation shared by pronunciada.coach and bench/coach/dump_r3.py):
+Inputs (one implementation shared by pronunciada.findings and bench/coach/dump_r3.py):
   extra_segments(c)    decoded speech that belongs to no expected word: greedy (free) tokens of
                        the recogniser lying outside every word's aligned span, grouped into
                        segments; position = (word before, word after), -1 / n at the ends
   delivery_inputs(c)   pauses with their positions and the prompt's punctuation there, the
                        silence at every sentence-internal punctuation mark, articulation rate,
                        pitch range (semitones, p95 - p5 of voiced F0 inside the speech span)
-Thresholds come from pronunciada/data/coach/model.json ("extra_speech", "delivery"), fitted on
+Thresholds come from pronunciada/data/sounds/model.json ("extra_speech", "delivery"), fitted on
 FLEURS validation natives (bench/coach/fit_r3.py).
 """
 from __future__ import annotations
@@ -151,7 +151,7 @@ def delivery_inputs(c, pitch: bool = True) -> dict:
 # ----------------------------------------------------------------------------- items
 
 def _it(kind, words, wi, start, end, eprob=None, extra=None, heard=None, expected=None):
-    from .coach import SCHEMA_MINOR, SCHEMA_VERSION
+    from .findings import SCHEMA_MINOR, SCHEMA_VERSION
 
     w = words[wi].text if wi is not None and 0 <= wi < len(words) else None
     d = {"schema_version": SCHEMA_VERSION, "schema_minor": SCHEMA_MINOR, "kind": kind, "word": w, "word_index": wi, "syllable_index": None,

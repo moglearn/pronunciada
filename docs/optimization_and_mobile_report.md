@@ -511,7 +511,7 @@ audit, the length and coaching-tips dumps) equal the baseline's, timing fields a
 equal the baseline's key by key; no scoreboard row moved. Suite 2,019 s (34 min), comparison 9 s.
 Result file: `$PRONUNCIADA_CACHE/opt/results/code-7834007.gate.json`.
 
-**Code of `opt-phase2` at 06c7eee** (cut from 7834007: `pronunciada/core.py`, `pronunciada/reference/`,
+**Code of `opt-phase2` at 06c7eee** (cut from 7834007: `pronunciada/core.py`, `bench/reference/`,
 export and bundle scripts; the `Scorer(frontend=False)` option, precomputed Spanish number readings,
 Hangul decomposition moved to `pronunciada/hangul.py`), fp32, default settings, against the same fp32
 baseline: **PASS by identity**, all 6,376 per-clip output files and all eleven tables equal; no row moved.
@@ -724,7 +724,7 @@ no lexicon (checked in a fresh process per language, `tests/test_core.py`).
 Steps a port performs, in order:
 
 1. Audio: mono float32 in [-1, 1] at 16 kHz. Decoding and resampling are the app's job (the repo
-   uses a Kaiser-window polyphase filter, `pronunciada/_resample.py`; sherpa-onnx's own resampler
+   uses a Kaiser-window polyphase filter, `Ciada's _resample.py`; sherpa-onnx's own resampler
    is a different filter and gives different features for 44.1 / 48 kHz input).
 2. Features: kaldi-native-fbank `OnlineFbank`, options exactly as `pronunciada/audio.py`
    `_fbank_options`: `samp_freq=16000`, `frame_shift_ms=10`, `frame_length_ms=25`, `dither=0`,
@@ -744,7 +744,7 @@ Steps a port performs, in order:
 4. Adapter (`pronunciada/adapter.py`, weights `adapters/<lang>.npz`): lp' = log_softmax(lp + f(x)),
    x = max(lp, floor) / scale, f linear / context / two-layer convolution by kind.
 5. Alignment, evidence, features, universal sound model and word model: the dependency-free
-   reference `pronunciada/reference/` (standard library only, explicit loops, binary64), checked
+   reference `bench/reference/` (standard library only, explicit loops, binary64), checked
    against production on all 200 practice clips: every alignment and evidence quantity and the
    universal sound and word log-odds identical; `peak_post` within one float32 unit (5.96e-8)
    because production evaluates `exp` in float32. Porting notes, summation orders, constants and

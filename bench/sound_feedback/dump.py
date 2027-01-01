@@ -147,10 +147,10 @@ def labels_for(set_: str, rec: dict, ref) -> dict:
 
 def summarize(res, lang: str) -> tuple[dict, np.ndarray]:
     from pronunciada import attr_heads as AH
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
     from pronunciada import contrast as C
     from pronunciada.align import score_reference
-    from pronunciada.coach_attr import sound_vectors
+    from pronunciada.findings_attr import sound_vectors
 
     c = res._pronunciada  # noqa: SLF001
     ref, ev, tab, lpa = c["ref"], c["ev"], c["tab"], c["lpa"]

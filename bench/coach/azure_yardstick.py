@@ -3,7 +3,7 @@ no request is sent and no credential is read).
 
     python -m bench.coach.azure_yardstick
 
-Flags: per expert-scored phone, ours = coaching error_prob (pronunciada.coach), Azure = 100 -
+Flags: per expert-scored phone, ours = coaching error_prob (pronunciada.findings), Azure = 100 -
 its phoneme AccuracyScore aligned to the corpus phones exactly as bench/eval_azure_so762.py does
 (word by word; an unaligned phone takes the word's accuracy). Target: expert score < 2. Both on
 the same phones (the corpus phones our alignment matched). Metrics: precision at our three
@@ -24,7 +24,7 @@ import numpy as np
 
 from bench.coach.fit_v2 import FOLD, fold, so762_rows, within1
 from bench.eval_azure_so762 import ARPA, close
-from pronunciada import coach as Co
+from pronunciada import findings as Co
 
 AZ = {"ɝ": "ɜ˞", "ɚ": "ə˞", "ɡ": "g", "ʌ": "ə"}
 N_BOOT = 1000

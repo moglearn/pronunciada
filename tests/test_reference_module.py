@@ -1,4 +1,4 @@
-"""The dependency-free reference (pronunciada/reference): standard library only, reproduces its
+"""The dependency-free reference (bench/reference): standard library only, reproduces its
 golden vectors exactly, and agrees with production.
 
 Measured agreement with production (fp32 posteriors; tests below assert it):
@@ -97,8 +97,8 @@ def _lp(clip):
 
 def test_reference_imports_no_numpy():
     code = ("import sys\n"
-            "import pronunciada.reference as R\n"
-            "from pronunciada.reference import align, calibrate, features, lattice, npz, numeric, pipeline, tokens\n"
+            "import bench.reference as R\n"
+            "from bench.reference import align, calibrate, features, lattice, npz, numeric, pipeline, tokens\n"
             "bad = sorted(m for m in sys.modules if m.split('.')[0] in ('numpy', 'scipy', 'onnxruntime'))\n"
             "print(','.join(bad))\n")
     env = dict(os.environ, PYTHONPATH=str(ROOT))
@@ -120,8 +120,8 @@ def test_reference_sources_are_stdlib_only():
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_golden_vectors_reproduce_exactly(lang):
-    from pronunciada.reference import align as RA
-    from pronunciada.reference import calibrate as RC
+    from bench.reference import align as RA
+    from bench.reference import calibrate as RC
 
     doc = _load(lang)
     toks = doc["tokens"]
@@ -143,7 +143,7 @@ def test_golden_vectors_reproduce_exactly(lang):
         om = json.loads((ROOT / clip["omission"]["file"]).read_text(encoding="utf-8"))
         got = [RC.present_prob(om, _dec(x)) for x in clip["omission"]["llr_del"]]
         assert _near(got, clip["omission"]["expected"])
-        from pronunciada.reference import pipeline as RP
+        from bench.reference import pipeline as RP
 
         ev = RA.score_phones(lp, phones, toks)
         us = RP.universal_scores(lp, clip["target"], ev, lang, toks, clip["dur"])
@@ -244,7 +244,7 @@ def test_golden_vectors_match_production(lang):
 
 def test_scorer_formulas_match_production():
     from pronunciada import calibrate as C
-    from pronunciada.reference import calibrate as RC
+    from bench.reference import calibrate as RC
     from pronunciada.scorer import _pros_prob
 
     rng = np.random.default_rng(7)
@@ -273,8 +273,8 @@ def test_live_practice_clips_match_production():
     from pronunciada.adapter import Adapter
     from pronunciada.align import score_reference
     from pronunciada.audio import load_audio
-    from pronunciada.reference import align as RA
-    from pronunciada.reference.tokens import load_tokens
+    from bench.reference import align as RA
+    from bench.reference.tokens import load_tokens
     from pronunciada.text import get_g2p
 
     toks = load_tokens()

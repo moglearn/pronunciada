@@ -3,7 +3,7 @@ acoustic model's pooled internal activations of one sound, predicting that featu
 that was actually produced (voicing, aspiration, manner, place, palatalisation, laterality;
 vowel height, backness, rounding, nasality, length). Trained on native FLEURS train speech of
 all ten languages pooled, labels from the reference sounds through our own alignment
-(bench/coach/fit_r4.py). numpy only; weights in pronunciada/data/coach/attr_heads.npz.
+(bench/coach/fit_r4.py). numpy only; weights in pronunciada/data/sounds/attr_heads.npz.
 
     heads = AttrHeads.load()
     P = heads.predict(V, i, ctx)        # {head: class probabilities} for sound i
@@ -93,7 +93,7 @@ class AttrHeads:
     def load(cls, path=None):
         from pathlib import Path
 
-        p = Path(path) if path is not None else resources.files("pronunciada").joinpath("data/coach/attr_heads.npz")
+        p = Path(path) if path is not None else resources.files("pronunciada").joinpath("data/sounds/attr_heads.npz")
         try:
             with p.open("rb") as f:
                 z = dict(np.load(f, allow_pickle=False))

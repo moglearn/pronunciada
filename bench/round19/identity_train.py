@@ -134,7 +134,7 @@ def main():
            "pool": accuracy(H, [r for r in load("cv-train") if pool_speaker(r)])}
     print(json.dumps({k: v for k, v in rep.items() if k != "classes"}))
     if a.save:
-        np.savez_compressed("pronunciada/data/coach/de_identity.npz",
+        np.savez_compressed("pronunciada/data/sounds/de_identity.npz",
                             **{k: (v.astype(np.float16) if k in ("mu", "sd", "W1", "W2") else v) for k, v in H.items()})
         Path("results/tables/round19_de_identity_head.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False))
 

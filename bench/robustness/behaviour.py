@@ -28,7 +28,7 @@ warnings.simplefilter("ignore")
 import pronunciada                                    # noqa: E402
 from bench.issue13.collect import load                # noqa: E402
 from bench.pipeline.common import records             # noqa: E402
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 SR = 16000
 OTHER = {"en": "es", "es": "en", "ja": "zh", "zh": "ja", "de": "fr", "fr": "de", "it": "ru", "ru": "it", "pt": "ko", "ko": "pt"}

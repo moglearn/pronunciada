@@ -26,7 +26,7 @@ Rules (fixed before looking at results):
      a tone threshold on the syllable tone probability for type precision 0.8 / 0.7 / 0.6.
   5. other languages: the English thresholds; a language whose "balanced" setting gives more
      than 0.3 wrong diagnoses per FLEURS native clip gets the lowest threshold that meets it.
-Writes pronunciada/data/coach/model.json and results/tables/coaching_v2_fit.json.
+Writes pronunciada/data/sounds/model.json and results/tables/coaching_v2_fit.json.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ import numpy as np
 
 from bench.coach.dump import load_dump
 from pronunciada import articulatory as A
-from pronunciada import coach as Co
+from pronunciada import findings as Co
 
 FOLD = {"ʌ": "ə", "ə˞": "ɜ˞", "ɒ": "ɑ"}
 TARGETS = {"careful": 0.8, "balanced": 0.7, "eager": 0.6}
@@ -458,7 +458,7 @@ def main():
     nat2, _ = fleurs_native(mdl)
     rep["native"] = nat2
     rep["planted"] = planted_check(mdl)
-    Path("pronunciada/data/coach/model.json").write_text(json.dumps(mdl, indent=1))
+    Path("pronunciada/data/sounds/model.json").write_text(json.dumps(mdl, indent=1))
     Path("results/tables/coaching_v2_fit.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False, default=float))
     print(json.dumps({k: rep[k] for k in ("n_sounds", "error_rate", "auc_oof", "auc_prob_only", "operating_points",
                                            "v1_prob_below_0.5", "coef", "flag_labels_balanced", "missing")}, indent=1, default=float))
@@ -487,7 +487,7 @@ def fit_stress():
             pros += [dict(x, lang=l) for x in pickle.loads(p.read_bytes())["pros"]]
     add_word_channel(pros)
     pick, curve, met = pros_curve(pros, "stress", (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9))
-    gp = Path("pronunciada/data/coach/gate.json")
+    gp = Path("pronunciada/data/sounds/gate.json")
     g = json.loads(gp.read_text(encoding="utf-8"))
     g["thresholds"]["stress_min_post"] = pick["bar"]
     g["thresholds"]["stress_confidence"] = round(pick["planted"]["precision"] or 0, 3)

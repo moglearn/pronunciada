@@ -33,7 +33,8 @@ DATA = Path(__file__).resolve().parent.parent / "data" / "prosody"
 # tone_zh_v2 = utterance-level sequence model (sees all syllables of the utterance in order);
 # tone_zh_v3 = v2 + local-register pitch + low-frequency log-mel; tone_zh_v3z = v3 + pooled ZIPA
 # encoder activations per syllable (default since round 7: results/tone_v3.md, results/round7.md).
-# PRONUNCIADA_TONE_MODEL overrides it; a non-default model uses calib/prosody/zh.<model>.json.
+# PRONUNCIADA_TONE_MODEL overrides it with the path of another model (the older ones are not in the package);
+# a non-default model uses calib/prosody/zh.<model>.json.
 TONE_MODEL = "tone_zh_v3z"
 # Word stress (en de es it pt ru): shipped model and the environment variable that selects an
 # alternative (round 8 / 11: results/round8_prosody.md, results/round11_stress.md).

@@ -211,8 +211,8 @@ def step_heads():
         z[f"{h}/W"] = s["m"]["W"].astype(np.float16)
         z[f"{h}/b"] = s["m"]["b"].astype(np.float32)
         z[f"{h}/classes"] = np.array(s["classes"])
-    np.savez_compressed("pronunciada/data/coach/attr_heads.npz", **z)
-    side = side_result(nat, sw, AH.AttrHeads.load("pronunciada/data/coach/attr_heads.npz"))
+    np.savez_compressed("pronunciada/data/sounds/attr_heads.npz", **z)
+    side = side_result(nat, sw, AH.AttrHeads.load("pronunciada/data/sounds/attr_heads.npz"))
     rep["side"] = side
     Path("results/tables/coaching_r4_heads.json").write_text(json.dumps(rep, indent=1, default=float))
     print(json.dumps({h: (v["chosen"], v["kept"], v["variants"][v["chosen"]]["native_acc"],
@@ -306,7 +306,7 @@ def so_rows(split):
 def decisions(R, sens, mdl, lang="en"):
     """Per row: flagged, named heard sound (coach.decide on each utterance)."""
     from bench.coach.fit_v2 import add_initial
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     utts = np.asarray(R["utt"])
     flag = np.zeros(len(utts), bool)
@@ -337,7 +337,7 @@ def claim_right(c, pron, expected):
 
 def evaluate(R, flag, heard, P_by_row, bars, mdl=None):
     """Claims on flagged sounds; precision on real substitutions; coverage of real substitutions."""
-    from pronunciada.coach_attr import claims_for
+    from pronunciada.findings_attr import claims_for
 
     m = np.isfinite(R["acc"])
     subs = [i for i in np.flatnonzero(m) if is_sub(R["pron"][i])]
@@ -395,7 +395,7 @@ def claim_cfg(M, lang, sens):
 
 
 def open_claims(P, expected, alts, heard, cand):
-    from pronunciada.coach_attr import claims_for
+    from pronunciada.findings_attr import claims_for
 
     return claims_for(P, expected, alts, heard, {h: 0.0 for h in AH.HEADS}, cand=cand, agree=True)
 
@@ -408,7 +408,7 @@ def _passes(c, ep, cfg):
 def learner_table(R, M, heads):
     """Per flagged (eager) sound: coaching score, flags per sensitivity, its open claims (+ right)."""
     from bench.coach.fit_v2 import add_initial
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     utts = np.asarray(R["utt"])
     rows = []
@@ -444,7 +444,7 @@ def learner_table(R, M, heads):
 
 def native_table(M, heads):
     from bench.coach.fit_v2 import add_initial
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     D = load("fleurs-val")
     out = defaultdict(list)                       # lang -> per clip: [(ep, flags, claims)]
@@ -531,10 +531,10 @@ def step_gates():
     """Claim policy per sensitivity on speechocean762 train (flags out-of-fold), English native
     cap on FLEURS validation; then a per-language coaching-score floor for the other languages'
     native cap. Writes model.json attr and results/tables/coaching_r4_gates.json."""
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     M = Co.model()
-    heads = AH.AttrHeads.load("pronunciada/data/coach/attr_heads.npz")
+    heads = AH.AttrHeads.load("pronunciada/data/sounds/attr_heads.npz")
     R = so_rows("train")
     rows, nsub = learner_table(R, M, heads)
     nat = native_table(M, heads)
@@ -570,7 +570,7 @@ def step_gates():
                                for s in SENS} for l in LANGS}
     M["attr"] = {"agree_with_candidate": True, "by_sens": by_sens, "by_lang": by_lang,
                  "precision": {s: rep["by_sens"][s]["train"]["precision"] for s in SENS}}
-    Path("pronunciada/data/coach/model.json").write_text(json.dumps(M, indent=1))
+    Path("pronunciada/data/sounds/model.json").write_text(json.dumps(M, indent=1))
     Path("results/tables/coaching_r4_gates.json").write_text(json.dumps(rep, indent=1, default=float))
     print(json.dumps({"by_lang": by_lang, "native": rep["native"]}, default=float))
 
@@ -601,10 +601,10 @@ def score_rows(rows, nsub, cfg, sens):
 
 def step_eval():
     """Held-out, once: speechocean762 test, L2-ARCTIC / EpaDB test (report only), OMPAL."""
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     M = Co.model()
-    heads = AH.AttrHeads.load("pronunciada/data/coach/attr_heads.npz")
+    heads = AH.AttrHeads.load("pronunciada/data/sounds/attr_heads.npz")
     R = so_rows("test")
     rows, nsub = learner_table(R, M, heads)
     rep = {"n_substitutions": nsub, "test": {}, "today": {}, "curve": []}
@@ -668,7 +668,7 @@ def learners_report(M, heads):
     from bench.eval_english import _their_entries
     from bench.pipeline.common import build_ref
     from bench.pipeline.labels import align_reference, arpa_to_ours
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     cfg = policy(M, "en", "balanced")
     out = {}
@@ -736,7 +736,7 @@ def ompal_report(M, heads, split):
     from bench.coach.fit_v2 import add_initial
     from bench.data import load as dload
     from bench.eval_ompal import overlap, syllable_char_spans, word_char_spans
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
     D = load(f"ompal-{split}")
     cfg = policy(M, "zh", "balanced")
     rows = []

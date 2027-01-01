@@ -83,7 +83,7 @@ run("strictness -1", lambda: sc.score(wav,text,strictness=-1))
 run("strictness 2", lambda: sc.score(wav,text,strictness=2))
 run("strictness nan", lambda: sc.score(wav,text,strictness=float("nan")))
 run("strictness str", lambda: sc.score(wav,text,strictness="0.5"))
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 from bench.sound_feedback.feedback import sound_feedback as _sound_feedback
 r=sc.score(wav,text)
 run("to_json roundtrip", lambda: len(json.loads(r.to_json())["words"]))

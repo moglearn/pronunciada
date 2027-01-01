@@ -1,9 +1,9 @@
-"""pronunciada._resample (numpy resample_poly, keeps scipy.signal out of the scoring path) and the
+"""ciada._resample (numpy resample_poly, keeps scipy.signal out of the scoring path) and the
 streamed embedding-model writer."""
 import numpy as np
 import pytest
 
-from pronunciada._resample import resample_poly
+from ciada._resample import resample_poly
 
 
 @pytest.mark.parametrize("up,down", [(1, 2), (160, 441), (1, 3), (2, 3), (4, 1), (160, 147)])

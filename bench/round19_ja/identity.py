@@ -71,7 +71,7 @@ def main():
     print(json.dumps(rep))
     if a.save:
         root = Path(__file__).resolve().parents[2]
-        np.savez_compressed(root / "pronunciada/data/coach/ja_identity.npz", kind=np.array(["mlp"]),
+        np.savez_compressed(root / "pronunciada/data/sounds/ja_identity.npz", kind=np.array(["mlp"]),
                             **{k: (v.astype(np.float16) if k in ("mu", "sd", "W1", "W2") else v) for k, v in H.items()})
         (root / "results/tables/round19_ja_identity_head.json").write_text(json.dumps(rep, indent=1))
 

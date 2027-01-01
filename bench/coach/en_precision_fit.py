@@ -29,7 +29,7 @@ from bench.calib.train_sound import KINDS
 from bench.coach.fit_v2 import fit_logistic
 from bench.data import load
 from bench.pipeline import features as pipeline
-from pronunciada import calibrate, coach, features
+from pronunciada import calibrate, findings, features
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET = "speechocean762"
@@ -99,7 +99,7 @@ def tune(p, classes, y, eligible, base):
 
 
 def probabilities(F, y, tr, te):
-    return coach._logistic(fit_logistic(F[tr], y[tr]), F[te])
+    return findings._logistic(fit_logistic(F[tr], y[tr]), F[te])
 
 
 def confusion(y, flagged):
@@ -249,7 +249,7 @@ def assemble_inputs(detail, dump, train):
                      for outer in range(5) for inner in range(5) if inner != outer})
     matrices = {pair: [] for pair in prefixes}
     labels, classes, speakers, folds, eligible = [], [], [], [], []
-    missing_word_prob = coach.gate_params()["missing_word_prob"]
+    missing_word_prob = findings.gate_params()["missing_word_prob"]
     for uid, speaker in sorted(records.items()):
         row = dump[uid]
         if "error" in row:
@@ -268,9 +268,9 @@ def assemble_inputs(detail, dump, train):
             zl, zs = d[prefix + "_z_len"].to_numpy(), d[prefix + "_z_str"].to_numpy()
             if not np.isfinite(zl).all() or not np.isfinite(zs).all():
                 raise ValueError(f"Nonfinite detail logits for {uid}, folds {pair}")
-            matrices[pair].append(coach.feature_matrix(dict(X, zl=zl, zs=zs))[valid])
+            matrices[pair].append(findings.feature_matrix(dict(X, zl=zl, zs=zs))[valid])
         labels.extend(scores[valid] < 2)
-        classes.extend(coach.sound_class(phone) for phone, keep in zip(expected, valid, strict=True) if keep)
+        classes.extend(findings.sound_class(phone) for phone, keep in zip(expected, valid, strict=True) if keep)
         speakers.extend(d.speaker.to_numpy()[valid])
         folds.extend(d.fold.to_numpy()[valid])
         eligible.extend((~omitted[X["word"]])[valid])

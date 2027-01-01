@@ -223,7 +223,7 @@ def chain_scores(lp: np.ndarray, slots: list[Slot], queries: list[tuple], exact:
 @lru_cache(maxsize=None)
 def candidates(lang: str, vowel: bool) -> tuple[str, ...]:
     """Sounds of the language of one type (vowel / consonant) that the feature table covers."""
-    from .coach import inventory
+    from .findings import inventory
 
     return tuple(c for c in inventory(lang) if A.covered(c) and (A.features(c)["type"] == "vowel") == vowel)
 
@@ -319,9 +319,9 @@ def table(result, exact: bool = False) -> Table:
 
 @lru_cache(maxsize=1)
 def params() -> dict:
-    """Fitted calibration (pronunciada/data/coach/contrast.json, bench/sound_feedback/fit.py);
+    """Fitted calibration (pronunciada/data/sounds/contrast.json, bench/sound_feedback/fit.py);
     {} when not shipped: probabilities then use the raw margin with slope 1."""
-    p = resources.files("pronunciada").joinpath("data/coach/contrast.json")
+    p = resources.files("pronunciada").joinpath("data/sounds/contrast.json")
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, OSError):

@@ -12,7 +12,7 @@ from bench.coach.dump_r3 import remove_word
 from bench.pipeline.common import fleurs_validation_records, iter_parquet_audio
 from pronunciada.scorer import Scorer
 from bench.coach.tips import tip_for
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 WANT = ("mispronounced_word", "extra_speech", "long_pause", "pause_mid_phrase", "rushed_punctuation", "fast",
         "slow", "flat_pitch")

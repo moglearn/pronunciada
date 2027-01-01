@@ -24,7 +24,7 @@ _MODELS = {}
 
 
 def _data(*parts) -> str:
-    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", *parts)
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "pronunciada", "data", *parts)
 
 
 def _model(name: str) -> LevelModel:

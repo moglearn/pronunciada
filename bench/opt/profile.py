@@ -218,7 +218,7 @@ def classify(rel: str) -> str:
     if len(p) > 2 and p[1] == "data":
         sub = p[2]
         return {"adapters": "adapter", "lex": "lexicon", "cjk": "lexicon", "calib": "calibration",
-                "coach": "coaching", "prosody": "prosody", "length": "length", "native": "native statistics"
+                "sounds": "sound heads", "prosody": "prosody", "length": "length", "native": "native statistics"
                 }.get(sub, "other data")
     return "other"
 

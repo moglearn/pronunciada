@@ -7,7 +7,7 @@
 
 // Scalar helpers shared by the scoring code. Every value is an IEEE-754
 // double and every sum names its order, so that the results agree with the
-// Python reference (pronunciada/reference/numeric.py) to the last bits. The
+// Python reference (bench/reference/numeric.py) to the last bits. The
 // library is compiled with -ffp-contract=off for the same reason.
 
 #include <algorithm>

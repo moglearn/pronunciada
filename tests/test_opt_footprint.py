@@ -7,7 +7,7 @@ def test_classify():
     assert classify("pronunciada/data/adapters/en.npz") == "adapter"
     assert classify("pronunciada/data/lex/de.tsv.gz") == "lexicon"
     assert classify("pronunciada/data/calib/sound_B.npz") == "calibration"
-    assert classify("pronunciada/data/coach/model.json") == "coaching"
+    assert classify("pronunciada/data/sounds/model.json") == "sound heads"
     assert classify("models/model.int8.onnx") == "backbone"
     assert classify("models/model.int8.emb-enc0-enc1.onnx").startswith("backbone (runtime-built")
     assert classify("models/tokens.txt") == "backbone tokens"
@@ -16,7 +16,7 @@ def test_classify():
 def test_footprint_table_per_language():
     files = {"pronunciada/scorer.py": 100, "pronunciada/data/adapters/en.npz": 1000,
              "pronunciada/data/adapters/de.npz": 2000, "pronunciada/data/lex/de.tsv.gz": 500,
-             "pronunciada/data/calib/config.json": 10, "pronunciada/data/coach/unused.npz": 7,
+             "pronunciada/data/calib/config.json": 10, "pronunciada/data/sounds/unused.npz": 7,
              "models/model.int8.onnx": 67_000, "models/model.onnx": 248_000, "models/tokens.txt": 1}
     used = {"en": {"pronunciada/data/adapters/en.npz", "pronunciada/data/calib/config.json", "models/tokens.txt"},
             "de": {"pronunciada/data/adapters/de.npz", "pronunciada/data/lex/de.tsv.gz",
@@ -31,7 +31,7 @@ def test_footprint_table_per_language():
     assert en["by_category"]["backbone"] == 67_000 and "lexicon" not in en["by_category"]
     assert t["package_bytes"] == 100 + 1000 + 2000 + 500 + 10 + 7
     assert t["by_category"]["adapter"] == {"files": 2, "bytes": 3000}
-    assert set(t["data_files_opened_by_no_language"]) == {"pronunciada/data/coach/unused.npz", "models/model.onnx"}
+    assert set(t["data_files_opened_by_no_language"]) == {"pronunciada/data/sounds/unused.npz", "models/model.onnx"}
     shared = next(r for r in t["files"] if r["file"] == "pronunciada/data/calib/config.json")
     assert shared["used_by"] == ["de", "en"]
 

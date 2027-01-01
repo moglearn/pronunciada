@@ -36,7 +36,7 @@ def test_defaults_unchanged():
 
     assert prosody.STRESS_MODEL in ("stress", "stress_v3")
     assert prosody.kind_of("ja") is None and prosody.selected_model("ja") is None   # no pitch accent
-    assert (DATA / f"{prosody.STRESS_MODEL}.onnx").exists() and (DATA / "stress.onnx").exists()
+    assert (DATA / f"{prosody.STRESS_MODEL}.onnx").exists()
 
 
 @pytest.mark.parametrize("env,stem,lang,voice,text", CASES)

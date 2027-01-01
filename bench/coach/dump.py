@@ -3,7 +3,7 @@
     python -m bench.coach.dump --sets so762-train,ompal-dev,fleurs-val [--workers 2]
 
 One pickle per set under $PRONUNCIADA_CACHE/bench/coach/dump-<set>.pkl: per utterance the
-coaching inputs of EVERY reference sound (pronunciada.coach.sound_inputs: calibrated logits,
+coaching inputs of EVERY reference sound (pronunciada.findings.sound_inputs: calibrated logits,
 raw evidence, the heard candidate), per syllable the tone / stress outputs, and per word the
 probabilities. Streaming: workers return one utterance at a time; nothing is fitted here.
 Sets: so762-train, so762-test, ompal-dev, ompal-test, l2arctic-test, epadb-test,
@@ -39,7 +39,7 @@ def _scorer(lang):
 
 
 def utt_record(res) -> dict:
-    from pronunciada.coach import sound_inputs
+    from pronunciada.findings import sound_inputs
 
     c = res._pronunciada  # noqa: SLF001
     ref = c["ref"]

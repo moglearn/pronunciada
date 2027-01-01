@@ -15,7 +15,7 @@ Rules (fixed in advance):
                  <= 3 % (stop) and then <= 5 % in total (stop + comma) of native clips flagged
   flat_pitch     4th percentile of the pitch range (semitones), clips of >= 3 words
   slow / fast    4th / 96th percentile of the articulation rate (sounds / s of speech)
-Writes the "extra_speech" and "delivery" entries of pronunciada/data/coach/model.json and
+Writes the "extra_speech" and "delivery" entries of pronunciada/data/sounds/model.json and
 results/tables/coaching_r3.json.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from bench.coach.gather import out_dir
-from pronunciada.delivery_coach import delivery_flags
+from pronunciada.findings_delivery import delivery_flags
 
 LANGS = ("en", "zh", "ja", "es", "fr", "de", "it", "pt", "ru", "ko")
 GRID = np.round(np.arange(0.02, 0.32, 0.02), 2)
@@ -98,7 +98,7 @@ def main():
         if "error" not in r:
             fl[r["lang"]].append(r)
     rep = {"extra_speech": {}, "delivery": {}, "delivery_rates": {}, "punct_stats": {}}
-    mdl_path = Path("pronunciada/data/coach/model.json")
+    mdl_path = Path("pronunciada/data/sounds/model.json")
     mdl = json.loads(mdl_path.read_text(encoding="utf-8"))
     ms = {}
     for l in LANGS:

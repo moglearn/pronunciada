@@ -13,7 +13,7 @@ Swaps: the reference's tense flag is flipped at one member sound (audio tense, r
 "said tense, expected lax", and the reverse). The symbol, alignment and every other input are
 unchanged, so the edited sound's shown probability is the native one capped by the flipped
 evidence (no re-scoring needed); 120 per direction, seed 0, at most 2 per clip and direction.
-Writes pronunciada/data/coach/ko_tense.npz, the "tense" entry of contrast_heads.json and
+Writes pronunciada/data/sounds/ko_tense.npz, the "tense" entry of contrast_heads.json and
 results/tables/round18_tense_dev.json.
 """
 from __future__ import annotations
@@ -69,7 +69,7 @@ def train():
     W = np.zeros((X.shape[1], 2), np.float32)
     W[:, 1] = m.coef_[0]
     b = np.array([0.0, m.intercept_[0]], np.float32)
-    np.savez_compressed("pronunciada/data/coach/ko_tense.npz", mu=mu.astype(np.float16), sd=sd.astype(np.float16),
+    np.savez_compressed("pronunciada/data/sounds/ko_tense.npz", mu=mu.astype(np.float16), sd=sd.astype(np.float16),
                         W=W.astype(np.float16), b=b, classes=np.array(["no", "yes"]))
     return {"n_train": int(len(y)), "n_tense": int(y.sum())}
 
@@ -190,7 +190,7 @@ def main():
                      indent=1, default=float))
     print("best", {k: best[k] for k in ("q", "slope", "native_accept", "planted_auc", "dirs")})
     if adopt:
-        p = Path("pronunciada/data/coach/contrast_heads.json")
+        p = Path("pronunciada/data/sounds/contrast_heads.json")
         m = json.loads(p.read_text(encoding="utf-8"))
         m["langs"]["ko"] = [e for e in m["langs"]["ko"] if e["contrast"] != "tense"] + [
             {"contrast": "tense", "head": "tense", "members": "RefPhone.tense", "s0": best["s0"], "slope": best["slope"],
@@ -201,7 +201,7 @@ def main():
 def test():
     """Held-out, once: FLEURS test (round-17 test clips, "after" = round-17 shipped state), tense swaps
     as on dev; before = without the tense cap, after = with the shipped parameters."""
-    m = json.loads(Path("pronunciada/data/coach/contrast_heads.json").read_text(encoding="utf-8"))
+    m = json.loads(Path("pronunciada/data/sounds/contrast_heads.json").read_text(encoding="utf-8"))
     e = [x for x in m["langs"]["ko"] if x["contrast"] == "tense"][0]
     nat, planted = dev_rows("test")
     sw = swaps(nat)

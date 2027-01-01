@@ -71,31 +71,30 @@ used only to pick between candidates. Datasets that only appear in benchmark tab
 | `data/calib/sentence_zh_recal.json` | `bench/calib/fit_sentence_zh.py` | OMPAL dev learners (calibration). |
 | `data/calib/contrast_caps.json` | `bench/calib/contrast_fix.py` | FLEURS validation (thresholds). |
 | `data/calib/contrast_word/{zh,ja}.json` | `bench/round18/fit.py` | FLEURS validation, speechocean762 train, OMPAL dev (thresholds, guards). |
-| `data/prosody/stress.onnx`, `stress_v3.onnx` (+ `.json`, `.zemb.npz`) | `bench/prosody/stress_train.py`, `bench/prosody/*` | FLEURS train (training), FLEURS validation (selection). |
-| `data/prosody/tone_zh_v2.onnx` | `bench/prosody/tone2.py` | AISHELL-3, AISHELL-1, Common Voice zh-TW train, FLEURS zh train (training). |
+| `data/prosody/stress_v3.onnx` (+ `.json`, `.zemb.npz`) | `bench/prosody/stress_train.py`, `bench/prosody/*` | FLEURS train (training), FLEURS validation (selection). |
 | `data/prosody/tone_zh_v3z.onnx` (+ `.json`, `.zemb.npz`) | `bench/prosody/tone3.py` | as v2 plus the rest of FLEURS zh train (training); AISHELL-3 test and the zh-TW test set (Common Voice) as dev sets; chosen as the default on OMPAL dev (selection). |
 | `data/length/ja.json` | `bench/length/fit_length.py`, `bench/round17/fit.py` | FLEURS ja train / validation (training, thresholds). |
-| `data/coach/model.json` | `bench/coach/fit_v2.py`, `fit_r3.py`, `fit_r4.py` | speechocean762 train, OMPAL dev, FLEURS validation (thresholds, coaching logistic). |
-| `data/coach/gate.json` | `bench/coach/fit_gate.py` | FLEURS validation planted errors (thresholds of the heard-sound gate). |
+| `data/sounds/model.json` | `bench/coach/fit_v2.py`, `fit_r3.py`, `fit_r4.py` | speechocean762 train, OMPAL dev, FLEURS validation (thresholds, coaching logistic). |
+| `data/sounds/gate.json` | `bench/coach/fit_gate.py` | FLEURS validation planted errors (thresholds of the heard-sound gate). |
 | audio-quality thresholds (constants in `pronunciada/quality.py`) | `bench/coach/audio_gate.py` | FLEURS validation + synthetic degradations, cv-real dev half (Common Voice) (thresholds). |
-| `data/coach/attr_heads.npz` | `bench/coach/fit_r4.py heads` | FLEURS train (training), FLEURS validation (leak check). |
-| `data/coach/contrast_heads.json`, `ko_tense.npz` | `bench/round17/fit.py`, `bench/round18/tense.py` | FLEURS train (training), FLEURS validation (thresholds). |
-| `data/coach/contrast.json` | `bench/sound_feedback/contrast_fit.py` | FLEURS train, 400 native recordings per language, planted two-way contrasts (one slope and bias per language). |
-| `data/coach/ko_identity.npz`, `data/calib/ko_identity_word.json` | `bench/round19ko/identity_mlp.py`, `bench/round19ko/select.py` | FLEURS ko train + Zeroth-Korean train (OpenSLR 40, CC BY 4.0; training); FLEURS ko validation + Common Voice 22.0 ko (CC0) dev pool with planted text edits (thresholds, selection). |
-| `data/coach/zh_sound.npz` | round 12b (`bench/calib/ompal_sound_emb.py`) | OMPAL dev learners (training). |
+| `data/sounds/attr_heads.npz` | `bench/coach/fit_r4.py heads` | FLEURS train (training), FLEURS validation (leak check). |
+| `data/sounds/contrast_heads.json`, `ko_tense.npz` | `bench/round17/fit.py`, `bench/round18/tense.py` | FLEURS train (training), FLEURS validation (thresholds). |
+| `data/sounds/contrast.json` | `bench/sound_feedback/contrast_fit.py` | FLEURS train, 400 native recordings per language, planted two-way contrasts (one slope and bias per language). |
+| `data/sounds/ko_identity.npz`, `data/calib/ko_identity_word.json` | `bench/round19ko/identity_mlp.py`, `bench/round19ko/select.py` | FLEURS ko train + Zeroth-Korean train (OpenSLR 40, CC BY 4.0; training); FLEURS ko validation + Common Voice 22.0 ko (CC0) dev pool with planted text edits (thresholds, selection). |
+| `data/sounds/zh_sound.npz` | round 12b (`bench/calib/ompal_sound_emb.py`) | OMPAL dev learners (training). |
 | `data/calib/sentence_r19.npz` | `bench/round19/fit_final.py` | speechocean762 train (training); FLEURS validation English natives (native guard). |
 | `data/calib/sentence_r20.npz` | `bench/calib/train_sentence_ctx.py` | speechocean762 train (training); FLEURS validation English natives (native check). |
 | `data/calib/nativeness.npz` | `bench/calib/train_nativeness.py`, `bench/cv_native.py` | Common Voice 22.0 train split, self-declared accents (CC0; training); FLEURS train (reference statistics per language); the fitting part of L3HK (Kang et al., Scientific Data 2023, CC BY 4.0, osf.io/djc69): 227 Hong Kong learners of French, German and Spanish, none of them in the benchmark. |
 | `data/calib/char_zh.npz` | `bench/calib/train_char_score.py` | OMPAL dev learners, teacher marks per character (CC BY 4.0; training); FLEURS zh validation natives with planted changes (guards). |
 | `data/calib/seqhead_en.onnx`, `seqhead_en.npz` | `bench/round19/train_seq_final.py` | speechocean762 train (training; blend weights chosen on train cross-validation folds). |
-| `data/coach/de_identity.npz` | `bench/round19/identity_train.py`, `cv_train.py` | FLEURS de train + Common Voice 22.0 de train natives (CC0) (training; labels = classes of the German front-end's reference sounds). |
+| `data/sounds/de_identity.npz` | `bench/round19/identity_train.py`, `cv_train.py` | FLEURS de train + Common Voice 22.0 de train natives (CC0) (training; labels = classes of the German front-end's reference sounds). |
 | `data/calib/de_identity_word.json` | `bench/round19/identity_fit.py` | round-19 German dev set (Common Voice 22.0 dev split + FLEURS validation, planted edits) and held-out Common Voice de train speakers (thresholds, selection). |
 | `data/calib/stress_rel/en.json`, `es.json` | `bench/calib/stress_rel_fit.py` | FLEURS en / es validation natives with planted stress errors, fit half (calibration); check half (choice of the shift). |
 | `data/calib/stress_rel/de.json`, `data/calib/word_lang/de.json` | `bench/round19/stress_save.py`; `bench/round19/` (commit `66a0af2`) | round-19 German dev set, fit fold (calibration). |
-| `data/coach/identity/{es,pt,ru,zh}.npz` | `bench/round19_rollout/train.py` | FLEURS train natives + Common Voice 22.0 speakers of its dev split (CC0) (training; labels = classes of the language front-end's reference sounds, `bench/round19_rollout/collect.py`). |
+| `data/sounds/identity/{es,pt,ru,zh}.npz` | `bench/round19_rollout/train.py` | FLEURS train natives + Common Voice 22.0 speakers of its dev split (CC0) (training; labels = classes of the language front-end's reference sounds, `bench/round19_rollout/collect.py`). |
 | `data/calib/identity/{es,pt,ru,zh}.json` | `bench/round19_rollout/fit.py`; zh round-20 keys `bench/round20_mandarin/dev.py` | Common Voice 22.0 dev-split speakers (planted edits, native pool) and FLEURS validation (thresholds, guards, selection). |
-| `data/coach/ja_identity.npz`, `data/length/ja_r19.json`, `data/calib/word_step/ja.json` | `bench/round19_ja/identity.py`, `length_fit3.py`, `step.py` / `stepgrid2.py` | Common Voice ja train (CC0) + FLEURS ja train (training); Common Voice ja dev + FLEURS validation planted edits (word step: calibration, selection). |
-| `data/coach/inventory.json` | front-ends over FLEURS text | FLEURS (text). |
+| `data/sounds/ja_identity.npz`, `data/length/ja_r19.json`, `data/calib/word_step/ja.json` | `bench/round19_ja/identity.py`, `length_fit3.py`, `step.py` / `stepgrid2.py` | Common Voice ja train (CC0) + FLEURS ja train (training); Common Voice ja dev + FLEURS validation planted edits (word step: calibration, selection). |
+| `data/sounds/inventory.json` | front-ends over FLEURS text | FLEURS (text). |
 | `data/cjk/zh_neutral.txt`, `zh_tw_tones.txt` | hand-written | project (Apache-2.0). |
 | `data/carrier/fr.npz` (264 kB) | cut by hand-run script (issue #10) | **redistributed audio, CC BY 4.0**: the first 1.4-1.7 s of six FLEURS fr_fr train recordings (ids 10008051639162028459, 10017966023505387813, 10051137832541924170, 1008092883380037493, 10084366264099396147, 10111525558417401029), cut at a word end, level-normalised, int16. Played to the speech model before a lone short French word; the six were chosen by a fixed rule (the first recordings of the train archive whose opening words score as clean native speech, 1.4-1.7 s) before they were tried; using all six together rather than one was decided on FLEURS fr validation (isolated words cut from sentences: selection). |
 | `data/carrier/{en,de,es,it,ru,ja,zh}.npz` (about 290 kB each) | `bench/shortword/carriers.py build` | **redistributed audio, CC BY 4.0**: the first 1.4-1.7 s of six FLEURS train recordings per language (ids in `data/carrier/ATTRIBUTION.txt`), cut at a word end, level-normalised, int16; chosen by the French rule (the first recordings by id whose opening words score as clean native speech) before they were tried. Used only with `PRONUNCIADA_CARRIER=1`. Which languages ship was decided on FLEURS validation (isolated words cut from sentences: selection; `results/shortword_carriers.md`). |
@@ -170,14 +169,14 @@ attribution. The share-alike clause does not reach the code that reads them (sep
 The other shipped files are declared Apache-2.0. Most calibration files are fitted on scores
 (error / no-error labels), not on the lexicons. Some files, however, were trained with labels
 taken from the front-end's references, which for it / pt / ru come from the files above, the
-same basis on which the three adapters are treated as CC BY-SA: `data/coach/identity/pt.npz`,
+same basis on which the three adapters are treated as CC BY-SA: `data/sounds/identity/pt.npz`,
 `ru.npz` (sound classes of the reference), `data/prosody/stress_v3.onnx` and its `.json`
 (primary stress of the reference; one model shared by en de es it pt ru), and
-`data/coach/attr_heads.npz` (attributes of the reference sounds; FLEURS train of all ten
+`data/sounds/attr_heads.npz` (attributes of the reference sounds; FLEURS train of all ten
 languages; read by scoring for ja ko ru zh), and the two files in `data/judge` (the references of all
 languages; read by scoring in all of them). How to classify them is open question 4.
 
-A way round the question for Korean and Mandarin (issue #14): `data/coach/aspirated_head.npz` is
+A way round the question for Korean and Mandarin (issue #14): `data/sounds/aspirated_head.npz` is
 the aspiration head of `attr_heads.npz` refitted on seven languages only (en zh ja es fr de ko,
 no it / pt / ru data; `bench/coach/fit_aspirated_clean.py`), Apache-2.0 with no open question.
 With `PRONUNCIADA_PERMISSIVE=1`, or `scripts/export_cpp_bundle.py --permissive` for the C++ core,

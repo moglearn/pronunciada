@@ -8,10 +8,10 @@ validation; bench/round17/fit.py). sigmoid(z) is "the feature was realised as ex
 * where the contrast is adopted as a cap, the scorer composes z with the shown sound log-odds
   by the minimum (with the round-16 caps: min, not product); word / sentence inputs and the
   coaching score are unchanged;
-* coaching reads z for the aspiration / palatalisation feature tips (pronunciada.coach).
-Parameters: pronunciada/data/coach/contrast_heads.json. Switch: PRONUNCIADA_HEAD_CAPS=0.
+* coaching reads z for the aspiration / palatalisation feature tips (pronunciada.findings).
+Parameters: pronunciada/data/sounds/contrast_heads.json. Switch: PRONUNCIADA_HEAD_CAPS=0.
 
-PRONUNCIADA_PERMISSIVE=1: Korean and Mandarin aspiration is read from data/coach/aspirated_head.npz
+PRONUNCIADA_PERMISSIVE=1: Korean and Mandarin aspiration is read from data/sounds/aspirated_head.npz
 instead of attr_heads.npz. That head is fitted on seven languages whose reference sounds do not
 come from a share-alike lexicon (bench/coach/fit_aspirated_clean.py; docs/LICENSING.md section 5),
 with its own s0 and coaching bars (the entry's "permissive" block). Off by default: the published
@@ -31,7 +31,7 @@ from . import attr_heads as AH
 
 @lru_cache(maxsize=1)
 def _config() -> dict:
-    p = resources.files("pronunciada").joinpath("data/coach/contrast_heads.json")
+    p = resources.files("pronunciada").joinpath("data/sounds/contrast_heads.json")
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, OSError):
@@ -58,7 +58,7 @@ def entries(lang: str) -> list[dict]:
 
 @lru_cache(maxsize=4)
 def _head_file(name: str):
-    return AH.AttrHeads.load(resources.files("pronunciada").joinpath("data/coach").joinpath(name))
+    return AH.AttrHeads.load(resources.files("pronunciada").joinpath("data/sounds").joinpath(name))
 
 
 def heads_for(e: dict):
@@ -68,8 +68,8 @@ def heads_for(e: dict):
 
 @lru_cache(maxsize=1)
 def _tense_head():
-    """Round 18: Korean lax / tense head (data/coach/ko_tense.npz), or None."""
-    p = resources.files("pronunciada").joinpath("data/coach/ko_tense.npz")
+    """Round 18: Korean lax / tense head (data/sounds/ko_tense.npz), or None."""
+    p = resources.files("pronunciada").joinpath("data/sounds/ko_tense.npz")
     try:
         with p.open("rb") as f:
             z = dict(np.load(f, allow_pickle=False))

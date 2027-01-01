@@ -29,7 +29,7 @@ import os
 import sys
 
 import numpy as np
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 
 def _clips(set_name: str, lang: str, n: int):

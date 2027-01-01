@@ -1,5 +1,5 @@
 """Confidence models of the "what it sounded like" and mouth-level hint tiers
-(pronunciada/data/coach/sound_feedback.json).
+(pronunciada/data/sounds/sound_feedback.json).
 
     python -m bench.sound_feedback.fit_feedback            # cross-validation table + final fit
 
@@ -24,7 +24,7 @@ from bench.sound_feedback import dump as D
 from bench.sound_feedback.rows import cmp, coverage_curve, exact, is_sub, learner_rows
 from pronunciada import sound_evidence as SE
 
-OUT = Path(__file__).resolve().parents[2] / "pronunciada" / "data" / "coach" / "sound_feedback.json"
+OUT = Path(__file__).resolve().parents[2] / "pronunciada" / "data" / "sounds" / "sound_feedback.json"
 C_HEARD, C_HINT = 0.1, 1.0
 
 

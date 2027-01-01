@@ -8,7 +8,7 @@ frame posteriors (and the sound probability built on them) barely separate 자�
 linear softmax on the sound's enc1|enc3|enc5 vector plus its neighbours' mean predicts which of the
 seven Korean vowel classes was said (a ʌ o u ɯ i e; ㅐ / ㅔ merged; ㅢ not judged). Labels: the vowel
 of the syllable in the prompt (natives read their own prompt). Fitted on FLEURS ko TRAIN only.
-Writes pronunciada/data/coach/ko_vowel.npz (float16 weights) and results/tables/round19_ko_vowel_head.json.
+Writes pronunciada/data/sounds/ko_vowel.npz (float16 weights) and results/tables/round19_ko_vowel_head.json.
 """
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def report(H: dict) -> dict:
     return out
 
 
-def save(H: dict, path="pronunciada/data/coach/ko_vowel.npz"):
+def save(H: dict, path="pronunciada/data/sounds/ko_vowel.npz"):
     np.savez_compressed(path, mu=H["mu"].astype(np.float16), sd=H["sd"].astype(np.float16),
                         W=H["W"].astype(np.float16), b=H["b"].astype(np.float32), classes=np.array(CLASSES))
 

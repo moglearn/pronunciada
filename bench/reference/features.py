@@ -42,7 +42,7 @@ IDENTITY_CAT = ("phone", "comp_tok")      # categorical columns given as codes (
 
 
 def _data(*parts) -> str:
-    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", *parts)
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "pronunciada", "data", *parts)
 
 
 # ----------------------------------------------------------------------------- phone classes
@@ -239,7 +239,7 @@ TEXT_COLS = ("phone", "cls", "position", "comp_tok", "comp_cls", "last_comp_tok"
 
 def phone_table(lp, target, ev, tokens, ns=None, dur=None) -> dict:
     """Per-sound columns (base + derived), as pronunciada.features.phone_table. ev = output of
-    pronunciada.reference.align.score_phones; ns = NativeStats or None; dur = audio seconds."""
+    bench.reference.align.score_phones; ns = NativeStats or None; dur = audio seconds."""
     S = ev["slots"]
     s = [x["llr_sub"] for x in S]
     n = len(target["phones"])

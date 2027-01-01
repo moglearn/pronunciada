@@ -28,7 +28,7 @@ classifiers = [
     "Topic :: Education",
 ]
 # Runtime core: every language's acoustic scoring, English and the European front-ends.
-# scipy is not imported anywhere under pronunciada/ (resampling: pronunciada/_resample.py, numpy only);
+# scipy is not imported anywhere under pronunciada/ (resampling: Ciada's _resample.py, numpy only);
 # the tests compare against it and bench/ uses it, so it sits in the dev and bench extras.
 dependencies = ["ciada>=0.3,<0.4", "numpy>=1.24", "onnxruntime>=1.23", "soundfile>=0.12"]
 

@@ -14,7 +14,7 @@ from bench.round19ko.vowel_head import CLASSES, predict
 from pronunciada import attr_heads as AH
 
 
-def load_head(path="pronunciada/data/coach/ko_vowel.npz"):
+def load_head(path="pronunciada/data/sounds/ko_vowel.npz"):
     z = np.load(path)
     return {k: (z[k].astype(np.float32) if z[k].dtype.kind == "f" else z[k]) for k in z.files}
 

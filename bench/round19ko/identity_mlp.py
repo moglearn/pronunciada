@@ -71,7 +71,7 @@ def main():
     ap.add_argument("--extra", nargs="*", default=[])
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--every", type=int, default=1, help="use every n-th clip of the extra sets")
-    ap.add_argument("--out", default="pronunciada/data/coach/ko_identity.npz")
+    ap.add_argument("--out", default="pronunciada/data/sounds/ko_identity.npz")
     a = ap.parse_args()
     X, y, _ = rows_xy(CO.load("fleurs-train", "base"), dtype=np.float16)
     for name in a.extra:

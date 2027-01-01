@@ -46,8 +46,8 @@ WHY = [  # (path prefix, why scoring reads it)
     ("calib/identity/", "sound-identity word rule"),
     ("calib/prosody/", "tone / stress channel word calibrator"),
     ("calib/", "sound / word / sentence calibration models and configuration"),
-    ("coach/identity/", "sound-identity head (word factor in the score)"),
-    ("coach/", "head read by scoring (identity, contrast, tense or attribute evidence in the score)"),
+    ("sounds/identity/", "sound-identity head (word factor in the score)"),
+    ("sounds/", "head read by scoring (identity, contrast, tense or attribute evidence in the score)"),
     ("length/", "length channel parameters"),
     ("prosody/", "stress / tone model and its calibration"),
 ]

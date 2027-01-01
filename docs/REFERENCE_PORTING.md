@@ -1,6 +1,6 @@
 # Porting the scoring post-processing
 
-`pronunciada/reference/` is a second implementation of the alignment, evidence and calibration
+`bench/reference/` is a second implementation of the alignment, evidence and calibration
 steps, written with the Python standard library only (no NumPy) so that it can be translated line
 by line to C++, Swift, Kotlin or Rust. It gives the same numbers as the production code
 (`pronunciada/align.py`, `pronunciada/lattice.py`, `pronunciada/calibrate.py`); the tests in
@@ -139,5 +139,5 @@ stored posteriors. `universal` is `pipeline.universal_scores` on the `plain` evi
 | `pronunciada/data/calib/phone_dist.npz` | 127 x 127 float32 distances + token list | 13 KB |
 | `pronunciada/data/native/<lang>.json` | JSON native statistics (count, mean, std per phone / position / class) | 93-227 KB |
 
-The .npy and tree array layouts are described in `pronunciada/reference/npz.py` and
-`pronunciada/reference/calibrate.py`.
+The .npy and tree array layouts are described in `bench/reference/npz.py` and
+`bench/reference/calibrate.py`.

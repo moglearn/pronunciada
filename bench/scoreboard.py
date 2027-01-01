@@ -13,7 +13,7 @@ import json
 import math
 from collections import defaultdict
 from pathlib import Path
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 ROOT = Path(__file__).resolve().parents[1]
 T = ROOT / "results" / "tables"

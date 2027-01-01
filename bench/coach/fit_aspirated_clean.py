@@ -1,9 +1,9 @@
 """The aspiration head refitted without the three languages whose reference sounds come from
 share-alike lexicons (issue #14).
 
-    python -m bench.coach.fit_aspirated_clean          # -> pronunciada/data/coach/aspirated_head.npz
+    python -m bench.coach.fit_aspirated_clean          # -> pronunciada/data/sounds/aspirated_head.npz
 
-pronunciada/data/coach/attr_heads.npz is fitted on FLEURS train of all ten languages; the labels
+pronunciada/data/sounds/attr_heads.npz is fitted on FLEURS train of all ten languages; the labels
 of it / pt / ru are attributes of reference sounds built from the CC BY-SA WikiPron lexicons
 (docs/LICENSING.md, open question 4). This file holds the one head that scoring reads for Korean
 and Mandarin, "aspirated", fitted by the same rule as bench/coach/fit_r4.py heads on the other
@@ -24,7 +24,7 @@ from bench.coach import fit_r4 as F
 from pronunciada import attr_heads as AH
 
 LANGS = ("en", "zh", "ja", "es", "fr", "de", "ko")
-OUT = Path("pronunciada/data/coach/aspirated_head.npz")
+OUT = Path("pronunciada/data/sounds/aspirated_head.npz")
 H = "aspirated"
 
 
@@ -53,7 +53,7 @@ def main():
         a, r = AH.labels(t[0]), AH.labels(t[1])
         if H in a and H in r and a[H] != r[H]:
             items.append((s, a[H], r[H]))
-    old = AH.AttrHeads.load("pronunciada/data/coach/attr_heads.npz").heads[H]
+    old = AH.AttrHeads.load("pronunciada/data/sounds/attr_heads.npz").heads[H]
     res, models = {}, {}
 
     def score(pred_fn, key):
@@ -103,14 +103,14 @@ def caps():
     """python -m bench.coach.fit_aspirated_clean caps: the round-17 cap (s0, slope) and coaching bars
     for ko / zh refitted with this head by the rule of bench/round17/fit.py (FLEURS validation), and
     both heads on the held-out FLEURS test chunks (looked at once). Written as the "permissive" block
-    of the ko / zh aspiration entries of data/coach/contrast_heads.json (the default entries are not
+    of the ko / zh aspiration entries of data/sounds/contrast_heads.json (the default entries are not
     changed); report results/tables/aspirated_head_clean_caps.json."""
     from bench.round17 import fit as R
 
-    cfg_p = Path("pronunciada/data/coach/contrast_heads.json")
+    cfg_p = Path("pronunciada/data/sounds/contrast_heads.json")
     cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
     clean = AH.AttrHeads.load(OUT)
-    full = AH.AttrHeads.load("pronunciada/data/coach/attr_heads.npz")
+    full = AH.AttrHeads.load("pronunciada/data/sounds/attr_heads.npz")
     rep = {"langs": {}}
     for lang in ("ko", "zh"):
         entry = next(e for e in cfg["langs"][lang] if e["contrast"] == "aspiration")

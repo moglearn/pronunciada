@@ -1,7 +1,7 @@
 """CTC forced alignment and per-sound evidence (port of pronunciada/align.py).
 
 Input: adapted frame log-posteriors lp[T][127] (float32 values held as doubles; frame t covers
-0.02 * t + 0.03 s .. + 0.02 s) and the slots of the target (pronunciada.reference.lattice).
+0.02 * t + 0.03 s .. + 0.02 s) and the slots of the target (bench.reference.lattice).
 
 Quantities (all natural-log, base e):
   L_can        log P(audio | canonical lattice), full CTC sum over every path;

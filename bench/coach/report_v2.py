@@ -26,7 +26,7 @@ def main():
     HL = json.loads((T / "coaching_v2_heldout_leaky.json").read_text(encoding="utf-8"))
     L1 = json.loads((T / "coaching_learners.json").read_text(encoding="utf-8"))
     ST = json.loads((T / "coaching_stress.json").read_text(encoding="utf-8")) if (T / "coaching_stress.json").exists() else None
-    M = json.loads(Path("pronunciada/data/coach/model.json").read_text(encoding="utf-8"))
+    M = json.loads(Path("pronunciada/data/sounds/model.json").read_text(encoding="utf-8"))
     o = ["# Coaching feedback and audio-quality gate", "",
          "Design, schema and app guidance: [docs/COACHING.md](../docs/COACHING.md). Round 2 (this "
          "section) replaced the sound / Mandarin-tone operating point of round 1 (below) with one fitted "

@@ -1,4 +1,4 @@
-"""Default English tip sentences for coaching items (pronunciada.coach). Separate from the data:
+"""Default English tip sentences for coaching items (pronunciada.findings). Separate from the data:
 an app can ignore this module and map `tip_key` + `params` to its own or localised copy.
 
     tips(items, max_tips=3) -> [{"tip_key", "text", "params", "item"}]

@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 from pronunciada import calibrate as C
-from pronunciada import coach as Co
-from pronunciada import coach_zh as CZ
+from pronunciada import findings as Co
+from pronunciada import sound_zh as CZ
 from pronunciada import sound_emb as SE
 
 

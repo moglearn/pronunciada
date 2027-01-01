@@ -25,7 +25,7 @@ import json  # noqa: E402
 import os  # noqa: E402
 import resource  # noqa: E402
 import sys  # noqa: E402
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 OPENED: set[str] = set()
 

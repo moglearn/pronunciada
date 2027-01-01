@@ -54,7 +54,7 @@ def _miscue_items(result, items=None):
         return items
     if getattr(result, "_pronunciada", None) is None:
         return None
-    from ..coach import coaching
+    from ..findings import coaching
     from ..unread import scored
 
     try:

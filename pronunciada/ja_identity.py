@@ -48,7 +48,7 @@ def classes(ref) -> list[str | None]:
 
 @lru_cache(maxsize=1)
 def head():
-    p = resources.files("pronunciada").joinpath("data/coach/ja_identity.npz")
+    p = resources.files("pronunciada").joinpath("data/sounds/ja_identity.npz")
     try:
         with p.open("rb") as f:
             z = dict(np.load(f, allow_pickle=False))

@@ -20,8 +20,8 @@ def main():
     from bench.calib.ompal_sound_emb import _path
     from bench.data import load
     from bench.pipeline.common import iter_parquet_audio, records
-    from pronunciada import coach as Co
-    from pronunciada import coach_zh as CZ
+    from pronunciada import findings as Co
+    from pronunciada import sound_zh as CZ
     from pronunciada.scorer import Scorer
 
     sc = Scorer("zh", threads=2, explain_away=False)

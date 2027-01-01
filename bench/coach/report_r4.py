@@ -38,8 +38,8 @@ def main():
          "(≤ 0.3 per clip at \"balanced\") is what limits coverage. Used as stand-alone detectors, the heads "
          "hear contrasts the scorer is blind to: Korean aspiration AUC 0.97 (scorer 0.64), Russian soft / hard "
          "0.95 (0.72), Japanese vowel length 0.95 (0.75).", "",
-         "### Heads (`pronunciada/attr_heads.py`, `data/coach/attr_heads.npz`, "
-         f"{Path('pronunciada/data/coach/attr_heads.npz').stat().st_size // 1024} KB)", "",
+         "### Heads (`pronunciada/attr_heads.py`, `data/sounds/attr_heads.npz`, "
+         f"{Path('pronunciada/data/sounds/attr_heads.npz').stat().st_size // 1024} KB)", "",
          "Per feature, a multinomial logistic regression on the round-12b pooled vector of the sound (enc1 | enc3 | "
          "enc5 mean over its aligned frames ± 1) and optionally the mean of its two neighbours' vectors. Trained on "
          f"FLEURS **train** natives, all ten languages pooled ({Hd['n_train']:,} sounds, ≤ 2,500 per language and "

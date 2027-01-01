@@ -70,7 +70,7 @@
     "eager": 0.4146639643085242
    },
    "emb": "zh_sound.npz",
-   "note": "round 12b: initial / final thresholds on the Mandarin score of pronunciada/coach_zh.py (OMPAL dev, speaker-grouped OOF, precision 0.8 / 0.7 / 0.6)"
+   "note": "round 12b: initial / final thresholds on the Mandarin score of pronunciada/sound_zh.py (OMPAL dev, speaker-grouped OOF, precision 0.8 / 0.7 / 0.6)"
   },
   "en": {
    "sound_model": {

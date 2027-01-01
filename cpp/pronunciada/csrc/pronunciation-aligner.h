@@ -14,7 +14,7 @@
 namespace pronunciada {
 
 // CTC forced alignment and per-sound evidence. A port of
-// pronunciada/reference/align.py (score_slots); the quantities are defined
+// bench/reference/align.py (score_slots); the quantities are defined
 // there. All values are natural logs.
 
 struct SlotEvidence {

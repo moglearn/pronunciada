@@ -1,4 +1,4 @@
-"""Write the golden test vectors of the dependency-free reference (pronunciada/reference).
+"""Write the golden test vectors of the dependency-free reference (bench/reference).
 
     python scripts/make_reference_golden.py [--out tests/data/reference_golden] [--per-lang 2]
 
@@ -23,10 +23,10 @@ clip = {"id", "text", "T", "lp_q": base64 of T x 127 little-endian int16 (row-ma
         "sound_model": {"file", "rows": X, "expected": [{head: value}]},
         "word_model": {"file", "rows": X, "expected": [{head: value}]},
         "omission": {"llr_del": [[...] per word], "expected": [P per word]},
-        "dur": audio seconds, "target": {"words", "syllables", "phones"} (pronunciada.reference.features),
+        "dur": audio seconds, "target": {"words", "syllables", "phones"} (bench.reference.features),
         "universal": {"expected": {"sound": {"z_len", "z_str", "reg"}, "word": {"z_len", "z_str"}}}}
-evidence = output of pronunciada.reference.align.score_phones; "universal" = output of
-pronunciada.reference.pipeline.universal_scores on the "plain" evidence. Floats that are not finite are
+evidence = output of bench.reference.align.score_phones; "universal" = output of
+bench.reference.pipeline.universal_scores on the "plain" evidence. Floats that are not finite are
 written as the strings "NaN", "Infinity", "-Infinity".
 """
 from __future__ import annotations
@@ -83,10 +83,10 @@ def main(argv=None) -> None:
     from bench.zipa_model import AcousticModel
     from pronunciada.adapter import Adapter
     from pronunciada.audio import load_audio
-    from pronunciada.reference import align as RA
-    from pronunciada.reference import calibrate as RC
-    from pronunciada.reference import pipeline as RP
-    from pronunciada.reference.tokens import load_tokens
+    from bench.reference import align as RA
+    from bench.reference import calibrate as RC
+    from bench.reference import pipeline as RP
+    from bench.reference.tokens import load_tokens
     from pronunciada.text import get_g2p
     from pronunciada.variants import NativeStats
 

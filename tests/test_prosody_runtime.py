@@ -60,7 +60,7 @@ def test_default_tone_model_is_v3z():
     from pronunciada import prosody
 
     assert prosody.TONE_MODEL == "tone_zh_v3z"
-    assert all((DATA / f"{m}.onnx").exists() for m in ("tone_zh_v2", "tone_zh_v3z"))
+    assert (DATA / "tone_zh_v3z.onnx").exists()
 
 
 def test_model_files_small():
@@ -104,7 +104,6 @@ def test_tone_end_to_end(acoustic, tmp_path):
     assert np.mean([o["tone_prob"] for o in out]) > np.mean([o["tone_prob"] for o in out_bad]) + 0.2
 
 
-@pytest.mark.skipif(not (DATA / "stress.onnx").exists(), reason="stress model not exported")
 def test_stress_end_to_end(acoustic, tmp_path):
     from pronunciada.text import get_g2p
 
@@ -171,10 +170,9 @@ def test_latency_10s(acoustic, tmp_path):
     assert min(ts) < 0.1          # budget 20 ms on an idle M3; loose bound for loaded machines
 
 
-@pytest.mark.skipif(not (DATA / "tone_zh_v2.onnx").exists(), reason="v2 tone model not exported")
 @pytest.mark.parametrize("stem", ["tone_zh", "tone_zh_v2"])
 def test_both_tone_models_end_to_end(acoustic, tmp_path, monkeypatch, stem):
-    """Both shipped Mandarin models (round-1 local, round-2 utterance-level) through the same
+    """The two older Mandarin models (round-1 local, round-2 utterance-level) through the same
     interface; v2 must see the whole utterance (the meta flag `sequence`)."""
     from pronunciada.text import get_g2p
 
@@ -190,7 +188,6 @@ def test_both_tone_models_end_to_end(acoustic, tmp_path, monkeypatch, stem):
     assert np.mean([o["tone_prob"] > 0.5 for o in out]) > 0.6
 
 
-@pytest.mark.skipif(not (DATA / "tone_zh_v2.onnx").exists(), reason="v2 tone model not exported")
 def test_v2_parity_with_training_pipeline(acoustic, tmp_path, monkeypatch):
     pytest.importorskip("torch")
     from bench.prosody.common import to_track
@@ -198,7 +195,7 @@ def test_v2_parity_with_training_pipeline(acoustic, tmp_path, monkeypatch):
     from bench.prosody.tone2 import load2, predict_utts, softmax
     from pronunciada.text import get_g2p
 
-    monkeypatch.setenv("PRONUNCIADA_TONE_MODEL", "tone_zh_v2")
+    monkeypatch.setenv("PRONUNCIADA_TONE_MODEL", model_stem("tone_zh_v2"))
     sc = ProsodyScorer("zh")
     try:
         net, kind, _ = load2(sc.meta["model"])

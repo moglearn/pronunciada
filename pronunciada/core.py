@@ -300,7 +300,7 @@ def score_phones(samples, sample_rate: int, target, lang: str, strictness: float
 
     samples: 1-D float32 / float64 array-like (values outside [-1, 1] are clipped, as for decoded
     audio); sample_rate: must be 16000, any other rate raises ValueError (resample first, e.g. with
-    pronunciada._resample.resample_poly as pronunciada.audio.resample does);
+    ciada._resample.resample_poly as pronunciada.audio.resample does);
     target: dict or JSON text (pronunciada.core format) for the same language;
     scorer: an existing Scorer(lang, frontend=False) to use, else one is built and cached per
     (lang, kw) with `kw` passed to Scorer (precision, threads, ...).

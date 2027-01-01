@@ -1,7 +1,7 @@
 """Round 19 rollout: "which sound was said" evidence for the word probability, any language.
 
 The generic form of the German and Korean heads of round 19 (pronunciada/de_identity.py,
-ko_identity.py; those stay as they are). A one-hidden-layer MLP (``data/coach/identity/<lang>.npz``)
+ko_identity.py; those stay as they are). A one-hidden-layer MLP (``data/sounds/identity/<lang>.npz``)
 on the pooled enc1|enc3|enc5 vector of a sound plus its neighbours' mean predicts which of the
 language's sound classes was said. It was fitted on native read speech only (FLEURS train, Common
 Voice natives; bench/round19_rollout/train.py) with the front-end's reference of the prompt as label.
@@ -33,7 +33,7 @@ from . import attr_heads as AH
 
 @lru_cache(maxsize=None)
 def _head(lang: str):
-    p = resources.files("pronunciada").joinpath(f"data/coach/identity/{lang}.npz")
+    p = resources.files("pronunciada").joinpath(f"data/sounds/identity/{lang}.npz")
     try:
         with p.open("rb") as f:
             z = dict(np.load(f, allow_pickle=False))

@@ -23,7 +23,7 @@ def main():
     import pandas as pd
 
     from bench.coach import fit_v2 as V
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     R = V.so762_rows("so762-train", "train")
     m = np.isfinite(R["acc"])

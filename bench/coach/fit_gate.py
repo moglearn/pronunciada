@@ -7,7 +7,7 @@ articulatory feature" precision of heard_ipa on flagged planted substitutions is
 take the one with the highest pooled coverage (diagnosed / all planted substitutions).
 Tones / stress: the loosest posterior bar whose exact precision is >= 0.85 (else the bar with
 the highest precision that still diagnoses >= 20 % of the flagged items, reported as such).
-Writes pronunciada/data/coach/gate.json and results/tables/coaching_gate.json.
+Writes pronunciada/data/sounds/gate.json and results/tables/coaching_gate.json.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import numpy as np
 
 from bench.coach.gather import out_dir
 from pronunciada import articulatory as A
-from pronunciada.coach import DEFAULT_GATE, heard_candidate
+from pronunciada.findings import DEFAULT_GATE, heard_candidate
 
 LANGS = ("en", "zh", "ja", "es", "fr", "de", "it", "pt", "ru", "ko")
 TARGET = 0.85
@@ -269,7 +269,7 @@ def main():
                               "precision_within1": s["precision_within1"], "precision_exact": s["precision_exact"]})
     keep = {k: g[k] for k in DEFAULT_GATE}
     keep["by_lang"] = g["by_lang"]
-    Path("pronunciada/data/coach/gate.json").write_text(json.dumps(
+    Path("pronunciada/data/sounds/gate.json").write_text(json.dumps(
         {"schema_version": 1, "fitted_on": "FLEURS validation, planted substitutions (bench/coach/fit_gate.py)",
          "thresholds": keep}, indent=1))
     rep = {"thresholds": keep, "phones": ps, "classes": class_stats(rows, g), "grid": grid,

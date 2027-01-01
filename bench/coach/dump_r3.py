@@ -43,7 +43,7 @@ def remove_word(ref, k):
 
 
 def _one(job):
-    from pronunciada.delivery_coach import delivery_inputs, extra_segments
+    from pronunciada.findings_delivery import delivery_inputs, extra_segments
 
     kind, lang, rid, audio, text, labels = job
     sc = _scorer(lang)

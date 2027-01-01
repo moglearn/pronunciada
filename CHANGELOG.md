@@ -3,6 +3,11 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
+## Unreleased
+
+- Cleaned up inside, no score or time changes: the resampler is Ciada's, files of the former coaching feature that scoring reads have
+  names that say so, two older tone and stress models and the porting reference (now `bench/reference`) are no longer in the package.
+
 ## 2.1.1 (2027-01-01)
 
 Found in a night of testing against real recordings and everyday texts in all 35 languages.

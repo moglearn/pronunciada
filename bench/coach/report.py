@@ -27,7 +27,7 @@ def main():
     ID = json.loads((T / "coaching_identity.json").read_text(encoding="utf-8")) if (T / "coaching_identity.json").exists() else None
     th = G["thresholds"]
     o = ["# Coaching feedback and audio-quality gate", "",
-         "Design and schema: [docs/COACHING.md](../docs/COACHING.md). Code: `pronunciada/coach.py`, "
+         "Design and schema: [docs/COACHING.md](../docs/COACHING.md). Code: `pronunciada/findings.py`, "
          "`pronunciada/tips.py`, `pronunciada/articulatory.py`, `pronunciada/quality.py`; benchmarks "
          "`bench/coach/`. Everything was fitted or chosen on FLEURS **validation** (planted errors and "
          "synthetic degradations) and Common Voice cv-real **dev**; L2-ARCTIC test, EpaDB test and OMPAL "

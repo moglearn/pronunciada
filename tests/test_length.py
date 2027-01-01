@@ -136,7 +136,7 @@ def test_shipped_japanese_channel_is_small_and_complete():
 
 
 def test_length_coaching_items_and_tips():
-    from pronunciada.coach import SCHEMA_MINOR, length_items
+    from pronunciada.findings import SCHEMA_MINOR, length_items
     from bench.coach.tips import tip_for
 
     par = L.params("ja")

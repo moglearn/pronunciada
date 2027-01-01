@@ -17,7 +17,7 @@
 namespace pronunciada {
 
 // Target sounds -> CTC token lattice. A port of
-// pronunciada/reference/lattice.py; the comments there define the terms.
+// bench/reference/lattice.py; the comments there define the terms.
 //
 // slot   one target sound, with one or more alternatives (token sequences
 //        with a log weight) and possibly skippable

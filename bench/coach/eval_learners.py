@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from bench.coach.gather import out_dir
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 FOLD = {"ʌ": "ə", "ə˞": "ɜ˞", "ɒ": "ɑ"}
 _SC = {}

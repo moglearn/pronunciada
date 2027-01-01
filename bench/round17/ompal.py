@@ -23,12 +23,12 @@ def main():
     from bench.data import load
     from bench.eval_ompal import overlap, syllable_char_spans, word_char_spans
     from pronunciada import attr_heads as AH
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
     from scipy.stats import rankdata
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev")
-    ap.add_argument("--model", default="pronunciada/data/coach/contrast_heads.json")
+    ap.add_argument("--model", default="pronunciada/data/sounds/contrast_heads.json")
     a = ap.parse_args()
     cfg = [e for e in json.load(open(a.model))["langs"]["zh"] if e["contrast"] == "aspiration"][0]
     D = pickle.loads((out_dir() / f"dump-r4-ompal-{a.split}.pkl").read_bytes())

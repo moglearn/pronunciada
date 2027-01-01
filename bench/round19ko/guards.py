@@ -4,7 +4,7 @@
     python -m bench.round19ko.guards --split test    # HELD-OUT, once, after freezing: swap-test + fleurs-test-cor
 
 Rows are collected with the factor off (bench.round19ko.collect); "after" applies the shipped
-parameters (pronunciada/data/calib/ko_identity_word.json + data/coach/ko_identity.npz) with the
+parameters (pronunciada/data/calib/ko_identity_word.json + data/sounds/ko_identity.npz) with the
 runtime's own functions, at strictness 0.5, so before / after differ only by the factor.
 Rows reported (the ten-language and swap benchmarks' definitions):
   swap: near / far word AUC (changed word vs the words of the original text), hit@5 % (changed words

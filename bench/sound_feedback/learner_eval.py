@@ -59,8 +59,8 @@ def _boot_diff(a, b, groups, n=2000, seed=0):
 def old_feature_claims(S):
     """The released feature claims (attribute heads, "balanced") on flagged substitutions."""
     from pronunciada import attr_heads as AH
-    from pronunciada import coach as Co
-    from pronunciada.coach_attr import claims_for
+    from pronunciada import findings as Co
+    from pronunciada.findings_attr import claims_for
 
     mdl = Co.model()
     bars, min_ep = Co.attr_policy(mdl, "en", "balanced")

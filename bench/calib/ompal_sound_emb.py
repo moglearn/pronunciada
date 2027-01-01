@@ -44,7 +44,7 @@ def _init():
 
 def _one(rec):
     from bench.calib.sound_emb import last_emb, phone_vectors
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     try:
         res = _SC.score(rec["audio"], rec["text"])
@@ -243,7 +243,7 @@ def _fit_part(U, rows):
 
 def unit_score(P, u):
     """Runtime form: the logistic applied PER SOUND (its own logit(ep), margin, projection), unit
-    score = max over the part's sounds (pronunciada.coach_zh does the same per sound)."""
+    score = max over the part's sounds (pronunciada.sound_zh does the same per sound)."""
     pj = ((u["V"] - P["mu"]) / P["sd"]) @ P["W"] + P["b"]
     f = _feats(u["ep"], u["margin"], pj, P["margin_fill"])
     z = f @ P["coef"] + P["intercept"]
@@ -280,7 +280,7 @@ def ship():
                 if np.isscalar(v) else np.asarray(v)
         print(part, json.dumps(res[part], default=float), flush=True)
     z = np.load(proto_path("zh"))
-    d = ship_dir().parent / "coach"
+    d = ship_dir().parent / "sounds"
     np.savez_compressed(d / "zh_sound.npz", proto_mu=z["mu"], proto_sd=z["sd"], proto_P=z["P"].astype(np.float16),
                         proto_phones=z["phones"], **arrays)
     res["kb"] = round((d / "zh_sound.npz").stat().st_size / 1024, 1)

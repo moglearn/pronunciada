@@ -27,7 +27,7 @@ import os
 import time
 
 import numpy as np
-from pronunciada.coach import coaching as _coaching
+from pronunciada.findings import coaching as _coaching
 
 LANGS = ("en", "zh", "ja", "es", "fr", "de", "it", "pt", "ru", "ko")
 PER_LANG = 250
@@ -69,7 +69,7 @@ def _so762_wrong(res, rec):
 
 def _ompal_wrong(res, rec):
     from bench.eval_ompal import overlap, syllable_char_spans, word_char_spans
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     X = Co.sound_inputs(res)
     spans = word_char_spans(rec["text"], [w.text for w in res.words])

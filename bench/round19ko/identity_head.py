@@ -77,7 +77,7 @@ def report(H):
     return out
 
 
-def save(H, path="pronunciada/data/coach/ko_identity.npz"):
+def save(H, path="pronunciada/data/sounds/ko_identity.npz"):
     np.savez_compressed(path, mu=H["mu"].astype(np.float16), sd=H["sd"].astype(np.float16),
                         W=H["W"].astype(np.float16), b=H["b"].astype(np.float32), classes=H["classes"])
 

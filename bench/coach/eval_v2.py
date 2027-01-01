@@ -6,7 +6,7 @@ speechocean762 TEST  flags vs expert phone scores (error = score < 2; also < 1.5
                      sound vs the experts' pronounced phone, "missing" vs <DEL>
 OMPAL TEST           error-type precision / recall per character, learners only
 L2-ARCTIC / EpaDB    report only (non-commercial licences), same protocol as eval_learners
-Every system is evaluated from the dumps (bench/coach/dump.py) through pronunciada.coach.decide,
+Every system is evaluated from the dumps (bench/coach/dump.py) through pronunciada.findings.decide,
 the function coaching() itself uses. "v1" = the round-1 rule (sound prob < 0.5 at the default
 strictness, heard = the same-type candidate, German heard posterior >= 0.25).
 Writes results/tables/coaching_v2_heldout.json and two example outputs.
@@ -21,7 +21,7 @@ import numpy as np
 
 from bench.coach.dump import load_dump
 from bench.coach.fit_v2 import TARGETS, add_initial, fold, so762_rows, within1
-from pronunciada import coach as Co
+from pronunciada import findings as Co
 
 
 def v1_decide(X, lang):

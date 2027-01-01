@@ -118,7 +118,7 @@ def accuracy(lang, H, sets, spec):
 
 
 def head_path(lang):
-    return Path("pronunciada/data/coach/identity") / f"{lang}.npz"
+    return Path("pronunciada/data/sounds/identity") / f"{lang}.npz"
 
 
 def main():

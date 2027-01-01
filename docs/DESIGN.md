@@ -280,8 +280,7 @@ call actually does today:
   against 0.97), so the word probability stays the output for "was this the right word". It does not
   move with strictness and no other output reads it. `PRONUNCIADA_CHAR_SCORE=0` turns it off.
 - **Tones and stress** (`prosody/`): the default tone model `tone_zh_v3z` reads the pitch contour,
-  a low-frequency spectrum patch and per-syllable ZIPA activations (`tone_zh_v2` = pitch only,
-  selectable); the stress model `stress_v3` likewise (`stress` = the previous one, selectable).
+  a low-frequency spectrum patch and per-syllable ZIPA activations (`tone_zh_v2`, pitch only, came before it); the stress model `stress_v3` likewise (`stress` came before it).
   French, Japanese and Korean have no scored stress or tone; Japanese pitch accent was tried
   (rounds 1, 8, 13) and removed in round 15.
 - **Word-level findings** (`coach.py`, `coach_zh.py`, `coach_attr.py`, `delivery_coach.py`: a skipped

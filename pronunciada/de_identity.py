@@ -4,7 +4,7 @@ Why: a one-sound change inside a word (ihn / in, Grab / Grad, Westen / besten, u
 frame-posterior evidence of the word too little, so the changed word scores almost as high as correct
 words. The same idea as the Korean head of this round (pronunciada/ko_identity.py).
 
-What: a one-hidden-layer MLP (``data/coach/de_identity.npz``) on the pooled enc1|enc3|enc5 vector of a
+What: a one-hidden-layer MLP (``data/sounds/de_identity.npz``) on the pooled enc1|enc3|enc5 vector of a
 sound plus its neighbours' mean predicts the German sound class that was said. Classes are the
 front-end's sounds with the legitimate native variants folded into the canonical class: r-coloured
 long vowels count as the long vowel; z / s, ç / x, and word-final voiced / voiceless obstruents
@@ -64,7 +64,7 @@ def classes(ref) -> list[str | None]:
 
 @lru_cache(maxsize=1)
 def _head():
-    p = resources.files("pronunciada").joinpath("data/coach/de_identity.npz")
+    p = resources.files("pronunciada").joinpath("data/sounds/de_identity.npz")
     try:
         with p.open("rb") as f:
             z = dict(np.load(f, allow_pickle=False))

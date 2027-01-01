@@ -161,7 +161,7 @@ def _clip(x: float, lo: float, hi: float) -> float:
 def heard_inputs(he: dict, expected: str, span_cand: str | None, greedy: str | None, lang: str) -> list[float]:
     """Inputs of the exact-sound confidence (HEARD_INPUTS): the two margins, their minimum,
     vowel or consonant, and whether two cruder readings name the same sound: the best sound by
-    the span's mean posterior (pronunciada.coach.heard_candidate) and the greedy decode of the
+    the span's mean posterior (pronunciada.findings.heard_candidate) and the greedy decode of the
     span."""
     h = canon(lang, he["heard"])
     try:

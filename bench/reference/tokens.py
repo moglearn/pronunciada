@@ -16,7 +16,7 @@ MODIFIERS = frozenset("ʰʲʷʼː˞ˠˤ" + "̴̥̩̪̺̃̚")
 
 
 def default_token_file() -> str:
-    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "zipa_tokens.txt")
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "pronunciada", "data", "zipa_tokens.txt")
 
 
 def load_tokens(path: str | None = None) -> list:

@@ -66,7 +66,7 @@ MD_OUT = ROOT / "results" / "zipa_baseline.md"
 RANK: list[dict] = []          # Spearman rank check of the Pearson rows (key "rank_check")
 FORBIDDEN = ("pronunciada.adapter", "pronunciada.calibrate", "pronunciada.variants", "pronunciada.scorer",
              "pronunciada.prosody", "pronunciada.features", "pronunciada.contrast_heads", "pronunciada.length",
-             "pronunciada.sound_emb", "pronunciada.delivery", "pronunciada.coach", "pronunciada.contrast_word")
+             "pronunciada.sound_emb", "pronunciada.delivery", "pronunciada.findings", "pronunciada.contrast_word")
 
 
 # ============================================================================ scorers (pure)
@@ -640,7 +640,7 @@ def eval_coaching(B: dict) -> tuple[list[dict], dict]:
 
     from bench.coach.azure_yardstick import N_BOOT, azure_phones, prec_at_recall
     from bench.coach.fit_v2 import so762_rows
-    from pronunciada import coach as Co
+    from pronunciada import findings as Co
 
     root = os.path.expanduser(os.path.join(os.environ.get("PRONUNCIADA_CACHE", "~/.cache/pronunciada"), "azure",
                                            "speechocean762"))

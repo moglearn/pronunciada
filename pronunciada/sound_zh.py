@@ -3,7 +3,7 @@
 Per sound: the logistic of bench/calib/ompal_sound_emb.py (fitted on OMPAL DEV learners, speaker-
 grouped CV) on [logit of the general coaching score, margin of the pooled activations to the
 native FLEURS-zh prototype of the expected sound, ridge projection of the pooled activations],
-separately for syllable-initial consonants and finals. Weights: pronunciada/data/coach/zh_sound.npz
+separately for syllable-initial consonants and finals. Weights: pronunciada/data/sounds/zh_sound.npz
 (numpy only). The vectors come from pronunciada.sound_emb.phone_vectors (Scorer cache
 "phone_vec"); without them the general score is used.
 """
@@ -17,7 +17,7 @@ import numpy as np
 
 @lru_cache(maxsize=1)
 def params():
-    p = resources.files("pronunciada").joinpath("data/coach/zh_sound.npz")
+    p = resources.files("pronunciada").joinpath("data/sounds/zh_sound.npz")
     if not p.is_file():
         return None
     with np.load(str(p), allow_pickle=False) as z:

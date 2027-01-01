@@ -417,7 +417,7 @@ def add_lang_identity(b: Bundle, lang: str) -> None:
         b.scalar("sound_lone/clip", float(lone["clip"]))
         b.scalar("sound_lone/shift", float(lone.get("shift", 0.0)))
     if lang == "de":
-        _mlp_head(b, "lang_id/", data_file("coach/de_identity.npz"))
+        _mlp_head(b, "lang_id/", data_file("sounds/de_identity.npz"))
         c = json.loads((calib / "de_identity_word.json").read_text(encoding="utf-8"))
         b.lines("lang_id/offset_classes", list(c.get("offset", {})))
         b.array("lang_id/offset", np.asarray(list(c.get("offset", {}).values()), np.float64))
@@ -433,7 +433,7 @@ def add_lang_identity(b: Bundle, lang: str) -> None:
         b.scalar("word_lang/clip", float(w.get("clip", 12.0)))
         b.scalar("word_lang/oov_shift", float(w.get("oov_shift", 0.0)))
     elif lang == "ko":
-        _mlp_head(b, "lang_id/", data_file("coach/ko_identity.npz"))
+        _mlp_head(b, "lang_id/", data_file("sounds/ko_identity.npz"))
         c = json.loads((calib / "ko_identity_word.json").read_text(encoding="utf-8"))
         if c.get("form") != "delta" or c.get("rivals") or c.get("offset"):
             raise ValueError("ko_identity_word.json: the C++ core has the delta form without rivals or offsets")
@@ -450,7 +450,7 @@ def add_lang_identity(b: Bundle, lang: str) -> None:
         P = WS.params("ja")
         if P is None:
             return
-        _mlp_head(b, "lang_id/", data_file("coach/ja_identity.npz"))
+        _mlp_head(b, "lang_id/", data_file("sounds/ja_identity.npz"))
         cfg = P["cfg"]
         for k in ("c0", "a_id", "k_id", "a_len", "k_len", "a_mm", "cap"):
             b.scalar(f"word_step/{k}", float(cfg[k]))
@@ -478,7 +478,7 @@ def add_heads(b: Bundle, lang: str) -> None:
         b.scalar(p + "slope", float(e["slope"]))
         if e["contrast"] == "tense":
             # the Korean lax / tense head; members are the sounds with a "tense" mark in the target
-            with np.load(data_file("coach/ko_tense.npz"), allow_pickle=False) as z:
+            with np.load(data_file("sounds/ko_tense.npz"), allow_pickle=False) as z:
                 for q in ("mu", "sd", "W", "b"):
                     b.array(p + "tense/" + q, z[q].astype(np.float32))
             continue
@@ -645,7 +645,7 @@ def add_prosody(b: Bundle, lang: str, cfg: dict, data: Path) -> None:
     stress reliability rule; for Mandarin also the word-level contrast factor's partner, the
     per-character score. The word-level contrast factor itself is written for every language
     that has one."""
-    from pronunciada import _resample as RS
+    from ciada import _resample as RS
     from pronunciada import prosody as PR
     from pronunciada.prosody import features as PF
 
@@ -657,7 +657,7 @@ def add_prosody(b: Bundle, lang: str, cfg: dict, data: Path) -> None:
         b.scalar("contrast_word/width", float(c["width"]))
         b.scalar("contrast_word/floor", float(c["floor"]))
     # 16 kHz -> 8 kHz low-pass of the pitch tracker (scipy's resample_poly design), with the
-    # leading zeros that centre it, as pronunciada/_resample.py builds it for float32 input;
+    # leading zeros that centre it, as Ciada's _resample.py builds it for float32 input;
     # every language: the delivery measures read the pitch track too
     h, half_len = RS.lowpass(1, 2)
     h = h.astype(np.float32).astype(np.float64)

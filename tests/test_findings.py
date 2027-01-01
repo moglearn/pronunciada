@@ -6,7 +6,7 @@ import pytest
 
 from pronunciada import articulatory as A
 from bench.coach import tips
-from pronunciada import coach, quality
+from pronunciada import findings, quality
 from pronunciada.text.ipa import SPECIAL, load_tokens
 
 SAMPLES = {
@@ -36,7 +36,7 @@ def test_every_zipa_token_has_features():
 
 
 def test_every_reference_phone_of_every_language_has_features():
-    inv = coach.inventory
+    inv = findings.inventory
     for lang in SAMPLES:
         phones = inv(lang)
         assert len(phones) >= 20, lang
@@ -110,24 +110,24 @@ def test_tips_cap_and_one_per_sound():
 
 
 def test_gate_file_and_overrides():
-    g = coach.gate_params()
-    assert set(coach.DEFAULT_GATE) <= set(g)
-    assert coach.gate_params(min_log_ratio=9.0)["min_log_ratio"] == 9.0
+    g = findings.gate_params()
+    assert set(findings.DEFAULT_GATE) <= set(g)
+    assert findings.gate_params(min_log_ratio=9.0)["min_log_ratio"] == 9.0
     edges, vals = g["confidence"]["edges"], g["confidence"]["values"]
     assert len(vals) == len(edges) + 1 and all(0 <= v <= 1 for v in vals)
 
 
 def test_model_file():
-    m = coach.model()
+    m = findings.model()
     assert m["version"] == 2 and len(m["sound"]["coef"]) == len(m["sound"]["features"])
     t = m["thresholds"]
     assert t["careful"] > t["balanced"] > t["eager"]
     for lang in SAMPLES:
-        for s in coach.SENSITIVITIES:
-            assert 0 < coach.sound_threshold(m, lang, s, True) <= 1.01
+        for s in findings.SENSITIVITIES:
+            assert 0 < findings.sound_threshold(m, lang, s, True) <= 1.01
     assert m["tone"]["thresholds"]["careful"] <= m["tone"]["thresholds"]["eager"]
     with pytest.raises(ValueError):
-        coach.coaching(object(), sensitivity="loud")
+        findings.coaching(object(), sensitivity="loud")
 
 
 def test_heard_candidate_picks_dominant_sound():
@@ -136,7 +136,7 @@ def test_heard_candidate_picks_dominant_sound():
     m = np.full(127, 1e-4)
     m[token_ids()["s"]] = 0.6
     m[token_ids()["θ"]] = 0.01
-    h, lh, le = coach.heard_candidate(m, "θ", [], "en")
+    h, lh, le = findings.heard_candidate(m, "θ", [], "en")
     assert h == "s" and lh > le
 
 
@@ -177,37 +177,37 @@ def test_coaching_on_scorer_result(tts):
     wav = tts("The quick brown fox jumps over the lazy dog")
     res = sc.score((wav, 16000), "The quick brown cat jumps over the lazy dog")
     assert res.audio is not None and "issues" in res.audio
-    items = coach.coaching(res)
+    items = findings.coaching(res)
     json.dumps(items)
     omitted = {wi for wi, w in enumerate(res.words) if w.present_prob is not None and w.present_prob < 0.5}
-    X = coach.sound_inputs(res)
+    X = findings.sound_inputs(res)
     flagged = {(int(X["word"][i]), int(X["k"][i]))
-               for i in coach.flagged_indices(X, "en") if X["word"][i] not in omitted}
+               for i in findings.flagged_indices(X, "en") if X["word"][i] not in omitted}
     assert {(it["word_index"], it["phone_index"]) for it in items if it["kind"] in ("substitution", "missing")} == flagged
     for it in items:
-        assert it["schema_version"] == coach.SCHEMA_VERSION and it["kind"] in coach.KINDS
+        assert it["schema_version"] == findings.SCHEMA_VERSION and it["kind"] in findings.KINDS
         if it["heard_ipa"]:
             assert it["diff_keys"] == A.diff(it["expected_ipa"], it["heard_ipa"])
-            assert coach.sound_class(it["expected_ipa"]) not in coach.model()["heard"]["off_classes"]
-    ranks = [coach._rank(it) for it in items]  # noqa: SLF001
+            assert findings.sound_class(it["expected_ipa"]) not in findings.model()["heard"]["off_classes"]
+    ranks = [findings._rank(it) for it in items]  # noqa: SLF001
     assert ranks == sorted(ranks, reverse=True)
     # sensitivities are nested: careful <= balanced <= eager
     key = lambda L: {(i["word_index"], i["phone_index"]) for i in L if i["kind"] == "substitution"}  # noqa: E731
-    assert key(coach.coaching(res, sensitivity="careful")) <= key(items) <= key(coach.coaching(res, sensitivity="eager"))
+    assert key(findings.coaching(res, sensitivity="careful")) <= key(items) <= key(findings.coaching(res, sensitivity="eager"))
     assert len(tips.tips(items)) <= 3
     # rescore keeps the audio report and coaching still works
     r2 = sc.rescore(res, 0.9)
-    assert r2.audio == res.audio and isinstance(coach.coaching(r2), list)
-    for it in coach.coaching(res, delivery="all"):
-        assert it["kind"] in coach.KINDS and it["schema_minor"] == coach.SCHEMA_MINOR
+    assert r2.audio == res.audio and isinstance(findings.coaching(r2), list)
+    for it in findings.coaching(res, delivery="all"):
+        assert it["kind"] in findings.KINDS and it["schema_minor"] == findings.SCHEMA_MINOR
         json.dumps(it)
-    assert all(t["tip_key"] in tips.TEMPLATES for t in tips.tips(coach.coaching(res, delivery="all"), 10, res))
+    assert all(t["tip_key"] in tips.TEMPLATES for t in tips.tips(findings.coaching(res, delivery="all"), 10, res))
 
 
 # ----------------------------------------------------------------------------- round 3
 
 def test_delivery_flags_rules():
-    from pronunciada.delivery_coach import delivery_flags
+    from pronunciada.findings_delivery import delivery_flags
 
     T = {"long_pause_s": 1.0, "mid_pause_s": 0.6, "rushed": {"stop": 0.1, "comma": None},
          "flat_range_st": 5.0, "slow_rate": 10.0, "fast_rate": 16.0}
@@ -227,7 +227,7 @@ def test_delivery_flags_rules():
 
 
 def test_model_has_round3_thresholds():
-    m = coach.model()
+    m = findings.model()
     for lang in SAMPLES:
         T = m["delivery"][lang]
         assert T["slow_rate"] < T["fast_rate"] and T["mid_pause_s"] <= T["long_pause_s"]
@@ -262,13 +262,13 @@ def test_attr_labels():
     assert labels("tʃ")["manner"] == "affricate" and labels("ʂ")["place"] == "post" and labels("k")["place"] == "dorsal"
     assert labels("i")["height"] == "close" and labels("u")["rounded"] == "yes" and labels("ɔ̃")["nasal"] == "yes"
     assert labels("aː")["long"] == "yes" and labels("tʲ")["palatalised"] == "yes" and labels("l")["lateral"] == "yes"
-    for p in coach.inventory("en") + coach.inventory("ko") + coach.inventory("ru"):
+    for p in findings.inventory("en") + findings.inventory("ko") + findings.inventory("ru"):
         lb = labels(p)
         assert lb and all(lb[h] in HEADS[h][1] for h in lb), p
 
 
 def test_feature_claims_agree_with_named_sound():
-    from pronunciada.coach_attr import claims_for
+    from pronunciada.findings_attr import claims_for
 
     P = {"voicing": {"voiced": 0.1, "voiceless": 0.9}, "place": {"labial": 0.05, "front": 0.9, "post": 0.03,
                                                                   "dorsal": 0.01, "laryngeal": 0.01}}
@@ -304,12 +304,12 @@ def test_attr_heads_shipped_and_small():
 
     h = shipped()
     assert h is not None and set(h.heads) <= set(HEADS) and {"voicing", "place", "rounded"} <= set(h.heads)
-    p = os.path.join(os.path.dirname(coach.__file__), "data", "coach", "attr_heads.npz")
+    p = os.path.join(os.path.dirname(findings.__file__), "data", "sounds", "attr_heads.npz")
     assert os.path.getsize(p) < 400_000
     V = np.random.default_rng(0).standard_normal((5, 1024)).astype(np.float32)
     out = h.predict(V, [0, 3])
     assert len(out) == 2 and all(abs(sum(d.values()) - 1) < 1e-5 for d in out[0].values())
-    bars, min_ep = coach.attr_policy(coach.model(), "en", "balanced")
+    bars, min_ep = findings.attr_policy(findings.model(), "en", "balanced")
     assert any(v is not None for v in bars.values())
 
 
@@ -382,7 +382,7 @@ def test_tips_gate_follows_strictness(tts):
     wav = tts("The quick brown fox jumps over the lazy dog")
     res = sc.score((wav, 16000), "The quick brown cat jumps over the lazy dog")
     for r in (sc.rescore(res, 0.0), sc.rescore(res, 1.0)):
-        items = coach.coaching(r, miscues=False, delivery=False)
+        items = findings.coaching(r, miscues=False, delivery=False)
         cand = [it for it in items if it["kind"] == "substitution"]
         out = tips.tips(cand, 50, r)
         for t in out:
@@ -391,8 +391,8 @@ def test_tips_gate_follows_strictness(tts):
             assert w.prob < 0.5 or it["prob"] < 0.5
         want = {it["word_index"] for it in cand if r.words[it["word_index"]].prob < 0.5 or it["prob"] < 0.5}
         assert {t["item"]["word_index"] for t in out} == want
-    strict = tips.tips(coach.coaching(sc.rescore(res, 1.0)), 50, sc.rescore(res, 1.0))
-    lenient = tips.tips(coach.coaching(sc.rescore(res, 0.0)), 50, sc.rescore(res, 0.0))
+    strict = tips.tips(findings.coaching(sc.rescore(res, 1.0)), 50, sc.rescore(res, 1.0))
+    lenient = tips.tips(findings.coaching(sc.rescore(res, 0.0)), 50, sc.rescore(res, 0.0))
     pk = lambda T: sum(t["item"]["kind"] in tips.PRONUNCIATION_KINDS for t in T)  # noqa: E731
     assert pk(strict) >= pk(lenient)
 
@@ -400,11 +400,11 @@ def test_tips_gate_follows_strictness(tts):
 @pytest.mark.parametrize("lang,sensitivity,override", [
     (lang, sensitivity, override)
     for lang in ("en", "zh", "ja", "de", "es", "fr", "it", "ko", "pt", "ru")
-    for sensitivity in coach.SENSITIVITIES for override in (None, 0.5)
+    for sensitivity in findings.SENSITIVITIES for override in (None, 0.5)
     if (lang, sensitivity, override) != ("en", "balanced", None)
 ])
 def test_sound_mask_preserves_legacy_thresholds(lang, sensitivity, override):
-    model = coach.model()
+    model = findings.model()
     rules = model["by_lang"].get(lang, {})
     X = {"expected": ["t"] * 6, "initial": np.array([True, False] * 3)}
     if override is not None:
@@ -414,7 +414,7 @@ def test_sound_mask_preserves_legacy_thresholds(lang, sensitivity, override):
     else:
         cuts = np.full(6, rules.get("sound", model["thresholds"])[sensitivity])
     scores = cuts + np.repeat([-0.001, 0, 0.001], 2)
-    assert coach.sound_mask(X, scores, model, lang, sensitivity, override).tolist() == [
+    assert findings.sound_mask(X, scores, model, lang, sensitivity, override).tolist() == [
         False, False, True, True, True, True]
 
 
@@ -426,21 +426,21 @@ def test_english_balanced_sound_mask_and_heard(monkeypatch):
     res = sc.score("site/samples/en-learner-1.mp3", "It was a beautiful day for a float")
     original = res.to_dict()
     selected = []
-    add_heard = coach._add_heard
+    add_heard = findings._add_heard
 
     def capture(inputs, result, indices):
         selected.extend((int(inputs["word"][i]), int(inputs["k"][i])) for i in indices)
         add_heard(inputs, result, indices)
 
-    monkeypatch.setattr(coach, "_add_heard", capture)
-    items = coach.coaching(res)
+    monkeypatch.setattr(findings, "_add_heard", capture)
+    items = findings.coaching(res)
     assert set(selected) == {(i["word_index"], i["phone_index"]) for i in items
                              if i["kind"] in {"missing", "substitution"}}
     assert res.to_dict() == original
 
-    model = coach.model()
+    model = findings.model()
     rule = model["by_lang"]["en"]["sound"]["balanced"]
     X = {"expected": ["t", "t", "x"], "initial": np.array([True, False, False])}
     cut = rule["thresholds"]["stop"]
-    assert coach.sound_mask(X, np.array([cut, cut - 1e-5, rule["fallback"]]),
+    assert findings.sound_mask(X, np.array([cut, cut - 1e-5, rule["fallback"]]),
                             model, "en", "balanced").tolist() == [True, False, True]

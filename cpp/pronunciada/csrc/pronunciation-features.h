@@ -16,7 +16,7 @@
 
 namespace pronunciada {
 
-// Calibrator input tables. A port of pronunciada/reference/features.py
+// Calibrator input tables. A port of bench/reference/features.py
 // (phone_table, derive, word_table) and of sentence_table / pacing in
 // pronunciada/features.py. A table is a set of named columns with one entry
 // per sound, per word, or one entry for the sentence. Missing numbers are

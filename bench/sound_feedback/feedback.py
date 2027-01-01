@@ -57,7 +57,7 @@ import numpy as np
 
 from pathlib import Path
 
-from pronunciada import coach as Co
+from pronunciada import findings as Co
 from pronunciada import contrast as C
 from pronunciada import sound_evidence as SE
 
@@ -131,7 +131,7 @@ def sound_feedback(result, sensitivity: str = "balanced", strict: bool = False, 
         raise ValueError("result has no cached evidence (was it produced by Scorer.score?)")
     mdl = Co.model()
     if not mdl:
-        raise RuntimeError("pronunciada/data/coach/model.json is missing")
+        raise RuntimeError("pronunciada/data/sounds/model.json is missing")
     unknown = set(bars or ()) - set(DEFAULT_BARS)
     if unknown:
         raise ValueError(f"bars: unknown key(s) {sorted(unknown)}; use 'hint' and 'heard'")
