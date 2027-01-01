@@ -11,7 +11,7 @@
 // does the same (scripts/text_targets_server.py), used only when text/ is absent. With neither,
 // there is no typing box.
 const MODEL_URL = 'models/pronunciada.onnx?v=1';
-const DATA = '2.1.0'; // the package version the language files were made with: a browser never mixes builds
+const DATA = '2.1.1'; // the package version the language files were made with: a browser never mixes builds
 const languageUrl = (lang) => `models/pronunciada-${lang}.bin?v=${DATA}`;
 const TEXT_WORKER = 'text-worker.js';
 const TEXT_MANIFEST = 'text/manifest.json';

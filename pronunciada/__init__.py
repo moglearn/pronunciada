@@ -5,7 +5,7 @@
     res = scorer.score("clip.wav", "The quick brown fox", strictness=0.5)
     pronunciada.score("clip.wav", "The quick brown fox", "en")
 """
-__version__ = "2.1.0"
+__version__ = "2.1.1"
 
 import os as _os
 

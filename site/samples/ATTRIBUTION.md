@@ -39,7 +39,7 @@ illustration after the benchmarks were run and nothing was tuned on them.
 picked by hand as clear examples: in the learner recordings Pronunciada and the experts marked the same word, and in the native
 recordings every word scored high. They do not show how often that happens; the benchmarks in results/ do.
 
-The `.json` beside each clip is the whole result of Pronunciada 2.1.0 for the original recording, with four decimals. The
+The `.json` beside each clip is the whole result of Pronunciada 2.1.1 for the original recording, with four decimals. The
 web copies are cut to the spoken part, brought to one loudness and re-encoded. `index.json` has the time cut from the front of each.
 
 | file | corpus item | prompt |

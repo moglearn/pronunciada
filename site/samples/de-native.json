@@ -183,7 +183,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.8423556541459916,
+      "stress_prob": 0.9796847857507737,
       "prob": null
      },
      {
@@ -692,7 +692,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.8822108585541529,
+      "stress_prob": 0.9854216922040019,
       "prob": null
      },
      {
@@ -876,7 +876,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.13482848346865464,
+      "stress_prob": 0.58445180099171,
       "prob": null
      },
      {
@@ -1158,7 +1158,7 @@
       "tone_heard": null,
       "tone_prob": null,
       "stress_expected": 1,
-      "stress_prob": 0.6977110576052459,
+      "stress_prob": 0.9541926808120802,
       "prob": null
      }
     ],
@@ -1323,28 +1323,28 @@
   "fluency": 0.9405964988279927,
   "completeness": 1.0,
   "timing_ms": {
-   "g2p": 0.739,
-   "load": 10.617,
-   "audio_check": 3.629,
-   "fbank": 4.518,
-   "model": 28.242,
-   "adapter": 0.246,
-   "align": 14.498,
-   "features": 2.09,
-   "delivery": 1.797,
-   "calibrate": 6.643,
-   "prosody": 3.882,
-   "judge": 19.55,
-   "assemble": 2.592,
-   "again": 0.969,
-   "total": 113.882
+   "g2p": 0.833,
+   "load": 28.151,
+   "audio_check": 6.004,
+   "fbank": 14.442,
+   "model": 32.254,
+   "adapter": 0.266,
+   "align": 13.459,
+   "features": 2.392,
+   "delivery": 1.793,
+   "calibrate": 6.904,
+   "prosody": 5.608,
+   "judge": 15.002,
+   "assemble": 3.149,
+   "again": 1.085,
+   "total": 147.818
   },
   "warnings": [],
   "scores": {
    "accuracy": 0.901517597569471,
    "fluency": 0.9405964988279927,
    "prosodic": 0.8900542448808284,
-   "total": 0.9133615493197134
+   "total": 0.9155380199079487
   },
   "audio": {
    "schema_version": 1,

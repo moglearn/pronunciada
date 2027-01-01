@@ -12,9 +12,9 @@ has the English, German, French and Korean fixes that the rule kept off). What r
 got worse: [round19_integration.md](round19_integration.md); the Mandarin re-run, the tally and
 everything worse than 1.0.2: [round20_release_check.md](round20_release_check.md).
 
-The scoreboard describes the code on `main`, scored again on 1 January 2027: 64 of 84 against Azure, and 123 better, 40 level and
-none worse of the 163 learner comparisons ([everyday_testing.md](everyday_testing.md)). The README describes version 2.1.0, scored
-on 30 December 2026: 63 of 84, and 122, 41 and 0 ([second_listen.md](second_listen.md)). The figures changed like this. In version 1.1.7 (2026-11-29) every benchmark was scored again
+The scoreboard and the README describe version 2.1.1, scored again on 1 January 2027: 64 of 84 against Azure, and 123 better, 40 level and
+none worse of the 163 learner comparisons ([everyday_testing.md](everyday_testing.md)). Version 2.1.0 had
+63 of 84, and 122, 41 and 0 ([second_listen.md](second_listen.md)). The figures changed like this. In version 1.1.7 (2026-11-29) every benchmark was scored again
 ([f0_silence_2026-11.md](f0_silence_2026-11.md)), and 1.2.0 changed no benchmark figure. For 1.3.0 the learner
 benchmark and the Common Voice table were scored again: no learner comparison changed side, and three
 Common Voice rows (English, French, German) are no longer significantly ahead of Azure, so the tally

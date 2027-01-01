@@ -2,7 +2,7 @@
  "scope": "Complete pronunciation-assessment systems: a packaged system (library, app or API) that takes a recording and the text that was read and returns scores at sound, word and sentence level.",
  "systems": {
   "pronunciada-q4": {
-   "label": "Pronunciada 2.1.0, Ciada and the 20 MB add-on",
+   "label": "Pronunciada 2.1.1, Ciada and the 20 MB add-on",
    "category": "open, purpose-built",
    "version": "2.0.0; the speech model is Ciada's (10 MB, unchanged) and a 20 MB add-on made from ZIPA's later layers (results/addon.md)",
    "licence_code": "Apache-2.0",

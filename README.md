@@ -27,9 +27,9 @@
 https://github.com/user-attachments/assets/ce4c9219-c8e0-453b-a0e7-48ceef8a83d0
 
 <picture>
-  <source media="(max-width: 558px), (min-width: 768px) and (max-width: 832px)" srcset="docs/assets/readme-metrics-2-1-compact.jpg">
-  <source media="(max-width: 1160px)" srcset="docs/assets/readme-metrics-2-1-medium.jpg">
-  <img src="docs/assets/readme-metrics-2-1.jpg" width="100%" alt="122 significant wins and no significant losses on learner speech. First for sentence accuracy among the systems we tested on speechocean762 and OMPAL. 224 times real time with many recordings at once on an Apple M3 Pro CPU.">
+  <source media="(max-width: 558px), (min-width: 768px) and (max-width: 832px)" srcset="docs/assets/readme-metrics-2-1-1-compact.jpg">
+  <source media="(max-width: 1160px)" srcset="docs/assets/readme-metrics-2-1-1-medium.jpg">
+  <img src="docs/assets/readme-metrics-2-1-1.jpg" width="100%" alt="123 significant wins and no significant losses on learner speech. First for sentence accuracy among the systems we tested on speechocean762 and OMPAL. 224 times real time with many recordings at once on an Apple M3 Pro CPU.">
 </picture>
 
 ## What it does
@@ -49,8 +49,8 @@ Pronunciada is more accurate than [every open-source and commercial tool we test
 We ranked seven systems in English and four in Mandarin by how closely their sentence accuracy scores matched human ratings. The chart covers [all 163 paired tests on learner speech](https://pronunciada.dev/benchmarks/).
 
 <picture>
-  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-headtohead-2-1-compact.png">
-  <img src="docs/assets/chart-headtohead-2-1.png" width="100%" alt="Significant wins out of comparisons on learner speech. OpenPronounce 38 of 58, Azure 23 of 29, OpenPronounce distilled 17 of 27, TonePerfect 18 of 19, Chivox 17 of 18, Lingolix 9 of 12. Of 163 tests, 122 were wins, 41 showed no significant difference and none were losses.">
+  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-headtohead-2-1-1-compact.png">
+  <img src="docs/assets/chart-headtohead-2-1-1.png" width="100%" alt="Significant wins out of comparisons on learner speech. OpenPronounce 38 of 58, Azure 24 of 29, OpenPronounce distilled 17 of 27, TonePerfect 18 of 19, Chivox 17 of 18, Lingolix 9 of 12. Of 163 tests, 123 were wins, 40 showed no significant difference and none were losses.">
 </picture>
 
 <details>
@@ -58,8 +58,8 @@ We ranked seven systems in English and four in Mandarin by how closely their sen
 
 | Dataset | Rank | Top two scores |
 | --- | ---: | ---: |
-| speechocean762 | 1/7 | **0.818** vs 0.766 |
-| OMPAL | 1/4 | **0.716** vs 0.424 |
+| speechocean762 | 1/7 | **0.817** vs 0.766 |
+| OMPAL | 1/4 | **0.717** vs 0.424 |
 | L2-ARCTIC | tied for 1st of 4 | 0.752 vs 0.753 |
 | EpaDB | 1/4 | **0.747** vs 0.741 |
 
@@ -81,14 +81,14 @@ The [overall score](results/learner_benchmark.md#overall-multilingual-score-as-p
 
 | System | Languages | Pronunciada | Other system |
 | --- | ---: | ---: | ---: |
-| OpenPronounce | 5 | **0.852** | 0.674 |
+| OpenPronounce | 5 | **0.856** | 0.674 |
 | OpenPronounce distilled | 1 | **0.860** | 0.828 |
-| Azure | 3 | **0.797** | 0.681 |
-| TonePerfect | 3 | **0.797** | 0.693 |
+| Azure | 3 | **0.801** | 0.681 |
+| TonePerfect | 3 | **0.801** | 0.693 |
 | Chivox | 2 | **0.831** | 0.676 |
-| Lingolix | 2 | **0.795** | 0.682 |
+| Lingolix | 2 | **0.800** | 0.682 |
 
-We left three tests on the L3HK learner recordings out of this score after seeing the results, because no system did much better than chance on them. The [score as first planned](results/learner_benchmark.md#overall-multilingual-score-as-fixed-before-the-first-run-five-languages-with-l3hk-without-l2foc) includes them, and there OpenPronounce is much closer (0.732 vs 0.665).
+We left three tests on the L3HK learner recordings out of this score after seeing the results, because no system did much better than chance on them. The [score as first planned](results/learner_benchmark.md#overall-multilingual-score-as-fixed-before-the-first-run-five-languages-with-l3hk-without-l2foc) includes them, and there OpenPronounce is much closer (0.728 vs 0.665).
 
 [Results and confidence intervals](https://pronunciada.dev/benchmarks/) · [Reproduce the benchmark](docs/benchmarks_data.md)
 
@@ -97,11 +97,11 @@ We left three tests on the L3HK learner recordings out of this score after seein
 <details>
 <summary>Ten languages against Azure</summary>
 
-In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in Spanish, French and German and no other difference was significant. Japanese was the closest to a loss (AUC 0.807 to Azure's 0.835, p = 0.13).
+In a [controlled test](results/azure_swap.md#what-was-tested), we changed one sound in one word of the transcript. Pronunciada scored higher than Azure on detection AUC in **all ten languages**, and every difference was significant. The chart includes [all 84 comparisons with Azure](results/SCOREBOARD.md). On Common Voice clips that volunteers voted right or wrong, Pronunciada was significantly ahead in Spanish, French and German and no other difference was significant. Japanese was the closest to a loss (AUC 0.808 to Azure's 0.835, p = 0.15).
 
 <picture>
-  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-2-1-compact.png">
-  <img src="docs/assets/chart-azure-2-1.png" width="100%" alt="Against Azure, Pronunciada won 63 of 84 comparisons, 21 showed no significant difference and none were losses. English 14 of 19, Mandarin 11 of 16, German 6 of 7. Spanish, French, Italian, Portuguese and Russian each had 5 wins out of 6, Japanese 4 out of 6, and Korean 3 out of 6.">
+  <source media="(max-width: 660px), (min-width: 768px) and (max-width: 920px)" srcset="docs/assets/chart-azure-2-1-1-compact.png">
+  <img src="docs/assets/chart-azure-2-1-1.png" width="100%" alt="Against Azure, Pronunciada won 64 of 84 comparisons, 20 showed no significant difference and none were losses. English 14 of 19, Mandarin 11 of 16, German 6 of 7, French 6 of 6. Spanish, Italian, Portuguese and Russian each had 5 wins out of 6, Japanese 4 out of 6, and Korean 3 out of 6.">
 </picture>
 
 </details>
@@ -170,7 +170,7 @@ Reuse the same `Scorer` across recordings. To score a folder of them, [`score_ma
 
 Dictionaries and [language rules](pronunciada/text/) tell the [aligner](pronunciada/align.py) which variations to allow. In the example above, *was* can have a full or reduced vowel, but *float* needs the /l/. [Calibration](docs/SCORES.md) combines sound evidence with cues like stress and tone to estimate what a human rater would accept. A [second network](results/judge.md) (2 MB) looks at the recording around each sound again, and the two estimates are averaged.
 
-On our [six-language benchmark](results/learner_benchmark.md#overall-multilingual-score-as-published-six-languages-without-l3hk), Pronunciada ranked **84.4%** of recording pairs correctly on average, compared with **62.1%** for ZIPA alone.
+On our [six-language benchmark](results/learner_benchmark.md#overall-multilingual-score-as-published-six-languages-without-l3hk), Pronunciada ranked **84.7%** of recording pairs correctly on average, compared with **62.1%** for ZIPA alone.
 
 ## Languages
 

@@ -19,6 +19,15 @@ with `--only chivox` (Chivox) and `--only toneperfect` (TonePerfect). Generated 
 system, intervals and paired differences), `learner_benchmark_sample.json` / `_sample_tables.md`,
 `learner_benchmark_systems.json`, `learner_benchmark_cost/`.
 
+## Added on 1 January 2027: version 2.1.1
+
+The fixes from a night of testing ([everyday_testing.md](everyday_testing.md)). Every row of `pronunciada-q4` was scored again. The
+outputs of the other systems are the ones from before.
+
+**Across all tables:** of the 163 comparisons with the five other systems, 123 are significantly better, 40 level and none
+significantly worse (122, 41 and 0 in 2.1.0). Azure went from 23 / 6 / 0 to 24 / 5 / 0 with the Spanish Heroico test, and no other
+comparison changed side.
+
 ## Added on 30 December 2026: version 2.1.0
 
 Doubtful words are heard twice, and text that was not read is found ([second_listen.md](second_listen.md)). Every row of `pronunciada-q4` was

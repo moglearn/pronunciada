@@ -223,11 +223,11 @@ def main():
     for suffix, compact in [("", False), ("-compact", True)]:
         (ASSETS / f"readme-architecture{suffix}.svg").write_text(Diagram(compact).svg(), encoding="utf-8")
     for filename, (body, w, h) in [
-        ("readme-metrics-2-1.jpg", proof_points("wide")),
-        ("readme-metrics-2-1-medium.jpg", proof_points("medium")),
-        ("readme-metrics-2-1-compact.jpg", proof_points("compact")),
-        ("chart-headtohead-2-1-compact.png", compact_chart(False)),
-        ("chart-azure-2-1-compact.png", compact_chart(True)),
+        ("readme-metrics-2-1-1.jpg", proof_points("wide")),
+        ("readme-metrics-2-1-1-medium.jpg", proof_points("medium")),
+        ("readme-metrics-2-1-1-compact.jpg", proof_points("compact")),
+        ("chart-headtohead-2-1-1-compact.png", compact_chart(False)),
+        ("chart-azure-2-1-1-compact.png", compact_chart(True)),
         ("readme-languages-compact.jpg", language_list()),
     ]:
         render(body, ASSETS / filename, w, h)

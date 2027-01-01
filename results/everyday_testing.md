@@ -2,13 +2,13 @@
 
 On the night of 31 December 2026 version 2.1.0 was tested by hand and by script in all 35 languages: real recordings with the right and the wrong text,
 skipped words, numbers and dates as people write them, unusual audio files, the HTTP server, threads and long runs. What was found and fixed is in the
-[changelog](../CHANGELOG.md). These are the results of the code on `main` after it. No network was taught again.
+[changelog](../CHANGELOG.md). These are the results of version 2.1.1, which has all of it. No network was taught again.
 
 ## Accuracy
 
 Every benchmark was scored again on 1 January 2027. The outputs of the other systems are the saved ones.
 
-| | 2.1.0 | now |
+| | 2.1.0 | 2.1.1 |
 |---|---:|---:|
 | 163 learner comparisons with other systems: better / level / worse | 122 / 41 / 0 | 123 / 40 / 0 |
 | 84 comparisons with Azure: ahead / level / behind | 63 / 21 / 0 | 64 / 20 / 0 |
@@ -42,7 +42,7 @@ Native speakers reading the right text pass as often as in 2.1.0, within 0.1 poi
 
 Practice recordings (Common Voice) in seven languages, with one word put into the text that the speaker did not say:
 
-| | 2.1.0 | now |
+| | 2.1.0 | 2.1.1 |
 |---|---:|---:|
 | right words next to the gap that fail | 14 to 21 % | about 2 % |
 | sentences that pass with one word missing | 62 % | 60 % |

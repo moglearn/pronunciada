@@ -3,7 +3,7 @@
 Each release has full notes, with the measurements behind every change, on the
 [releases page](https://github.com/moglearn/pronunciada/releases). This file is the short version.
 
-## Unreleased
+## 2.1.1 (2027-01-01)
 
 Found in a night of testing against real recordings and everyday texts in all 35 languages.
 

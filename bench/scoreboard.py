@@ -210,7 +210,7 @@ def swaps(L):
           "not a matched comparison; the hit@5 % column is). Cells: Pronunciada / Azure; the verdict is the paired "
           "utterance bootstrap on the records both systems scored (two-sided p in brackets). Source: "
           "`bench/eval_languages.py --steps swap` → `swap_ours_vs_azure.json`. Pronunciada's side was scored again on 30 December 2026 with "
-          "version 2.1.0 (all ten languages, Azure from its cached answers).", "",
+          "version 2.1.1 (all ten languages, Azure from its cached answers).", "",
           "| lang | far AUC | near AUC | near hit@5 % | far right word | native FA (< 0.6) |", "|---|---|---|---|---|---|"]
     keys = (("swap_far:auc", "far AUC", True), ("swap_near:auc", "near AUC", True),
             ("swap_near:hit@5%FA", "near hit@5 %", True), ("swap_far:right_word", "far right word", True),

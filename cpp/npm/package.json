@@ -1,6 +1,6 @@
 {
   "name": "pronunciada",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Pronunciation scoring in the browser and Node: per sound, word and sentence, 35 languages, 31 MB model, runs on the device",
   "type": "module",
   "main": "./index.mjs",
